@@ -1,0 +1,25 @@
+{
+  "asset_path": "/UIOverhaulf9WcN/Blueprints/BL_UIO",
+  "nodes": [
+    {"id": "apply", "type": "event", "owner": "/Script/AbioticFactor.BuffDebuffObject", "function": "Server_OnBuffApply", "x": 0, "y": 0},
+    {"id": "linked", "type": "var_get", "name": "LinkedActor", "x": 0, "y": 200},
+    {"id": "valid", "owner": "/Script/Engine.KismetSystemLibrary", "function": "IsValid", "x": 240, "y": 200},
+    {"id": "br", "type": "branch", "x": 480, "y": 0},
+    {"id": "xf", "owner": "/Script/Engine.Actor", "function": "GetTransform", "x": 480, "y": 320},
+    {"id": "spawn", "type": "spawn_actor", "class": "/UIOverhaulf9WcN/Blueprints/A_UIO.A_UIO_C", "x": 760, "y": 80,
+     "args": {"CollisionHandlingOverride": "AlwaysSpawn"}},
+    {"id": "store", "type": "var_set", "name": "LinkedActor", "x": 1180, "y": 80}
+  ],
+  "links": [
+    ["apply.then", "br.execute"],
+    ["linked.LinkedActor", "valid.Object"],
+    ["valid.ReturnValue", "br.Condition"],
+    ["br.else", "spawn.execute"],
+    ["apply.Character", "xf.self"],
+    ["xf.ReturnValue", "spawn.SpawnTransform"],
+    ["apply.Character", "spawn.Owner"],
+    ["apply.Character", "spawn.Instigator"],
+    ["spawn.then", "store.execute"],
+    ["spawn.ReturnValue", "store.LinkedActor"]
+  ]
+}

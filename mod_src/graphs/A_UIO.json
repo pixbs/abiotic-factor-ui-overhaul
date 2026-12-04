@@ -1,0 +1,40 @@
+{
+  "asset_path": "/UIOverhaulf9WcN/Blueprints/A_UIO",
+  "nodes": [
+    {"id": "begin", "type": "event", "owner": "/Script/Engine.Actor", "function": "ReceiveBeginPlay", "x": 0, "y": 0},
+    {"id": "inst", "owner": "/Script/Engine.Actor", "function": "GetInstigator", "x": 0, "y": 200},
+    {"id": "local", "owner": "/Script/Engine.Pawn", "function": "IsLocallyControlled", "x": 260, "y": 200},
+    {"id": "br", "type": "branch", "x": 520, "y": 0},
+
+    {"id": "cast", "type": "cast", "target": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "x": 800, "y": 0},
+    {"id": "inv", "type": "var_get", "owner": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "name": "InventoryReference", "x": 1120, "y": 200},
+    {"id": "valid", "owner": "/Script/Engine.KismetSystemLibrary", "function": "IsValid", "x": 1400, "y": 200},
+    {"id": "ready", "type": "branch", "x": 1640, "y": 0},
+    {"id": "wait", "owner": "/Script/Engine.KismetSystemLibrary", "function": "Delay", "args": {"Duration": "0.5"}, "x": 1640, "y": -220},
+
+    {"id": "create", "type": "raw", "kind": "/Script/UMGEditor.K2Node_CreateWidget", "x": 1920, "y": 0,
+     "pins": ["CustomProperties Pin (PinId=7C1E5A0B4D2F4E6A9B3C8D1F0A2B4C6E,PinName=\"Class\",PinType.PinCategory=\"class\",PinType.PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/UMG.UserWidget'\",DefaultObject=\"/UIOverhaulf9WcN/Widgets/W_UIO_Inventory.W_UIO_Inventory_C\",)"]},
+    {"id": "switcher", "type": "var_get", "owner": "/Game/Blueprints/Widgets/Inventory/W_PlayerInventory_Main.W_PlayerInventory_Main_C", "name": "InventoryCustomSwitcher", "x": 1920, "y": 260},
+    {"id": "addchild", "owner": "/Script/UMG.PanelWidget", "function": "AddChild", "x": 2320, "y": 0}
+  ],
+  "links": [
+    ["begin.then", "br.execute"],
+    ["inst.ReturnValue", "local.self"],
+    ["local.ReturnValue", "br.Condition"],
+
+    ["br.then", "cast.execute"],
+    ["inst.ReturnValue", "cast.Object"],
+    ["cast.then", "ready.execute"],
+    ["cast.AsAbiotic Player Character", "inv.self"],
+    ["inv.InventoryReference", "valid.Object"],
+    ["valid.ReturnValue", "ready.Condition"],
+    ["ready.else", "wait.execute"],
+    ["wait.then", "cast.execute"],
+
+    ["ready.then", "create.execute"],
+    ["create.then", "addchild.execute"],
+    ["inv.InventoryReference", "switcher.self"],
+    ["switcher.InventoryCustomSwitcher", "addchild.self"],
+    ["create.ReturnValue", "addchild.Content"]
+  ]
+}

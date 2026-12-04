@@ -22,6 +22,20 @@ python -I tools/setup.py
 
 Game not in Steam's default folder: set `AF_PAKS` to its `AbioticFactor\Content\Paks`.
 
+## Mod
+
+The mod is a Mod Editor project (binary assets, outside this repo). Its text sources are in `mod_src/`; details in `.claude/skills/mod-editor`.
+
+| Source | Becomes | How |
+|---|---|---|
+| `mod_src/build.py` | Blueprints without graphs, widget layouts, data rows | run inside the Mod Editor with the mod open: `py "<repo>/mod_src/build.py"` |
+| `mod_src/graphs/<Blueprint>.json` | that Blueprint's event graph | `build_graph` of the editor MCP (`spec_file`, `paste`, `compile`, `save`) |
+
+| Check | How |
+|---|---|
+| Script without the mod | dry run: `UIO_DRY_ROOT=/Game/__uio_dry`, editor with `-run=pythonscript` |
+| Behaviour | Play in the editor on `/Game/Maps/Facility` |
+
 ## Branches
 
 `<type>/<slug>`, lowercase kebab-case, e.g. `feat/hud-restyle`. GitHub rejects other prefixes.
