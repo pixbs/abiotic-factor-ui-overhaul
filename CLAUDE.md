@@ -1,6 +1,6 @@
 # UI-overhaul-mod
 
-UI overhaul mod for Abiotic Factor (UE 5.4.4), built as an official mod with the Abiotic Factor Mod Editor.
+UI overhaul mod for Abiotic Factor (UE 5.4.4): a UE4SS Lua mod (`mod/UIOverhaul`) that shows its own screens, built from scratch, in place of the game's, plus a pak of UI shaders. The Mod Editor is used only to build and cook those shaders.
 
 ## Standing rules
 
