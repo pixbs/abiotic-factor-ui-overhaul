@@ -24,7 +24,7 @@ Game not in Steam's default folder: set `AF_PAKS` to its `AbioticFactor\Content\
 
 ## Branches
 
-`<type>/<slug>`, lowercase, e.g. `feat/hud-restyle`. Other names are rejected.
+`<type>/<slug>`, lowercase kebab-case, e.g. `feat/hud-restyle`. GitHub rejects other prefixes.
 
 | Type | For |
 |---|---|
