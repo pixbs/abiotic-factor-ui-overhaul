@@ -1,0 +1,112 @@
+FunctionExport CheckDisabled
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_DespawnWhenDisabled:422 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Buff_DespawnWhenDisabled
+9:     EX_IntConst 422
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Buff_DespawnWhenDisabled
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 427 ===
+    Successors: 
+
+427: EX_Return
+428:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 427 (JumpFalse), 89 (JumpTrue)
+
+53: EX_JumpIfNot 427
+58:     EX_Context
+59:         EX_InstanceVariable [As NPC Base Parent BP]
+80:         EX_InstanceVariable [IsDisabled]
+
+=== Block @ 89 ===
+    Successors: 427 (JumpFalse), 197 (JumpTrue)
+
+89: EX_LetObj
+90:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+99:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+108:         EX_InstanceVariable [As NPC Base Parent BP]
+118: EX_Let
+127:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+136:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+145:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+154: EX_Let
+163:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+172:     EX_PrimitiveCast 1
+174:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+183: EX_JumpIfNot 427
+188:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 197 ===
+    Successors: 427
+
+197: EX_Context
+198:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+219:     EX_LocalVirtualFunction Despawn
+233: EX_Jump 427
+
+=== Block @ 317 ===
+    Successors: 427
+
+317: EX_LetObj
+318:     EX_InstanceVariable [As NPC Base Parent BP]
+327:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+336: EX_BindDelegate CheckDisabled
+349:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+358:     EX_Self
+359: EX_Let
+368:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+377:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+386:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+395:         EX_InstanceVariable [TickRate]
+404:         EX_True
+405:         EX_False
+406:         EX_FloatConst 0
+411:         EX_FloatConst 0
+417: EX_Jump 427
+
+=== Block @ 422 ===
+    Successors: 427 (JumpFalse), 53 (JumpTrue)
+
+422: EX_Jump 10
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [As NPC Base Parent BP]
+39: EX_JumpIfNot 427
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 238 ===
+    Successors: 427 (JumpFalse), 317 (JumpTrue)
+
+238: EX_Let
+247:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+256:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+265:         EX_LocalVariable [K2Node_Event_Character]
+274: EX_Let
+283:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+292:     EX_PrimitiveCast 1
+294:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+303: EX_JumpIfNot 427
+308:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_DespawnWhenDisabled:238 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_DespawnWhenDisabled
+27:     EX_IntConst 238
+33: EX_Return
+34:     EX_Nothing
+

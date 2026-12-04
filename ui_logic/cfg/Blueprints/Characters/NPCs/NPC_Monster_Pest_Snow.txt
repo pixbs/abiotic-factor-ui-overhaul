@@ -1,0 +1,178 @@
+FunctionExport ApplyPestHitDamageToTarget
+=== Block @ 0 ===
+    Successors: 718 (Push), 5
+
+0: EX_PushExecutionFlow 718
+
+=== Block @ 718 ===
+    Successors: 
+
+718: EX_Return
+719:     EX_Nothing
+
+=== Block @ 537 ===
+    Successors: 718
+
+537: EX_Jump 718
+
+=== Block @ 117 ===
+    Successors: 192 (JumpTrue)
+
+117: EX_Let
+126:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+135:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+144:         EX_LocalVariable [DamagedActor]
+153: EX_Let
+162:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+171:     EX_PrimitiveCast 1
+173:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+182: EX_PopExecutionFlowIfNot
+183:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 192 ===
+    Successors: 272 (JumpTrue)
+
+192: EX_LocalVirtualFunction CheckFriendlyAllyOrHostile
+205:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+214:     EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_Friend]
+223:     EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_DamageMultiplier]
+233: EX_LetBool
+234:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+243:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+252:         EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_Friend]
+262: EX_PopExecutionFlowIfNot
+263:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 272 ===
+    Successors: 542 (Push), 277
+
+272: EX_PushExecutionFlow 542
+
+=== Block @ 542 ===
+    Successors: 616 (JumpTrue)
+
+542: EX_Context
+543:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+564:     EX_LocalVirtualFunction CalculatePercentageChance
+577:         EX_InstanceVariable [ChanceToFreeze]
+586:         EX_Self
+587:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+596:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+606: EX_PopExecutionFlowIfNot
+607:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+
+=== Block @ 616 ===
+    Successors: 
+
+616: EX_LetBool
+617:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+626:     EX_Context
+627:         EX_Context
+628:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+649:             EX_InstanceVariable [BuffDebuffComponent]
+670:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+679:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+692:                 EX_NameConst Debuff_Frost_SnowPest
+706:             EX_False
+707:             EX_FloatConst 10
+712:             EX_ByteConst 0
+714:             EX_NoObject
+715:             EX_False
+717: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 537 (Push), 38
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C->ApplyPestHitDamageToTarget
+14:     EX_LocalVariable [DamagedActor]
+23:     EX_LocalOutVariable [HitInfo]
+33: EX_PushExecutionFlow 537
+
+=== Block @ 277 ===
+    Successors: 
+
+277: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+286:     EX_LocalOutVariable [HitInfo]
+295:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+304:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+313:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+322:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+331:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+340:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+349:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+358:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+367:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+376:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+385:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+394:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+403:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+412:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+421:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+430:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+439:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+448:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+458: EX_Let
+467:     EX_LocalVariable [CallFunc_GetDirectionUnitVector_ReturnValue]
+476:     EX_CallMath import /Script/Engine->KismetMathLibrary->GetDirectionUnitVector
+485:         EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+494:         EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+504: EX_VirtualFunction Broadcast_SnowHitFX
+517:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+526:     EX_LocalVariable [CallFunc_GetDirectionUnitVector_ReturnValue]
+536: EX_PopExecutionFlow
+
+=== Block @ 38 ===
+    Successors: 117 (JumpTrue)
+
+38: EX_LetBool
+39:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+48:     EX_Context
+49:         EX_InstanceVariable [BuffDebuffComponent]
+70:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+79:             EX_StructConst import /Script/GameplayTags->GameplayTag
+92:                 EX_NameConst Buff.Follower.Tamed
+107: EX_PopExecutionFlowIfNot
+108:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+FunctionExport Broadcast_SnowHitFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Snow:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Location]
+9:     EX_LocalVariable [Location]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Normal]
+27:     EX_LocalVariable [Normal]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Snow
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Monster_Pest_Snow
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+28:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotFromZ
+37:         EX_LocalVariable [K2Node_CustomEvent_Normal]
+47: EX_LetObj
+48:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+57:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+66:         EX_Self
+67:         EX_ObjectConst import /Game/Realistic_Starter_VFX_Pack_Niagara/Niagara/Impact/NS_Impact_Snow->NS_Impact_Snow
+76:         EX_LocalVariable [K2Node_CustomEvent_Location]
+85:         EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+94:         EX_VectorConst 1,1,1
+119:         EX_True
+120:         EX_True
+121:         EX_ByteConst 0
+123:         EX_True
+125: EX_Return
+126:     EX_Nothing
+

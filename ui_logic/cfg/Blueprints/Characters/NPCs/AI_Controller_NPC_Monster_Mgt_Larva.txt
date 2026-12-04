@@ -1,0 +1,159 @@
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Monster_Mgt_Larva
+=== Block @ 0 ===
+    Successors: 232 (Push), 5
+
+0: EX_PushExecutionFlow 232
+
+=== Block @ 232 ===
+    Successors: 
+
+232: EX_Return
+233:     EX_Nothing
+
+=== Block @ 167 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Monster_Mgt_Larva:222 (Latent), 221
+
+167: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+176:     EX_Self
+177:     EX_FloatConst 0.2
+182:     EX_StructConst import /Script/Engine->LatentActionInfo
+195:         EX_SkipOffsetConst 222
+200:         EX_IntConst 711213038
+205:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_Monster_Mgt_Larva
+218:         EX_Self
+
+=== Block @ 68 ===
+    Successors: 167 (JumpFalse), 147 (JumpTrue)
+
+68: EX_Let
+77:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Mgt_Larva]
+86:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Mgt_Larva->NPC_Monster_Mgt_Larva_C
+95:         EX_InstanceVariable [MyPawn]
+104: EX_Let
+113:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+122:     EX_PrimitiveCast 1
+124:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Mgt_Larva]
+133: EX_JumpIfNot 167
+138:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 147 ===
+    Successors: 
+
+147: EX_LetObj
+148:     EX_InstanceVariable [LarvaNPC]
+157:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Mgt_Larva]
+166: EX_PopExecutionFlow
+
+=== Block @ 222 ===
+    Successors: 167 (JumpFalse), 68 (JumpTrue)
+
+222: EX_Jump 25
+25: EX_LetBool
+26:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+35:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+44:         EX_InstanceVariable [MyPawn]
+54: EX_JumpIfNot 167
+59:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 227 ===
+    Successors: 25
+
+227: EX_Jump 15
+15: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 221 ===
+    Successors: 
+
+221: EX_PopExecutionFlow
+
+FunctionExport GetHostilityTowardsTarget
+=== Block @ 0 ===
+    Successors: 329 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsGameplay_Tag_Asset_Interface]
+18:     EX_ObjToInterfaceCast import /Script/GameplayTags->GameplayTagAssetInterface
+27:         EX_LocalVariable [Target]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 2
+56:         EX_LocalVariable [K2Node_DynamicCast_AsGameplay_Tag_Asset_Interface]
+65: EX_JumpIfNot 329
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 329 ===
+    Successors: 345 (JumpFalse), 313 (JumpTrue)
+
+329: EX_LetBool
+330:     EX_LocalVariable [Temp_bool_Variable]
+339:     EX_False
+340: EX_Jump 172
+172: EX_LetBool
+173:     EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+182:     EX_Context
+183:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+204:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Contains
+213:             EX_InstanceVariable [AttackerList]
+222:             EX_LocalVariable [Target]
+232: EX_LetBool
+233:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+242:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+251:         EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+261: EX_LetBool
+262:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+271:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+280:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+289:         EX_LocalVariable [Temp_bool_Variable]
+299: EX_JumpIfNot 345
+304:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 79 ===
+    Successors: 172
+
+79: EX_LetBool
+80:     EX_LocalVariable [CallFunc_HasMatchingGameplayTag_ReturnValue]
+89:     EX_Context
+90:         EX_InterfaceContext
+91:             EX_LocalVariable [K2Node_DynamicCast_AsGameplay_Tag_Asset_Interface]
+112:         EX_VirtualFunction HasMatchingGameplayTag
+125:             EX_StructConst import /Script/GameplayTags->GameplayTag
+138:                 EX_NameConst Character.LarvaSuit
+153: EX_LetBool
+154:     EX_LocalVariable [Temp_bool_Variable]
+163:     EX_LocalVariable [CallFunc_HasMatchingGameplayTag_ReturnValue]
+
+=== Block @ 345 ===
+    Successors: 
+
+345: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->GetHostilityTowardsTarget
+354:     EX_LocalVariable [Target]
+363:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+373: EX_LetBool
+374:     EX_LocalOutVariable [Hostile]
+383:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+392: EX_Return
+393:     EX_Nothing
+
+=== Block @ 313 ===
+    Successors: 392
+
+313: EX_LetBool
+314:     EX_LocalOutVariable [Hostile]
+323:     EX_False
+324: EX_Jump 392
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Monster_Mgt_Larva:227 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Monster_Mgt_Larva
+9:     EX_IntConst 227
+15: EX_Return
+16:     EX_Nothing
+

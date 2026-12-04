@@ -1,0 +1,300 @@
+FunctionExport AddOrUpdatePotentialTarget
+=== Block @ 0 ===
+    Successors: 49 (JumpFalse), 44 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+19:         EX_LocalOutVariable [PotentialTarget]
+28:         EX_Self
+30: EX_JumpIfNot 49
+35:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 49 ===
+    Successors: 164 (JumpFalse), 128 (JumpTrue)
+
+49: EX_Let
+58:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+67:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+76:         EX_LocalOutVariable [PotentialTarget]
+85: EX_Let
+94:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+103:     EX_PrimitiveCast 1
+105:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+114: EX_JumpIfNot 164
+119:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 44 ===
+    Successors: 
+
+44: EX_Jump 406
+406: EX_Return
+407:     EX_Nothing
+
+=== Block @ 164 ===
+    Successors: 406
+
+164: EX_Jump 406
+
+=== Block @ 128 ===
+    Successors: 169 (JumpFalse), 164 (JumpTrue)
+
+128: EX_JumpIfNot 169
+133:     EX_Context
+134:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+155:         EX_InstanceVariable [CombatState]
+
+=== Block @ 169 ===
+    Successors: 338 (JumpFalse), 215 (JumpTrue)
+
+169: EX_LocalVirtualFunction GetHostilityTowardsTarget
+182:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+191:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+201: EX_JumpIfNot 338
+206:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+
+=== Block @ 338 ===
+    Successors: 406
+
+338: EX_Jump 406
+
+=== Block @ 215 ===
+    Successors: 343 (JumpFalse), 338 (JumpTrue)
+
+215: EX_Context
+216:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+237:     EX_LocalVirtualFunction GetFactionTeam
+250:         EX_LocalVariable [CallFunc_GetFactionTeam_Faction]
+260: EX_Context
+261:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+282:     EX_LocalVirtualFunction BelongsToAnyPlayerFaction?
+295:         EX_LocalVariable [CallFunc_GetFactionTeam_Faction]
+304:         EX_Self
+305:         EX_LocalVariable [CallFunc_BelongsToAnyPlayerFaction__IsPlayerFaction]
+314:         EX_LocalVariable [CallFunc_BelongsToAnyPlayerFaction__SpecificFaction]
+324: EX_JumpIfNot 343
+329:     EX_LocalVariable [CallFunc_BelongsToAnyPlayerFaction__IsPlayerFaction]
+
+=== Block @ 343 ===
+    Successors: 338
+
+343: EX_Context
+344:     EX_Context
+345:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+366:         EX_InstanceVariable [NPC_Controller]
+387:     EX_LocalVirtualFunction Despawn
+401: EX_Jump 338
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Symphonist
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 116 ===
+    Successors: 
+
+116: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->TrySpeak_IdleQuipLine
+126: EX_Return
+127:     EX_Nothing
+
+=== Block @ 111 ===
+    Successors: 126
+
+111: EX_Jump 126
+
+=== Block @ 10 ===
+    Successors: 116 (JumpFalse), 111 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Symphonist]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Symphonist->NPC_Monster_Symphonist_C
+37:         EX_InstanceVariable [MyPawn]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Symphonist]
+75: EX_JumpIfNot 116
+80:     EX_Context
+81:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Symphonist]
+102:         EX_InstanceVariable [SoundAlerted]
+
+FunctionExport IncreasePotentialTargetPerceptionValue
+=== Block @ 0 ===
+    Successors: 338 (JumpFalse), 55 (JumpTrue)
+
+0: EX_LocalVirtualFunction CheckCombatTargetValidity
+13:     EX_LocalOutVariable [Target]
+22:     EX_LocalVariable [Maintain]
+31:     EX_LocalVariable [CallFunc_CheckCombatTargetValidity_Valid]
+41: EX_JumpIfNot 338
+46:     EX_LocalVariable [CallFunc_CheckCombatTargetValidity_Valid]
+
+=== Block @ 338 ===
+    Successors: 
+
+338: EX_LetBool
+339:     EX_LocalOutVariable [MaxSpotValue]
+348:     EX_False
+349: EX_Jump 945
+945: EX_Return
+946:     EX_Nothing
+
+=== Block @ 55 ===
+    Successors: 354 (JumpFalse), 93 (JumpTrue)
+
+55: EX_LocalVirtualFunction GetHostilityTowardsTarget
+68:     EX_NoObject
+69:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+79: EX_JumpIfNot 354
+84:     EX_LocalVariable [CallFunc_GetHostilityTowardsTarget_Hostile]
+
+=== Block @ 354 ===
+    Successors: 945
+
+354: EX_LetBool
+355:     EX_LocalOutVariable [MaxSpotValue]
+364:     EX_False
+365: EX_Jump 945
+
+=== Block @ 93 ===
+    Successors: 370 (JumpFalse), 160 (JumpTrue)
+
+93: EX_LetObj
+94:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+103:     EX_LocalVirtualFunction GetCurrentCombatTarget
+117: EX_LetBool
+118:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+127:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+136:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+146: EX_JumpIfNot 370
+151:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 370 ===
+    Successors: 601 (JumpFalse), 384 (JumpTrue)
+
+370: EX_JumpIfNot 601
+375:     EX_LocalVariable [ForceMaximumValue]
+
+=== Block @ 160 ===
+    Successors: 370 (JumpFalse), 236 (JumpTrue)
+
+160: EX_LetObj
+161:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+170:     EX_LocalVirtualFunction GetCurrentCombatTarget
+184: EX_LetBool
+185:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+194:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+203:         EX_LocalOutVariable [Target]
+212:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+222: EX_JumpIfNot 370
+227:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 236 ===
+    Successors: 945
+
+236: EX_Let
+245:     EX_LocalVariable [Temp_real_Variable]
+254:     EX_DoubleConst 1
+263: EX_Context
+264:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+285:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+294:         EX_InstanceVariable [ListOfPerceptionTargets]
+303:         EX_LocalOutVariable [Target]
+312:         EX_LocalVariable [Temp_real_Variable]
+322: EX_LetBool
+323:     EX_LocalOutVariable [MaxSpotValue]
+332:     EX_True
+333: EX_Jump 945
+
+=== Block @ 601 ===
+    Successors: 854 (JumpFalse), 675 (JumpTrue)
+
+601: EX_LetBool
+602:     EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+611:     EX_Context
+612:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+633:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Contains
+642:             EX_InstanceVariable [ListOfPerceptionTargets]
+651:             EX_LocalOutVariable [Target]
+661: EX_JumpIfNot 854
+666:     EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+
+=== Block @ 384 ===
+    Successors: 945
+
+384: EX_Let
+393:     EX_LocalVariable [Temp_real_Variable_1]
+402:     EX_DoubleConst 1
+411: EX_Context
+412:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+433:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+442:         EX_InstanceVariable [ListOfPerceptionTargets]
+451:         EX_LocalOutVariable [Target]
+460:         EX_LocalVariable [Temp_real_Variable_1]
+470: EX_LetBool
+471:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue_1]
+480:     EX_Context
+481:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+502:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+511:             EX_InstanceVariable [ListOfPerceptionTargets]
+520:             EX_LocalOutVariable [Target]
+529:             EX_LocalVariable [CallFunc_Map_Find_Value_1]
+539: EX_LetBool
+540:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+549:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+558:         EX_LocalVariable [CallFunc_Map_Find_Value_1]
+567:         EX_DoubleConst 1
+577: EX_LetBool
+578:     EX_LocalOutVariable [MaxSpotValue]
+587:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+596: EX_Jump 945
+
+=== Block @ 854 ===
+    Successors: 470
+
+854: EX_Let
+863:     EX_LocalVariable [Temp_real_Variable_2]
+872:     EX_DoubleConst 0.26
+881: EX_Context
+882:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+903:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+912:         EX_InstanceVariable [ListOfPerceptionTargets]
+921:         EX_LocalOutVariable [Target]
+930:         EX_LocalVariable [Temp_real_Variable_2]
+940: EX_Jump 470
+
+=== Block @ 675 ===
+    Successors: 470
+
+675: EX_LetBool
+676:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+685:     EX_Context
+686:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+707:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+716:             EX_InstanceVariable [ListOfPerceptionTargets]
+725:             EX_LocalOutVariable [Target]
+734:             EX_LocalVariable [CallFunc_Map_Find_Value]
+744: EX_Let
+753:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+762:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+771:         EX_LocalVariable [CallFunc_Map_Find_Value]
+780:         EX_DoubleConst 0.26
+790: EX_Context
+791:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+812:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+821:         EX_InstanceVariable [ListOfPerceptionTargets]
+830:         EX_LocalOutVariable [Target]
+839:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+849: EX_Jump 470
+
+FunctionExport TrySpeak_IdleQuipLine
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Symphonist:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Symphonist
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+

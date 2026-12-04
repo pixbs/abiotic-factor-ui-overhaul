@@ -1,0 +1,115 @@
+FunctionExport ExecuteUbergraph_BuffObject_InCombat
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 474 ===
+    Successors: 
+
+474: EX_Return
+475:     EX_Nothing
+
+=== Block @ 89 ===
+    Successors: 474
+
+89: EX_LetBool
+90:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+99:     EX_Context
+100:         EX_Context
+101:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+122:             EX_InstanceVariable [BuffDebuffComponent]
+143:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+152:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+165:                 EX_NameConst buff_ordertrinket_combat
+179:             EX_True
+180:             EX_ByteConst 0
+182:             EX_False
+184: EX_Jump 474
+
+=== Block @ 268 ===
+    Successors: 474 (JumpFalse), 373 (JumpTrue)
+
+268: EX_LetBool
+269:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+278:     EX_Context
+279:         EX_Context
+280:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+301:             EX_InstanceVariable [BuffDebuffComponent]
+322:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+331:             EX_StructConst import /Script/GameplayTags->GameplayTag
+344:                 EX_NameConst Buff.Gear.Trinket.Order
+359: EX_JumpIfNot 474
+364:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 373 ===
+    Successors: 474
+
+373: EX_LetBool
+374:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+383:     EX_Context
+384:         EX_Context
+385:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+406:             EX_InstanceVariable [BuffDebuffComponent]
+427:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+436:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+449:                 EX_NameConst buff_ordertrinket_combat
+463:             EX_False
+464:             EX_FloatConst 10
+469:             EX_ByteConst 0
+471:             EX_NoObject
+472:             EX_False
+
+=== Block @ 189 ===
+    Successors: 474 (JumpFalse), 268 (JumpTrue)
+
+189: EX_Let
+198:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+207:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+216:         EX_LocalVariable [K2Node_Event_Character_1]
+225: EX_Let
+234:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+243:     EX_PrimitiveCast 1
+245:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+254: EX_JumpIfNot 474
+259:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 10 ===
+    Successors: 474 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+37:         EX_LocalVariable [K2Node_Event_Character]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+75: EX_JumpIfNot 474
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_InCombat:189 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_InCombat
+27:     EX_IntConst 189
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_InCombat:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_InCombat
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

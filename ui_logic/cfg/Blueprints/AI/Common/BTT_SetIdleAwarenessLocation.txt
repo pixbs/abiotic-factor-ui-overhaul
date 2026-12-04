@@ -1,0 +1,100 @@
+FunctionExport ExecuteUbergraph_BTT_SetIdleAwarenessLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 543 ===
+    Successors: 
+
+543: EX_Return
+544:     EX_Nothing
+
+=== Block @ 105 ===
+    Successors: 543 (JumpFalse), 184 (JumpTrue)
+
+105: EX_Let
+114:     EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+123:     EX_DynamicCast import /Script/Engine->Character
+132:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+141: EX_Let
+150:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+159:     EX_PrimitiveCast 1
+161:         EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+170: EX_JumpIfNot 543
+175:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 184 ===
+    Successors: 543
+
+184: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+193:     EX_Context
+194:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+215:         EX_InstanceVariable [InitialSpawnTransform]
+224:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+233:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+242:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+252: EX_Let
+261:     EX_LocalVariable [CallFunc_GetUnscaledCapsuleHalfHeight_ReturnValue]
+270:     EX_Context
+271:         EX_Context
+272:             EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+293:             EX_InstanceVariable [CapsuleComponent]
+314:         EX_FinalFunction import /Script/Engine->CapsuleComponent->GetUnscaledCapsuleHalfHeight
+324: EX_LetObj
+325:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+334:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+343:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+353: EX_Let
+362:     EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+371:     EX_PrimitiveCast 4
+373:         EX_LocalVariable [CallFunc_GetUnscaledCapsuleHalfHeight_ReturnValue]
+382: EX_Let
+391:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+400:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+409:         EX_DoubleConst 0
+418:         EX_DoubleConst 0
+427:         EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+437: EX_Let
+446:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+455:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+464:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+473:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+483: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsVector
+492:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+501:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+514:         EX_NameConst TargetLocation
+528:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+538: EX_Jump 10
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 543
+
+=== Block @ 26 ===
+    Successors: 543 (JumpFalse), 105 (JumpTrue)
+
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+53:         EX_LocalVariable [K2Node_Event_OwnerController]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+91: EX_JumpIfNot 543
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_SetIdleAwarenessLocation:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_SetIdleAwarenessLocation
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

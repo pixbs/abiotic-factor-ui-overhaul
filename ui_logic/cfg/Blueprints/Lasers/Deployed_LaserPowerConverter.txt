@@ -1,0 +1,383 @@
+FunctionExport DestroyDeployable
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_LaserPowerConverter:300 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NoLoot]
+9:     EX_LocalVariable [NoLoot]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Extra_Loot_Quantity]
+27:     EX_LocalVariable [Extra Loot Quantity]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_LootBagLocationOverride]
+45:     EX_LocalVariable [LootBagLocationOverride]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_LocationOverride]
+63:     EX_LocalVariable [LocationOverride]
+72: EX_LocalFinalFunction ExecuteUbergraph_Deployed_LaserPowerConverter
+81:     EX_IntConst 300
+87: EX_Return
+88:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_LaserPowerConverter
+=== Block @ 0 ===
+    Successors: 305 (Push), 5
+
+0: EX_PushExecutionFlow 305
+
+=== Block @ 305 ===
+    Successors: 
+
+305: EX_Return
+306:     EX_Nothing
+
+=== Block @ 156 ===
+    Successors: 
+
+156: EX_Context
+157:     EX_InterfaceContext
+158:         EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+179:     EX_LocalVirtualFunction TogglePowerFX
+193: EX_PopExecutionFlow
+
+=== Block @ 245 ===
+    Successors: 
+
+245: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->DestroyDeployable
+254:     EX_LocalVariable [K2Node_Event_NoLoot]
+263:     EX_LocalVariable [K2Node_Event_Extra_Loot_Quantity]
+272:     EX_False
+273:     EX_VectorConst 0,0,0
+299: EX_PopExecutionFlow
+
+=== Block @ 300 ===
+    Successors: 245 (Push), 240
+
+300: EX_Jump 235
+235: EX_PushExecutionFlow 245
+
+=== Block @ 220 ===
+    Successors: 156 (JumpTrue)
+
+220: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+230: EX_Jump 59
+59: EX_Let
+68:     EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+77:     EX_DynamicCast import /Game/Blueprints/Environment/Electrical/PowerSocket_ChildOfActor->PowerSocket_ChildOfActor_C
+86:         EX_Context
+87:             EX_InstanceVariable [ChildActor]
+108:             EX_InstanceVariable [ChildActor]
+117: EX_Let
+126:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+135:     EX_PrimitiveCast 1
+137:         EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+146: EX_PopExecutionFlowIfNot
+147:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 240 ===
+    Successors: 
+
+240: EX_Jump 194
+194: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+204: EX_LetBool
+205:     EX_InstanceVariable [HasLaserPower]
+214:     EX_False
+215: EX_Jump 15
+15: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+24:     EX_Self
+25:     EX_IntConst 21
+30:     EX_NameConst HasLaserPower
+44: EX_LocalVirtualFunction OnRep_HasLaserPower
+58: EX_PopExecutionFlow
+
+FunctionExport GetAttachedPowerCord
+=== Block @ 0 ===
+    Successors: 170 (JumpFalse), 101 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+18:     EX_DynamicCast import /Game/Blueprints/Environment/Electrical/PowerSocket_ChildOfActor->PowerSocket_ChildOfActor_C
+27:         EX_Context
+28:             EX_InstanceVariable [ChildActor]
+49:             EX_InstanceVariable [ChildActor]
+58: EX_Let
+67:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+76:     EX_PrimitiveCast 1
+78:         EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+87: EX_JumpIfNot 170
+92:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 170 ===
+    Successors: 
+
+170: EX_Return
+171:     EX_Nothing
+
+=== Block @ 101 ===
+    Successors: 170
+
+101: EX_SetArray
+102:     EX_LocalVariable [K2Node_MakeArray_Array]
+111:     EX_Context
+112:         EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+133:         EX_InstanceVariable [PowerCable]
+143: EX_Let
+152:     EX_LocalOutVariable [Power Cord Found]
+161:     EX_LocalVariable [K2Node_MakeArray_Array]
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [FurnitureMesh]
+20: EX_Let
+29:     EX_LocalOutVariable [Components]
+38:     EX_LocalVariable [K2Node_MakeArray_Array]
+47: EX_LetBool
+48:     EX_LocalOutVariable [DontHighlightPowerCord]
+57:     EX_False
+58: EX_Return
+59:     EX_Nothing
+
+FunctionExport GetPoweringActors
+=== Block @ 0 ===
+    Successors: 832 (Push), 5
+
+0: EX_PushExecutionFlow 832
+
+=== Block @ 832 ===
+    Successors: 
+
+832: EX_Return
+833:     EX_Nothing
+
+=== Block @ 726 ===
+    Successors: 832
+
+726: EX_Let
+735:     EX_LocalOutVariable [PowerSourceParents]
+744:     EX_LocalVariable [PowerSourcesCache]
+753: EX_Jump 832
+
+=== Block @ 351 ===
+    Successors: 758 (Push), 383
+
+351: EX_Let
+360:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+369:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+378: EX_PushExecutionFlow 758
+
+=== Block @ 758 ===
+    Successors: 726 (JumpFalse), 351 (JumpTrue)
+
+758: EX_Let
+767:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+776:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+785:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+794:         EX_IntConst 1
+800: EX_Let
+809:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+818:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+827: EX_Jump 303
+303: EX_LetBool
+304:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+313:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+322:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+331:         EX_IntConst 0
+337: EX_JumpIfNot 726
+342:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+
+=== Block @ 481 ===
+    Successors: 657 (JumpTrue)
+
+481: EX_Context
+482:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+503:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+512:         EX_InstanceVariable [HitLasers]
+521:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+530:         EX_LocalVariable [CallFunc_Array_Get_Item]
+540: EX_LetObj
+541:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+550:     EX_Context
+551:         EX_LocalVariable [CallFunc_Array_Get_Item]
+572:         EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+582: EX_Let
+591:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+600:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C
+609:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+618: EX_Let
+627:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+636:     EX_PrimitiveCast 1
+638:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+647: EX_PopExecutionFlowIfNot
+648:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 657 ===
+    Successors: 
+
+657: EX_Let
+666:     EX_LocalVariable [CallFunc_Array_Add_ReturnValue]
+675:     EX_Context
+676:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+697:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Add
+706:             EX_LocalVariable [PowerSourcesCache]
+715:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+725: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 303
+
+5: EX_Let
+14:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+23:     EX_Context
+24:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+45:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+54:             EX_InstanceVariable [HitLasers]
+64: EX_Let
+73:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+82:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+91:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+100:         EX_IntConst 1
+106: EX_Let
+115:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+124:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+133: EX_Let
+142:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+151:     EX_Context
+152:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+173:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+182:             EX_InstanceVariable [HitLasers]
+192: EX_Let
+201:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+210:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+219:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+228:         EX_IntConst 1
+234: EX_Let
+243:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+252:     EX_CallMath import /Script/Engine->KismetMathLibrary->Max
+261:         EX_IntConst 0
+266:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+276: EX_Let
+285:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+294:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+
+=== Block @ 383 ===
+    Successors: 481 (JumpTrue)
+
+383: EX_Context
+384:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+405:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+414:         EX_InstanceVariable [HitLasers]
+423:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+432:         EX_LocalVariable [CallFunc_Array_Get_Item]
+442: EX_LetBool
+443:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+452:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+461:         EX_LocalVariable [CallFunc_Array_Get_Item]
+471: EX_PopExecutionFlowIfNot
+472:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport IsPowerCord
+=== Block @ 0 ===
+    Successors: 319 (Push), 5
+
+0: EX_PushExecutionFlow 319
+
+=== Block @ 319 ===
+    Successors: 
+
+319: EX_Return
+320:     EX_Nothing
+
+=== Block @ 288 ===
+    Successors: 319
+
+288: EX_LetBool
+289:     EX_LocalOutVariable [Return]
+298:     EX_False
+299: EX_Let
+308:     EX_LocalOutVariable [CableInteractionType]
+317:     EX_ByteConst 0
+
+=== Block @ 85 ===
+    Successors: 182 (JumpTrue)
+
+85: EX_Let
+94:     EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+103:     EX_DynamicCast import /Game/Blueprints/Environment/Electrical/PowerSocket_ChildOfActor->PowerSocket_ChildOfActor_C
+112:         EX_Context
+113:             EX_InstanceVariable [ChildActor]
+134:             EX_InstanceVariable [ChildActor]
+143: EX_Let
+152:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+161:     EX_PrimitiveCast 1
+163:         EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+172: EX_PopExecutionFlowIfNot
+173:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 182 ===
+    Successors: 252 (JumpTrue)
+
+182: EX_LetBool
+183:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+192:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+201:         EX_LocalVariable [K2Node_DynamicCast_AsCable_Component]
+210:         EX_Context
+211:             EX_LocalVariable [K2Node_DynamicCast_AsPower_Socket_Child_Of_Actor]
+232:             EX_InstanceVariable [PowerCable]
+242: EX_PopExecutionFlowIfNot
+243:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 252 ===
+    Successors: 319
+
+252: EX_LetBool
+253:     EX_LocalOutVariable [Return]
+262:     EX_True
+263: EX_Let
+272:     EX_LocalOutVariable [CableInteractionType]
+281:     EX_ByteConst 6
+283: EX_Jump 319
+
+=== Block @ 5 ===
+    Successors: 288 (Push), 10
+
+5: EX_PushExecutionFlow 288
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsCable_Component]
+28:     EX_DynamicCast import /Script/CableComponent->CableComponent
+37:         EX_LocalOutVariable [Cable]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsCable_Component]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport IsPowered
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [PowerOn]
+10:     EX_InstanceVariable [HasLaserPower]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_LaserPowerConverter:220 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_LaserPowerConverter
+9:     EX_IntConst 220
+15: EX_Return
+16:     EX_Nothing
+

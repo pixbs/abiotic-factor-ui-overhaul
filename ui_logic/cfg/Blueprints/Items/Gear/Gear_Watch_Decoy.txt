@@ -1,0 +1,123 @@
+FunctionExport ExecuteUbergraph_Gear_Watch_Decoy
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 312 ===
+    Successors: 
+
+312: EX_Return
+313:     EX_Nothing
+
+=== Block @ 193 ===
+    Successors: 312 (JumpFalse), 258 (JumpTrue)
+
+193: EX_LetBool
+194:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+203:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+212:         EX_Context
+213:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+234:             EX_InstanceVariable [FPWristwatch]
+244: EX_JumpIfNot 312
+249:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 258 ===
+    Successors: 312
+
+258: EX_LocalVirtualFunction SetLightConeVisiblity
+271:     EX_Context
+272:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+293:         EX_InstanceVariable [FPWristwatch]
+302:     EX_InstanceVariable [UsingWatch]
+
+=== Block @ 10 ===
+    Successors: 312
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->OnMeshComponentReady
+19:     EX_LocalVariable [K2Node_Event_MeshComponent]
+28:     EX_LocalVariable [K2Node_Event_FirstPerson]
+38: EX_LocalVirtualFunction SetLightConeVisiblity
+51:     EX_LocalVariable [K2Node_Event_MeshComponent]
+60:     EX_InstanceVariable [UsingWatch]
+70: EX_Jump 312
+
+=== Block @ 75 ===
+    Successors: 312 (JumpFalse), 193 (JumpTrue)
+
+75: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Gear_Watch_ParentBP->Gear_Watch_ParentBP_C->UpdateUsingWatch
+84:     EX_LocalVariable [K2Node_Event_UsingWatch]
+94: EX_LetObj
+95:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+104:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+114: EX_Let
+123:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+132:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+141:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+150: EX_Let
+159:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+168:     EX_PrimitiveCast 1
+170:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+179: EX_JumpIfNot 312
+184:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport OnMeshComponentReady
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Watch_Decoy:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MeshComponent]
+9:     EX_LocalVariable [MeshComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_FirstPerson]
+27:     EX_LocalVariable [FirstPerson]
+36: EX_LocalFinalFunction ExecuteUbergraph_Gear_Watch_Decoy
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport SetLightConeVisiblity
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [Temp_object_Variable]
+10:     EX_NoObject
+11: EX_LetObj
+12:     EX_LocalVariable [Temp_object_Variable_1]
+21:     EX_ObjectConst import /Game/Textures/M_Glass_Invisible->M_Glass_Invisible
+30: EX_LetBool
+31:     EX_LocalVariable [Temp_bool_Variable]
+40:     EX_LocalVariable [Visible]
+49: EX_Context
+50:     EX_LocalVariable [FPMeshComponent]
+71:     EX_VirtualFunction SetMaterialByName
+84:         EX_InstanceVariable [LightConeMaterialSlotName]
+93:         EX_SwitchValue
+100:             EX_LocalVariable [Temp_bool_Variable]
+93:             case 0:
+109:                 EX_False
+114:                 EX_LocalVariable [Temp_object_Variable_1]
+93:             case 1:
+123:                 EX_True
+128:                 EX_LocalVariable [Temp_object_Variable]
+93:             default:
+137:                 EX_LocalVariable [K2Node_Select_Default]
+147: EX_Context
+148:     EX_LocalVariable [FPMeshComponent]
+169:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+178:         EX_NameConst FirstPerson
+191:         EX_FloatConst 1
+197: EX_Return
+198:     EX_Nothing
+
+FunctionExport UpdateUsingWatch
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Watch_Decoy:75 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingWatch]
+9:     EX_LocalVariable [UsingWatch]
+18: EX_LocalFinalFunction ExecuteUbergraph_Gear_Watch_Decoy
+27:     EX_IntConst 75
+33: EX_Return
+34:     EX_Nothing
+

@@ -1,0 +1,288 @@
+FunctionExport ExecuteUbergraph_TramSystem_Trigger
+=== Block @ 0 ===
+    Successors: 268 (Push), 5
+
+0: EX_PushExecutionFlow 268
+
+=== Block @ 268 ===
+    Successors: 
+
+268: EX_Return
+269:     EX_Nothing
+
+=== Block @ 77 ===
+    Successors: 
+
+77: EX_LetBool
+78:     EX_Context
+79:         EX_LocalVariable [K2Node_CustomEvent_Tram]
+100:         EX_InstanceVariable [ButtonsDisabled]
+109:     EX_False
+110: EX_Context
+111:     EX_LocalVariable [K2Node_CustomEvent_Tram]
+132:     EX_LocalVirtualFunction FindNextTarget
+146: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 77 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+34:         EX_Context
+35:             EX_LocalVariable [K2Node_CustomEvent_Tram]
+56:             EX_InstanceVariable [TargetPoint]
+65:         EX_Self
+67: EX_PopExecutionFlowIfNot
+68:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 147 ===
+    Successors: ExecuteUbergraph_TramSystem_Trigger:15 (Latent), 267
+
+147: EX_LetBool
+148:     EX_Context
+149:         EX_LocalVariable [K2Node_CustomEvent_Tram]
+170:         EX_InstanceVariable [ButtonsDisabled]
+179:     EX_True
+180: EX_Let
+189:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+198:     EX_PrimitiveCast 3
+200:         EX_InstanceVariable [TramMoveDelay]
+209: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+218:     EX_Self
+219:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+228:     EX_StructConst import /Script/Engine->LatentActionInfo
+241:         EX_SkipOffsetConst 15
+246:         EX_IntConst -1776383654
+251:         EX_NameConst ExecuteUbergraph_TramSystem_Trigger
+264:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 267 ===
+    Successors: 
+
+267: EX_PopExecutionFlow
+
+FunctionExport NegativeDirectionTriggered__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport PositiveDirectionTriggered__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport StopTram
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_TramSystem_Trigger:147 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Tram]
+9:     EX_LocalVariable [Tram]
+18: EX_LocalFinalFunction ExecuteUbergraph_TramSystem_Trigger
+27:     EX_IntConst 147
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TramReachedLocation
+=== Block @ 0 ===
+    Successors: 293 (Push), 5
+
+0: EX_PushExecutionFlow 293
+
+=== Block @ 293 ===
+    Successors: 
+
+293: EX_Return
+294:     EX_Nothing
+
+=== Block @ 44 ===
+    Successors: 180 (JumpFalse), 89 (JumpTrue)
+
+44: EX_LetBool
+45:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+54:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+63:         EX_InstanceVariable [MoveDelayDirection]
+72:         EX_ByteConst 0
+75: EX_JumpIfNot 180
+80:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 219 ===
+    Successors: 
+
+219: EX_CallMulticastDelegate NegativeDirectionTriggered__DelegateSignature
+228:     EX_InstanceVariable [NegativeDirectionTriggered]
+238: EX_PopExecutionFlow
+
+=== Block @ 24 ===
+    Successors: 
+
+24: EX_CallMulticastDelegate PositiveDirectionTriggered__DelegateSignature
+33:     EX_InstanceVariable [PositiveDirectionTriggered]
+43: EX_PopExecutionFlow
+
+=== Block @ 180 ===
+    Successors: 293
+
+180: EX_LocalVirtualFunction StopTram
+193:     EX_LocalVariable [Tram]
+203: EX_LetBool
+204:     EX_LocalOutVariable [ContinueMoving]
+213:     EX_False
+214: EX_Jump 293
+
+=== Block @ 89 ===
+    Successors: 239 (JumpFalse), 134 (JumpTrue)
+
+89: EX_LetBool
+90:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+99:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+108:         EX_InstanceVariable [MoveDelayDirection]
+117:         EX_ByteConst 1
+120: EX_JumpIfNot 239
+125:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 239 ===
+    Successors: 258 (JumpFalse), 253 (JumpTrue)
+
+239: EX_JumpIfNot 258
+244:     EX_LocalVariable [PositiveDirection]
+
+=== Block @ 134 ===
+    Successors: 274 (JumpFalse), 179 (JumpTrue)
+
+134: EX_LetBool
+135:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+144:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+153:         EX_InstanceVariable [MoveDelayDirection]
+162:         EX_ByteConst 2
+165: EX_JumpIfNot 274
+170:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 274 ===
+    Successors: 180 (JumpFalse), 288 (JumpTrue)
+
+274: EX_JumpIfNot 180
+279:     EX_LocalVariable [PositiveDirection]
+
+=== Block @ 179 ===
+    Successors: 
+
+179: EX_PopExecutionFlow
+
+=== Block @ 258 ===
+    Successors: 293
+
+258: EX_LetBool
+259:     EX_LocalOutVariable [ContinueMoving]
+268:     EX_True
+269: EX_Jump 293
+
+=== Block @ 253 ===
+    Successors: 180
+
+253: EX_Jump 180
+
+=== Block @ 288 ===
+    Successors: 258
+
+288: EX_Jump 258
+
+=== Block @ 5 ===
+    Successors: 44 (Push), 10
+
+5: EX_PushExecutionFlow 44
+
+=== Block @ 10 ===
+    Successors: 219 (JumpFalse), 24 (JumpTrue)
+
+10: EX_JumpIfNot 219
+15:     EX_LocalVariable [PositiveDirection]
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 484 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [RailActor]
+29: EX_JumpIfNot 484
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 484 ===
+    Successors: 
+
+484: EX_Context
+485:     EX_InstanceVariable [EditorMesh]
+506:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+515:         EX_False
+516:         EX_True
+518: EX_Return
+519:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 518
+
+43: EX_Let
+52:     EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_Distance_ImplicitCast]
+61:     EX_PrimitiveCast 3
+63:         EX_InstanceVariable [RailDistance]
+72: EX_Let
+81:     EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_ReturnValue]
+90:     EX_Context
+91:         EX_Context
+92:             EX_InstanceVariable [RailActor]
+113:             EX_InstanceVariable [Spline]
+134:         EX_FinalFunction import /Script/Engine->SplineComponent->GetTransformAtDistanceAlongSpline
+143:             EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_Distance_ImplicitCast]
+152:             EX_ByteConst 1
+154:             EX_False
+156: EX_Let
+165:     EX_InstanceVariable [TriggerLocation]
+174:     EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_ReturnValue]
+183: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+192:     EX_InstanceVariable [TriggerLocation]
+201:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+210:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+219:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+229: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+238:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+247:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+256:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+265:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+275: EX_Let
+284:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+293:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+302:         EX_FloatConst 0
+307:         EX_FloatConst 0
+312:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+322: EX_Let
+331:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+340:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+349:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+358:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+367:         EX_VectorConst 1,1,1
+393: EX_Context
+394:     EX_InstanceVariable [EditorMesh]
+415:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetWorldTransform
+424:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+433:         EX_False
+434:         EX_LocalVariable [CallFunc_K2_SetWorldTransform_SweepHitResult]
+443:         EX_False
+445: EX_Context
+446:     EX_InstanceVariable [EditorMesh]
+467:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+476:         EX_True
+477:         EX_True
+479: EX_Jump 518
+

@@ -1,0 +1,124 @@
+FunctionExport TrySpawnNPC
+=== Block @ 0 ===
+    Successors: 503 (Push), 5
+
+0: EX_PushExecutionFlow 503
+
+=== Block @ 503 ===
+    Successors: 
+
+503: EX_Return
+504:     EX_Nothing
+
+=== Block @ 289 ===
+    Successors: 390 (JumpFalse), 376 (JumpTrue)
+
+289: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->TrySpawnNPC
+298:     EX_LocalVariable [IsNight]
+307:     EX_LocalVariable [ForceSuccessByTrigger]
+316:     EX_LocalVariable [CheckOnlyNoSpawn]
+325:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+334:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+343:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+352:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+362: EX_JumpIfNot 390
+367:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+
+=== Block @ 123 ===
+    Successors: 200 (JumpTrue)
+
+123: EX_LetBool
+124:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+133:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+142:         EX_LocalVariable [ForceSuccessByTrigger]
+152: EX_LetBool
+153:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+162:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+171:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+180:         EX_InstanceVariable [HasSpawnedThisNight]
+190: EX_PopExecutionFlowIfNot
+191:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+=== Block @ 92 ===
+    Successors: 
+
+92: EX_LetBool
+93:     EX_InstanceVariable [HasSpawnedThisNight]
+102:     EX_False
+103: EX_CallMulticastDelegate import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->CooldownUpdated__DelegateSignature
+112:     EX_InstanceVariable [CooldownUpdated]
+122: EX_PopExecutionFlow
+
+=== Block @ 200 ===
+    Successors: 503
+
+200: EX_LetBool
+201:     EX_LocalOutVariable [Success]
+210:     EX_False
+211: EX_LetObj
+212:     EX_LocalOutVariable [SpawnedNPC]
+221:     EX_NoObject
+222: EX_Let
+231:     EX_LocalOutVariable [DebugMessage]
+240:     EX_StringConst Has spawned this night
+264: EX_Let
+273:     EX_LocalOutVariable [Response]
+282:     EX_ByteConst 0
+284: EX_Jump 503
+
+=== Block @ 390 ===
+    Successors: 503
+
+390: EX_LetBool
+391:     EX_LocalOutVariable [Success]
+400:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+409: EX_LetObj
+410:     EX_LocalOutVariable [SpawnedNPC]
+419:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+428: EX_Let
+437:     EX_LocalOutVariable [DebugMessage]
+446:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+455: EX_Let
+464:     EX_LocalOutVariable [Response]
+473:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+482: EX_Jump 503
+
+=== Block @ 376 ===
+    Successors: 487 (JumpFalse), 390 (JumpTrue)
+
+376: EX_JumpIfNot 487
+381:     EX_LocalVariable [CheckOnlyNoSpawn]
+
+=== Block @ 487 ===
+    Successors: 390
+
+487: EX_LetBool
+488:     EX_InstanceVariable [HasSpawnedThisNight]
+497:     EX_True
+498: EX_Jump 390
+
+=== Block @ 5 ===
+    Successors: 289 (Push), 10
+
+5: EX_PushExecutionFlow 289
+
+=== Block @ 10 ===
+    Successors: 123 (Push), 15
+
+10: EX_PushExecutionFlow 123
+
+=== Block @ 15 ===
+    Successors: 92 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+25:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+34:         EX_LocalVariable [IsNight]
+44: EX_LetBool
+45:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+54:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+63:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+72:         EX_InstanceVariable [HasSpawnedThisNight]
+82: EX_PopExecutionFlowIfNot
+83:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+

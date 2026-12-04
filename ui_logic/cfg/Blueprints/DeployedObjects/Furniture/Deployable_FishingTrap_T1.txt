@@ -1,0 +1,1249 @@
+FunctionExport Broadcast_DestroyedByLiquid
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:2163 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+9:     EX_IntConst 2163
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CanInteractWith_B
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+19:         EX_Self
+20:         EX_IntConst 0
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+53:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+91: EX_LetBool
+92:     EX_LocalOutVariable [Success]
+101:     EX_Context
+102:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+123:         EX_InstanceVariable [DebugMeleeSwings]
+132: EX_Return
+133:     EX_Nothing
+
+FunctionExport DamagingLiquid_SelfDestruct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:2094 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+9:     EX_IntConst 2094
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DetermineFishingReward
+=== Block @ 0 ===
+    Successors: 807 (Push), 5
+
+0: EX_PushExecutionFlow 807
+
+=== Block @ 807 ===
+    Successors: 
+
+807: EX_Return
+808:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 807
+
+93: EX_Let
+102:     EX_LocalOutVariable [Reward]
+111:     EX_StructConst import /Script/AbioticFactor->FishRowHandle
+124:         EX_NameConst None
+138: EX_Let
+147:     EX_LocalOutVariable [BaitToConsume]
+156:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+169:         EX_NameConst None
+183: EX_Jump 807
+
+=== Block @ 188 ===
+    Successors: 266 (JumpTrue)
+
+188: EX_Context
+189:     EX_InstanceVariable [ContainerInventory]
+210:     EX_LocalVirtualFunction GetItemInSlot
+223:         EX_IntConst 0
+228:         EX_LocalVariable [CallFunc_GetItemInSlot_Success_1]
+237:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData_1]
+246:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData_1]
+256: EX_PopExecutionFlowIfNot
+257:     EX_LocalVariable [CallFunc_GetItemInSlot_Success_1]
+
+=== Block @ 92 ===
+    Successors: 
+
+92: EX_PopExecutionFlow
+
+=== Block @ 266 ===
+    Successors: 354 (JumpFalse), 353 (JumpTrue)
+
+266: EX_Context
+267:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+288:     EX_LocalVirtualFunction IsItemFish?
+301:         EX_StructMemberContext [GameplayTags]
+310:             EX_LocalVariable [CallFunc_GetItemInSlot_ItemData_1]
+319:         EX_Self
+320:         EX_LocalVariable [CallFunc_IsItemFish__Fish]
+329:         EX_LocalVariable [CallFunc_IsItemFish__Rare]
+339: EX_JumpIfNot 354
+344:     EX_LocalVariable [CallFunc_IsItemFish__Fish]
+
+=== Block @ 354 ===
+    Successors: 729 (JumpTrue)
+
+354: EX_LetObj
+355:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+364:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+373:         EX_Self
+374:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+384: EX_SetArray
+385:     EX_LocalVariable [CallFunc_GetWorldFlagRows_FlagArray]
+395: EX_LetBool
+396:     EX_LocalVariable [CallFunc_GetWorldFlagRows_ReturnValue]
+405:     EX_Context
+406:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+427:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->GetWorldFlagRows
+436:             EX_LocalVariable [CallFunc_GetWorldFlagRows_FlagArray]
+446: EX_LocalVirtualFunction GetBaitTags
+459:     EX_LocalVariable [CallFunc_GetBaitTags_BaitData]
+468:     EX_LocalVariable [CallFunc_GetBaitTags_SlotData]
+478: EX_Let
+487:     EX_LocalVariable [CallFunc_GetDeployableItemData_ReturnValue]
+496:     EX_LocalVirtualFunction GetDeployableItemData
+510: EX_Let
+519:     EX_LocalVariable [CallFunc_MakeLiteralGameplayTagContainer_ReturnValue]
+528:     EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->MakeLiteralGameplayTagContainer
+537:         EX_StructConst import /Script/GameplayTags->GameplayTagContainer
+550:             EX_ArrayConst
+                [GameplayTags,GameplayTags]
+566: EX_LetBool
+567:     EX_LocalVariable [CallFunc_CalculateFishingReward_ReturnValue]
+576:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->CalculateFishingReward
+585:         EX_InstanceVariable [PossibleFishingZone]
+594:         EX_Context
+595:             EX_InstanceVariable [DayNightManager]
+616:             EX_InstanceVariable [LastKnownHour]
+625:         EX_StructMemberContext [GameplayTags]
+634:             EX_LocalVariable [CallFunc_GetDeployableItemData_ReturnValue]
+643:         EX_LocalVariable [CallFunc_GetBaitTags_BaitData]
+652:         EX_StructMemberContext [GameplayTags]
+661:             EX_InstanceVariable [ChangeableData]
+670:         EX_LocalVariable [CallFunc_MakeLiteralGameplayTagContainer_ReturnValue]
+679:         EX_True
+680:         EX_True
+681:         EX_LocalVariable [CallFunc_GetWorldFlagRows_FlagArray]
+690:         EX_False
+691:         EX_LocalVariable [CallFunc_CalculateFishingReward_bWasJunkCatch]
+700:         EX_LocalVariable [CallFunc_CalculateFishingReward_OutJunkSalvage]
+709:         EX_LocalVariable [CallFunc_CalculateFishingReward_OutFishReward]
+719: EX_PopExecutionFlowIfNot
+720:     EX_LocalVariable [CallFunc_CalculateFishingReward_ReturnValue]
+
+=== Block @ 353 ===
+    Successors: 
+
+353: EX_PopExecutionFlow
+
+=== Block @ 729 ===
+    Successors: 744 (JumpFalse), 743 (JumpTrue)
+
+729: EX_JumpIfNot 744
+734:     EX_LocalVariable [CallFunc_CalculateFishingReward_bWasJunkCatch]
+
+=== Block @ 744 ===
+    Successors: 807
+
+744: EX_Let
+753:     EX_LocalOutVariable [Reward]
+762:     EX_LocalVariable [CallFunc_CalculateFishingReward_OutFishReward]
+771: EX_Let
+780:     EX_LocalOutVariable [BaitToConsume]
+789:     EX_StructMemberContext [ItemDataTable]
+798:         EX_LocalVariable [CallFunc_GetBaitTags_SlotData]
+
+=== Block @ 743 ===
+    Successors: 
+
+743: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 93 (Push), 10
+
+5: EX_PushExecutionFlow 93
+
+=== Block @ 10 ===
+    Successors: 188 (JumpFalse), 92 (JumpTrue)
+
+10: EX_Context
+11:     EX_InstanceVariable [ContainerInventory]
+32:     EX_LocalVirtualFunction GetItemInSlot
+45:         EX_IntConst 1
+50:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+59:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+68:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+78: EX_JumpIfNot 188
+83:     EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+
+FunctionExport ExecuteUbergraph_Deployable_FishingTrap_T1
+=== Block @ 0 ===
+    Successors: 2290 (Push), 5
+
+0: EX_PushExecutionFlow 2290
+
+=== Block @ 2290 ===
+    Successors: 
+
+2290: EX_Return
+2291:     EX_Nothing
+
+=== Block @ 165 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:15 (Latent), 219
+
+165: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+174:     EX_Self
+175:     EX_FloatConst 0.2
+180:     EX_StructConst import /Script/Engine->LatentActionInfo
+193:         EX_SkipOffsetConst 15
+198:         EX_IntConst -130516450
+203:         EX_NameConst ExecuteUbergraph_Deployable_FishingTrap_T1
+216:         EX_Self
+
+=== Block @ 58 ===
+    Successors: 
+
+58: EX_LetObj
+59:     EX_InstanceVariable [DayNightManager]
+68:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+77: EX_BindDelegate TryTrapFish
+90:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+99:     EX_Self
+100: EX_AddMulticastDelegate
+101:     EX_Context
+102:         EX_InstanceVariable [DayNightManager]
+123:         EX_InstanceVariable [NewDay]
+132:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+141: EX_LocalVirtualFunction SetupFishingZoneForTrap
+154:     EX_LocalVariable [CallFunc_SetupFishingZoneForTrap_Can_Trap_Fish_1]
+164: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 165 (JumpFalse), 58 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+44: EX_JumpIfNot 165
+49:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 597 ===
+    Successors: 
+
+597: EX_Jump 220
+220: EX_Let
+229:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+238:     EX_Context
+239:         EX_InstanceVariable [AmbientWater]
+260:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+270: EX_LetObj
+271:     EX_LocalVariable [CallFunc_SpawnSoundAtLocation_ReturnValue]
+280:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAtLocation
+289:         EX_Self
+290:         EX_ObjectConst import /Game/Audio/Deployables/break_furniture_Cue->break_furniture_Cue
+299:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+308:         EX_RotationConst 0,0,0
+333:         EX_FloatConst 1
+338:         EX_FloatConst 1
+343:         EX_FloatConst 0
+348:         EX_NoObject
+349:         EX_NoObject
+350:         EX_True
+352: EX_PopExecutionFlow
+
+=== Block @ 1033 ===
+    Successors: 1073 (Push), 1038
+
+1033: EX_PushExecutionFlow 1073
+
+=== Block @ 1073 ===
+    Successors: 1168 (JumpTrue)
+
+1073: EX_LetObj
+1074:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1083:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+1093: EX_Let
+1102:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1111:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1120:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1129: EX_Let
+1138:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1147:     EX_PrimitiveCast 1
+1149:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1158: EX_PopExecutionFlowIfNot
+1159:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1168 ===
+    Successors: 
+
+1168: EX_Let
+1177:     EX_StructMemberContext [GameplayTags]
+1186:         EX_InstanceVariable [ChangeableData]
+1195:     EX_Context
+1196:         EX_Context
+1197:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1218:             EX_InstanceVariable [BuffDebuffComponent]
+1239:         EX_InstanceVariable [BuffTagContainer]
+1248: EX_Jump 602
+602: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+612: EX_Let
+621:     EX_InstanceVariable [ChangeableData]
+630:     EX_InstanceVariable [ChangeableData]
+639: EX_Jump 353
+353: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+362:     EX_Self
+363:     EX_IntConst 10
+368:     EX_NameConst ChangeableData
+382: EX_LocalVirtualFunction SaveDeployable
+395:     EX_False
+397: EX_PopExecutionFlow
+
+=== Block @ 1286 ===
+    Successors: 1328 (JumpTrue)
+
+1286: EX_LocalVirtualFunction Trap Fish
+1299:     EX_LocalVariable [K2Node_CustomEvent_DayNumber]
+1308:     EX_LocalVariable [CallFunc_Trap_Fish_Success]
+1318: EX_PopExecutionFlowIfNot
+1319:     EX_LocalVariable [CallFunc_Trap_Fish_Success]
+
+=== Block @ 1328 ===
+    Successors: 
+
+1328: EX_Let
+1337:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1346:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1356: EX_Let
+1365:     EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+1374:     EX_CallMath import /Script/Engine->GameplayStatics->MakeHitResult
+1383:         EX_False
+1384:         EX_False
+1385:         EX_FloatConst 0
+1390:         EX_FloatConst 0
+1395:         EX_VectorConst 0,0,0
+1420:         EX_VectorConst 0,0,0
+1445:         EX_VectorConst 0,0,1
+1470:         EX_VectorConst 0,0,1
+1495:         EX_NoObject
+1496:         EX_NoObject
+1497:         EX_NoObject
+1498:         EX_NameConst None
+1511:         EX_NameConst None
+1524:         EX_IntConst 0
+1529:         EX_IntConst 0
+1534:         EX_IntConst 0
+1539:         EX_VectorConst 0,0,0
+1564:         EX_VectorConst 0,0,0
+1590: EX_Let
+1599:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1608:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1617:         EX_InstanceVariable [MaxDurability]
+1626:         EX_DoubleConst 0.26
+1636: EX_Let
+1645:     EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast]
+1654:     EX_PrimitiveCast 3
+1656:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1665: EX_Let
+1674:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+1683:     EX_Context
+1684:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1705:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+1714:             EX_Self
+1715:             EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast]
+1724:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1733:             EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+1742:             EX_NoObject
+1743:             EX_NoObject
+1744:             EX_ObjectConst import /Script/AbioticFactor->AbioticDamageType
+1754: EX_LocalVirtualFunction SaveDeployable
+1767:     EX_False
+1769: EX_PopExecutionFlow
+
+=== Block @ 1826 ===
+    Successors: 
+
+1826: EX_Let
+1835:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_1]
+1844:     EX_Context
+1845:         EX_InstanceVariable [FurnitureMesh]
+1866:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1876: EX_LetObj
+1877:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue_1]
+1886:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+1895:         EX_Self
+1896:         EX_ObjectConst import /Game/Particles/Niagara_Fishing_Water_Catch->Niagara_Fishing_Water_Catch
+1905:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_1]
+1914:         EX_RotationConst 0,0,0
+1939:         EX_VectorConst 1,1,1
+1964:         EX_True
+1965:         EX_True
+1966:         EX_ByteConst 1
+1968:         EX_True
+1970: EX_Let
+1979:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_2]
+1988:     EX_Context
+1989:         EX_InstanceVariable [AmbientWater]
+2010:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+2020: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+2029:     EX_Self
+2030:     EX_ObjectConst import /Game/Audio/Fishing/s_fish_bobber_bite->s_fish_bobber_bite
+2039:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_2]
+2048:     EX_RotationConst 0,0,0
+2073:     EX_FloatConst 1
+2078:     EX_FloatConst 1
+2083:     EX_FloatConst 0
+2088:     EX_NoObject
+2089:     EX_NoObject
+2090:     EX_NoObject
+2091:     EX_NoObject
+2093: EX_PopExecutionFlow
+
+=== Block @ 1825 ===
+    Successors: 
+
+1825: EX_PopExecutionFlow
+
+=== Block @ 644 ===
+    Successors: 
+
+644: EX_Let
+653:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+662:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+672: EX_Let
+681:     EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue_1]
+690:     EX_CallMath import /Script/Engine->GameplayStatics->MakeHitResult
+699:         EX_False
+700:         EX_False
+701:         EX_FloatConst 0
+706:         EX_FloatConst 0
+711:         EX_VectorConst 0,0,0
+736:         EX_VectorConst 0,0,0
+761:         EX_VectorConst 0,0,1
+786:         EX_VectorConst 0,0,1
+811:         EX_NoObject
+812:         EX_NoObject
+813:         EX_NoObject
+814:         EX_NameConst None
+827:         EX_NameConst None
+840:         EX_IntConst 0
+845:         EX_IntConst 0
+850:         EX_IntConst 0
+855:         EX_VectorConst 0,0,0
+880:         EX_VectorConst 0,0,0
+906: EX_Let
+915:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue_1]
+924:     EX_Context
+925:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+946:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+955:             EX_Self
+956:             EX_FloatConst 99999
+961:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+970:             EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue_1]
+979:             EX_NoObject
+980:             EX_NoObject
+981:             EX_ObjectConst import /Script/AbioticFactor->AbioticDamageType
+991: EX_PopExecutionFlow
+
+=== Block @ 2163 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:597 (Latent), 596
+
+2163: EX_LetObj
+2164:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+2173:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+2182:         EX_ObjectConst import /Game/Audio/Cooking/stove_food_justburned_Cue->stove_food_justburned_Cue
+2191:         EX_InstanceVariable [FurnitureMesh]
+2200:         EX_NameConst None
+2213:         EX_VectorConst 0,0,0
+2238:         EX_RotationConst 0,0,0
+2263:         EX_ByteConst 0
+2265:         EX_False
+2266:         EX_FloatConst 1
+2271:         EX_FloatConst 1
+2276:         EX_FloatConst 0
+2281:         EX_NoObject
+2282:         EX_NoObject
+2283:         EX_True
+2285: EX_Jump 398
+398: EX_Let
+407:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+416:     EX_Context
+417:         EX_InstanceVariable [AmbientWater]
+438:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+448: EX_LetObj
+449:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+458:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+467:         EX_Self
+468:         EX_ObjectConst import /Game/Realistic_Starter_VFX_Pack_Niagara/Niagara/Explosion/NS_Explosion_Molotov->NS_Explosion_Molotov
+477:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+486:         EX_RotationConst 0,0,0
+511:         EX_VectorConst 1,1,1
+536:         EX_True
+537:         EX_True
+538:         EX_ByteConst 1
+540:         EX_True
+542: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+551:     EX_Self
+552:     EX_FloatConst 0.1
+557:     EX_StructConst import /Script/Engine->LatentActionInfo
+570:         EX_SkipOffsetConst 597
+575:         EX_IntConst -1525823494
+580:         EX_NameConst ExecuteUbergraph_Deployable_FishingTrap_T1
+593:         EX_Self
+
+=== Block @ 2094 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:644 (Latent), 2162
+
+2094: EX_VirtualFunction Broadcast_DestroyedByLiquid
+2108: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2117:     EX_Self
+2118:     EX_FloatConst 1
+2123:     EX_StructConst import /Script/Engine->LatentActionInfo
+2136:         EX_SkipOffsetConst 644
+2141:         EX_IntConst -252801482
+2146:         EX_NameConst ExecuteUbergraph_Deployable_FishingTrap_T1
+2159:         EX_Self
+
+=== Block @ 1770 ===
+    Successors: 
+
+1770: EX_LocalVirtualFunction TryTrapFish
+1783:     EX_IntConst 0
+1789: EX_PopExecutionFlow
+
+=== Block @ 1790 ===
+    Successors: 1826 (JumpFalse), 1825 (JumpTrue)
+
+1790: EX_LetBool
+1791:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+1800:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+1809:         EX_Self
+1811: EX_JumpIfNot 1826
+1816:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 992 ===
+    Successors: 1033 (JumpTrue)
+
+992: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Container_Aquarium_ParentBP->Container_Aquarium_ParentBP_C->ReceiveBeginPlay
+1002: EX_LetBool
+1003:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1012:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1021:         EX_Self
+1023: EX_PopExecutionFlowIfNot
+1024:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 1253 ===
+    Successors: 1286 (JumpTrue)
+
+1253: EX_LocalVirtualFunction SetupFishingZoneForTrap
+1266:     EX_LocalVariable [CallFunc_SetupFishingZoneForTrap_Can_Trap_Fish]
+1276: EX_PopExecutionFlowIfNot
+1277:     EX_LocalVariable [CallFunc_SetupFishingZoneForTrap_Can_Trap_Fish]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 219 ===
+    Successors: 
+
+219: EX_PopExecutionFlow
+
+=== Block @ 1038 ===
+    Successors: 15
+
+1038: EX_LetObj
+1039:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+1048:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+1057:         EX_Self
+1058:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+1068: EX_Jump 15
+
+=== Block @ 596 ===
+    Successors: 
+
+596: EX_PopExecutionFlow
+
+=== Block @ 2162 ===
+    Successors: 
+
+2162: EX_PopExecutionFlow
+
+FunctionExport GetBaitTags
+=== Block @ 0 ===
+    Successors: 145 (JumpFalse), 82 (JumpTrue)
+
+0: EX_Context
+1:     EX_InstanceVariable [ContainerInventory]
+22:     EX_LocalVirtualFunction GetItemInSlot
+35:         EX_IntConst 0
+40:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+49:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+58:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+68: EX_JumpIfNot 145
+73:     EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+
+=== Block @ 145 ===
+    Successors: 
+
+145: EX_Return
+146:     EX_Nothing
+
+=== Block @ 82 ===
+    Successors: 145
+
+82: EX_Let
+91:     EX_LocalOutVariable [BaitData]
+100:     EX_StructMemberContext [GameplayTags]
+109:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+118: EX_Let
+127:     EX_LocalOutVariable [SlotData]
+136:     EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->GetInteractText
+9:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+18:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+27:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+36:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+46: EX_Let
+55:     EX_LocalOutVariable [InteractText]
+64:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+73: EX_Let
+82:     EX_LocalOutVariable [LongInteractText]
+91:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+100: EX_Let
+109:     EX_LocalOutVariable [PackageText]
+118:     EX_TextConst
+        SourceString         = DEBUG: Trigger trap
+        LocalizedKey         = 7A3D27B149DE7EB2AD20DF87347CACB4
+        LocalizedNamespace         = 
+177: EX_Let
+186:     EX_LocalOutVariable [LongPackageText]
+195:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+204: EX_Return
+205:     EX_Nothing
+
+FunctionExport InitFishSplines
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 
+
+40: EX_Let
+49:     EX_LocalVariable [CallFunc_Array_Add_ReturnValue]
+58:     EX_Context
+59:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+80:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Add
+89:             EX_InstanceVariable [FishMeshes]
+98:             EX_InstanceVariable [TrappedFish]
+108: EX_Return
+109:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 108
+
+35: EX_Jump 108
+
+FunctionExport InteractWith_B
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:1770 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+45:     EX_IntConst 1770
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Local_PlayNewFishTrapFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:1790 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+9:     EX_IntConst 1790
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:992 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+9:     EX_IntConst 992
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetupFishingZoneForTrap
+=== Block @ 0 ===
+    Successors: 1883 (Push), 5
+
+0: EX_PushExecutionFlow 1883
+
+=== Block @ 1883 ===
+    Successors: 
+
+1883: EX_Return
+1884:     EX_Nothing
+
+=== Block @ 922 ===
+    Successors: 1172 (JumpFalse), 1156 (JumpTrue)
+
+922: EX_SetArray
+923:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+933: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+942:     EX_Self
+943:     EX_ObjectConst export Deployable_FishingTrap_T1_C
+952:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+962: EX_Let
+971:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+980:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+990: EX_Let
+999:     EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+1008:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->SortActorsByDistanceFromOrigin
+1017:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+1026:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1035:         EX_False
+1036:         EX_FloatConst 0
+1041:         EX_True
+1042:         EX_FloatConst 480
+1047:         EX_False
+1049: EX_Let
+1058:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+1067:     EX_Context
+1068:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1089:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+1098:             EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+1108: EX_LetBool
+1109:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+1118:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_IntInt
+1127:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+1136:         EX_IntConst 1
+1142: EX_JumpIfNot 1172
+1147:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+
+=== Block @ 498 ===
+    Successors: 754 (JumpTrue)
+
+498: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+507:     EX_LocalVariable [CallFunc_LineTraceSingle_OutHit]
+516:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+525:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+534:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+543:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+552:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+561:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+570:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+579:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+588:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+597:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+606:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+615:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+624:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+633:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+642:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+651:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+660:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+669:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+679: EX_Let
+688:     EX_LocalVariable [K2Node_DynamicCast_AsInteractable_Liquid_Volume]
+697:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/InteractableLiquidVolume->InteractableLiquidVolume_C
+706:         EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+715: EX_Let
+724:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+733:     EX_PrimitiveCast 1
+735:         EX_LocalVariable [K2Node_DynamicCast_AsInteractable_Liquid_Volume]
+744: EX_PopExecutionFlowIfNot
+745:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 754 ===
+    Successors: 892 (JumpTrue)
+
+754: EX_Let
+763:     EX_InstanceVariable [PossibleFishingZone]
+772:     EX_Context
+773:         EX_LocalVariable [K2Node_DynamicCast_AsInteractable_Liquid_Volume]
+794:         EX_InstanceVariable [FishingZone]
+803: EX_Let
+812:     EX_LocalVariable [CallFunc_BreakFishingZoneRowHandle_ReturnValue]
+821:     EX_CallMath import /Script/AbioticFactor->FishingZoneHandleFunctionLibrary->BreakFishingZoneRowHandle
+830:         EX_InstanceVariable [PossibleFishingZone]
+840: EX_LetBool
+841:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+850:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_NameName
+859:         EX_LocalVariable [CallFunc_BreakFishingZoneRowHandle_ReturnValue]
+868:         EX_NameConst Lava
+882: EX_PopExecutionFlowIfNot
+883:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+
+=== Block @ 892 ===
+    Successors: 1883
+
+892: EX_LocalVirtualFunction DamagingLiquid_SelfDestruct
+906: EX_LetBool
+907:     EX_LocalOutVariable [Can Trap Fish]
+916:     EX_False
+917: EX_Jump 1883
+
+=== Block @ 1172 ===
+    Successors: 1793 (JumpFalse), 1329 (JumpTrue)
+
+1172: EX_Let
+1181:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1190:     EX_IntConst 0
+1195: EX_Let
+1204:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+1213:     EX_IntConst 0
+1218: EX_Let
+1227:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+1236:     EX_Context
+1237:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1258:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+1267:             EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+1277: EX_LetBool
+1278:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+1287:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+1296:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1305:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+1315: EX_JumpIfNot 1793
+1320:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 1156 ===
+    Successors: 1883
+
+1156: EX_LetBool
+1157:     EX_LocalOutVariable [Can Trap Fish]
+1166:     EX_True
+1167: EX_Jump 1883
+
+=== Block @ 1793 ===
+    Successors: 1883
+
+1793: EX_LetBool
+1794:     EX_LocalOutVariable [Can Trap Fish]
+1803:     EX_True
+1804: EX_Jump 1883
+
+=== Block @ 1329 ===
+    Successors: 1809 (Push), 1361
+
+1329: EX_Let
+1338:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+1347:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1356: EX_PushExecutionFlow 1809
+
+=== Block @ 1809 ===
+    Successors: 1218
+
+1809: EX_Let
+1818:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1827:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1836:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1845:         EX_IntConst 1
+1851: EX_Let
+1860:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1869:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1878: EX_Jump 1218
+
+=== Block @ 1460 ===
+    Successors: 1594 (JumpTrue)
+
+1460: EX_Context
+1461:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1482:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1491:         EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+1500:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1509:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1519: EX_Let
+1528:     EX_LocalVariable [K2Node_DynamicCast_AsDeployable_Fishing_Trap_T1]
+1537:     EX_DynamicCast export Deployable_FishingTrap_T1_C
+1546:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1555: EX_Let
+1564:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1573:     EX_PrimitiveCast 1
+1575:         EX_LocalVariable [K2Node_DynamicCast_AsDeployable_Fishing_Trap_T1]
+1584: EX_PopExecutionFlowIfNot
+1585:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1594 ===
+    Successors: 1694 (JumpTrue)
+
+1594: EX_Context
+1595:     EX_Context
+1596:         EX_LocalVariable [K2Node_DynamicCast_AsDeployable_Fishing_Trap_T1]
+1617:         EX_InstanceVariable [ContainerInventory]
+1638:     EX_LocalVirtualFunction GetItemInSlot
+1651:         EX_IntConst 1
+1656:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+1665:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+1674:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+1684: EX_PopExecutionFlowIfNot
+1685:     EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+
+=== Block @ 1694 ===
+    Successors: 1777 (JumpTrue)
+
+1694: EX_Context
+1695:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+1716:     EX_LocalVirtualFunction IsItemFish?
+1729:         EX_StructMemberContext [GameplayTags]
+1738:             EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+1747:         EX_Self
+1748:         EX_LocalVariable [CallFunc_IsItemFish__Fish]
+1757:         EX_LocalVariable [CallFunc_IsItemFish__Rare]
+1767: EX_PopExecutionFlowIfNot
+1768:     EX_LocalVariable [CallFunc_IsItemFish__Fish]
+
+=== Block @ 1777 ===
+    Successors: 1883
+
+1777: EX_LetBool
+1778:     EX_LocalOutVariable [Can Trap Fish]
+1787:     EX_False
+1788: EX_Jump 1883
+
+=== Block @ 5 ===
+    Successors: 922 (Push), 10
+
+5: EX_PushExecutionFlow 922
+
+=== Block @ 1361 ===
+    Successors: 1460 (JumpTrue)
+
+1361: EX_Context
+1362:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1383:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1392:         EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+1401:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1410:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1420: EX_LetBool
+1421:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+1430:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+1439:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1448:         EX_Self
+1450: EX_PopExecutionFlowIfNot
+1451:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 498 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+28:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+37:         EX_DoubleConst -10
+47: EX_Let
+56:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+65:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+74:         EX_DoubleConst 5
+84: EX_Let
+93:     EX_LocalVariable [CallFunc_GetActorUpVector_ReturnValue]
+102:     EX_FinalFunction import /Script/Engine->Actor->GetActorUpVector
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+130:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+139:         EX_LocalVariable [CallFunc_GetActorUpVector_ReturnValue]
+148:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+158: EX_Let
+167:     EX_LocalVariable [CallFunc_GetActorUpVector_ReturnValue_1]
+176:     EX_FinalFunction import /Script/Engine->Actor->GetActorUpVector
+186: EX_Let
+195:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+204:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+213:         EX_LocalVariable [CallFunc_GetActorUpVector_ReturnValue_1]
+222:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+232: EX_Let
+241:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+250:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+260: EX_Let
+269:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+278:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+287:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+296:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+306: EX_Let
+315:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+324:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+333:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+342:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+352: EX_LetBool
+353:     EX_LocalVariable [CallFunc_LineTraceSingle_ReturnValue]
+362:     EX_CallMath import /Script/Engine->KismetSystemLibrary->LineTraceSingle
+371:         EX_Self
+372:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+381:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+390:         EX_ByteConst 3
+392:         EX_False
+393:         EX_LocalVariable [Temp_object_Variable]
+402:         EX_ByteConst 0
+404:         EX_LocalVariable [CallFunc_LineTraceSingle_OutHit]
+413:         EX_True
+414:         EX_StructConst import /Script/CoreUObject->LinearColor
+427:             EX_FloatConst 1
+432:             EX_FloatConst 0
+437:             EX_FloatConst 0
+442:             EX_FloatConst 1
+448:         EX_StructConst import /Script/CoreUObject->LinearColor
+461:             EX_FloatConst 0
+466:             EX_FloatConst 1
+471:             EX_FloatConst 0
+476:             EX_FloatConst 1
+482:         EX_FloatConst 5
+488: EX_PopExecutionFlowIfNot
+489:     EX_LocalVariable [CallFunc_LineTraceSingle_ReturnValue]
+
+FunctionExport TargetableByNPCs
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Targetable]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport TargetableByTurrets
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Targetable]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport Trap Fish
+=== Block @ 0 ===
+    Successors: 615 (Push), 5
+
+0: EX_PushExecutionFlow 615
+
+=== Block @ 615 ===
+    Successors: 
+
+615: EX_Return
+616:     EX_Nothing
+
+=== Block @ 269 ===
+    Successors: 615
+
+269: EX_LetBool
+270:     EX_LocalOutVariable [Success]
+279:     EX_False
+280: EX_Jump 615
+
+=== Block @ 81 ===
+    Successors: 285 (JumpFalse), 268 (JumpTrue)
+
+81: EX_Let
+90:     EX_LocalVariable [FishToCatch]
+99:     EX_LocalVariable [CallFunc_DetermineFishingReward_Reward]
+108: EX_Let
+117:     EX_LocalVariable [BaitToConsume]
+126:     EX_LocalVariable [CallFunc_DetermineFishingReward_BaitToConsume]
+135: EX_Context
+136:     EX_InstanceVariable [ContainerInventory]
+157:     EX_LocalVirtualFunction Remove Item from Inventory
+170:         EX_LocalVariable [BaitToConsume]
+179:         EX_False
+180:         EX_IntConst 1
+186: EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->GetFishRow
+195:     EX_LocalVariable [FishToCatch]
+204:     EX_LocalVariable [CallFunc_GetFishRow_Data]
+213:     EX_LocalVariable [CallFunc_GetFishRow_ReturnPath]
+223: EX_LetBool
+224:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+233:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+242:         EX_LocalVariable [CallFunc_GetFishRow_ReturnPath]
+251:         EX_ByteConst 0
+254: EX_JumpIfNot 285
+259:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 285 ===
+    Successors: 377 (JumpFalse), 376 (JumpTrue)
+
+285: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+294:     EX_StructMemberContext [NormalItemRow]
+303:         EX_LocalVariable [CallFunc_GetFishRow_Data]
+312:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+321:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+331: EX_LetBool
+332:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+341:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+350:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+359:         EX_ByteConst 0
+362: EX_JumpIfNot 377
+367:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 268 ===
+    Successors: 
+
+268: EX_PopExecutionFlow
+
+=== Block @ 377 ===
+    Successors: 615
+
+377: EX_Let
+386:     EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+395:     EX_Context
+396:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+417:         EX_LocalVirtualFunction CreateDefaultChangeableData
+430:             EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+439:             EX_IntConst 1
+444:             EX_StructMemberContext [TextureVariantRow]
+453:                 EX_LocalVariable [CallFunc_GetFishRow_Data]
+462:             EX_LocalVariable [Temp_struct_Variable]
+471:             EX_Self
+473: EX_Let
+482:     EX_StructMemberContext [ItemDataTable]
+491:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+500:     EX_StructMemberContext [NormalItemRow]
+509:         EX_LocalVariable [CallFunc_GetFishRow_Data]
+518: EX_Let
+527:     EX_StructMemberContext [ChangeableData]
+536:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+545:     EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+554: EX_Context
+555:     EX_InstanceVariable [ContainerInventory]
+576:     EX_LocalVirtualFunction UpdateInventorySlot
+589:         EX_IntConst 1
+594:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+604: EX_LetBool
+605:     EX_LocalOutVariable [Success]
+614:     EX_True
+
+=== Block @ 376 ===
+    Successors: 
+
+376: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 269 (Push), 10
+
+5: EX_PushExecutionFlow 269
+
+=== Block @ 10 ===
+    Successors: 81 (JumpTrue)
+
+10: EX_LocalVirtualFunction DetermineFishingReward
+23:     EX_LocalVariable [CallFunc_DetermineFishingReward_Reward]
+32:     EX_LocalVariable [CallFunc_DetermineFishingReward_BaitToConsume]
+42: EX_LetBool
+43:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+52:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+61:         EX_LocalVariable [CallFunc_DetermineFishingReward_Reward]
+71: EX_PopExecutionFlowIfNot
+72:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+FunctionExport TryTrapFish
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployable_FishingTrap_T1:1253 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DayNumber]
+9:     EX_LocalVariable [DayNumber]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployable_FishingTrap_T1
+27:     EX_IntConst 1253
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateInventoryFish
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 200 (JumpFalse), 104 (JumpTrue)
+
+40: EX_Context
+41:     EX_InstanceVariable [ContainerInventory]
+62:     EX_LocalVirtualFunction IsInventorySlotEmpty
+75:         EX_IntConst 1
+80:         EX_LocalVariable [CallFunc_IsInventorySlotEmpty_Empty]
+90: EX_JumpIfNot 200
+95:     EX_LocalVariable [CallFunc_IsInventorySlotEmpty_Empty]
+
+=== Block @ 35 ===
+    Successors: 
+
+35: EX_Jump 427
+427: EX_Return
+428:     EX_Nothing
+
+=== Block @ 200 ===
+    Successors: 427
+
+200: EX_Context
+201:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+222:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+231:         EX_Context
+232:             EX_InstanceVariable [ContainerInventory]
+253:             EX_InstanceVariable [CurrentInventory]
+262:         EX_IntConst 1
+267:         EX_LocalVariable [CallFunc_Array_Get_Item]
+277: EX_Context
+278:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+299:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+308:         EX_InstanceVariable [FishMeshes]
+317:         EX_IntConst 0
+322:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+332: EX_Context
+333:     EX_LocalVariable [CallFunc_Array_Get_Item_1]
+354:     EX_LocalVirtualFunction SetFishRow
+367:         EX_StructMemberContext [ItemDataTable]
+376:             EX_LocalVariable [CallFunc_Array_Get_Item]
+385:         EX_StructMemberContext [TextureVariantRow]
+394:             EX_StructMemberContext [ChangeableData]
+403:                 EX_LocalVariable [CallFunc_Array_Get_Item]
+413: EX_LocalVirtualFunction Local_PlayNewFishTrapFX
+
+=== Block @ 104 ===
+    Successors: 427
+
+104: EX_Context
+105:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+126:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+135:         EX_InstanceVariable [FishMeshes]
+144:         EX_IntConst 0
+149:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+159: EX_Context
+160:     EX_LocalVariable [CallFunc_Array_Get_Item_1]
+181:     EX_LocalVirtualFunction ClearFishRow
+195: EX_Jump 427
+

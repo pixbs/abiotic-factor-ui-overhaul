@@ -1,0 +1,285 @@
+FunctionExport ExecuteUbergraph_NPC_Mage_DarkLens
+=== Block @ 0 ===
+    Successors: 503 (Push), 5
+
+0: EX_PushExecutionFlow 503
+
+=== Block @ 503 ===
+    Successors: 
+
+503: EX_Return
+504:     EX_Nothing
+
+=== Block @ 120 ===
+    Successors: 303 (JumpFalse), 206 (JumpTrue)
+
+120: EX_LetObj
+121:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+130:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+139:         EX_Self
+140:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+150: EX_LetBool
+151:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+160:     EX_Context
+161:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+182:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+192: EX_JumpIfNot 303
+197:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+=== Block @ 119 ===
+    Successors: 
+
+119: EX_PopExecutionFlow
+
+=== Block @ 303 ===
+    Successors: ExecuteUbergraph_NPC_Mage_DarkLens:105 (Latent), 357
+
+303: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+312:     EX_Self
+313:     EX_FloatConst 1
+318:     EX_StructConst import /Script/Engine->LatentActionInfo
+331:         EX_SkipOffsetConst 105
+336:         EX_IntConst 777108714
+341:         EX_NameConst ExecuteUbergraph_NPC_Mage_DarkLens
+354:         EX_Self
+
+=== Block @ 206 ===
+    Successors: 298 (JumpTrue)
+
+206: EX_LetObj
+207:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+216:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+225:         EX_Self
+226:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+236: EX_LetBool
+237:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+246:     EX_Context
+247:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+268:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+277:             EX_Self
+278:             EX_InstanceVariable [CombatReadyFlag]
+288: EX_PopExecutionFlowIfNot
+289:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 298 ===
+    Successors: 
+
+298: EX_Jump 79
+79: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+89: EX_LetBool
+90:     EX_InstanceVariable [DarkLensCombatReady]
+99:     EX_True
+100: EX_Jump 45
+45: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+54:     EX_Self
+55:     EX_IntConst 119
+60:     EX_NameConst DarkLensCombatReady
+74: EX_Jump 30
+30: EX_LocalVirtualFunction OnRep_DarkLensCombatReady
+44: EX_PopExecutionFlow
+
+=== Block @ 105 ===
+    Successors: 120 (JumpFalse), 119 (JumpTrue)
+
+105: EX_JumpIfNot 120
+110:     EX_InstanceVariable [DarkLensCombatReady]
+
+=== Block @ 399 ===
+    Successors: 
+
+399: EX_BindDelegate OnWorldFlagUpdated_Event
+412:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+421:     EX_Self
+422: EX_LetObj
+423:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+432:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+441:         EX_Self
+442:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+452: EX_AddMulticastDelegate
+453:     EX_Context
+454:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+475:         EX_InstanceVariable [OnWorldFlagUpdated]
+484:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+493: EX_Jump 15
+15: EX_LocalVirtualFunction OnWorldFlagUpdated_Event
+29: EX_PopExecutionFlow
+
+=== Block @ 498 ===
+    Successors: 105
+
+498: EX_Jump 105
+
+=== Block @ 358 ===
+    Successors: 399 (JumpTrue)
+
+358: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Mage->NPC_Mage_C->ReceiveBeginPlay
+368: EX_LetBool
+369:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+378:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+387:         EX_Self
+389: EX_PopExecutionFlowIfNot
+390:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 357 ===
+    Successors: 
+
+357: EX_PopExecutionFlow
+
+FunctionExport IsNPCBusy
+=== Block @ 0 ===
+    Successors: 58 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 58
+5:     EX_InstanceVariable [DarkLensCombatReady]
+
+=== Block @ 58 ===
+    Successors: 
+
+58: EX_LetBool
+59:     EX_LocalOutVariable [ReturnValue]
+68:     EX_True
+69: EX_Return
+70:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 14 ===
+    Successors: 69
+
+14: EX_LetBool
+15:     EX_LocalVariable [CallFunc_IsNPCBusy_ReturnValue]
+24:     EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->IsNPCBusy
+34: EX_LetBool
+35:     EX_LocalOutVariable [ReturnValue]
+44:     EX_LocalVariable [CallFunc_IsNPCBusy_ReturnValue]
+53: EX_Jump 69
+
+FunctionExport OnRep_DarkLensCombatReady
+=== Block @ 0 ===
+    Successors: 317 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 317
+5:     EX_InstanceVariable [DarkLensCombatReady]
+
+=== Block @ 317 ===
+    Successors: 
+
+317: EX_Return
+318:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 317 (JumpFalse), 121 (JumpTrue)
+
+14: EX_Context
+15:     EX_InstanceVariable [SM_Shield_Wall]
+36:     EX_VirtualFunction SetCollisionEnabled
+49:         EX_ByteConst 0
+52: EX_Context
+53:     EX_InstanceVariable [SM_Shield_Wall]
+74:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+83:         EX_False
+84:         EX_False
+86: EX_LetBool
+87:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+96:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+105:         EX_Self
+107: EX_JumpIfNot 317
+112:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 121 ===
+    Successors: 317
+
+121: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+131: EX_LetBool
+132:     EX_InstanceVariable [Invincible]
+141:     EX_False
+142: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+151:     EX_Self
+152:     EX_IntConst 67
+157:     EX_NameConst Invincible
+171: EX_Let
+180:     EX_InstanceVariable [AwarenessState]
+189:     EX_ByteConst 1
+191: EX_VirtualFunction Broadcast_DialogSpeak
+204:     EX_SoftObjectConst
+205:         EX_StringConst /Game/Audio/Monsters/GatekeeperMage/s_GKMage_DarkLens_Aggro_01_Dialogue.s_GKMage_DarkLens_Aggro_01_Dialogue
+314:     EX_ByteConst 0
+
+FunctionExport OnWorldFlagUpdated_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Mage_DarkLens:498 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Mage_DarkLens
+9:     EX_IntConst 498
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ProcessDamage
+=== Block @ 0 ===
+    Successors: 114 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 114
+5:     EX_InstanceVariable [DarkLensCombatReady]
+
+=== Block @ 114 ===
+    Successors: 
+
+114: EX_Return
+115:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 114
+
+14: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Mage->NPC_Mage_C->ProcessDamage
+23:     EX_LocalVariable [Damage]
+32:     EX_LocalVariable [DamageType]
+41:     EX_LocalVariable [HitLocation]
+50:     EX_LocalVariable [HitNormal]
+59:     EX_LocalVariable [HitComponent]
+68:     EX_LocalVariable [BoneHitName]
+77:     EX_LocalVariable [DirectionOfSource]
+86:     EX_LocalVariable [Instigator]
+95:     EX_LocalVariable [DamageCauser]
+104:     EX_LocalVariable [HitInfo]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Mage_DarkLens:358 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Mage_DarkLens
+9:     EX_IntConst 358
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_OnKilledBy
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_OnKilledBy
+9:     EX_LocalVariable [FoundController]
+19: EX_LetObj
+20:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+29:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+38:         EX_Self
+39:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+49: EX_Context
+50:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+71:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+80:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+93:             EX_NameConst Residence_Fracture_Complete
+107:         EX_True
+108:         EX_Self
+110: EX_Return
+111:     EX_Nothing
+
+FunctionExport SpawnMageEye
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+

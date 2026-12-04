@@ -1,0 +1,111 @@
+FunctionExport DoActionBeforeProjectileDestroy
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_ExorSpike_QuillRifle:603 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_SpawnImpactActor]
+9:     EX_LocalOutVariable [SpawnImpactActor]
+18: EX_LocalFinalFunction ExecuteUbergraph_Projectile_ExorSpike_QuillRifle
+27:     EX_IntConst 603
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Projectile_ExorSpike_QuillRifle
+=== Block @ 0 ===
+    Successors: 608 (Push), 5
+
+0: EX_PushExecutionFlow 608
+
+=== Block @ 608 ===
+    Successors: 
+
+608: EX_Return
+609:     EX_Nothing
+
+=== Block @ 583 ===
+    Successors: 
+
+583: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/AbioticProjectile_ParentBP->AbioticProjectile_ParentBP_C->DoActionBeforeProjectileDestroy
+592:     EX_LocalVariable [K2Node_Event_SpawnImpactActor]
+602: EX_PopExecutionFlow
+
+=== Block @ 30 ===
+    Successors: 
+
+30: EX_Let
+39:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+48:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+58: EX_Let
+67:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+76:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+85:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+94:         EX_RotationConst 0,0,0
+119:         EX_VectorConst 1,1,1
+145: EX_LetObj
+146:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+155:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+164:         EX_Self
+165:         EX_ObjectConst import /Game/Blueprints/Environment/Effects/ExorQuillSpikeFX_BP->ExorQuillSpikeFX_BP_C
+174:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+183:         EX_ByteConst 1
+185:         EX_NoObject
+186:         EX_ByteConst 1
+189: EX_Let
+198:     EX_LocalVariable [Temp_struct_Variable]
+207:     EX_StructConst import /Script/CoreUObject->LinearColor
+220:         EX_FloatConst 0.485854
+225:         EX_FloatConst 1
+230:         EX_FloatConst 0
+235:         EX_FloatConst 1
+241: EX_Context
+242:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+263:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+272:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+281:         EX_NameConst ExplodeColor
+294:         EX_LocalVariable [Temp_struct_Variable]
+304: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+313:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+322:     EX_NameConst ExplodeSFX
+335:     EX_ObjectConst import /Game/Audio/Impact/Tile/impact_tile_cue->impact_tile_cue
+345: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+354:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+363:     EX_NameConst Delay
+376:     EX_DoubleConst 0.5
+386: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+395:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+404:     EX_NameConst Instigator
+417:     EX_InstanceVariable [Instigator]
+427: EX_Let
+436:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+445:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+455: EX_Let
+464:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+473:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+482:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+491:         EX_RotationConst 0,0,0
+516:         EX_VectorConst 1,1,1
+542: EX_LetObj
+543:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+552:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+561:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+570:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+579:         EX_ByteConst 1
+582: EX_PopExecutionFlow
+
+=== Block @ 603 ===
+    Successors: 583 (Push), 20
+
+603: EX_Jump 15
+15: EX_PushExecutionFlow 583
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 30 (JumpTrue)
+
+20: EX_PopExecutionFlowIfNot
+21:     EX_InstanceVariable [ExorQuillExplode]
+

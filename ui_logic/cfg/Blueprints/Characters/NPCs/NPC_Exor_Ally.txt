@@ -1,0 +1,159 @@
+FunctionExport Broadcast_CombatAbility3
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Exor_Ally:508 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Exor_Ally
+9:     EX_IntConst 508
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Exor_Ally
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 555 ===
+    Successors: 
+
+555: EX_Return
+556:     EX_Nothing
+
+=== Block @ 65 ===
+    Successors: 555
+
+65: EX_Jump 10
+10: EX_LocalVirtualFunction EndAbility_DoCombatReset
+23:     EX_False
+25: EX_Jump 555
+
+=== Block @ 105 ===
+    Successors: 555 (JumpFalse), 205 (JumpTrue)
+
+105: EX_LetObj
+106:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+115:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+124:         EX_Self
+126: EX_Let
+135:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+144:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+153:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+162: EX_Let
+171:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+180:     EX_PrimitiveCast 1
+182:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+191: EX_JumpIfNot 555
+196:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 205 ===
+    Successors: 555
+
+205: EX_LetObj
+206:     EX_LocalVariable [Temp_object_Variable]
+215:     EX_ObjectConst import /Game/Audio/Monsters/Exor_Armored/s_ExorArmored_CalmGrowl1->s_ExorArmored_CalmGrowl1
+224: EX_LetObj
+225:     EX_LocalVariable [Temp_object_Variable_1]
+234:     EX_ObjectConst import /Game/Audio/Monsters/Exor_Armored/s_ExorArmored_CalmGrowl2->s_ExorArmored_CalmGrowl2
+243: EX_LetObj
+244:     EX_LocalVariable [Temp_object_Variable_2]
+253:     EX_ObjectConst import /Game/Audio/Monsters/Exor_Armored/S_ArmoredExor_Screech->S_ArmoredExor_Screech
+262: EX_Let
+271:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+280:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+290: EX_LetBool
+291:     EX_LocalVariable [CallFunc_IsAlive_ReturnValue]
+300:     EX_VirtualFunction IsAlive
+314: EX_LetBool
+315:     EX_LocalVariable [Temp_bool_Variable]
+324:     EX_InstanceVariable [ExorAllyDespawning]
+333: EX_LetBool
+334:     EX_LocalVariable [Temp_bool_Variable_1]
+343:     EX_LocalVariable [CallFunc_IsAlive_ReturnValue]
+352: EX_Context
+353:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+374:     EX_VirtualFunction Broadcast_SpawnParticleSystemAtLocation
+387:         EX_ObjectConst import /Game/Particles/Niagara_Portal_Rift_BlueFade->Niagara_Portal_Rift_BlueFade
+396:         EX_SwitchValue
+403:             EX_LocalVariable [Temp_bool_Variable]
+396:             case 0:
+412:                 EX_False
+417:                 EX_LocalVariable [Temp_object_Variable]
+396:             case 1:
+426:                 EX_True
+431:                 EX_SwitchValue
+438:                     EX_LocalVariable [Temp_bool_Variable_1]
+431:                     case 0:
+447:                         EX_False
+452:                         EX_LocalVariable [Temp_object_Variable_2]
+431:                     case 1:
+461:                         EX_True
+466:                         EX_LocalVariable [Temp_object_Variable_1]
+431:                     default:
+475:                         EX_LocalVariable [K2Node_Select_Default]
+396:             default:
+484:                 EX_LocalVariable [K2Node_Select_Default_1]
+493:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+503: EX_Jump 555
+
+=== Block @ 508 ===
+    Successors: 555 (JumpFalse), 65 (JumpTrue)
+
+508: EX_Jump 30
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+40:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+49:         EX_Self
+51: EX_JumpIfNot 555
+56:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 70 ===
+    Successors: 555 (JumpFalse), 105 (JumpTrue)
+
+70: EX_LetBool
+71:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+80:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+89:         EX_Self
+91: EX_JumpIfNot 555
+96:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 513 ===
+    Successors: 555
+
+513: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Exor_Pikeman->NPC_Exor_Pikeman_C->ReceiveBeginPlay
+523: EX_Context
+524:     EX_InstanceVariable [OptimizationProxy]
+545:     EX_FinalFunction import /Script/NPC_Optimizator->OptimizationProxyComponent->DisableAllOptimizations
+
+FunctionExport OnSpawnFXStarted
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Exor_Ally:70 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Exor_Ally
+9:     EX_IntConst 70
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Exor_Ally:513 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Exor_Ally
+9:     EX_IntConst 513
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Exor_Pikeman->NPC_Exor_Pikeman_C->UserConstructionScript
+10: EX_Context
+11:     EX_InstanceVariable [Armor]
+32:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+41:         EX_InstanceVariable [Mesh]
+50:         EX_True
+51:         EX_False
+53: EX_Return
+54:     EX_Nothing
+

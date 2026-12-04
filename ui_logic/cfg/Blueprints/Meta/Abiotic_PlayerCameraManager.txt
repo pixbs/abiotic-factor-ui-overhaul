@@ -1,0 +1,338 @@
+FunctionExport BlueprintUpdateCamera
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [NewCameraLocation]
+18:     EX_VectorConst 0,0,0
+43: EX_Let
+52:     EX_LocalOutVariable [NewCameraRotation]
+61:     EX_RotationConst 0,0,0
+86: EX_Let
+95:     EX_LocalOutVariable [NewCameraFOV]
+104:     EX_FloatConst 0
+109: EX_LetBool
+110:     EX_LocalOutVariable [ReturnValue]
+119:     EX_False
+120: EX_Return
+121:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport CloseCinematicCamera
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_PlayerCameraManager:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_PlayerCameraManager
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CycleCinematicCamera
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_PlayerCameraManager:295 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_PlayerCameraManager
+9:     EX_IntConst 295
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CycleCinematicCameraMode
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_PlayerCameraManager:365 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_PlayerCameraManager
+9:     EX_IntConst 365
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Abiotic_PlayerCameraManager
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 552 ===
+    Successors: 
+
+552: EX_Return
+553:     EX_Nothing
+
+=== Block @ 161 ===
+    Successors: 552
+
+161: EX_LetObj
+162:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+171:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+180:         EX_Self
+181:         EX_IntConst 0
+187: EX_LetObj
+188:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+197:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+206:         EX_Self
+207:         EX_IntConst 0
+213: EX_Context
+214:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+235:     EX_VirtualFunction SetViewTargetWithBlend
+248:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+257:         EX_FloatConst 0
+262:         EX_ByteConst 0
+264:         EX_FloatConst 0
+269:         EX_False
+271: EX_Jump 552
+
+=== Block @ 10 ===
+    Successors: 552 (JumpFalse), 161 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+20:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+29:         EX_Self
+30:         EX_IntConst 0
+36: EX_LetObj
+37:     EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue]
+46:     EX_Context
+47:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+68:         EX_VirtualFunction GetViewTarget
+82: EX_Let
+91:     EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+100:     EX_DynamicCast import /Script/Engine->CameraActor
+109:         EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue]
+118: EX_Let
+127:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+136:     EX_PrimitiveCast 1
+138:         EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+147: EX_JumpIfNot 552
+152:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 360 ===
+    Successors: 552
+
+360: EX_Jump 276
+276: EX_LocalVirtualFunction SetCinematicCamera
+290: EX_Jump 552
+
+=== Block @ 516 ===
+    Successors: 552
+
+516: EX_Context
+517:     EX_LocalVariable [K2Node_DynamicCast_AsCinematic_Camera_Tool_Instance]
+538:     EX_LocalVirtualFunction CycleMode
+
+=== Block @ 295 ===
+    Successors: 10 (JumpFalse), 360 (JumpTrue)
+
+295: EX_LetBool
+296:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+305:     EX_Context
+306:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+327:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+336:             EX_InstanceVariable [CinematicCameraActors]
+346: EX_JumpIfNot 10
+351:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+=== Block @ 365 ===
+    Successors: 552 (JumpFalse), 516 (JumpTrue)
+
+365: EX_LetObj
+366:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue_1]
+375:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+384:         EX_Self
+385:         EX_IntConst 0
+391: EX_LetObj
+392:     EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue_1]
+401:     EX_Context
+402:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue_1]
+423:         EX_VirtualFunction GetViewTarget
+437: EX_Let
+446:     EX_LocalVariable [K2Node_DynamicCast_AsCinematic_Camera_Tool_Instance]
+455:     EX_DynamicCast import /Game/Blueprints/Developer/CinematicCameraTool_Instance->CinematicCameraTool_Instance_C
+464:         EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue_1]
+473: EX_Let
+482:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+491:     EX_PrimitiveCast 1
+493:         EX_LocalVariable [K2Node_DynamicCast_AsCinematic_Camera_Tool_Instance]
+502: EX_JumpIfNot 552
+507:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+FunctionExport SetCinematicCamera
+=== Block @ 0 ===
+    Successors: 1038 (Push), 5
+
+0: EX_PushExecutionFlow 1038
+
+=== Block @ 1038 ===
+    Successors: 
+
+1038: EX_Return
+1039:     EX_Nothing
+
+=== Block @ 537 ===
+    Successors: 607 (JumpTrue)
+
+537: EX_LetBool
+538:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+547:     EX_Context
+548:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+569:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsValidIndex
+578:             EX_InstanceVariable [CinematicCameraActors]
+587:             EX_LocalVariable [CameraIndex]
+597: EX_PopExecutionFlowIfNot
+598:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+
+=== Block @ 203 ===
+    Successors: 315 (JumpTrue)
+
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+221:     EX_Context
+222:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+243:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Find
+252:             EX_InstanceVariable [CinematicCameraActors]
+261:             EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+271: EX_LetBool
+272:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+281:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_IntInt
+290:         EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+299:         EX_IntConst -1
+305: EX_PopExecutionFlowIfNot
+306:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+
+=== Block @ 315 ===
+    Successors: 900 (JumpFalse), 536 (JumpTrue)
+
+315: EX_Let
+324:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+333:     EX_Context
+334:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+355:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+364:             EX_InstanceVariable [CinematicCameraActors]
+374: EX_Let
+383:     EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+392:     EX_Context
+393:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+414:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Find
+423:             EX_InstanceVariable [CinematicCameraActors]
+432:             EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+442: EX_Let
+451:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+460:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+469:         EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+478:         EX_IntConst 1
+484: EX_LetBool
+485:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+494:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+503:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+512:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+522: EX_JumpIfNot 900
+527:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 900 ===
+    Successors: 
+
+900: EX_Let
+909:     EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+918:     EX_Context
+919:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+940:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Find
+949:             EX_InstanceVariable [CinematicCameraActors]
+958:             EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+968: EX_Let
+977:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+986:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+995:         EX_LocalVariable [CallFunc_Array_Find_ReturnValue]
+1004:         EX_IntConst 1
+1010: EX_Let
+1019:     EX_LocalVariable [CameraIndex]
+1028:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1037: EX_PopExecutionFlow
+
+=== Block @ 536 ===
+    Successors: 
+
+536: EX_PopExecutionFlow
+
+=== Block @ 607 ===
+    Successors: 853 (JumpFalse), 709 (JumpTrue)
+
+607: EX_Context
+608:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+629:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+638:         EX_InstanceVariable [CinematicCameraActors]
+647:         EX_LocalVariable [CameraIndex]
+656:         EX_LocalVariable [CallFunc_Array_Get_Item]
+666: EX_LetBool
+667:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+676:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+685:         EX_LocalVariable [CallFunc_Array_Get_Item]
+695: EX_JumpIfNot 853
+700:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 853 ===
+    Successors: 
+
+853: EX_Context
+854:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+875:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Remove
+884:         EX_InstanceVariable [CinematicCameraActors]
+893:         EX_IntConst 0
+899: EX_PopExecutionFlow
+
+=== Block @ 709 ===
+    Successors: 
+
+709: EX_Context
+710:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+731:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+740:         EX_InstanceVariable [CinematicCameraActors]
+749:         EX_LocalVariable [CameraIndex]
+758:         EX_LocalVariable [CallFunc_Array_Get_Item]
+768: EX_LetObj
+769:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+778:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+787:         EX_Self
+788:         EX_IntConst 0
+794: EX_Context
+795:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+816:     EX_VirtualFunction SetViewTargetWithBlend
+829:         EX_LocalVariable [CallFunc_Array_Get_Item]
+838:         EX_FloatConst 0
+843:         EX_ByteConst 0
+845:         EX_FloatConst 0
+850:         EX_False
+852: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 537 (Push), 33
+
+5: EX_Let
+14:     EX_LocalVariable [CameraIndex]
+23:     EX_IntConst 0
+28: EX_PushExecutionFlow 537
+
+=== Block @ 33 ===
+    Successors: 203 (JumpTrue)
+
+33: EX_Let
+42:     EX_LocalVariable [CameraIndex]
+51:     EX_IntConst 0
+56: EX_LetObj
+57:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+66:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+75:         EX_Self
+76:         EX_IntConst 0
+82: EX_LetObj
+83:     EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue]
+92:     EX_Context
+93:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+114:         EX_VirtualFunction GetViewTarget
+128: EX_Let
+137:     EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+146:     EX_DynamicCast import /Script/Engine->CameraActor
+155:         EX_LocalVariable [CallFunc_GetViewTarget_ReturnValue]
+164: EX_Let
+173:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+182:     EX_PrimitiveCast 1
+184:         EX_LocalVariable [K2Node_DynamicCast_AsCamera_Actor]
+193: EX_PopExecutionFlowIfNot
+194:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+

@@ -1,0 +1,317 @@
+FunctionExport EnableAbductionCutsceneTriggers
+=== Block @ 0 ===
+    Successors: 494 (Push), 5
+
+0: EX_PushExecutionFlow 494
+
+=== Block @ 494 ===
+    Successors: 
+
+494: EX_Return
+495:     EX_Nothing
+
+=== Block @ 120 ===
+    Successors: 273 (JumpTrue)
+
+120: EX_Let
+129:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+138:     EX_IntConst 0
+143: EX_Let
+152:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+161:     EX_IntConst 0
+166: EX_Let
+175:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+184:     EX_Context
+185:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+206:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+215:             EX_InstanceVariable [CutsceneTriggersToEnable]
+225: EX_LetBool
+226:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+235:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+244:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+253:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+263: EX_PopExecutionFlowIfNot
+264:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 119 ===
+    Successors: 
+
+119: EX_PopExecutionFlow
+
+=== Block @ 273 ===
+    Successors: 420 (Push), 305
+
+273: EX_Let
+282:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+291:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+300: EX_PushExecutionFlow 420
+
+=== Block @ 420 ===
+    Successors: 166
+
+420: EX_Let
+429:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+438:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+447:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+456:         EX_IntConst 1
+462: EX_Let
+471:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+480:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+489: EX_Jump 166
+
+=== Block @ 5 ===
+    Successors: 120 (JumpFalse), 119 (JumpTrue)
+
+5: EX_LetObj
+6:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+15:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+24:         EX_Self
+25:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+35: EX_LetBool
+36:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+45:     EX_Context
+46:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+67:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+76:             EX_Self
+77:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+90:                 EX_NameConst V_Signal_Complete
+105: EX_JumpIfNot 120
+110:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 305 ===
+    Successors: 
+
+305: EX_Context
+306:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+327:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+336:         EX_InstanceVariable [CutsceneTriggersToEnable]
+345:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+354:         EX_LocalVariable [CallFunc_Array_Get_Item]
+364: EX_Context
+365:     EX_Context
+366:         EX_LocalVariable [CallFunc_Array_Get_Item]
+387:         EX_InstanceVariable [TriggerVolume]
+408:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetGenerateOverlapEvents
+417:         EX_True
+419: EX_PopExecutionFlow
+
+FunctionExport ExecuteUbergraph_WorldFlagFX_Signal_UFO
+=== Block @ 0 ===
+    Successors: 960 (Push), 5
+
+0: EX_PushExecutionFlow 960
+
+=== Block @ 960 ===
+    Successors: 
+
+960: EX_Return
+961:     EX_Nothing
+
+=== Block @ 413 ===
+    Successors: 433 (Push), 418
+
+413: EX_PushExecutionFlow 433
+
+=== Block @ 367 ===
+    Successors: 
+
+367: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_GenericMeshHideShow->WorldFlagFX_GenericMeshHideShow_C->Local_ToggleFX
+376:     EX_False
+378: EX_Context
+379:     EX_InstanceVariable [StaticMesh]
+400:     EX_FinalFunction import /Script/Engine->SceneComponent->SetHiddenInGame
+409:         EX_True
+410:         EX_True
+412: EX_PopExecutionFlow
+
+=== Block @ 433 ===
+    Successors: 
+
+433: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_GenericMeshHideShow->WorldFlagFX_GenericMeshHideShow_C->Local_ToggleFX
+442:     EX_LocalVariable [K2Node_Event_Activated]
+452: EX_PopExecutionFlow
+
+=== Block @ 453 ===
+    Successors: 
+
+453: EX_Context
+454:     EX_InstanceVariable [StaticMesh]
+475:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeTransform
+484:         EX_InstanceVariable [StartOffset]
+493:         EX_False
+494:         EX_LocalVariable [CallFunc_K2_SetRelativeTransform_SweepHitResult]
+503:         EX_True
+505: EX_Context
+506:     EX_InstanceVariable [StaticMesh]
+527:     EX_FinalFunction import /Script/Engine->SceneComponent->SetHiddenInGame
+536:         EX_False
+537:         EX_True
+539: EX_LetObj
+540:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+549:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+558:         EX_ObjectConst import /Game/Audio/Cinematics/Signal_UFO_Abduction_Sequence/SC_Signal_UFO_Arrival_Boom->SC_Signal_UFO_Arrival_Boom
+567:         EX_InstanceVariable [StaticMesh]
+576:         EX_NameConst None
+589:         EX_VectorConst 0,0,0
+614:         EX_RotationConst 0,0,0
+639:         EX_ByteConst 0
+641:         EX_False
+642:         EX_FloatConst 1
+647:         EX_FloatConst 1
+652:         EX_FloatConst 0
+657:         EX_NoObject
+658:         EX_NoObject
+659:         EX_True
+661: EX_Context
+662:     EX_InstanceVariable [UFO_Loop_Audio]
+683:     EX_VirtualFunction SetActive
+696:         EX_True
+697:         EX_True
+699: EX_Context
+700:     EX_InstanceVariable [UFO Descent Timeline]
+721:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+731: EX_PopExecutionFlow
+
+=== Block @ 432 ===
+    Successors: 
+
+432: EX_PopExecutionFlow
+
+=== Block @ 732 ===
+    Successors: 413 (JumpFalse), 367 (JumpTrue)
+
+732: EX_Jump 253
+253: EX_LetObj
+254:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+263:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+272:         EX_Self
+273:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+283: EX_LetBool
+284:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+293:     EX_Context
+294:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+315:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+324:             EX_Self
+325:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+338:                 EX_NameConst V_Signal_Complete
+353: EX_JumpIfNot 413
+358:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 30 ===
+    Successors: 
+
+30: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+39:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+49: EX_Let
+58:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+67:     EX_PrimitiveCast 4
+69:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+78: EX_Let
+87:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+96:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+105:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+114:         EX_InstanceVariable [RimRotationRate]
+124: EX_Let
+133:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+142:     EX_PrimitiveCast 3
+144:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+153: EX_Let
+162:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+171:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+180:         EX_FloatConst 0
+185:         EX_FloatConst 0
+190:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+200: EX_Context
+201:     EX_InstanceVariable [ExteriorMesh]
+222:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddLocalRotation
+231:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+240:         EX_False
+241:         EX_LocalVariable [CallFunc_K2_AddLocalRotation_SweepHitResult]
+250:         EX_False
+252: EX_PopExecutionFlow
+
+=== Block @ 955 ===
+    Successors: 
+
+955: EX_Jump 15
+15: EX_LocalVirtualFunction EnableAbductionCutsceneTriggers
+29: EX_PopExecutionFlow
+
+=== Block @ 950 ===
+    Successors: 
+
+950: EX_Jump 737
+737: EX_Let
+746:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+755:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+764:         EX_VectorConst 0,0,0
+789:         EX_RotationConst 0,0,0
+814:         EX_VectorConst 6,6,6
+840: EX_Let
+849:     EX_LocalVariable [CallFunc_TLerp_ReturnValue]
+858:     EX_CallMath import /Script/Engine->KismetMathLibrary->TLerp
+867:         EX_InstanceVariable [StartOffset]
+876:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+885:         EX_InstanceVariable [UFO_Descent_Timeline_Descent_Time_64A27D524B2335C2A3D85688334CD02F]
+894:         EX_ByteConst 0
+897: EX_Context
+898:     EX_InstanceVariable [StaticMesh]
+919:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeTransform
+928:         EX_LocalVariable [CallFunc_TLerp_ReturnValue]
+937:         EX_False
+938:         EX_LocalVariable [CallFunc_K2_SetRelativeTransform_SweepHitResult_1]
+947:         EX_False
+949: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 418 ===
+    Successors: 453 (JumpFalse), 432 (JumpTrue)
+
+418: EX_JumpIfNot 453
+423:     EX_LocalVariable [K2Node_Event_Activated]
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_Signal_UFO:732 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_Signal_UFO
+27:     EX_IntConst 732
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_Signal_UFO:30 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_Signal_UFO
+27:     EX_IntConst 30
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UFO Descent Timeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_Signal_UFO:955 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_Signal_UFO
+9:     EX_IntConst 955
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UFO Descent Timeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_Signal_UFO:950 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_Signal_UFO
+9:     EX_IntConst 950
+15: EX_Return
+16:     EX_Nothing
+

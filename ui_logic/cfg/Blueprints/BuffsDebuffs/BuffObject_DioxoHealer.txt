@@ -1,0 +1,110 @@
+FunctionExport ExecuteUbergraph_BuffObject_DioxoHealer
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 524 ===
+    Successors: 
+
+524: EX_Return
+525:     EX_Nothing
+
+=== Block @ 113 ===
+    Successors: 178 (JumpFalse), 173 (JumpTrue)
+
+113: EX_Context
+114:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+135:     EX_LocalVirtualFunction IsDeadOrDBNO?
+148:         EX_False
+149:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+159: EX_JumpIfNot 178
+164:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 178 ===
+    Successors: 514 (JumpFalse), 257 (JumpTrue)
+
+178: EX_Let
+187:     EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Dioxohealer]
+196:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/BenchUpgrades/BenchUpgrade_Dioxohealer->BenchUpgrade_Dioxohealer_C
+205:         EX_InstanceVariable [LinkedActor]
+214: EX_Let
+223:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+232:     EX_PrimitiveCast 1
+234:         EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Dioxohealer]
+243: EX_JumpIfNot 514
+248:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 173 ===
+    Successors: 524
+
+173: EX_Jump 524
+
+=== Block @ 514 ===
+    Successors: 524
+
+514: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+
+=== Block @ 257 ===
+    Successors: 524
+
+257: EX_Let
+266:     EX_LocalVariable [CallFunc_Clamp_ReturnValue]
+275:     EX_CallMath import /Script/Engine->KismetMathLibrary->Clamp
+284:         EX_Context
+285:             EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Dioxohealer]
+306:             EX_InstanceVariable [NearbyPlants]
+315:         EX_IntConst 0
+320:         EX_IntConst 6
+326: EX_Let
+335:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+344:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+353:         EX_LocalVariable [CallFunc_Clamp_ReturnValue]
+363: EX_Let
+372:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+381:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+390:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+399:         EX_DoubleConst 0.5
+409: EX_Let
+418:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+427:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+436:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+445:         EX_InstanceVariable [AmountToHealPerTick]
+455: EX_Context
+456:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+477:     EX_LocalVirtualFunction Server_HealRandomLimb
+490:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+499:         EX_LocalVariable [CallFunc_Server_HealRandomLimb_Success]
+509: EX_Jump 524
+
+=== Block @ 10 ===
+    Successors: 524 (JumpFalse), 113 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+19:     EX_LocalVariable [K2Node_Event_Character]
+28:     EX_IntConst 1
+34: EX_Let
+43:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+52:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+61:         EX_LocalVariable [K2Node_Event_Character]
+70: EX_Let
+79:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+88:     EX_PrimitiveCast 1
+90:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+99: EX_JumpIfNot 524
+104:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_DioxoHealer:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_DioxoHealer
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

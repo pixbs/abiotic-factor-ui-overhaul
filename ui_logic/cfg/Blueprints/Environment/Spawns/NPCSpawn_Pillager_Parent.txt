@@ -1,0 +1,95 @@
+FunctionExport ShouldSkipSpawnFX?
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Skip]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport TrySpawnNPC
+=== Block @ 0 ===
+    Successors: 386 (Push), 5
+
+0: EX_PushExecutionFlow 386
+
+=== Block @ 386 ===
+    Successors: 
+
+386: EX_Return
+387:     EX_Nothing
+
+=== Block @ 294 ===
+    Successors: 386
+
+294: EX_LetBool
+295:     EX_LocalOutVariable [Success]
+304:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+313: EX_LetObj
+314:     EX_LocalOutVariable [SpawnedNPC]
+323:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+332: EX_Let
+341:     EX_LocalOutVariable [DebugMessage]
+350:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+359: EX_Let
+368:     EX_LocalOutVariable [Response]
+377:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+
+=== Block @ 93 ===
+    Successors: 132 (JumpTrue)
+
+93: EX_LetBool
+94:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+112:         EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+122: EX_PopExecutionFlowIfNot
+123:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 132 ===
+    Successors: 207 (JumpTrue)
+
+132: EX_Let
+141:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Pillager_Parent_BP]
+150:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Pillager_ParentBP->NPC_Pillager_ParentBP_C
+159:         EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+168: EX_Let
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+186:     EX_PrimitiveCast 1
+188:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Pillager_Parent_BP]
+197: EX_PopExecutionFlowIfNot
+198:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 207 ===
+    Successors: 
+
+207: EX_Let
+216:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+225:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+234:         EX_InstanceVariable [LinkedAlarm]
+244: EX_Let
+253:     EX_Context
+254:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Pillager_Parent_BP]
+275:         EX_InstanceVariable [LinkedAlarm]
+284:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+293: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 294 (Push), 83
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->TrySpawnNPC
+14:     EX_LocalVariable [IsNight]
+23:     EX_LocalVariable [ForceSuccessByTrigger]
+32:     EX_LocalVariable [CheckOnlyNoSpawn]
+41:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+50:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+59:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+68:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+78: EX_PushExecutionFlow 294
+
+=== Block @ 83 ===
+    Successors: 93 (JumpTrue)
+
+83: EX_PopExecutionFlowIfNot
+84:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+

@@ -1,0 +1,73 @@
+FunctionExport ExecuteUbergraph_CleanableDecal_RuntimeVomit_BP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 113 ===
+    Successors: 
+
+113: EX_LocalFinalFunction import /Game/Blueprints/Environment/Destructibles/CleanableDecal_Blood_BP->CleanableDecal_Blood_BP_C->ReceiveBeginPlay
+123: EX_Jump 38
+38: EX_BindDelegate ToggleVomit
+51:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+60:     EX_Self
+61: EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->AddAccessibilitySettingCallback_Bool
+70:     EX_StructConst import /Script/AbioticFactor->AccessibilitySettingRowHandle
+83:         EX_NameConst NoVomit
+97:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+106:     EX_True
+108: EX_Jump 128
+128: EX_Return
+129:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 128
+
+10: EX_VirtualFunction SetActorHiddenInGame
+23:     EX_LocalVariable [K2Node_CustomEvent_NewValue]
+33: EX_Jump 128
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CleanableDecal_RuntimeVomit_BP:113 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_CleanableDecal_RuntimeVomit_BP
+9:     EX_IntConst 113
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_RemoveDecal
+=== Block @ 0 ===
+    Successors: 49 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 49
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 49 ===
+    Successors: 
+
+49: EX_Return
+50:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 49
+
+35: EX_VirtualFunction K2_DestroyActor
+
+FunctionExport ToggleVomit
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CleanableDecal_RuntimeVomit_BP:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_NewValue]
+9:     EX_LocalVariable [NewValue]
+18: EX_LocalFinalFunction ExecuteUbergraph_CleanableDecal_RuntimeVomit_BP
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

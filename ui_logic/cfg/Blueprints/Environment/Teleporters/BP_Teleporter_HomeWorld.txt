@@ -1,0 +1,318 @@
+FunctionExport ExecuteUbergraph_BP_Teleporter_HomeWorld
+=== Block @ 0 ===
+    Successors: 1299 (Push), 5
+
+0: EX_PushExecutionFlow 1299
+
+=== Block @ 1299 ===
+    Successors: 
+
+1299: EX_Return
+1300:     EX_Nothing
+
+=== Block @ 243 ===
+    Successors: 438 (JumpFalse), 329 (JumpTrue)
+
+243: EX_LetObj
+244:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+253:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+262:         EX_Self
+263:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+273: EX_LetBool
+274:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+283:     EX_Context
+284:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+305:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+315: EX_JumpIfNot 438
+320:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+=== Block @ 112 ===
+    Successors: 
+
+112: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+122: EX_LetBool
+123:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue_1]
+132:     EX_CallMath import /Script/AbioticFactor->SandboxOptionSubsystem->GetSandboxOption_Bool
+141:         EX_Self
+142:         EX_StructConst import /Script/AbioticFactor->SandboxOptionRowHandle
+155:             EX_NameConst HomeWorlds
+170: EX_LetBool
+171:     EX_InstanceVariable [IsTeleporterActive]
+180:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue_1]
+189: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+198:     EX_Self
+199:     EX_IntConst 10
+204:     EX_NameConst IsTeleporterActive
+218: EX_LocalVirtualFunction OnRep_IsTeleporterActive
+232: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+242: EX_PopExecutionFlow
+
+=== Block @ 438 ===
+    Successors: ExecuteUbergraph_BP_Teleporter_HomeWorld:493 (Latent), 492
+
+438: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+447:     EX_Self
+448:     EX_FloatConst 0
+453:     EX_StructConst import /Script/Engine->LatentActionInfo
+466:         EX_SkipOffsetConst 493
+471:         EX_IntConst 1080467717
+476:         EX_NameConst ExecuteUbergraph_BP_Teleporter_HomeWorld
+489:         EX_Self
+
+=== Block @ 329 ===
+    Successors: 
+
+329: EX_LetObj
+330:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+339:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+348:         EX_Self
+349:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+359: EX_BindDelegate OnServerEntitlementsUpdated
+372:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+381:     EX_Self
+382: EX_AddMulticastDelegate
+383:     EX_Context
+384:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+405:         EX_InstanceVariable [OnWorldFlagUpdated]
+414:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+423: EX_LocalVirtualFunction OnServerEntitlementsUpdated
+437: EX_PopExecutionFlow
+
+=== Block @ 493 ===
+    Successors: 243
+
+493: EX_Jump 243
+
+=== Block @ 842 ===
+    Successors: ExecuteUbergraph_BP_Teleporter_HomeWorld:532 (Latent), 891
+
+842: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+851:     EX_Self
+852:     EX_StructConst import /Script/Engine->LatentActionInfo
+865:         EX_SkipOffsetConst 532
+870:         EX_IntConst -1344354653
+875:         EX_NameConst ExecuteUbergraph_BP_Teleporter_HomeWorld
+888:         EX_Self
+
+=== Block @ 567 ===
+    Successors: 892 (JumpFalse), 629 (JumpTrue)
+
+567: EX_LetBool
+568:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue]
+577:     EX_CallMath import /Script/AbioticFactor->SandboxOptionSubsystem->GetSandboxOption_Bool
+586:         EX_Self
+587:         EX_StructConst import /Script/AbioticFactor->SandboxOptionRowHandle
+600:             EX_NameConst HomeWorlds
+615: EX_JumpIfNot 892
+620:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue]
+
+=== Block @ 892 ===
+    Successors: 907 (JumpFalse), 906 (JumpTrue)
+
+892: EX_JumpIfNot 907
+897:     EX_InstanceVariable [IsTeleporterActive]
+
+=== Block @ 629 ===
+    Successors: 725 (JumpTrue)
+
+629: EX_LetObj
+630:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue_1]
+639:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+648:         EX_Self
+650: EX_Let
+659:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State_1]
+668:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+677:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue_1]
+686: EX_Let
+695:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+704:     EX_PrimitiveCast 1
+706:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State_1]
+715: EX_PopExecutionFlowIfNot
+716:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 725 ===
+    Successors: 837 (JumpTrue)
+
+725: EX_LetBool
+726:     EX_LocalVariable [CallFunc_CanLevelBeActive_ReturnValue]
+735:     EX_Context
+736:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State_1]
+757:         EX_LocalVirtualFunction CanLevelBeActive
+770:             EX_InstanceVariable [RequiredDLC]
+779:             EX_InstanceVariable [RequiredWorldFlag]
+789: EX_LetBool
+790:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+799:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+808:         EX_LocalVariable [CallFunc_CanLevelBeActive_ReturnValue]
+817:         EX_InstanceVariable [IsTeleporterActive]
+827: EX_PopExecutionFlowIfNot
+828:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 837 ===
+    Successors: 
+
+837: EX_Jump 498
+498: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+508: EX_LetBool
+509:     EX_InstanceVariable [IsTeleporterActive]
+518:     EX_LocalVariable [CallFunc_CanLevelBeActive_ReturnValue]
+527: EX_Jump 15
+15: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+24:     EX_Self
+25:     EX_IntConst 10
+30:     EX_NameConst IsTeleporterActive
+44: EX_LocalVirtualFunction OnRep_IsTeleporterActive
+58: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+68: EX_PopExecutionFlow
+
+=== Block @ 532 ===
+    Successors: 842 (JumpFalse), 567 (JumpTrue)
+
+532: EX_LetBool
+533:     EX_LocalVariable [CallFunc_HasSandboxOptionsInitialized_ReturnValue]
+542:     EX_CallMath import /Script/AbioticFactor->SandboxOptionSubsystem->HasSandboxOptionsInitialized
+551:         EX_Self
+553: EX_JumpIfNot 842
+558:     EX_LocalVariable [CallFunc_HasSandboxOptionsInitialized_ReturnValue]
+
+=== Block @ 907 ===
+    Successors: 
+
+907: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+917: EX_LetBool
+918:     EX_InstanceVariable [IsTeleporterActive]
+927:     EX_False
+928: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+937:     EX_Self
+938:     EX_IntConst 10
+943:     EX_NameConst IsTeleporterActive
+957: EX_LocalVirtualFunction OnRep_IsTeleporterActive
+971: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+981: EX_PopExecutionFlow
+
+=== Block @ 906 ===
+    Successors: 
+
+906: EX_PopExecutionFlow
+
+=== Block @ 1023 ===
+    Successors: 1071 (JumpFalse), 1066 (JumpTrue)
+
+1023: EX_LetBool
+1024:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+1033:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+1042:         EX_InstanceVariable [RequiredDLC]
+1052: EX_JumpIfNot 1071
+1057:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+
+=== Block @ 1071 ===
+    Successors: 1167 (JumpTrue)
+
+1071: EX_LetObj
+1072:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+1081:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+1090:         EX_Self
+1092: EX_Let
+1101:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+1110:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+1119:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+1128: EX_Let
+1137:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1146:     EX_PrimitiveCast 1
+1148:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+1157: EX_PopExecutionFlowIfNot
+1158:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1066 ===
+    Successors: 243 (JumpFalse), 112 (JumpTrue)
+
+1066: EX_Jump 69
+69: EX_LetBool
+70:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+79:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+88:         EX_InstanceVariable [RequiredWorldFlag]
+98: EX_JumpIfNot 243
+103:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+
+=== Block @ 1167 ===
+    Successors: 243 (JumpFalse), 1288 (JumpTrue)
+
+1167: EX_BindDelegate OnServerEntitlementsUpdated
+1180:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1189:     EX_Self
+1190: EX_AddMulticastDelegate
+1191:     EX_Context
+1192:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+1213:         EX_InstanceVariable [OnServerEntitlementsUpdated]
+1222:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1231: EX_LocalVirtualFunction OnServerEntitlementsUpdated
+1245: EX_LetBool
+1246:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_2]
+1255:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+1264:         EX_InstanceVariable [RequiredWorldFlag]
+1274: EX_JumpIfNot 243
+1279:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_2]
+
+=== Block @ 1288 ===
+    Successors: 
+
+1288: EX_PopExecutionFlow
+
+=== Block @ 1289 ===
+    Successors: 532
+
+1289: EX_Jump 532
+
+=== Block @ 1294 ===
+    Successors: 1023 (JumpTrue)
+
+1294: EX_Jump 982
+982: EX_LocalFinalFunction import /Game/Blueprints/Environment/Teleporters/BP_Teleporter_ParentBP->BP_Teleporter_ParentBP_C->ReceiveBeginPlay
+992: EX_LetBool
+993:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1002:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1011:         EX_Self
+1013: EX_PopExecutionFlowIfNot
+1014:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 492 ===
+    Successors: 
+
+492: EX_PopExecutionFlow
+
+=== Block @ 891 ===
+    Successors: 
+
+891: EX_PopExecutionFlow
+
+FunctionExport OnServerEntitlementsUpdated
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_Teleporter_HomeWorld:1289 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BP_Teleporter_HomeWorld
+9:     EX_IntConst 1289
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_Teleporter_HomeWorld:1294 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BP_Teleporter_HomeWorld
+9:     EX_IntConst 1294
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SavePortalState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+

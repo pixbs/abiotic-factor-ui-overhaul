@@ -1,0 +1,61 @@
+FunctionExport ExecuteUbergraph_ResourceNode_ChristmasPresent
+=== Block @ 0 ===
+    Successors: 140 (Push), 5
+
+0: EX_PushExecutionFlow 140
+
+=== Block @ 140 ===
+    Successors: 
+
+140: EX_Return
+141:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalFinalFunction import /Game/Blueprints/Environment/Nodes/ResourceNode_ParentBP->ResourceNode_ParentBP_C->ReceiveBeginPlay
+25: EX_PopExecutionFlow
+
+=== Block @ 70 ===
+    Successors: 
+
+70: EX_Let
+79:     EX_LocalVariable [CallFunc_Conv_SalvageToItemReward_ReturnValue]
+88:     EX_CallMath import /Script/AbioticFactor->ItemRewardHandleFunctionLibrary->Conv_SalvageToItemReward
+97:         EX_InstanceVariable [OverridePresentSalvage]
+107: EX_Let
+116:     EX_InstanceVariable [DropRow]
+125:     EX_LocalVariable [CallFunc_Conv_SalvageToItemReward_ReturnValue]
+134: EX_PopExecutionFlow
+
+=== Block @ 135 ===
+    Successors: 15 (Push), 31
+
+135: EX_Jump 26
+26: EX_PushExecutionFlow 15
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 31 ===
+    Successors: 70 (JumpTrue)
+
+31: EX_LetBool
+32:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+41:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+50:         EX_InstanceVariable [OverridePresentSalvage]
+60: EX_PopExecutionFlowIfNot
+61:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ResourceNode_ChristmasPresent:135 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_ResourceNode_ChristmasPresent
+9:     EX_IntConst 135
+15: EX_Return
+16:     EX_Nothing
+

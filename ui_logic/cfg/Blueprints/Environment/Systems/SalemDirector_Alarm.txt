@@ -1,0 +1,71 @@
+FunctionExport ExecuteUbergraph_SalemDirector_Alarm
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 89 ===
+    Successors: 
+
+89: EX_Return
+90:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 89
+
+53: EX_Context
+54:     EX_InstanceVariable [LinkedPhysicalBell]
+75:     EX_VirtualFunction Broadcast_RingBell
+
+=== Block @ 10 ===
+    Successors: 89 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [LinkedPhysicalBell]
+39: EX_JumpIfNot 89
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport IsOnCooldown?
+=== Block @ 0 ===
+    Successors: 112 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [LinkedManager]
+29: EX_JumpIfNot 112
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 112 ===
+    Successors: 
+
+112: EX_LetBool
+113:     EX_LocalOutVariable [OnCooldown]
+122:     EX_True
+123: EX_Return
+124:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 123
+
+43: EX_Context
+44:     EX_InstanceVariable [LinkedManager]
+65:     EX_LocalVirtualFunction IsOnCooldown?
+78:         EX_LocalVariable [CallFunc_IsOnCooldown__OnCooldown]
+88: EX_LetBool
+89:     EX_LocalOutVariable [OnCooldown]
+98:     EX_LocalVariable [CallFunc_IsOnCooldown__OnCooldown]
+107: EX_Jump 123
+
+FunctionExport Server_BellAlarmTriggered
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_SalemDirector_Alarm:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_SalemDirector_Alarm
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+

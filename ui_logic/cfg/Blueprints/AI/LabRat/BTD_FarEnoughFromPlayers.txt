@@ -1,0 +1,110 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 593 (Push), 5
+
+0: EX_PushExecutionFlow 593
+
+=== Block @ 593 ===
+    Successors: 
+
+593: EX_Return
+594:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 503 ===
+    Successors: 593
+
+503: EX_LetBool
+504:     EX_LocalOutVariable [ReturnValue]
+513:     EX_True
+514: EX_Jump 593
+
+=== Block @ 202 ===
+    Successors: 519 (Push), 234
+
+202: EX_Let
+211:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+220:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+229: EX_PushExecutionFlow 519
+
+=== Block @ 519 ===
+    Successors: 503 (JumpFalse), 202 (JumpTrue)
+
+519: EX_Let
+528:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+537:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+546:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+555:         EX_IntConst 1
+561: EX_Let
+570:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+579:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+588: EX_Jump 91
+91: EX_Let
+100:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+109:     EX_Context
+110:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+131:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+140:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+150: EX_LetBool
+151:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+160:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+169:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+178:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+188: EX_JumpIfNot 503
+193:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 487 ===
+    Successors: 593
+
+487: EX_LetBool
+488:     EX_LocalOutVariable [ReturnValue]
+497:     EX_False
+498: EX_Jump 593
+
+=== Block @ 5 ===
+    Successors: 91
+
+5: EX_SetArray
+6:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+16: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+25:     EX_Self
+26:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+35:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+45: EX_Let
+54:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+63:     EX_IntConst 0
+68: EX_Let
+77:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+86:     EX_IntConst 0
+
+=== Block @ 234 ===
+    Successors: 487 (JumpTrue)
+
+234: EX_Let
+243:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+252:     EX_Context
+253:         EX_LocalVariable [ControlledPawn]
+274:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+284: EX_Context
+285:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+306:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+315:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+324:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+333:         EX_LocalVariable [CallFunc_Array_Get_Item]
+343: EX_Let
+352:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+361:     EX_Context
+362:         EX_LocalVariable [CallFunc_Array_Get_Item]
+383:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+393: EX_Let
+402:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+411:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+420:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+429:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+439: EX_LetBool
+440:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+449:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+458:         EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+467:         EX_InstanceVariable [Distance]
+477: EX_PopExecutionFlowIfNot
+478:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+

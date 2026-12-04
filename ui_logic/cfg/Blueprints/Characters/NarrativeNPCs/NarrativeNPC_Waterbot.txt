@@ -1,0 +1,659 @@
+FunctionExport Broadcast_KylieResponse
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:2178 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+9:     EX_IntConst 2178
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CheckForKylie
+=== Block @ 0 ===
+    Successors: 277 (JumpFalse), 212 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+10:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+19:         EX_Self
+20:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+40:     EX_Context
+41:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+62:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+71:             EX_Self
+72:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+85:                 EX_NameConst KylieVocalizer_Activated
+100: EX_LetBool
+101:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+110:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+119:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+129: EX_LetBool
+130:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+139:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+148:         EX_InstanceVariable [NarrativeState]
+157:         EX_ByteConst 3
+160: EX_LetBool
+161:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+170:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+179:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+188:         EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+198: EX_JumpIfNot 277
+203:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 277 ===
+    Successors: 
+
+277: EX_LetBool
+278:     EX_LocalOutVariable [PlayKylieDialog]
+287:     EX_False
+288: EX_Return
+289:     EX_Nothing
+
+=== Block @ 212 ===
+    Successors: 288
+
+212: EX_LocalVirtualFunction LocatePlayerWithKylie
+225:     EX_InstanceVariable [PlayerCharactersInDialogZone]
+234:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Success]
+243:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Player]
+253: EX_LetBool
+254:     EX_LocalOutVariable [PlayKylieDialog]
+263:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Success]
+272: EX_Jump 288
+
+FunctionExport ClearSpeakingFlag
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:2442 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+9:     EX_IntConst 2442
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NarrativeNPC_Waterbot
+=== Block @ 0 ===
+    Successors: 2516 (Push), 5
+
+0: EX_PushExecutionFlow 2516
+
+=== Block @ 2516 ===
+    Successors: 
+
+2516: EX_Return
+2517:     EX_Nothing
+
+=== Block @ 611 ===
+    Successors: 
+
+611: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->TrySpeakAppropriateDialog
+620:     EX_LocalVariable [K2Node_Event_InterruptCurrentDialog]
+630: EX_PopExecutionFlow
+
+=== Block @ 546 ===
+    Successors: 
+
+546: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+555:     EX_Self
+556:     EX_InstanceVariable [AttemptToSpeakTimer]
+566: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+575:     EX_Self
+576:     EX_InstanceVariable [BeckonTimer]
+586: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+595:     EX_Self
+596:     EX_InstanceVariable [EndDialogTimer]
+606: EX_Jump 211
+211: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+221: EX_LetBool
+222:     EX_InstanceVariable [IsSpeakingDialog]
+231:     EX_True
+232: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+241:     EX_Self
+242:     EX_IntConst 104
+247:     EX_NameConst IsSpeakingDialog
+261: EX_VirtualFunction Broadcast_DialogSpeak
+274:     EX_InstanceVariable [WaterbotKylieDialog]
+283:     EX_ByteConst 0
+286: EX_VirtualFunction Broadcast_UpdateLastDialogSpeak
+299:     EX_InstanceVariable [WaterbotKylieDialog]
+309: EX_LocalVirtualFunction PlayDialogOverRadio
+322:     EX_InstanceVariable [WaterbotKylieDialog]
+332: EX_BindDelegate OnLoaded_8B6C69F14290899860DA40B8ED738161
+345:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+354:     EX_Self
+355: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset
+364:     EX_Self
+365:     EX_InstanceVariable [WaterbotKylieDialog]
+374:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+383:     EX_StructConst import /Script/Engine->LatentActionInfo
+396:         EX_IntConst -1
+401:         EX_IntConst 1757752623
+406:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Waterbot
+419:         EX_Self
+422: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+25:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+34:         EX_Self
+35:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+45: EX_Context
+46:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+67:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+76:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+89:             EX_NameConst KylieVocalizer_Activated
+103:         EX_True
+104:         EX_Self
+106: EX_VirtualFunction Broadcast_KylieResponse
+120: EX_BindDelegate OnLoaded_D6737F994B410DD2DE1C7CBD8E10F287
+133:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+142:     EX_Self
+143: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset
+152:     EX_Self
+153:     EX_InstanceVariable [KylieResponseDialog]
+162:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+171:     EX_StructConst import /Script/Engine->LatentActionInfo
+184:         EX_IntConst -1
+189:         EX_IntConst -1647083499
+194:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Waterbot
+207:         EX_Self
+210: EX_PopExecutionFlow
+
+=== Block @ 1804 ===
+    Successors: 1905 (JumpTrue)
+
+1804: EX_LetObj
+1805:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1814:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+1823:         EX_Self
+1824:         EX_IntConst 0
+1830: EX_Let
+1839:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1848:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+1857:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1866: EX_Let
+1875:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+1884:     EX_PrimitiveCast 1
+1886:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1895: EX_PopExecutionFlowIfNot
+1896:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 1905 ===
+    Successors: 
+
+1905: EX_LetObj
+1906:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_1]
+1915:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+1924:         EX_InstanceVariable [KylieResponseDialog]
+1934: EX_Let
+1943:     EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+1952:     EX_DynamicCast import /Script/Engine->DialogueWave
+1961:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_1]
+1970: EX_Let
+1979:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1988:     EX_PrimitiveCast 1
+1990:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+1999: EX_Context
+2000:     EX_Context
+2001:         EX_Context
+2002:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2023:             EX_InstanceVariable [PlayerHUDRef]
+2044:         EX_InstanceVariable [W_SubtitleManager]
+2065:     EX_LocalVirtualFunction QueueSubtitlesFromAudioComponent
+2078:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+2087:         EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+2096:         EX_InstanceVariable [KylieName]
+2105:         EX_SoftObjectConst
+2106:             EX_StringConst /Game/Blueprints/Widgets/Subtitles/W_SubtitleEntry.W_SubtitleEntry_C
+2177: EX_PopExecutionFlow
+
+=== Block @ 2214 ===
+    Successors: 
+
+2214: EX_Jump 631
+631: EX_BindDelegate OnLoaded_5F96546548152BF5996D5B809C5B2697
+644:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+653:     EX_Self
+654: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset
+663:     EX_Self
+664:     EX_InstanceVariable [KylieResponseDialog]
+673:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+682:     EX_StructConst import /Script/Engine->LatentActionInfo
+695:         EX_IntConst -1
+700:         EX_IntConst -1286101999
+705:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Waterbot
+718:         EX_Self
+721: EX_PopExecutionFlow
+
+=== Block @ 2213 ===
+    Successors: 
+
+2213: EX_PopExecutionFlow
+
+=== Block @ 485 ===
+    Successors: 
+
+485: EX_Jump 423
+423: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+433: EX_LetBool
+434:     EX_InstanceVariable [IsSpeakingDialog]
+443:     EX_False
+444: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+453:     EX_Self
+454:     EX_IntConst 104
+459:     EX_NameConst IsSpeakingDialog
+473: EX_LetBool
+474:     EX_InstanceVariable [PlayingKylieDialog]
+483:     EX_False
+484: EX_PopExecutionFlow
+
+=== Block @ 2457 ===
+    Successors: 
+
+2457: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->ClearSpeakingFlag
+2467: EX_PopExecutionFlow
+
+=== Block @ 2456 ===
+    Successors: 
+
+2456: EX_PopExecutionFlow
+
+=== Block @ 2178 ===
+    Successors: 2214 (JumpFalse), 2213 (JumpTrue)
+
+2178: EX_LetBool
+2179:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+2188:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+2197:         EX_Self
+2199: EX_JumpIfNot 2214
+2204:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 2442 ===
+    Successors: 2457 (JumpFalse), 2456 (JumpTrue)
+
+2442: EX_JumpIfNot 2457
+2447:     EX_InstanceVariable [PlayingKylieDialog]
+
+=== Block @ 2468 ===
+    Successors: 1804 (JumpTrue)
+
+2468: EX_LetObj
+2469:     EX_LocalVariable [Temp_object_Variable_1]
+2478:     EX_LocalVariable [K2Node_CustomEvent_Loaded_1]
+2487: EX_Jump 1030
+1030: EX_LetObj
+1031:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_1]
+1040:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+1049:         EX_InstanceVariable [KylieResponseDialog]
+1059: EX_Let
+1068:     EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+1077:     EX_DynamicCast import /Script/Engine->DialogueWave
+1086:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_1]
+1095: EX_Let
+1104:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1113:     EX_PrimitiveCast 1
+1115:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+1124: EX_LetObj
+1125:     EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue_1]
+1134:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetSoundWaveFromDialogue
+1143:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_1]
+1153: EX_SetArray
+1154:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+1164: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+1173:     EX_Self
+1174:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1183:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+1193: EX_LocalVirtualFunction LocatePlayerWithKylie
+1206:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+1215:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Success]
+1224:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Player]
+1234: EX_LetBool
+1235:     EX_LocalVariable [Temp_bool_Variable]
+1244:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Success]
+1253: EX_LetObj
+1254:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1263:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1272:         EX_Self
+1273:         EX_IntConst 0
+1279: EX_LetObj
+1280:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+1289:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+1298:         EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue_1]
+1307:         EX_Context
+1308:             EX_SwitchValue
+1315:                 EX_LocalVariable [Temp_bool_Variable]
+1308:                 case 0:
+1324:                     EX_False
+1329:                     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1308:                 case 1:
+1338:                     EX_True
+1343:                     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Player]
+1308:                 default:
+1352:                     EX_LocalVariable [K2Node_Select_Default]
+1373:             EX_InstanceVariable [Mesh]
+1382:         EX_NameConst None
+1395:         EX_VectorConst 0,0,0
+1420:         EX_RotationConst 0,0,0
+1445:         EX_ByteConst 0
+1447:         EX_True
+1448:         EX_FloatConst 1
+1453:         EX_FloatConst 1
+1458:         EX_FloatConst 0
+1463:         EX_ObjectConst import /Game/Audio/Att_NarrativeCharacter->Att_NarrativeCharacter
+1472:         EX_NoObject
+1473:         EX_True
+1475: EX_Context
+1476:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+1497:     EX_VirtualFunction Play
+1510:         EX_FloatConst 0
+1516: EX_LetBool
+1517:     EX_LocalVariable [Temp_bool_Variable]
+1526:     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Success]
+1535: EX_LetObj
+1536:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1545:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1554:         EX_Self
+1555:         EX_IntConst 0
+1561: EX_Let
+1570:     EX_LocalVariable [CallFunc_Square_ReturnValue]
+1579:     EX_CallMath import /Script/Engine->KismetMathLibrary->Square
+1588:         EX_InstanceVariable [DistanceForBeckonSubtitles]
+1598: EX_LetObj
+1599:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue_1]
+1608:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1617:         EX_Self
+1618:         EX_IntConst 0
+1624: EX_Let
+1633:     EX_LocalVariable [CallFunc_GetSquaredDistanceTo_ReturnValue]
+1642:     EX_Context
+1643:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue_1]
+1664:         EX_FinalFunction import /Script/Engine->Actor->GetSquaredDistanceTo
+1673:             EX_SwitchValue
+1680:                 EX_LocalVariable [Temp_bool_Variable]
+1673:                 case 0:
+1689:                     EX_False
+1694:                     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1673:                 case 1:
+1703:                     EX_True
+1708:                     EX_LocalVariable [CallFunc_LocatePlayerWithKylie_Player]
+1673:                 default:
+1717:                     EX_LocalVariable [K2Node_Select_Default]
+1727: EX_Let
+1736:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1745:     EX_PrimitiveCast 4
+1747:         EX_LocalVariable [CallFunc_GetSquaredDistanceTo_ReturnValue]
+1756: EX_LetBool
+1757:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+1766:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+1775:         EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1784:         EX_LocalVariable [CallFunc_Square_ReturnValue]
+1794: EX_PopExecutionFlowIfNot
+1795:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 2492 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:15 (Latent), 1029
+
+2492: EX_LetObj
+2493:     EX_LocalVariable [Temp_object_Variable_2]
+2502:     EX_LocalVariable [K2Node_CustomEvent_Loaded_2]
+2511: EX_Jump 722
+722: EX_LetObj
+723:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+732:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+741:         EX_InstanceVariable [WaterbotKylieDialog]
+751: EX_Let
+760:     EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave]
+769:     EX_DynamicCast import /Script/Engine->DialogueWave
+778:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+787: EX_Let
+796:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+805:     EX_PrimitiveCast 1
+807:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave]
+816: EX_LetObj
+817:     EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue]
+826:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetSoundWaveFromDialogue
+835:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave]
+845: EX_Let
+854:     EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+863:     EX_PrimitiveCast 4
+865:         EX_Context
+866:             EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue]
+887:             EX_InstanceVariable [Duration]
+896: EX_Let
+905:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+914:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+923:         EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+932:         EX_DoubleConst 0.8
+942: EX_Let
+951:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+960:     EX_PrimitiveCast 3
+962:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+971: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+980:     EX_Self
+981:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+990:     EX_StructConst import /Script/Engine->LatentActionInfo
+1003:         EX_SkipOffsetConst 15
+1008:         EX_IntConst 2089717664
+1013:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Waterbot
+1026:         EX_Self
+
+=== Block @ 2219 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:485 (Latent), 2441
+
+2219: EX_LetObj
+2220:     EX_LocalVariable [Temp_object_Variable]
+2229:     EX_LocalVariable [K2Node_CustomEvent_Loaded]
+2238: EX_LetObj
+2239:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_2]
+2248:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+2257:         EX_InstanceVariable [KylieResponseDialog]
+2267: EX_Let
+2276:     EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_2]
+2285:     EX_DynamicCast import /Script/Engine->DialogueWave
+2294:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue_2]
+2303: EX_Let
+2312:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+2321:     EX_PrimitiveCast 1
+2323:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_2]
+2332: EX_LetObj
+2333:     EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue_2]
+2342:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetSoundWaveFromDialogue
+2351:         EX_LocalVariable [K2Node_DynamicCast_AsDialogue_Wave_2]
+2361: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2370:     EX_Self
+2371:     EX_Context
+2372:         EX_LocalVariable [CallFunc_GetSoundWaveFromDialogue_ReturnValue_2]
+2393:         EX_InstanceVariable [Duration]
+2402:     EX_StructConst import /Script/Engine->LatentActionInfo
+2415:         EX_SkipOffsetConst 485
+2420:         EX_IntConst -105504805
+2425:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Waterbot
+2438:         EX_Self
+
+=== Block @ 490 ===
+    Successors: 611 (JumpFalse), 546 (JumpTrue)
+
+490: EX_LocalVirtualFunction CheckForKylie
+503:     EX_LocalVariable [CallFunc_CheckForKylie_PlayKylieDialog]
+513: EX_LetBool
+514:     EX_InstanceVariable [PlayingKylieDialog]
+523:     EX_LocalVariable [CallFunc_CheckForKylie_PlayKylieDialog]
+532: EX_JumpIfNot 611
+537:     EX_InstanceVariable [PlayingKylieDialog]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1029 ===
+    Successors: 
+
+1029: EX_PopExecutionFlow
+
+=== Block @ 2441 ===
+    Successors: 
+
+2441: EX_PopExecutionFlow
+
+FunctionExport LocatePlayerWithKylie
+=== Block @ 0 ===
+    Successors: 581 (Push), 5
+
+0: EX_PushExecutionFlow 581
+
+=== Block @ 581 ===
+    Successors: 
+
+581: EX_Return
+582:     EX_Nothing
+
+=== Block @ 480 ===
+    Successors: 581
+
+480: EX_LetBool
+481:     EX_LocalOutVariable [Success]
+490:     EX_False
+491: EX_LetObj
+492:     EX_LocalOutVariable [Player]
+501:     EX_NoObject
+502: EX_Jump 581
+
+=== Block @ 162 ===
+    Successors: 507 (Push), 194
+
+162: EX_Let
+171:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+180:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+189: EX_PushExecutionFlow 507
+
+=== Block @ 507 ===
+    Successors: 480 (JumpFalse), 162 (JumpTrue)
+
+507: EX_Let
+516:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+525:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+534:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+543:         EX_IntConst 1
+549: EX_Let
+558:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+567:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+576: EX_Jump 51
+51: EX_Let
+60:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+69:     EX_Context
+70:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+91:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+100:             EX_LocalOutVariable [Players]
+110: EX_LetBool
+111:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+120:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+129:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+138:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+148: EX_JumpIfNot 480
+153:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 386 ===
+    Successors: 581
+
+386: EX_Context
+387:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+408:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+417:         EX_LocalOutVariable [Players]
+426:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+435:         EX_LocalVariable [CallFunc_Array_Get_Item]
+445: EX_LetBool
+446:     EX_LocalOutVariable [Success]
+455:     EX_True
+456: EX_LetObj
+457:     EX_LocalOutVariable [Player]
+466:     EX_LocalVariable [CallFunc_Array_Get_Item]
+475: EX_Jump 581
+
+=== Block @ 5 ===
+    Successors: 51
+
+5: EX_Let
+14:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+23:     EX_IntConst 0
+28: EX_Let
+37:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+46:     EX_IntConst 0
+
+=== Block @ 194 ===
+    Successors: 386 (JumpTrue)
+
+194: EX_Context
+195:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+216:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+225:         EX_LocalOutVariable [Players]
+234:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+243:         EX_LocalVariable [CallFunc_Array_Get_Item]
+253: EX_Context
+254:     EX_LocalVariable [CallFunc_Array_Get_Item]
+275:     EX_LocalVirtualFunction Locate Items In Player Inventory
+288:         EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+301:             EX_NameConst None
+315:         EX_True
+316:         EX_True
+317:         EX_False
+318:         EX_True
+319:         EX_True
+320:         EX_True
+321:         EX_InstanceVariable [KylieTag]
+330:         EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_Success]
+339:         EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_Inventory]
+348:         EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_InventoryIndex]
+357:         EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_Item_Found]
+366:         EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_Inventory_List]
+376: EX_PopExecutionFlowIfNot
+377:     EX_LocalVariable [CallFunc_Locate_Items_In_Player_Inventory_Success]
+
+FunctionExport OnLoaded_5F96546548152BF5996D5B809C5B2697
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:2468 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded_1]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+27:     EX_IntConst 2468
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnLoaded_8B6C69F14290899860DA40B8ED738161
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:2492 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded_2]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+27:     EX_IntConst 2492
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnLoaded_D6737F994B410DD2DE1C7CBD8E10F287
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:2219 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+27:     EX_IntConst 2219
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TrySpeakAppropriateDialog
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Waterbot:490 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InterruptCurrentDialog]
+9:     EX_LocalVariable [InterruptCurrentDialog]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Waterbot
+27:     EX_IntConst 490
+33: EX_Return
+34:     EX_Nothing
+

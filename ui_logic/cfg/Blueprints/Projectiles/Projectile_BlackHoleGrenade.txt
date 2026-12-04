@@ -1,0 +1,115 @@
+FunctionExport Detonate
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_BlackHoleGrenade:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_BlackHoleGrenade
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Projectile_BlackHoleGrenade
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 442 ===
+    Successors: 
+
+442: EX_Return
+443:     EX_Nothing
+
+=== Block @ 45 ===
+    Successors: 442
+
+45: EX_LetObj
+46:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+55:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+65: EX_Let
+74:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+83:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+93: EX_Let
+102:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+111:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+120:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+129:         EX_RotationConst 0,0,0
+154:         EX_VectorConst 1,1,1
+180: EX_LetObj
+181:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+190:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+199:         EX_Self
+200:         EX_ObjectConst import /Game/Blueprints/Environment/Hazards/BlackHole/BlackHoleGrenade_BP->BlackHoleGrenade_BP_C
+209:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+218:         EX_ByteConst 1
+220:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+229:         EX_ByteConst 1
+232: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+241:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+250:     EX_NameConst Instigator
+263:     EX_InstanceVariable [Instigator]
+273: EX_Let
+282:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+291:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+301: EX_Let
+310:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+319:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+328:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+337:         EX_RotationConst 0,0,0
+362:         EX_VectorConst 1,1,1
+388: EX_LetObj
+389:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+398:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+407:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+416:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+425:         EX_ByteConst 1
+428: EX_VirtualFunction K2_DestroyActor
+
+=== Block @ 10 ===
+    Successors: 442 (JumpFalse), 45 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+29:         EX_Self
+31: EX_JumpIfNot 442
+36:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport OnRep_NullifyFX
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+18:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+28: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+37:     EX_Self
+38:     EX_ObjectConst import /Game/Audio/Grenades/NullGrenade/NullGrenade_Windup_Cue->NullGrenade_Windup_Cue
+47:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+56:     EX_RotationConst 0,0,0
+81:     EX_FloatConst 1
+86:     EX_FloatConst 1
+91:     EX_FloatConst 0
+96:     EX_NoObject
+97:     EX_NoObject
+98:     EX_NoObject
+99:     EX_NoObject
+101: EX_LetObj
+102:     EX_LocalVariable [CallFunc_SpawnSystemAttached_ReturnValue]
+111:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAttached
+120:         EX_ObjectConst import /Game/Particles/Niagara_NullGrenade->Niagara_NullGrenade
+129:         EX_InstanceVariable [SM_Appearance]
+138:         EX_NameConst None
+151:         EX_VectorConst 0,0,0
+176:         EX_RotationConst 0,0,0
+201:         EX_ByteConst 2
+203:         EX_True
+204:         EX_True
+205:         EX_ByteConst 1
+207:         EX_True
+209: EX_LetObj
+210:     EX_InstanceVariable [NullFX]
+219:     EX_LocalVariable [CallFunc_SpawnSystemAttached_ReturnValue]
+228: EX_Return
+229:     EX_Nothing
+

@@ -1,0 +1,575 @@
+FunctionExport Broadcast_IncomingBlackout
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:2008 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WeatherDirector_Blackout
+9:     EX_IntConst 2008
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_WeatherDirector_Blackout
+=== Block @ 0 ===
+    Successors: 2775 (Push), 5
+
+0: EX_PushExecutionFlow 2775
+
+=== Block @ 2775 ===
+    Successors: 
+
+2775: EX_Return
+2776:     EX_Nothing
+
+=== Block @ 466 ===
+    Successors: 535 (JumpTrue)
+
+466: EX_LetObj
+467:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_2]
+476:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+485:         EX_Self
+486:         EX_ObjectConst import /Game/Blueprints/Environment/Weather/PowerLeechBossSpawn_BP->PowerLeechBossSpawn_BP_C
+496: EX_LetBool
+497:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+506:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+515:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_2]
+525: EX_PopExecutionFlowIfNot
+526:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 94 ===
+    Successors: 138 (JumpTrue)
+
+94: EX_LetBool
+95:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+104:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+113:         EX_InstanceVariable [RemainingLeechSpawns]
+122:         EX_IntConst 0
+128: EX_PopExecutionFlowIfNot
+129:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 835 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:1144 (Latent), 1143
+
+835: EX_Context
+836:     EX_InstanceVariable [DayNightManager]
+857:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+867: EX_LetBool
+868:     EX_Context
+869:         EX_InstanceVariable [DayNightManager]
+890:         EX_InstanceVariable [BlackoutActive]
+899:     EX_True
+900: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+909:     EX_InstanceVariable [DayNightManager]
+918:     EX_IntConst 21
+923:     EX_NameConst BlackoutActive
+937: EX_Context
+938:     EX_InstanceVariable [DayNightManager]
+959:     EX_LocalVirtualFunction OnRep_BlackoutActive
+973: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector2D
+982:     EX_InstanceVariable [BlackoutDuration]
+991:     EX_LocalVariable [CallFunc_BreakVector2D_X]
+1000:     EX_LocalVariable [CallFunc_BreakVector2D_Y]
+1010: EX_Let
+1019:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1028:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1037:         EX_LocalVariable [CallFunc_BreakVector2D_X]
+1046:         EX_LocalVariable [CallFunc_BreakVector2D_Y]
+1056: EX_Let
+1065:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1074:     EX_PrimitiveCast 3
+1076:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1085: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1094:     EX_Self
+1095:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1104:     EX_StructConst import /Script/Engine->LatentActionInfo
+1117:         EX_SkipOffsetConst 1144
+1122:         EX_IntConst -2086798992
+1127:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+1140:         EX_Self
+
+=== Block @ 138 ===
+    Successors: 177 (JumpTrue)
+
+138: EX_LetBool
+139:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+148:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+157:         EX_InstanceVariable [AIDirector]
+167: EX_PopExecutionFlowIfNot
+168:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 177 ===
+    Successors: 332 (JumpFalse), 236 (JumpTrue)
+
+177: EX_Context
+178:     EX_InstanceVariable [AIDirector]
+199:     EX_LocalVirtualFunction SpawnPowerLeechCheck
+212:         EX_LocalVariable [CallFunc_SpawnPowerLeechCheck_Success]
+222: EX_JumpIfNot 332
+227:     EX_LocalVariable [CallFunc_SpawnPowerLeechCheck_Success]
+
+=== Block @ 332 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:1468 (Latent), 465
+
+332: EX_Let
+341:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_2]
+350:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+359:         EX_DoubleConst 5
+368:         EX_DoubleConst 8
+378: EX_Let
+387:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_2]
+396:     EX_PrimitiveCast 3
+398:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_2]
+407: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+416:     EX_Self
+417:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_2]
+426:     EX_StructConst import /Script/Engine->LatentActionInfo
+439:         EX_SkipOffsetConst 1468
+444:         EX_IntConst 630902076
+449:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+462:         EX_Self
+
+=== Block @ 236 ===
+    Successors: 332
+
+236: EX_Let
+245:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+254:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+263:         EX_InstanceVariable [RemainingLeechSpawns]
+272:         EX_IntConst 1
+278: EX_Let
+287:     EX_LocalVariable [Temp_int_Variable]
+296:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+305: EX_Let
+314:     EX_InstanceVariable [RemainingLeechSpawns]
+323:     EX_LocalVariable [Temp_int_Variable]
+
+=== Block @ 1468 ===
+    Successors: 94
+
+1468: EX_Jump 94
+
+=== Block @ 535 ===
+    Successors: 
+
+535: EX_Let
+544:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+553:     EX_Context
+554:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_2]
+575:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+585: EX_Let
+594:     EX_LocalVariable [CallFunc_Conv_VectorToTransform_ReturnValue]
+603:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToTransform
+612:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+622: EX_LetObj
+623:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+632:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+641:         EX_Self
+642:         EX_ObjectConst import /Game/Blueprints/Characters/NPCs/NPC_PowerLeechBoss->NPC_PowerLeechBoss_C
+651:         EX_LocalVariable [CallFunc_Conv_VectorToTransform_ReturnValue]
+660:         EX_ByteConst 1
+662:         EX_NoObject
+663:         EX_ByteConst 1
+666: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+675:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+684:     EX_NameConst LinkedBossPath
+697:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_2]
+707: EX_Let
+716:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+725:     EX_Context
+726:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_2]
+747:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+757: EX_Let
+766:     EX_LocalVariable [CallFunc_Conv_VectorToTransform_ReturnValue]
+775:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToTransform
+784:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+794: EX_LetObj
+795:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+804:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+813:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+822:         EX_LocalVariable [CallFunc_Conv_VectorToTransform_ReturnValue]
+831:         EX_ByteConst 1
+834: EX_PopExecutionFlow
+
+=== Block @ 1144 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:1453 (Latent), 1452
+
+1144: EX_Context
+1145:     EX_InstanceVariable [DayNightManager]
+1166:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1176: EX_LetBool
+1177:     EX_Context
+1178:         EX_InstanceVariable [DayNightManager]
+1199:         EX_InstanceVariable [BlackoutActive]
+1208:     EX_False
+1209: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1218:     EX_InstanceVariable [DayNightManager]
+1227:     EX_IntConst 21
+1232:     EX_NameConst BlackoutActive
+1246: EX_Context
+1247:     EX_InstanceVariable [DayNightManager]
+1268:     EX_LocalVirtualFunction OnRep_BlackoutActive
+1282: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector2D
+1291:     EX_InstanceVariable [BlackoutFrequency]
+1300:     EX_LocalVariable [CallFunc_BreakVector2D_X_1]
+1309:     EX_LocalVariable [CallFunc_BreakVector2D_Y_1]
+1319: EX_Let
+1328:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1337:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1346:         EX_LocalVariable [CallFunc_BreakVector2D_X_1]
+1355:         EX_LocalVariable [CallFunc_BreakVector2D_Y_1]
+1365: EX_Let
+1374:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_1]
+1383:     EX_PrimitiveCast 3
+1385:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1394: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1403:     EX_Self
+1404:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_1]
+1413:     EX_StructConst import /Script/Engine->LatentActionInfo
+1426:         EX_SkipOffsetConst 1453
+1431:         EX_IntConst 15366680
+1436:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+1449:         EX_Self
+
+=== Block @ 1453 ===
+    Successors: 25 (JumpFalse), 1467 (JumpTrue)
+
+1453: EX_JumpIfNot 25
+1458:     EX_InstanceVariable [BlackoutsFinished]
+
+=== Block @ 25 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:835 (Latent), 93
+
+25: EX_VirtualFunction Broadcast_IncomingBlackout
+39: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+48:     EX_Self
+49:     EX_FloatConst 2
+54:     EX_StructConst import /Script/Engine->LatentActionInfo
+67:         EX_SkipOffsetConst 835
+72:         EX_IntConst -725590183
+77:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+90:         EX_Self
+
+=== Block @ 1467 ===
+    Successors: 
+
+1467: EX_PopExecutionFlow
+
+=== Block @ 1696 ===
+    Successors: 
+
+1696: EX_Context
+1697:     EX_InstanceVariable [DayNightManager]
+1718:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1728: EX_Jump 1619
+1619: EX_LetBool
+1620:     EX_Context
+1621:         EX_InstanceVariable [DayNightManager]
+1642:         EX_InstanceVariable [BlackoutActive]
+1651:     EX_False
+1652: EX_Jump 1534
+1534: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1543:     EX_InstanceVariable [DayNightManager]
+1552:     EX_IntConst 21
+1557:     EX_NameConst BlackoutActive
+1571: EX_Context
+1572:     EX_InstanceVariable [DayNightManager]
+1593:     EX_LocalVirtualFunction OnRep_BlackoutActive
+1607: EX_LetBool
+1608:     EX_InstanceVariable [BlackoutsFinished]
+1617:     EX_True
+1618: EX_PopExecutionFlow
+
+=== Block @ 1764 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:15 (Latent), 2007
+
+1764: EX_LetObj
+1765:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+1774:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+1783:         EX_Self
+1784:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+1794: EX_Context
+1795:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+1816:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+1825:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+1838:             EX_NameConst MF_ExitOpened
+1852:         EX_True
+1853:         EX_Self
+1855: EX_LetObj
+1856:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_1]
+1865:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+1874:         EX_Self
+1875:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+1885: EX_LetObj
+1886:     EX_InstanceVariable [AIDirector]
+1895:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue_1]
+1904: EX_LetObj
+1905:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+1914:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+1923:         EX_Self
+1924:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+1934: EX_LetObj
+1935:     EX_InstanceVariable [DayNightManager]
+1944:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+1953: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1962:     EX_Self
+1963:     EX_FloatConst 5
+1968:     EX_StructConst import /Script/Engine->LatentActionInfo
+1981:         EX_SkipOffsetConst 15
+1986:         EX_IntConst 1720733239
+1991:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+2004:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 466 (Push), 20
+
+15: EX_PushExecutionFlow 466
+
+=== Block @ 2044 ===
+    Successors: 2659 (Push), 2049
+
+2044: EX_PushExecutionFlow 2659
+
+=== Block @ 2043 ===
+    Successors: 
+
+2043: EX_PopExecutionFlow
+
+=== Block @ 2659 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:1473 (Latent), 2713
+
+2659: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2668:     EX_Self
+2669:     EX_FloatConst 0.2
+2674:     EX_StructConst import /Script/Engine->LatentActionInfo
+2687:         EX_SkipOffsetConst 1473
+2692:         EX_IntConst -782410275
+2697:         EX_NameConst ExecuteUbergraph_WeatherDirector_Blackout
+2710:         EX_Self
+
+=== Block @ 2114 ===
+    Successors: 2457 (JumpTrue)
+
+2114: EX_LetObj
+2115:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+2124:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+2133:         EX_Self
+2134:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+2144: EX_LetObj
+2145:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+2154:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+2163:         EX_Self
+2164:         EX_IntConst 0
+2170: EX_Let
+2179:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+2188:     EX_Context
+2189:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+2210:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+2220: EX_Let
+2229:     EX_LocalVariable [CallFunc_GetNearbyLights_ReturnValue]
+2238:     EX_Context
+2239:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+2260:         EX_FinalFunction import /Script/AbioticFactor->LevelManagerSubsystem->GetNearbyLights
+2269:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+2278:             EX_FloatConst 20000
+2283:             EX_False
+2284:             EX_True
+2285:             EX_LocalVariable [Temp_object_Variable]
+2294:             EX_ObjectConst import /Game/Blueprints/Environment/Electrical/Lights/AbioticLightFixture_ParentBP->AbioticLightFixture_ParentBP_C
+2304: EX_Let
+2313:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2322:     EX_IntConst 0
+2327: EX_Let
+2336:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+2345:     EX_IntConst 0
+2350: EX_Let
+2359:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+2368:     EX_Context
+2369:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2390:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+2399:             EX_LocalVariable [CallFunc_GetNearbyLights_ReturnValue]
+2409: EX_LetBool
+2410:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+2419:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+2428:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2437:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+2447: EX_PopExecutionFlowIfNot
+2448:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 2457 ===
+    Successors: 2585 (Push), 2489
+
+2457: EX_Let
+2466:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+2475:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2484: EX_PushExecutionFlow 2585
+
+=== Block @ 2585 ===
+    Successors: 2350
+
+2585: EX_Let
+2594:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2603:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2612:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2621:         EX_IntConst 1
+2627: EX_Let
+2636:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2645:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2654: EX_Jump 2350
+
+=== Block @ 1473 ===
+    Successors: 
+
+1473: EX_Context
+1474:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1495:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+1504:         EX_Self
+1505:         EX_InstanceVariable [BlackoutAudio2D]
+1514:         EX_FloatConst 1
+1519:         EX_FloatConst 1
+1524:         EX_FloatConst 0
+1529:         EX_NoObject
+1530:         EX_NoObject
+1531:         EX_True
+1533: EX_PopExecutionFlow
+
+=== Block @ 2755 ===
+    Successors: 
+
+2755: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveEndPlay
+2764:     EX_LocalVariable [K2Node_Event_EndPlayReason]
+2774: EX_PopExecutionFlow
+
+=== Block @ 2750 ===
+    Successors: 1696 (JumpTrue)
+
+2750: EX_Jump 1657
+1657: EX_LetBool
+1658:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1667:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1676:         EX_InstanceVariable [DayNightManager]
+1686: EX_PopExecutionFlowIfNot
+1687:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 2008 ===
+    Successors: 2044 (JumpFalse), 2043 (JumpTrue)
+
+2008: EX_LetBool
+2009:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+2018:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+2027:         EX_Self
+2029: EX_JumpIfNot 2044
+2034:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 1733 ===
+    Successors: 1764 (JumpTrue)
+
+1733: EX_LetBool
+1734:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1743:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1752:         EX_Self
+1754: EX_PopExecutionFlowIfNot
+1755:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 2714 ===
+    Successors: 2755 (Push), 2719
+
+2714: EX_PushExecutionFlow 2755
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1143 ===
+    Successors: 
+
+1143: EX_PopExecutionFlow
+
+=== Block @ 465 ===
+    Successors: 
+
+465: EX_PopExecutionFlow
+
+=== Block @ 1452 ===
+    Successors: 
+
+1452: EX_PopExecutionFlow
+
+=== Block @ 93 ===
+    Successors: 
+
+93: EX_PopExecutionFlow
+
+=== Block @ 2007 ===
+    Successors: 
+
+2007: EX_PopExecutionFlow
+
+=== Block @ 20 ===
+    Successors: 94 (Push), 25
+
+20: EX_PushExecutionFlow 94
+
+=== Block @ 2049 ===
+    Successors: 2114 (JumpTrue)
+
+2049: EX_LetObj
+2050:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+2059:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+2068:         EX_Self
+2069:         EX_IntConst 0
+2075: EX_LetBool
+2076:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+2085:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+2094:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+2104: EX_PopExecutionFlowIfNot
+2105:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 2713 ===
+    Successors: 
+
+2713: EX_PopExecutionFlow
+
+=== Block @ 2489 ===
+    Successors: 
+
+2489: EX_Context
+2490:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2511:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+2520:         EX_LocalVariable [CallFunc_GetNearbyLights_ReturnValue]
+2529:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2538:         EX_LocalVariable [CallFunc_Array_Get_Item]
+2548: EX_Context
+2549:     EX_LocalVariable [CallFunc_Array_Get_Item]
+2570:     EX_LocalVirtualFunction DisruptLight
+2584: EX_PopExecutionFlow
+
+=== Block @ 2719 ===
+    Successors: 2750 (JumpTrue)
+
+2719: EX_LetBool
+2720:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+2729:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+2738:         EX_Self
+2740: EX_PopExecutionFlowIfNot
+2741:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:1733 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WeatherDirector_Blackout
+9:     EX_IntConst 1733
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WeatherDirector_Blackout:2714 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_EndPlayReason]
+9:     EX_LocalVariable [EndPlayReason]
+18: EX_LocalFinalFunction ExecuteUbergraph_WeatherDirector_Blackout
+27:     EX_IntConst 2714
+33: EX_Return
+34:     EX_Nothing
+

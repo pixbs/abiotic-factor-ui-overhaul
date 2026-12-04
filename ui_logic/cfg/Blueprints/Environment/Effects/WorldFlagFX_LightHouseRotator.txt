@@ -1,0 +1,109 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_LightHouseRotator
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+19:     EX_LocalVariable [K2Node_Event_Activated]
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+39:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+48:         EX_LocalVariable [K2Node_Event_Activated]
+58: EX_Context
+59:     EX_InstanceVariable [Beam_R]
+80:     EX_FinalFunction import /Script/Engine->SceneComponent->SetHiddenInGame
+89:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+98:         EX_False
+100: EX_Context
+101:     EX_InstanceVariable [Beam_L]
+122:     EX_FinalFunction import /Script/Engine->SceneComponent->SetHiddenInGame
+131:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+140:         EX_False
+142: EX_VirtualFunction SetActorTickEnabled
+155:     EX_LocalVariable [K2Node_Event_Activated]
+165: EX_LetObj
+166:     EX_LocalVariable [Temp_object_Variable]
+175:     EX_ObjectConst import /Game/MP_2/M_Glow->M_Glow
+184: EX_LetObj
+185:     EX_LocalVariable [Temp_object_Variable_1]
+194:     EX_ObjectConst import /Game/Textures/M_SolidBlack->M_SolidBlack
+203: EX_LetBool
+204:     EX_LocalVariable [Temp_bool_Variable]
+213:     EX_LocalVariable [K2Node_Event_Activated]
+222: EX_Context
+223:     EX_InstanceVariable [CenterGlow]
+244:     EX_VirtualFunction SetMaterial
+257:         EX_IntConst 0
+262:         EX_SwitchValue
+269:             EX_LocalVariable [Temp_bool_Variable]
+262:             case 0:
+278:                 EX_False
+283:                 EX_LocalVariable [Temp_object_Variable_1]
+262:             case 1:
+292:                 EX_True
+297:                 EX_LocalVariable [Temp_object_Variable]
+262:             default:
+306:                 EX_LocalVariable [K2Node_Select_Default]
+316: EX_Jump 543
+543: EX_Return
+544:     EX_Nothing
+
+=== Block @ 321 ===
+    Successors: 543
+
+321: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+330:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+340: EX_Let
+349:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+358:     EX_PrimitiveCast 4
+360:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+369: EX_Let
+378:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+387:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+396:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+405:         EX_DoubleConst 100
+415: EX_Let
+424:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+433:     EX_PrimitiveCast 3
+435:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+444: EX_Let
+453:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+462:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+471:         EX_FloatConst 0
+476:         EX_FloatConst 0
+481:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+491: EX_Context
+492:     EX_InstanceVariable [RotateJoint]
+513:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+522:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+531:         EX_False
+532:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+541:         EX_False
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_LightHouseRotator:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_LightHouseRotator
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_LightHouseRotator:321 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_LightHouseRotator
+27:     EX_IntConst 321
+33: EX_Return
+34:     EX_Nothing
+

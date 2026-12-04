@@ -1,0 +1,390 @@
+FunctionExport AdditionalOnOverlap
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffZone_ParentBP:84 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Actor]
+9:     EX_LocalVariable [Actor]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffZone_ParentBP
+27:     EX_IntConst 84
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport BndEvt__RadiationZone_ParentBP_RadiationVolume_K2Node_ComponentBoundEvent_2_ComponentBeginOverlapSignature__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffZone_ParentBP:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OverlappedComponent_1]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherActor_1]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherComp_1]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherBodyIndex_1]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_bFromSweep]
+81:     EX_LocalVariable [bFromSweep]
+90: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_SweepResult]
+99:     EX_LocalOutVariable [SweepResult]
+108: EX_LocalFinalFunction ExecuteUbergraph_BuffZone_ParentBP
+117:     EX_IntConst 10
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport BndEvt__RadiationZone_ParentBP_RadiationVolume_K2Node_ComponentBoundEvent_3_ComponentEndOverlapSignature__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffZone_ParentBP:47 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OverlappedComponent]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherActor]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherComp]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherBodyIndex]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LocalFinalFunction ExecuteUbergraph_BuffZone_ParentBP
+81:     EX_IntConst 47
+87: EX_Return
+88:     EX_Nothing
+
+FunctionExport CharacterEnteredVolume__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport CharacterLeftVolume__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BuffZone_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 84 ===
+    Successors: 
+
+84: EX_Return
+85:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 84
+
+10: EX_LocalVirtualFunction ProcessNewBuffZoneOverlap
+23:     EX_LocalVariable [K2Node_ComponentBoundEvent_OtherActor_1]
+32:     EX_InstanceVariable [BuffToApply]
+42: EX_Jump 84
+
+=== Block @ 47 ===
+    Successors: 84
+
+47: EX_LocalVirtualFunction ProcessBuffZoneEndOverlap
+60:     EX_LocalVariable [K2Node_ComponentBoundEvent_OtherActor]
+69:     EX_InstanceVariable [BuffToApply]
+79: EX_Jump 84
+
+FunctionExport ExtraRemoveCheck
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ShouldRemoveBuff]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport IsValidCharacterInsideZone?
+=== Block @ 0 ===
+    Successors: 59 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_LocalVariable [CharacterToCheck]
+29: EX_JumpIfNot 59
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 59 ===
+    Successors: 
+
+59: EX_LetBool
+60:     EX_LocalOutVariable [Valid]
+69:     EX_False
+70: EX_Return
+71:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 70
+
+43: EX_LetBool
+44:     EX_LocalOutVariable [Valid]
+53:     EX_True
+54: EX_Jump 70
+
+FunctionExport ProcessBuffZoneEndOverlap
+=== Block @ 0 ===
+    Successors: 550 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 550
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 550 ===
+    Successors: 
+
+550: EX_Return
+551:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 550 (JumpFalse), 107 (JumpTrue)
+
+35: EX_LetObj
+36:     EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+45:     EX_FinalFunction import /Script/Engine->Actor->GetAttachParentActor
+55: EX_LetBool
+56:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+65:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+74:         EX_LocalVariable [NewActor]
+83:         EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+93: EX_JumpIfNot 550
+98:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 107 ===
+    Successors: 550 (JumpFalse), 186 (JumpTrue)
+
+107: EX_Let
+116:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+125:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+134:         EX_LocalVariable [NewActor]
+143: EX_Let
+152:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+161:     EX_PrimitiveCast 1
+163:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+172: EX_JumpIfNot 550
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 186 ===
+    Successors: 248 (JumpFalse), 243 (JumpTrue)
+
+186: EX_LetBool
+187:     EX_LocalVariable [CallFunc_IsOverlappingActor_ReturnValue_1]
+196:     EX_Context
+197:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+218:         EX_FinalFunction import /Script/Engine->Actor->IsOverlappingActor
+227:             EX_Self
+229: EX_JumpIfNot 248
+234:     EX_LocalVariable [CallFunc_IsOverlappingActor_ReturnValue_1]
+
+=== Block @ 248 ===
+    Successors: 338 (JumpFalse), 333 (JumpTrue)
+
+248: EX_CallMulticastDelegate CharacterLeftVolume__DelegateSignature
+257:     EX_InstanceVariable [CharacterLeftVolume]
+266:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+276: EX_LetBool
+277:     EX_LocalVariable [CallFunc_IsOverlappingActor_ReturnValue]
+286:     EX_Context
+287:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+308:         EX_FinalFunction import /Script/Engine->Actor->IsOverlappingActor
+317:             EX_Self
+319: EX_JumpIfNot 338
+324:     EX_LocalVariable [CallFunc_IsOverlappingActor_ReturnValue]
+
+=== Block @ 243 ===
+    Successors: 550
+
+243: EX_Jump 550
+
+=== Block @ 338 ===
+    Successors: 550 (JumpFalse), 384 (JumpTrue)
+
+338: EX_LocalVirtualFunction ExtraRemoveCheck
+351:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+360:     EX_LocalVariable [CallFunc_ExtraRemoveCheck_ShouldRemoveBuff]
+370: EX_JumpIfNot 550
+375:     EX_LocalVariable [CallFunc_ExtraRemoveCheck_ShouldRemoveBuff]
+
+=== Block @ 333 ===
+    Successors: 550
+
+333: EX_Jump 550
+
+=== Block @ 384 ===
+    Successors: 550 (JumpFalse), 427 (JumpTrue)
+
+384: EX_LetBool
+385:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+394:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+403:         EX_LocalVariable [BuffToRemove]
+413: EX_JumpIfNot 550
+418:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 427 ===
+    Successors: 550 (JumpFalse), 473 (JumpTrue)
+
+427: EX_LocalVirtualFunction IsValidCharacterInsideZone?
+440:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+449:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+459: EX_JumpIfNot 550
+464:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+
+=== Block @ 473 ===
+    Successors: 550
+
+473: EX_LetBool
+474:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+483:     EX_Context
+484:         EX_Context
+485:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+506:             EX_InstanceVariable [BuffDebuffComponent]
+527:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+536:             EX_LocalVariable [BuffToRemove]
+545:             EX_True
+546:             EX_ByteConst 0
+548:             EX_False
+
+FunctionExport ProcessNewBuffZoneOverlap
+=== Block @ 0 ===
+    Successors: 573 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 573
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 573 ===
+    Successors: 
+
+573: EX_Return
+574:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 573 (JumpFalse), 107 (JumpTrue)
+
+35: EX_LetObj
+36:     EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+45:     EX_FinalFunction import /Script/Engine->Actor->GetAttachParentActor
+55: EX_LetBool
+56:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+65:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+74:         EX_LocalVariable [NewActor]
+83:         EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+93: EX_JumpIfNot 573
+98:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 107 ===
+    Successors: 462 (JumpFalse), 186 (JumpTrue)
+
+107: EX_Let
+116:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+125:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+134:         EX_LocalVariable [NewActor]
+143: EX_Let
+152:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+161:     EX_PrimitiveCast 1
+163:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+172: EX_JumpIfNot 462
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 462 ===
+    Successors: 573
+
+462: EX_LocalVirtualFunction AdditionalOnOverlap
+475:     EX_LocalVariable [NewActor]
+485: EX_Jump 573
+
+=== Block @ 186 ===
+    Successors: 573 (JumpFalse), 257 (JumpTrue)
+
+186: EX_CallMulticastDelegate CharacterEnteredVolume__DelegateSignature
+195:     EX_InstanceVariable [CharacterEnteredVolume]
+204:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+214: EX_LetBool
+215:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+224:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+233:         EX_LocalVariable [BuffToAdd]
+243: EX_JumpIfNot 573
+248:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 257 ===
+    Successors: 573 (JumpFalse), 303 (JumpTrue)
+
+257: EX_LocalVirtualFunction IsValidCharacterInsideZone?
+270:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+279:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+289: EX_JumpIfNot 573
+294:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+
+=== Block @ 303 ===
+    Successors: 490 (JumpFalse), 388 (JumpTrue)
+
+303: EX_Let
+312:     EX_LocalVariable [CallFunc_GetNumGameplayTagsInContainer_ReturnValue]
+321:     EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->GetNumGameplayTagsInContainer
+330:         EX_InstanceVariable [BuffBlockingTags]
+340: EX_LetBool
+341:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+350:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+359:         EX_LocalVariable [CallFunc_GetNumGameplayTagsInContainer_ReturnValue]
+368:         EX_IntConst 0
+374: EX_JumpIfNot 490
+379:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 490 ===
+    Successors: 573
+
+490: EX_LetBool
+491:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+500:     EX_Context
+501:         EX_Context
+502:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+523:             EX_InstanceVariable [BuffDebuffComponent]
+544:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+553:             EX_LocalVariable [BuffToAdd]
+562:             EX_False
+563:             EX_FloatConst 10
+568:             EX_ByteConst 0
+570:             EX_NoObject
+571:             EX_False
+
+=== Block @ 388 ===
+    Successors: 490 (JumpFalse), 457 (JumpTrue)
+
+388: EX_LetBool
+389:     EX_LocalVariable [CallFunc_HasAnyMatchingGameplayTags_ReturnValue]
+398:     EX_Context
+399:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+420:         EX_VirtualFunction HasAnyMatchingGameplayTags
+433:             EX_InstanceVariable [BuffBlockingTags]
+443: EX_JumpIfNot 490
+448:     EX_LocalVariable [CallFunc_HasAnyMatchingGameplayTags_ReturnValue]
+
+=== Block @ 457 ===
+    Successors: 573
+
+457: EX_Jump 573
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [BuffVolume]
+22:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+31:         EX_InstanceVariable [RadiationZoneSize]
+40:         EX_True
+42: EX_Return
+43:     EX_Nothing
+

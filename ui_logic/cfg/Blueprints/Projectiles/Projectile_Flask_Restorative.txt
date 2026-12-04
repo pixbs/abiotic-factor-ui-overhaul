@@ -1,0 +1,44 @@
+FunctionExport ExecuteUbergraph_Projectile_Flask_Restorative
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetNiagaraParameterCollection_ReturnValue]
+20:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->GetNiagaraParameterCollection
+29:         EX_Self
+30:         EX_ObjectConst import /Game/Particles/NPC_PlayerPosition->NPC_PlayerPosition
+40: EX_LetObj
+41:     EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+50:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerCameraManager
+59:         EX_Self
+60:         EX_IntConst 0
+66: EX_Let
+75:     EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+84:     EX_Context
+85:         EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+106:         EX_VirtualFunction GetCameraLocation
+120: EX_Context
+121:     EX_LocalVariable [CallFunc_GetNiagaraParameterCollection_ReturnValue]
+142:     EX_FinalFunction import /Script/Niagara->NiagaraParameterCollectionInstance->SetVectorParameter
+151:         EX_StringConst PlayerPosition
+167:         EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+177: EX_Return
+178:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Flask_Restorative:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Flask_Restorative
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

@@ -1,0 +1,288 @@
+FunctionExport CalculatePlacementOrientation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/DeployCollisions/DeployProxy_ParentBP->DeployProxy_ParentBP_C->CalculatePlacementOrientation
+9:     EX_LocalVariable [PlacementOrienationsAllowed]
+18:     EX_LocalVariable [QueryComponent]
+27:     EX_LocalVariable [TraceChannel]
+36:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_IsHit]
+45:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Location]
+54:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Rotation]
+63:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_TraceEnd]
+72:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_CanBePlaced_]
+81:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Normal]
+91: EX_Let
+100:     EX_LocalVariable [CallFunc_ComposeRotators_ReturnValue]
+109:     EX_CallMath import /Script/Engine->KismetMathLibrary->ComposeRotators
+118:         EX_RotationConst 0,180,0
+143:         EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Rotation]
+153: EX_LetBool
+154:     EX_LocalOutVariable [IsHit]
+163:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_IsHit]
+172: EX_Let
+181:     EX_LocalOutVariable [Location]
+190:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Location]
+199: EX_Let
+208:     EX_LocalOutVariable [Rotation]
+217:     EX_LocalVariable [CallFunc_ComposeRotators_ReturnValue]
+226: EX_Let
+235:     EX_LocalOutVariable [TraceEnd]
+244:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_TraceEnd]
+253: EX_LetBool
+254:     EX_LocalOutVariable [CanBePlaced?]
+263:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_CanBePlaced_]
+272: EX_Let
+281:     EX_LocalOutVariable [Normal]
+290:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Normal]
+299: EX_Return
+300:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_DeployProxy_Bridge_Hardlight
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/DeployCollisions/DeployProxy_ParentBP->DeployProxy_ParentBP_C->ReceiveTick
+24:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+34: EX_LocalVirtualFunction TickLasers
+47:     EX_LocalVariable [CallFunc_TickLasers_TraceLength]
+57: EX_Let
+66:     EX_LocalVariable [CallFunc_MapRangeUnclamped_ReturnValue]
+75:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeUnclamped
+84:         EX_LocalVariable [CallFunc_TickLasers_TraceLength]
+93:         EX_DoubleConst 0
+102:         EX_InstanceVariable [BridgeVisualLength]
+111:         EX_DoubleConst 0
+120:         EX_DoubleConst 1
+130: EX_Let
+139:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+148:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+157:         EX_LocalVariable [CallFunc_MapRangeUnclamped_ReturnValue]
+166:         EX_DoubleConst 1
+175:         EX_DoubleConst 1
+185: EX_Context
+186:     EX_InstanceVariable [BridgeLaserVisual]
+207:     EX_FinalFunction import /Script/Engine->SceneComponent->SetRelativeScale3D
+216:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+226: EX_Return
+227:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 226
+
+10: EX_Jump 226
+
+FunctionExport Get New Location And Rotation from Hologram Component
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [ArrowMesh]
+40:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+50: EX_Let
+59:     EX_LocalVariable [CallFunc_K2_GetComponentRotation_ReturnValue]
+68:     EX_Context
+69:         EX_InstanceVariable [ArrowMesh]
+90:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentRotation
+100: EX_Let
+109:     EX_LocalOutVariable [FinalLocation]
+118:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+127: EX_Let
+136:     EX_LocalOutVariable [FinalRotation]
+145:     EX_LocalVariable [CallFunc_K2_GetComponentRotation_ReturnValue]
+154: EX_Return
+155:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_DeployProxy_Bridge_Hardlight:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_DeployProxy_Bridge_Hardlight
+27:     EX_IntConst 15
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetupHologramArrow
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_DeployProxy_Bridge_Hardlight:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Orientation]
+9:     EX_LocalVariable [Orientation]
+18: EX_LocalFinalFunction ExecuteUbergraph_DeployProxy_Bridge_Hardlight
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TickLasers
+=== Block @ 0 ===
+    Successors: 984 (JumpFalse), 633 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [TraceStart]
+40:         EX_FinalFunction import /Script/Engine->SceneComponent->GetRelativeTransform
+50: EX_Let
+59:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+68:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+77:         EX_InstanceVariable [MaxBridgeLength]
+87: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+96:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+105:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+114:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+123:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+133: EX_Let
+142:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+151:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+161: EX_Let
+170:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+179:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+189: EX_Let
+198:     EX_LocalVariable [CallFunc_MakeVector_NetQuantize_ReturnValue]
+207:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector_NetQuantize
+216:         EX_DoubleConst 1
+225:         EX_InstanceVariable [BridgeTraceWidth]
+234:         EX_InstanceVariable [BridgeTraceHeight]
+244: EX_Let
+253:     EX_LocalVariable [CallFunc_TransformRotation_ReturnValue]
+262:     EX_CallMath import /Script/Engine->KismetMathLibrary->TransformRotation
+271:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+280:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+290: EX_Let
+299:     EX_LocalVariable [CallFunc_TransformLocation_ReturnValue]
+308:     EX_CallMath import /Script/Engine->KismetMathLibrary->TransformLocation
+317:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+326:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+336: EX_Let
+345:     EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+354:     EX_CallMath import /Script/Engine->KismetMathLibrary->GetForwardVector
+363:         EX_LocalVariable [CallFunc_TransformRotation_ReturnValue]
+373: EX_Let
+382:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+391:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+400:         EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+409:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+419: EX_Let
+428:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+437:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+446:         EX_LocalVariable [CallFunc_TransformLocation_ReturnValue]
+455:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+465: EX_LetBool
+466:     EX_LocalVariable [CallFunc_BoxTraceSingle_ReturnValue]
+475:     EX_CallMath import /Script/Engine->KismetSystemLibrary->BoxTraceSingle
+484:         EX_Self
+485:         EX_LocalVariable [CallFunc_TransformLocation_ReturnValue]
+494:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+503:         EX_LocalVariable [CallFunc_MakeVector_NetQuantize_ReturnValue]
+512:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+521:         EX_ByteConst 6
+523:         EX_False
+524:         EX_LocalVariable [Temp_object_Variable]
+533:         EX_ByteConst 0
+535:         EX_LocalVariable [CallFunc_BoxTraceSingle_OutHit]
+544:         EX_True
+545:         EX_StructConst import /Script/CoreUObject->LinearColor
+558:             EX_FloatConst 1
+563:             EX_FloatConst 0
+568:             EX_FloatConst 0
+573:             EX_FloatConst 1
+579:         EX_StructConst import /Script/CoreUObject->LinearColor
+592:             EX_FloatConst 0
+597:             EX_FloatConst 1
+602:             EX_FloatConst 0
+607:             EX_FloatConst 1
+613:         EX_FloatConst 5
+619: EX_JumpIfNot 984
+624:     EX_LocalVariable [CallFunc_BoxTraceSingle_ReturnValue]
+
+=== Block @ 984 ===
+    Successors: 
+
+984: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+993:     EX_LocalVariable [CallFunc_BoxTraceSingle_OutHit]
+1002:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1011:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1020:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1029:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1038:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1047:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1056:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1065:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1074:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1083:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1092:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1101:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1110:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1119:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1128:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1137:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1146:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1155:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1165: EX_Let
+1174:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+1183:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+1192:         EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1201:         EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1211: EX_Let
+1220:     EX_LocalVariable [CallFunc_VSize_ReturnValue]
+1229:     EX_CallMath import /Script/Engine->KismetMathLibrary->VSize
+1238:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+1248: EX_Let
+1257:     EX_LocalOutVariable [TraceLength]
+1266:     EX_LocalVariable [CallFunc_VSize_ReturnValue]
+1275: EX_Return
+1276:     EX_Nothing
+
+=== Block @ 633 ===
+    Successors: 1275
+
+633: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+642:     EX_LocalVariable [CallFunc_BoxTraceSingle_OutHit]
+651:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+660:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+669:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+678:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+687:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+696:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+705:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+714:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+723:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+732:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+741:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+750:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+759:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+768:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+777:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+786:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+795:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+804:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+814: EX_Let
+823:     EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+832:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectVector
+841:         EX_LocalVariable [CallFunc_BreakHitResult_Location]
+850:         EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+859:         EX_LocalVariable [CallFunc_BoxTraceSingle_ReturnValue]
+869: EX_Let
+878:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue_1]
+887:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+896:         EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+905:         EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+915: EX_Let
+924:     EX_LocalVariable [CallFunc_VSize_ReturnValue_1]
+933:     EX_CallMath import /Script/Engine->KismetMathLibrary->VSize
+942:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue_1]
+952: EX_Let
+961:     EX_LocalOutVariable [TraceLength]
+970:     EX_LocalVariable [CallFunc_VSize_ReturnValue_1]
+979: EX_Jump 1275
+

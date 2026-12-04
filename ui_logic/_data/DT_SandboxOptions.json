@@ -1,0 +1,645 @@
+[
+	{
+		"Name": "GameDifficulty",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_DisplayName\", \"Difficulty\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_DisplayDescription\", \"Difficulty will determine (for all players) how many enemies may be present in some areas, how aggressive they are, and how fast they react in combat. Setting this to a harder difficulty than Normal will also override dynamic difficulty, which will automatically increase aspects of difficulty when more players are present. If you want a harder challenge when alone in combat or playing singleplayer, increase this value. This can be changed later in the Sandbox Settings of your world save.\")",
+		"SubCategory": "NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_SubCategory\", \"{hidden}\")",
+		"ModifiedRuleset": "Normal",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "1",
+		"MinimumValue": "1",
+		"MaximumValue": "3",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_Options_Index0_Label\", \"Normal\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_Options_Index1_Label\", \"Hard\"),Value=\"2\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"GameDifficulty_Options_Index2_Label\", \"Apocalyptic\"),Value=\"3\")"
+		]
+	},
+	{
+		"Name": "HardcoreMode",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"HardcoreMode_DisplayName\", \"Hardcore Mode\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"HardcoreMode_DisplayDescription\", \"If enabled, characters only have one life and difficulty is forced to Apocalyptic. This is for those looking for a greater challenge. If a scientist dies, they can spectate other scientists or quit the game. Admins can choose to revive scientists if required.\")",
+		"SubCategory": "NSLOCTEXT(\"DT_SandboxOptions\", \"HardcoreMode_SubCategory\", \"{hidden}\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "AllowLocalOnlyMods",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowLocalOnlyMods_DisplayName\", \"Allow Local Only Mods\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowLocalOnlyMods_DisplayDescription\", \"When true, players can join with their own local only cosmetic mods enabled.\")",
+		"SubCategory": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowLocalOnlyMods_SubCategory\", \"{hidden}\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "LootRespawnEnabled",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"LootRespawnEnabled_DisplayName\", \"Simple Loot Respawning\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"LootRespawnEnabled_DisplayDescription\", \"If true, resources will spontaneously respawn around the Facility. This will not respawn Furniture, however. This is a good setting for public servers, but can cause objects to intersect or float, and will make some resource gathering aspects of the game less important and very unbalanced.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"DefaultValue": "False",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "PowerSocketsOffAtNight",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"PowerSocketsOffAtNight_DisplayName\", \"Power Sockets Off at Night\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"PowerSocketsOffAtNight_DisplayDescription\", \"By default, power in the Facility is shut off at night, including power sockets. By setting this value to false, the game will become much easier as things like Batteries will not be required. Setting this false may also be required if the Day Night Cycle is set to Night Only.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"DefaultValue": "True",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DayNightCycleState",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleState_DisplayName\", \"Day Night Cycle\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleState_DisplayDescription\", \"This setting will allow you to disable the Day Night Cycle. Time will continue to pass as normal, but there will be no transition from day to night or night to day. As some things only happen during day or night, this may cause unforseen consequences, such as an inability to acquire certain items. Change at your own risk.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "0",
+		"MinimumValue": "0",
+		"MaximumValue": "2",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"0\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleState_Options_Index1_Label\", \"Always Day\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleState_Options_Index2_Label\", \"Always Night\"),Value=\"2\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DayNightCycleSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleSpeedMultiplier_DisplayName\", \"Day Night Cycle Speed\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DayNightCycleSpeedMultiplier_DisplayDescription\", \"Speed multiplier for the Day and Night cycle. A higher number will make clock time pass faster. This will NOT affect the speed of other cooldowns, respawn times, and so on.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.1",
+		"MaximumValue": "3",
+		"SliderSettings": "(MinSliderValue=0.100000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "WeatherFrequency",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_DisplayName\", \"Weather Frequency\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_DisplayDescription\", \"This will determine how often weather events are triggered. Even frequent weather still requires the correct progression to trigger, however.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "3",
+		"MinimumValue": "1",
+		"MaximumValue": "5",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_Options_Index0_Label\", \"Never\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_Options_Index1_Label\", \"Infrequent\"),Value=\"2\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_Options_Index2_Label\", \"Normal\"),Value=\"3\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_Options_Index3_Label\", \"Frequent\"),Value=\"4\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"WeatherFrequency_Options_Index4_Label\", \"Daily\"),Value=\"5\")"
+		]
+	},
+	{
+		"Name": "SinkRefillRate",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"SinkRefillRate_DisplayName\", \"Sink Refill Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"SinkRefillRate_DisplayDescription\", \"In the world, sinks will passively refill over time, allowing players to drink from them. This value adjusts the time this takes. A higher value will make sinks refill more quickly, and a lower value will make them refill more slowly. Setting this value to zero will disable sink refill, making the game much more challenging.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0",
+		"MaximumValue": "10.0",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=10.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "FoodSpoilSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"FoodSpoilSpeedMultiplier_DisplayName\", \"Food Spoil Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"FoodSpoilSpeedMultiplier_DisplayDescription\", \"This value determines how fast food spoils. By default, most food will eventually decay and turn into rotten food. You can slow, speed up, or stop this function entirely with these options.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_off\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryslow\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_slow\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_fast\"),Value=\"1.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryfast\"),Value=\"2.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "RefrigerationEffectivenessMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"RefrigerationEffectivenessMultiplier_DisplayName\", \"Refrigeration Effectiveness\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"RefrigerationEffectivenessMultiplier_DisplayDescription\", \"This value determines how effective it is to refrigerate items. This also affects how effectively hot items (e.g. a cup of coffee) maintain their heat if the item prefers staying warm and are kept in a warm location.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_poor\"),Value=\"2.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"RefrigerationEffectivenessMultiplier_Options_Index2_Label\", \"Very Effective\"),Value=\"0.5\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"RefrigerationEffectivenessMultiplier_Options_Index3_Label\", \"No Spoiling when Refrigerated\"),Value=\"0.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "EnemySpawnRate",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemySpawnRate_DisplayName\", \"Enemy Spawn Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemySpawnRate_DisplayDescription\", \"This value determines how frequently enemies respawn. A lower value will increase enemy respawn timers, whereas a higher value will cause enemies to respawn more quickly than normal.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.5",
+		"MaximumValue": "3",
+		"SliderSettings": "(MinSliderValue=0.500000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "EnemyHealthMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyHealthMultiplier_DisplayName\", \"Enemy Health\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyHealthMultiplier_DisplayDescription\", \"This is a multiplier of enemy health. Lowering this value will make enemies easier to kill, and a higher value will mean enemies will take more damage to kill.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.75",
+		"MaximumValue": "3.0",
+		"SliderSettings": "(MinSliderValue=0.750000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "EnemyPlayerDamageMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyPlayerDamageMultiplier_DisplayName\", \"Enemy Damage to Player\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyPlayerDamageMultiplier_DisplayDescription\", \"This value will determine how damaging enemies are, as a multiplier of their damage. The default value is tuned for a fair and balanced experience. Lowering this value will make survivability easier, raising this value will make combat more challenging and enemies more lethal.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.25",
+		"MaximumValue": "3.0",
+		"SliderSettings": "(MinSliderValue=0.250000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "EnemyDeployableDamageMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyDeployableDamageMultiplier_DisplayName\", \"Enemy Damage to Deployables\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyDeployableDamageMultiplier_DisplayDescription\", \"This value will determine how much damage enemies do to deployables, as a multiplier of their damage. Setting this lower will make bases more resistant to enemy attacks.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0",
+		"MaximumValue": "5.0"
+	},
+	{
+		"Name": "DamageToAlliesMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DamageToAlliesMultiplier_DisplayName\", \"Friendly Fire\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DamageToAlliesMultiplier_DisplayDescription\", \"This value will determine how much damage players do to other players, as a proportion of normal damage. If a weapon deals 10 damage, a value of 10% will mean players receive 1 damage instead. If you want to allow players to engage in player vs. player combat, this value will need to be 100% or higher.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "0.5",
+		"MinimumValue": "0.0",
+		"MaximumValue": "3.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_0\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_10\"),Value=\"0.1\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_25\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_50\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_75\"),Value=\"0.75\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_100\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_200\"),Value=\"2.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_300\"),Value=\"3.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "HungerSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"HungerSpeedMultiplier_DisplayName\", \"Hunger Drain Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"HungerSpeedMultiplier_DisplayDescription\", \"This value is a multiplier and determines how fast Hunger increases. A higher number will mean players need to eat more often.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_off\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryslow\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_slow\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_fast\"),Value=\"1.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryfast\"),Value=\"2.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ThirstSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ThirstSpeedMultiplier_DisplayName\", \"Thirst Drain Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ThirstSpeedMultiplier_DisplayDescription\", \"This value is a multiplier and determines how fast Thirst increases. A higher number will mean players need to drink more often.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_off\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryslow\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_slow\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_fast\"),Value=\"1.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryfast\"),Value=\"2.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "FatigueSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"FatigueSpeedMultiplier_DisplayName\", \"Fatigue Drain Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"FatigueSpeedMultiplier_DisplayDescription\", \"This value is a multiplier and determines how fast Fatigue increases. A higher number will mean players get sleepier more quickly.en.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_off\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryslow\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_slow\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_fast\"),Value=\"1.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryfast\"),Value=\"2.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ContinenceSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ContinenceSpeedMultiplier_DisplayName\", \"Continence (Toilet) Rate\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ContinenceSpeedMultiplier_DisplayDescription\", \"This value is a multiplier and determines how fast Continence drains. A higher number will mean players have to use the toilet more often.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "2.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_off\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryslow\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_slow\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_normal\"),Value=\"1.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_fast\"),Value=\"1.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"setting_veryfast\"),Value=\"2.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DetectionSpeedMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DetectionSpeedMultiplier_DisplayName\", \"Enemy Detection Speed\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DetectionSpeedMultiplier_DisplayDescription\", \"This multiplier will determine how fast enemies detect players. If set above 1, enemies will detect players faster than normal.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.1",
+		"MaximumValue": "3.0",
+		"SliderSettings": "(MinSliderValue=0.100000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "BonusPerkPoints",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"BonusPerkPoints_DisplayName\", \"Bonus Perk Points\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"BonusPerkPoints_DisplayDescription\", \"This will determine how many additional perk points are available on top of the points given by each selected job. Negative values will deduct available points.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Int",
+		"DefaultValue": "0",
+		"MinimumValue": "-20",
+		"MaximumValue": "50",
+		"SliderSettings": "(MinSliderValue=-20.000000,MaxSliderValue=50.000000,DefaultSliderValue=0.000000,SliderDelta=1.000000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "PlayerXPGainMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"PlayerXPGainMultiplier_DisplayName\", \"XP Gain Speed\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"PlayerXPGainMultiplier_DisplayDescription\", \"This value is a multiplier and determines how fast XP is gained by players. Above 1 will cause XP to be gained at a higher rate, while below 1 will cause XP to be gained slower. Setting this to 0 will disable the ability for players to level up skills at all.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "3",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=3.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ItemStackSizeMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemStackSizeMultiplier_DisplayName\", \"Item Stack Sizes\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemStackSizeMultiplier_DisplayDescription\", \"This is a multiplier of how many times you can stack items in an inventory slot. Items that are not stackable are excluded from this. If an item stacks to 5 by default, a value of 2 will allow the item to stack up to 10.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "1.0",
+		"MaximumValue": "30",
+		"SliderSettings": "(MinSliderValue=1.000000,MaxSliderValue=30.000000,DefaultSliderValue=1.000000,SliderDelta=1.000000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ItemWeightMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemWeightMultiplier_DisplayName\", \"Item Weight Multiplier\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemWeightMultiplier_DisplayDescription\", \"This is a multiplier affecting how heavy items are in your inventory. If an item normally weighs 5, a value of 2 would make that item weigh 10, or twice as heavy. If you want items to be lighter, set this value lower than 1.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.0",
+		"MaximumValue": "5.0"
+	},
+	{
+		"Name": "ItemDurabilityMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemDurabilityMultiplier_DisplayName\", \"Item Durability\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ItemDurabilityMultiplier_DisplayDescription\", \"This is a multiplier for item durability. If an item normally has 10 Durability, a value of 2 would make that item have 20 Durability, or double durability. If you want items to break faster, set this value below 1.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Slider",
+		"DataType": "Float",
+		"DefaultValue": "1.0",
+		"MinimumValue": "0.1",
+		"MaximumValue": "10.0",
+		"SliderSettings": "(MinSliderValue=0.100000,MaxSliderValue=10.000000,DefaultSliderValue=1.000000,SliderDelta=0.100000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DurabilityLossOnDeathMultiplier",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DurabilityLossOnDeathMultiplier_DisplayName\", \"Durability Loss on Respawn\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DurabilityLossOnDeathMultiplier_DisplayDescription\", \"This value will determine how much durability is lost on weapons and items in the player\\'s inventory when respawning.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Combo",
+		"DataType": "Float",
+		"DefaultValue": "0.1",
+		"MinimumValue": "0.0",
+		"MaximumValue": "1.0",
+		"Options": [
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_0\"),Value=\"0.0\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_10\"),Value=\"0.1\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_25\"),Value=\"0.25\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_50\"),Value=\"0.5\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_75\"),Value=\"0.75\")",
+			"(Label=LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"percentage_100\"),Value=\"1.0\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ShowDeathMessages",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ShowDeathMessages_DisplayName\", \"Show Death Messages in Chat\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ShowDeathMessages_DisplayDescription\", \"If false, players will not be notified when someone is killed by something.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "True",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "AllowRecipeSharing",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowRecipeSharing_DisplayName\", \"Allow Recipe Sharing\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowRecipeSharing_DisplayDescription\", \"If false, this will disable the ability to share item recipes with other players.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "True",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "AllowPagers",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowPagers_DisplayName\", \"Allow Pagers\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowPagers_DisplayDescription\", \"If false, Pagers will not be useable in inventory or via the emote wheel. Setting this to false will make it harder to find other players.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "True",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "AllowTransmog",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowTransmog_DisplayName\", \"Allow Transmog\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowTransmog_DisplayDescription\", \"If false, players will be unable to transmogrify their armor to look like other pieces of armor using a certain piece of base equipment. This will limit customization but will not allow players to disguise their equipment as different equipment.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "True",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DisableResearchMinigame",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DisableResearchMinigame_DisplayName\", \"Disable Research Minigames\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DisableResearchMinigame_DisplayDescription\", \"If true, this will remove the Research Minigames when unlocking new recipes and simply unlock the recipe right away.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "False",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "DeathPenalties",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_DisplayName\", \"Respawn Penalties\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_DisplayDescription\", \"This will determine what penalties the player receives for respawning after death (or by using the Unstick option.)\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "1",
+		"MinimumValue": "0",
+		"MaximumValue": "5",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index0_Label\", \"Keep All Items\"),Value=\"0\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index1_Label\", \"Keep Equipped Items & Hotbar\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index2_Label\", \"Keep Hotbar Only\"),Value=\"2\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index3_Label\", \"Keep Equipped Items Only\"),Value=\"3\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index4_Label\", \"Lose All Items Including Hotbar\"),Value=\"4\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"DeathPenalties_Options_Index5_Label\", \"All Items Are Destroyed\"),Value=\"5\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "ImmortalPets",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ImmortalPets_DisplayName\", \"Immortal Pets\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ImmortalPets_DisplayDescription\", \"If true, non-equipped pets will also enter a DBNO state if injured, rather than dying outright. \")",
+		"SubCategory": "NSLOCTEXT(\"DT_SandboxOptions\", \"ImmortalPets_SubCategory\", \"{hidden}\")",
+		"bUnimplemented": true,
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "GlobalRecipeUnlocks",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"GlobalRecipeUnlocks_DisplayName\", \"Global Recipe Unlocks\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"GlobalRecipeUnlocks_DisplayDescription\", \"When true, all players will share the same recipe list instead of unlocking recipes individually.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"bUnimplemented": true,
+		"DefaultValue": "False",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "FirstTimeStartingWeapon",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_DisplayName\", \"Starting Weapon\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_DisplayDescription\", \"When spawning into the world for the first time, this is the weapon players will receive. This is in addition to starting items from their selected Job.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "0",
+		"MinimumValue": "0",
+		"MaximumValue": "6",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index0_Label\", \"None\"),Value=\"0\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index1_Label\", \"Shiv\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index2_Label\", \"Desk Leg\"),Value=\"2\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index3_Label\", \"Kitchen Knife\"),Value=\"3\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index4_Label\", \"Starter Baton\"),Value=\"4\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index5_Label\", \"Pipe Club\"),Value=\"5\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"FirstTimeStartingWeapon_Options_Index6_Label\", \"Random\"),Value=\"6\")"
+		],
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=100.000000,DefaultSliderValue=50.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=0.010000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "HostAccessPlayerCorpses",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"HostAccessPlayerCorpses_DisplayName\", \"Allow Host to Access Death Bags\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"HostAccessPlayerCorpses_DisplayDescription\", \"When true, the host will be able to access the inventory items found in Death Bags, which are typically dropped by players on death. This may vary depending on other Sandbox settings.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "StorageByTag",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"StorageByTag_DisplayName\", \"Storage by Tag\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"StorageByTag_DisplayDescription\", \"If false, containers will no longer be restricted by item type. Some things, like refrigerators, can only accept food-type items when this option is true.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "StructuralSupportLimit",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"StructuralSupportLimit_DisplayName\", \"Structural Support Limit\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"StructuralSupportLimit_DisplayDescription\", \"This value will determine how much furniture and other deployables can be stacked until a limit is reached. There are key balance reasons for this, but a lower number can limit some structural creativity. 0 will remove this requirement entirely.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Slider",
+		"DataType": "Int",
+		"DefaultValue": "5",
+		"MinimumValue": "0",
+		"MaximumValue": "20",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=20.000000,DefaultSliderValue=5.000000,SliderDelta=1.000000,SliderFractionalDigits=1,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "AllowCharacterReset",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowCharacterReset_DisplayName\", \"Allow Character Resets\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowCharacterReset_DisplayDescription\", \"There are some methods in the world to allow players to reset their jobs, skills, and traits later in the game. By disabling this, you remove the ability for scientists to change their mind later on.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "BridgeSupports",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"BridgeSupports_DisplayName\", \"Bridge Supports\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"BridgeSupports_DisplayDescription\", \"Bridges require a certain amount of support by default. If you want to just let bridges work with less or NO additional support (besides the initial location the bridge is placed) then you can lower this value.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "2",
+		"MinimumValue": "0",
+		"MaximumValue": "2",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"BridgeSupports_Options_Index0_Label\", \"No Support Required\"),Value=\"0\")",
+			"(Label=\"\",Value=\"1\")",
+			"(Label=\"\",Value=\"2\")"
+		]
+	},
+	{
+		"Name": "HomeWorlds",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"HomeWorlds_DisplayName\", \"Home Worlds\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"HomeWorlds_DisplayDescription\", \"Allow Home Worlds to be used in this world. This setting will restrict access (for all scientists) to Home World portal worlds if disabled. This includes free or DLC Home Worlds, such as Torii.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "InvisibleRadiation",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"InvisibleRadiation_DisplayName\", \"Invisible Radiation\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"InvisibleRadiation_DisplayDescription\", \"If true, radiation will not show any sort of screen effect, requiring scientists to use Geiger Counters to track radiation in an area. This will increase difficulty.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "BaseInventorySize",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"BaseInventorySize_DisplayName\", \"Base Inventory Size\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"BaseInventorySize_DisplayDescription\", \"Set the default inventory size when no backpack is equipped. This can make low-end backpacks less useful, but weight reduction from backpacks will still apply.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"OptionType": "Slider",
+		"DataType": "Int",
+		"DefaultValue": "12",
+		"MinimumValue": "0",
+		"MaximumValue": "42",
+		"SliderSettings": "(MinSliderValue=0.000000,MaxSliderValue=42.000000,DefaultSliderValue=1.000000,SliderDelta=1.000000,SliderFractionalDigits=0,SliderMultiplier=1.000000,SliderSlideScalar=1.000000)"
+	},
+	{
+		"Name": "TaintedSinkWater",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"TaintedSinkWater_DisplayName\", \"Tainted Sink Water\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"TaintedSinkWater_DisplayDescription\", \"If true, sink (or similar) water sources that would be clean, drinkable water, will instead be tainted water. This will increase difficulty.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "RadiationDealsDamage",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"RadiationDealsDamage_DisplayName\", \"Radiation Deals Damage\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"RadiationDealsDamage_DisplayDescription\", \"If true, radiation will actively deal damage to health. This will greatly increase difficulty.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_world\")",
+		"ModifiedRuleset": "ExtremelyModified",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "PlayerFurnitureDestruction",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"PlayerFurnitureDestruction_DisplayName\", \"Player Furniture Destruction\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"PlayerFurnitureDestruction_DisplayDescription\", \"If true, player-built furniture will be destroyed when it reaches zero durability. If false, it will simply package, making it easier to rebuild after an attack.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "AllowIronMode",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowIronMode_DisplayName\", \"Allow Iron Mode\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"AllowIronMode_DisplayDescription\", \"REQUIRES HARDCORE MODE. If true, players will have access to a starting job called Iron Mode, which will make the game much more difficult, including few perk points, less perks, no health regen and cannot receive recipes from other players.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_player\")",
+		"ModifiedRuleset": "Normal",
+		"DefaultValue": "True"
+	},
+	{
+		"Name": "EnemyAccuracy",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_DisplayName\", \"Enemy Accuracy\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_DisplayDescription\", \"This setting determines how accurate enemies are, on average. Higher accuracy primarily means the enemies will tend to group their shots tighter on their target.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"OptionType": "Combo",
+		"DataType": "Int",
+		"DefaultValue": "2",
+		"MinimumValue": "0",
+		"MaximumValue": "4",
+		"Options": [
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_Options_Index0_Label\", \"Pathetic\"),Value=\"0\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_Options_Index1_Label\", \"Low\"),Value=\"1\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_Options_Index2_Label\", \"Default\"),Value=\"2\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_Options_Index3_Label\", \"High\"),Value=\"3\")",
+			"(Label=NSLOCTEXT(\"DT_SandboxOptions\", \"EnemyAccuracy_Options_Index4_Label\", \"Precise\"),Value=\"4\")"
+		]
+	},
+	{
+		"Name": "MassDestructionFriendlyFire",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"MassDestructionFriendlyFire_DisplayName\", \"Mass Destruction Friendly Fire\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"MassDestructionFriendlyFire_DisplayDescription\", \"If true, certain extremely destructive anomalous weapons will damage allied characters and deployables.\")",
+		"SubCategory": "NSLOCTEXT(\"DT_SandboxOptions\", \"MassDestructionFriendlyFire_SubCategory\", \"{hidden}\")",
+		"bUnimplemented": true,
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "ApocalypticAbilities",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"ApocalypticAbilities_DisplayName\", \"Enable Apocalyptic Enemy Abilities\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"ApocalypticAbilities_DisplayDescription\", \"If true, allows all enemies to use their apocalyptic abilities even if apocalyptic difficulty is not enabled.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"DefaultValue": "False"
+	},
+	{
+		"Name": "MaximizeEnemySpawns",
+		"DisplayName": "NSLOCTEXT(\"DT_SandboxOptions\", \"MaximizeEnemySpawns_DisplayName\", \"Maximize Enemy Spawns\")",
+		"DisplayDescription": "NSLOCTEXT(\"DT_SandboxOptions\", \"MaximizeEnemySpawns_DisplayDescription\", \"All spawn points for enemies will be enabled regardless of difficulty setting or how many players are in your world.\")",
+		"SubCategory": "LOCTABLE(\"/Game/StringTables/StringTable_Settings.StringTable_Settings\", \"category_enemy\")",
+		"DefaultValue": "False"
+	}
+]

@@ -1,0 +1,2051 @@
+FunctionExport Broadcast_StartMovingElevatorNoise
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:5305 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+9:     EX_IntConst 5305
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CharacterEnteredElevator
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport CharacterLeftElevator
+=== Block @ 0 ===
+    Successors: 608 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 608
+5:     EX_InstanceVariable [TeleportFallProtection]
+
+=== Block @ 608 ===
+    Successors: 
+
+608: EX_Return
+609:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 608 (JumpFalse), 52 (JumpTrue)
+
+14: EX_LetBool
+15:     EX_LocalVariable [CallFunc_IsElevatorMoving_ReturnValue]
+24:     EX_LocalVirtualFunction IsElevatorMoving
+38: EX_JumpIfNot 608
+43:     EX_LocalVariable [CallFunc_IsElevatorMoving_ReturnValue]
+
+=== Block @ 52 ===
+    Successors: 139 (JumpFalse), 134 (JumpTrue)
+
+52: EX_LetBool
+53:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+62:     EX_Context
+63:         EX_Context
+64:             EX_LocalVariable [Character]
+85:             EX_InstanceVariable [CharacterMovement]
+106:         EX_VirtualFunction IsFlying
+120: EX_JumpIfNot 139
+125:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+
+=== Block @ 139 ===
+    Successors: 608 (JumpFalse), 265 (JumpTrue)
+
+139: EX_SetArray
+140:     EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+150: EX_Context
+151:     EX_LocalVariable [Character]
+172:     EX_FinalFunction import /Script/Engine->Actor->GetOverlappingActors
+181:         EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+190:         EX_ObjectConst import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+200: EX_LetBool
+201:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+210:     EX_Context
+211:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+232:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+241:             EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+251: EX_JumpIfNot 608
+256:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+
+=== Block @ 134 ===
+    Successors: 608
+
+134: EX_Jump 608
+
+=== Block @ 265 ===
+    Successors: 608 (JumpFalse), 361 (JumpTrue)
+
+265: EX_Let
+274:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+283:     EX_Context
+284:         EX_LocalVariable [Character]
+305:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+315: EX_LocalVirtualFunction IsLocationWithinHorizontalBounds
+328:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+337:     EX_LocalVariable [CallFunc_IsLocationWithinHorizontalBounds_WithinBounds]
+347: EX_JumpIfNot 608
+352:     EX_LocalVariable [CallFunc_IsLocationWithinHorizontalBounds_WithinBounds]
+
+=== Block @ 361 ===
+    Successors: 608
+
+361: EX_SetArray
+362:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+372: EX_Context
+373:     EX_InstanceVariable [TeleportLocations]
+394:     EX_FinalFunction import /Script/Engine->SceneComponent->GetChildrenComponents
+403:         EX_True
+404:         EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+414: EX_Let
+423:     EX_LocalVariable [TeleportLocations]
+432:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+441: EX_Context
+442:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+463:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+472:         EX_LocalVariable [TeleportLocations]
+481:         EX_IntConst 0
+486:         EX_LocalVariable [CallFunc_Array_Get_Item]
+496: EX_Let
+505:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+514:     EX_Context
+515:         EX_LocalVariable [CallFunc_Array_Get_Item]
+536:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+546: EX_LetBool
+547:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+556:     EX_Context
+557:         EX_LocalVariable [Character]
+578:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+587:             EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+596:             EX_False
+597:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+606:             EX_False
+
+FunctionExport CheckInitialSetup
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:5447 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+9:     EX_IntConst 5447
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Elevator_ParentBP
+=== Block @ 0 ===
+    Successors: 5452 (Push), 5
+
+0: EX_PushExecutionFlow 5452
+
+=== Block @ 5452 ===
+    Successors: 
+
+5452: EX_Return
+5453:     EX_Nothing
+
+=== Block @ 288 ===
+    Successors: 
+
+288: EX_LetBool
+289:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+298:     EX_False
+299: EX_LetBool
+300:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+309:     EX_True
+310: EX_PopExecutionFlow
+
+=== Block @ 268 ===
+    Successors: 311 (Push), 273
+
+268: EX_PushExecutionFlow 311
+
+=== Block @ 311 ===
+    Successors: 326 (JumpFalse), 325 (JumpTrue)
+
+311: EX_JumpIfNot 326
+316:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 664 ===
+    Successors: 677 (JumpTrue)
+
+664: EX_LetBool
+665:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+674:     EX_True
+675: EX_PopExecutionFlowIfNot
+676:     EX_False
+
+=== Block @ 287 ===
+    Successors: 
+
+287: EX_PopExecutionFlow
+
+=== Block @ 326 ===
+    Successors: 567 (JumpFalse), 382 (JumpTrue)
+
+326: EX_LetBool
+327:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+336:     EX_True
+337: EX_LetBool
+338:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_3]
+347:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+356:         EX_InstanceVariable [ElevatorCurrentMode]
+365:         EX_ByteConst 2
+368: EX_JumpIfNot 567
+373:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_3]
+
+=== Block @ 325 ===
+    Successors: 
+
+325: EX_PopExecutionFlow
+
+=== Block @ 567 ===
+    Successors: 
+
+567: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+577: EX_Let
+586:     EX_InstanceVariable [ElevatorCurrentMode]
+595:     EX_ByteConst 1
+597: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+606:     EX_Self
+607:     EX_IntConst 11
+612:     EX_NameConst ElevatorCurrentMode
+626: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+640: EX_CallMulticastDelegate ReachedTop__DelegateSignature
+649:     EX_InstanceVariable [ReachedTop]
+659: EX_Jump 520
+520: EX_LocalVirtualFunction SaveElevatorStateToWorldSave
+534: EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->AbioticLog
+543:     EX_StringConst HELLO I HAVE SAVED
+563:     EX_ByteConst 2
+566: EX_PopExecutionFlow
+
+=== Block @ 382 ===
+    Successors: 428 (JumpFalse), 427 (JumpTrue)
+
+382: EX_LetBool
+383:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_3]
+392:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+401:         EX_InstanceVariable [ElevatorCurrentMode]
+410:         EX_ByteConst 3
+413: EX_JumpIfNot 428
+418:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_3]
+
+=== Block @ 428 ===
+    Successors: 520
+
+428: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+438: EX_Let
+447:     EX_InstanceVariable [ElevatorCurrentMode]
+456:     EX_ByteConst 0
+458: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+467:     EX_Self
+468:     EX_IntConst 11
+473:     EX_NameConst ElevatorCurrentMode
+487: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+501: EX_CallMulticastDelegate ReachedBottom__DelegateSignature
+510:     EX_InstanceVariable [ReachedBottom]
+
+=== Block @ 427 ===
+    Successors: 
+
+427: EX_PopExecutionFlow
+
+=== Block @ 677 ===
+    Successors: 
+
+677: EX_LetBool
+678:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+687:     EX_True
+688: EX_PopExecutionFlow
+
+=== Block @ 801 ===
+    Successors: 
+
+801: EX_VirtualFunction Broadcast_StartMovingElevatorNoise
+815: EX_PopExecutionFlow
+
+=== Block @ 800 ===
+    Successors: 
+
+800: EX_PopExecutionFlow
+
+=== Block @ 1348 ===
+    Successors: 
+
+1348: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1358: EX_Let
+1367:     EX_InstanceVariable [ElevatorCurrentMode]
+1376:     EX_ByteConst 2
+1378: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1387:     EX_Self
+1388:     EX_IntConst 11
+1393:     EX_NameConst ElevatorCurrentMode
+1407: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+1421: EX_Jump 1328
+1328: EX_CallMulticastDelegate StartedMoving__DelegateSignature
+1337:     EX_InstanceVariable [StartedMoving]
+1347: EX_PopExecutionFlow
+
+=== Block @ 1209 ===
+    Successors: 1255 (JumpFalse), 1254 (JumpTrue)
+
+1209: EX_LetBool
+1210:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_4]
+1219:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1228:         EX_InstanceVariable [ElevatorCurrentMode]
+1237:         EX_ByteConst 1
+1240: EX_JumpIfNot 1255
+1245:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_4]
+
+=== Block @ 1255 ===
+    Successors: 1328
+
+1255: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1265: EX_Let
+1274:     EX_InstanceVariable [ElevatorCurrentMode]
+1283:     EX_ByteConst 3
+1285: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1294:     EX_Self
+1295:     EX_IntConst 11
+1300:     EX_NameConst ElevatorCurrentMode
+1314: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+
+=== Block @ 1254 ===
+    Successors: 
+
+1254: EX_PopExecutionFlow
+
+=== Block @ 1814 ===
+    Successors: 
+
+1814: EX_CallMulticastDelegate ReachedBottom__DelegateSignature
+1823:     EX_InstanceVariable [ReachedBottom]
+1833: EX_PopExecutionFlow
+
+=== Block @ 1748 ===
+    Successors: 1794 (JumpFalse), 1793 (JumpTrue)
+
+1748: EX_LetBool
+1749:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_5]
+1758:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1767:         EX_InstanceVariable [ElevatorCurrentMode]
+1776:         EX_ByteConst 1
+1779: EX_JumpIfNot 1794
+1784:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_5]
+
+=== Block @ 1794 ===
+    Successors: 
+
+1794: EX_CallMulticastDelegate ReachedTop__DelegateSignature
+1803:     EX_InstanceVariable [ReachedTop]
+1813: EX_PopExecutionFlow
+
+=== Block @ 1793 ===
+    Successors: 
+
+1793: EX_PopExecutionFlow
+
+=== Block @ 2802 ===
+    Successors: 2812 (JumpTrue)
+
+2802: EX_PopExecutionFlowIfNot
+2803:     EX_InstanceVariable [StartAtTop]
+
+=== Block @ 2419 ===
+    Successors: 2572 (JumpTrue)
+
+2419: EX_Let
+2428:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+2437:     EX_IntConst 0
+2442: EX_Let
+2451:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+2460:     EX_IntConst 0
+2465: EX_Let
+2474:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+2483:     EX_Context
+2484:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2505:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+2514:             EX_InstanceVariable [Buttons_Bottom]
+2524: EX_LetBool
+2525:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+2534:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+2543:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+2552:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+2562: EX_PopExecutionFlowIfNot
+2563:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+
+=== Block @ 2189 ===
+    Successors: 2345 (Push), 2221
+
+2189: EX_Let
+2198:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+2207:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2216: EX_PushExecutionFlow 2345
+
+=== Block @ 2345 ===
+    Successors: 2419 (JumpFalse), 2189 (JumpTrue)
+
+2345: EX_Let
+2354:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2363:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2372:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2381:         EX_IntConst 1
+2387: EX_Let
+2396:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2405:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2414: EX_Jump 2078
+2078: EX_Let
+2087:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+2096:     EX_Context
+2097:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2118:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+2127:             EX_InstanceVariable [Buttons_Top]
+2137: EX_LetBool
+2138:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+2147:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+2156:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2165:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+2175: EX_JumpIfNot 2419
+2180:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 2572 ===
+    Successors: 2728 (Push), 2604
+
+2572: EX_Let
+2581:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+2590:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+2599: EX_PushExecutionFlow 2728
+
+=== Block @ 2728 ===
+    Successors: 2465
+
+2728: EX_Let
+2737:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+2746:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2755:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+2764:         EX_IntConst 1
+2770: EX_Let
+2779:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+2788:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+2797: EX_Jump 2465
+
+=== Block @ 2812 ===
+    Successors: 
+
+2812: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+2822: EX_Let
+2831:     EX_InstanceVariable [ElevatorServerRelativePosition]
+2840:     EX_InstanceVariable [ElevatorTopPosition]
+2849: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2858:     EX_Self
+2859:     EX_IntConst 10
+2864:     EX_NameConst ElevatorServerRelativePosition
+2878: EX_LocalVirtualFunction OnRep_ElevatorServerRelativePosition
+2892: EX_PopExecutionFlow
+
+=== Block @ 3087 ===
+    Successors: 3976 (JumpFalse), 3133 (JumpTrue)
+
+3087: EX_LetBool
+3088:     EX_LocalVariable [Temp_bool_IsClosed_Variable_1]
+3097:     EX_True
+3098: EX_LetBool
+3099:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+3108:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+3117:         EX_Self
+3119: EX_JumpIfNot 3976
+3124:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 3086 ===
+    Successors: 
+
+3086: EX_PopExecutionFlow
+
+=== Block @ 3976 ===
+    Successors: 
+
+3976: EX_LocalVirtualFunction OnElevatorServerRelativePositionUpdated
+3990: EX_PopExecutionFlow
+
+=== Block @ 3133 ===
+    Successors: 3374 (Push), 3138
+
+3133: EX_PushExecutionFlow 3374
+
+=== Block @ 3374 ===
+    Successors: 3384 (Push), 3379
+
+3374: EX_PushExecutionFlow 3384
+
+=== Block @ 3745 ===
+    Successors: 3755 (JumpTrue)
+
+3745: EX_PopExecutionFlowIfNot
+3746:     EX_InstanceVariable [AttachTop_Idx_0_ButtonToLift]
+
+=== Block @ 3153 ===
+    Successors: 3247 (JumpTrue)
+
+3153: EX_Context
+3154:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3175:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+3184:         EX_InstanceVariable [Buttons_Bottom]
+3193:         EX_IntConst 0
+3198:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+3208: EX_LetBool
+3209:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+3218:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+3227:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+3237: EX_PopExecutionFlowIfNot
+3238:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 3247 ===
+    Successors: 
+
+3247: EX_Context
+3248:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3269:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+3278:         EX_InstanceVariable [Buttons_Bottom]
+3287:         EX_IntConst 0
+3292:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+3302: EX_LetBool
+3303:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue_1]
+3312:     EX_Context
+3313:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+3334:         EX_FinalFunction import /Script/Engine->Actor->K2_AttachToComponent
+3343:             EX_InstanceVariable [ElevatorMesh]
+3352:             EX_NameConst None
+3365:             EX_ByteConst 1
+3367:             EX_ByteConst 1
+3369:             EX_ByteConst 1
+3371:             EX_True
+3373: EX_PopExecutionFlow
+
+=== Block @ 3384 ===
+    Successors: 3481 (JumpTrue)
+
+3384: EX_Let
+3393:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3402:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+3411:         EX_Context
+3412:             EX_InstanceVariable [TeleportZone]
+3433:             EX_InstanceVariable [ChildActor]
+3442: EX_Let
+3451:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+3460:     EX_PrimitiveCast 1
+3462:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3471: EX_PopExecutionFlowIfNot
+3472:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 3481 ===
+    Successors: 
+
+3481: EX_BindDelegate CharacterLeftElevator
+3494:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+3503:     EX_Self
+3504: EX_AddMulticastDelegate
+3505:     EX_Context
+3506:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3527:         EX_InstanceVariable [CharacterLeftVolume]
+3536:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+3545: EX_BindDelegate CharacterEnteredElevator
+3558:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+3567:     EX_Self
+3568: EX_AddMulticastDelegate
+3569:     EX_Context
+3570:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3591:         EX_InstanceVariable [CharacterEnteredVolume]
+3600:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+3609: EX_Let
+3618:     EX_Context
+3619:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3640:         EX_InstanceVariable [RadiationZoneSize]
+3649:     EX_InstanceVariable [TeleportVolumeSize]
+3658: EX_Context
+3659:     EX_Context
+3660:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3681:         EX_InstanceVariable [BuffVolume]
+3702:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+3711:         EX_Context
+3712:             EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+3733:             EX_InstanceVariable [RadiationZoneSize]
+3742:         EX_True
+3744: EX_PopExecutionFlow
+
+=== Block @ 3755 ===
+    Successors: 3849 (JumpTrue)
+
+3755: EX_Context
+3756:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3777:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+3786:         EX_InstanceVariable [Buttons_Top]
+3795:         EX_IntConst 0
+3800:         EX_LocalVariable [CallFunc_Array_Get_Item_2]
+3810: EX_LetBool
+3811:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+3820:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+3829:         EX_LocalVariable [CallFunc_Array_Get_Item_2]
+3839: EX_PopExecutionFlowIfNot
+3840:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 3849 ===
+    Successors: 
+
+3849: EX_Context
+3850:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3871:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+3880:         EX_InstanceVariable [Buttons_Top]
+3889:         EX_IntConst 0
+3894:         EX_LocalVariable [CallFunc_Array_Get_Item_2]
+3904: EX_LetBool
+3905:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue]
+3914:     EX_Context
+3915:         EX_LocalVariable [CallFunc_Array_Get_Item_2]
+3936:         EX_FinalFunction import /Script/Engine->Actor->K2_AttachToComponent
+3945:             EX_InstanceVariable [ElevatorMesh]
+3954:             EX_NameConst None
+3967:             EX_ByteConst 1
+3969:             EX_ByteConst 1
+3971:             EX_ByteConst 1
+3973:             EX_True
+3975: EX_PopExecutionFlow
+
+=== Block @ 4004 ===
+    Successors: 
+
+4004: EX_LetBool
+4005:     EX_LocalVariable [Temp_bool_IsClosed_Variable_1]
+4014:     EX_True
+4015: EX_PopExecutionFlow
+
+=== Block @ 3991 ===
+    Successors: 4004 (JumpTrue)
+
+3991: EX_LetBool
+3992:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable_1]
+4001:     EX_True
+4002: EX_PopExecutionFlowIfNot
+4003:     EX_False
+
+=== Block @ 4030 ===
+    Successors: 
+
+4030: EX_PopExecutionFlow
+
+=== Block @ 3072 ===
+    Successors: 3087 (JumpFalse), 3086 (JumpTrue)
+
+3072: EX_JumpIfNot 3087
+3077:     EX_LocalVariable [Temp_bool_IsClosed_Variable_1]
+
+=== Block @ 4557 ===
+    Successors: 4626 (JumpTrue)
+
+4557: EX_LetBool
+4558:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+4567:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+4576:         EX_Self
+4578: EX_LetBool
+4579:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+4588:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+4597:         EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+4606:         EX_InstanceVariable [Automatic]
+4616: EX_PopExecutionFlowIfNot
+4617:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 4087 ===
+    Successors: 4557 (JumpFalse), 4132 (JumpTrue)
+
+4087: EX_LetBool
+4088:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+4097:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4106:         EX_InstanceVariable [ElevatorCurrentMode]
+4115:         EX_ByteConst 1
+4118: EX_JumpIfNot 4557
+4123:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 4132 ===
+    Successors: 4223 (JumpFalse), 4177 (JumpTrue)
+
+4132: EX_LetBool
+4133:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+4142:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4151:         EX_InstanceVariable [ElevatorCurrentMode]
+4160:         EX_ByteConst 2
+4163: EX_JumpIfNot 4223
+4168:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 4223 ===
+    Successors: 4552 (JumpTrue)
+
+4223: EX_Let
+4232:     EX_LocalVariable [Temp_byte_Variable_5]
+4241:     EX_InstanceVariable [ElevatorCurrentMode]
+4250: EX_Let
+4259:     EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue]
+4268:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Zero
+4278: EX_Let
+4287:     EX_LocalVariable [CallFunc_VInterpTo_Constant_InterpSpeed_ImplicitCast]
+4296:     EX_PrimitiveCast 3
+4298:         EX_InstanceVariable [ElevatorSpeed]
+4307: EX_Let
+4316:     EX_LocalVariable [CallFunc_VInterpTo_Constant_ReturnValue]
+4325:     EX_CallMath import /Script/Engine->KismetMathLibrary->VInterpTo_Constant
+4334:         EX_Context
+4335:             EX_InstanceVariable [ElevatorMesh]
+4356:             EX_InstanceVariable [RelativeLocation]
+4365:         EX_SwitchValue
+4372:             EX_LocalVariable [Temp_byte_Variable_5]
+4365:             case 0:
+4381:                 EX_ByteConst 0
+4387:                 EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue]
+4365:             case 1:
+4396:                 EX_ByteConst 1
+4402:                 EX_InstanceVariable [ElevatorTopPosition]
+4365:             case 2:
+4411:                 EX_ByteConst 2
+4417:                 EX_InstanceVariable [ElevatorTopPosition]
+4365:             case 3:
+4426:                 EX_ByteConst 3
+4432:                 EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue]
+4365:             default:
+4441:                 EX_LocalVariable [K2Node_Select_Default_2]
+4450:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+4459:         EX_LocalVariable [CallFunc_VInterpTo_Constant_InterpSpeed_ImplicitCast]
+4469: EX_Context
+4470:     EX_InstanceVariable [ElevatorMesh]
+4491:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+4500:         EX_LocalVariable [CallFunc_VInterpTo_Constant_ReturnValue]
+4509:         EX_False
+4510:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult_1]
+4519:         EX_True
+4521: EX_LetBool
+4522:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+4531:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+4540:         EX_Self
+4542: EX_PopExecutionFlowIfNot
+4543:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 4177 ===
+    Successors: 4223 (JumpFalse), 4222 (JumpTrue)
+
+4177: EX_LetBool
+4178:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+4187:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4196:         EX_InstanceVariable [ElevatorCurrentMode]
+4205:         EX_ByteConst 3
+4208: EX_JumpIfNot 4223
+4213:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 4222 ===
+    Successors: 
+
+4222: EX_PopExecutionFlow
+
+=== Block @ 4552 ===
+    Successors: 288 (JumpFalse), 268 (JumpTrue)
+
+4552: EX_Jump 689
+689: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+699: EX_Let
+708:     EX_InstanceVariable [ElevatorServerRelativePosition]
+717:     EX_Context
+718:         EX_InstanceVariable [ElevatorMesh]
+739:         EX_InstanceVariable [RelativeLocation]
+748: EX_Jump 15
+15: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+24:     EX_Self
+25:     EX_IntConst 10
+30:     EX_NameConst ElevatorServerRelativePosition
+44: EX_LocalVirtualFunction OnRep_ElevatorServerRelativePosition
+58: EX_Let
+67:     EX_LocalVariable [Temp_byte_Variable_6]
+76:     EX_InstanceVariable [ElevatorCurrentMode]
+85: EX_Let
+94:     EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_1]
+103:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Zero
+113: EX_LetBool
+114:     EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ReturnValue]
+123:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_VectorVector
+132:         EX_Context
+133:             EX_InstanceVariable [ElevatorMesh]
+154:             EX_InstanceVariable [RelativeLocation]
+163:         EX_SwitchValue
+170:             EX_LocalVariable [Temp_byte_Variable_6]
+163:             case 0:
+179:                 EX_ByteConst 0
+185:                 EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_1]
+163:             case 1:
+194:                 EX_ByteConst 1
+200:                 EX_InstanceVariable [ElevatorTopPosition]
+163:             case 2:
+209:                 EX_ByteConst 2
+215:                 EX_InstanceVariable [ElevatorTopPosition]
+163:             case 3:
+224:                 EX_ByteConst 3
+230:                 EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_1]
+163:             default:
+239:                 EX_LocalVariable [K2Node_Select_Default_3]
+248:         EX_FloatConst 0.5
+254: EX_JumpIfNot 288
+259:     EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ReturnValue]
+
+=== Block @ 4626 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:1164 (Latent), 4713
+
+4626: EX_Let
+4635:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+4644:     EX_PrimitiveCast 3
+4646:         EX_InstanceVariable [AutomaticDelay]
+4655: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+4664:     EX_Self
+4665:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+4674:     EX_StructConst import /Script/Engine->LatentActionInfo
+4687:         EX_SkipOffsetConst 1164
+4692:         EX_IntConst -570035889
+4697:         EX_NameConst ExecuteUbergraph_Elevator_ParentBP
+4710:         EX_Self
+
+=== Block @ 1164 ===
+    Successors: 1348 (JumpFalse), 1209 (JumpTrue)
+
+1164: EX_LetBool
+1165:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_4]
+1174:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1183:         EX_InstanceVariable [ElevatorCurrentMode]
+1192:         EX_ByteConst 0
+1195: EX_JumpIfNot 1348
+1200:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_4]
+
+=== Block @ 4729 ===
+    Successors: 938 (JumpFalse), 4774 (JumpTrue)
+
+4729: EX_LetBool
+4730:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4739:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4748:         EX_InstanceVariable [ElevatorCurrentMode]
+4757:         EX_ByteConst 0
+4760: EX_JumpIfNot 938
+4765:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 938 ===
+    Successors: 801 (JumpFalse), 800 (JumpTrue)
+
+938: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+948: EX_Let
+957:     EX_InstanceVariable [ElevatorCurrentMode]
+966:     EX_ByteConst 2
+968: EX_Jump 904
+904: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+913:     EX_Self
+914:     EX_IntConst 11
+919:     EX_NameConst ElevatorCurrentMode
+933: EX_Jump 885
+885: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+899: EX_Jump 767
+767: EX_CallMulticastDelegate StartedMoving__DelegateSignature
+776:     EX_InstanceVariable [StartedMoving]
+786: EX_JumpIfNot 801
+791:     EX_InstanceVariable [SilentElevator]
+
+=== Block @ 4774 ===
+    Successors: 850 (JumpFalse), 4819 (JumpTrue)
+
+4774: EX_LetBool
+4775:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4784:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4793:         EX_InstanceVariable [ElevatorCurrentMode]
+4802:         EX_ByteConst 1
+4805: EX_JumpIfNot 850
+4810:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 850 ===
+    Successors: 767
+
+850: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+860: EX_Let
+869:     EX_InstanceVariable [ElevatorCurrentMode]
+878:     EX_ByteConst 3
+880: EX_Jump 816
+816: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+825:     EX_Self
+826:     EX_IntConst 11
+831:     EX_NameConst ElevatorCurrentMode
+845: EX_Jump 753
+753: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+
+=== Block @ 4819 ===
+    Successors: 4910 (JumpFalse), 4864 (JumpTrue)
+
+4819: EX_LetBool
+4820:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4829:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4838:         EX_InstanceVariable [ElevatorCurrentMode]
+4847:         EX_ByteConst 2
+4850: EX_JumpIfNot 4910
+4855:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 4910 ===
+    Successors: 
+
+4910: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+4919:     EX_Self
+4920:     EX_StringConst Elevator is already on its way up
+4955:     EX_True
+4956:     EX_True
+4957:     EX_StructConst import /Script/CoreUObject->LinearColor
+4970:         EX_FloatConst 0
+4975:         EX_FloatConst 0.66
+4980:         EX_FloatConst 1
+4985:         EX_FloatConst 1
+4991:     EX_FloatConst 2
+4996:     EX_NameConst None
+5010: EX_PopExecutionFlow
+
+=== Block @ 4864 ===
+    Successors: 938 (JumpFalse), 4909 (JumpTrue)
+
+4864: EX_LetBool
+4865:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4874:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4883:         EX_InstanceVariable [ElevatorCurrentMode]
+4892:         EX_ByteConst 3
+4895: EX_JumpIfNot 938
+4900:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 4909 ===
+    Successors: 
+
+4909: EX_PopExecutionFlow
+
+=== Block @ 5021 ===
+    Successors: 1129 (JumpFalse), 5066 (JumpTrue)
+
+5021: EX_LetBool
+5022:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+5031:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+5040:         EX_InstanceVariable [ElevatorCurrentMode]
+5049:         EX_ByteConst 0
+5052: EX_JumpIfNot 1129
+5057:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+
+=== Block @ 1129 ===
+    Successors: 
+
+1129: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1139: EX_Let
+1148:     EX_InstanceVariable [ElevatorCurrentMode]
+1157:     EX_ByteConst 2
+1159: EX_Jump 1095
+1095: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1104:     EX_Self
+1105:     EX_IntConst 11
+1110:     EX_NameConst ElevatorCurrentMode
+1124: EX_Jump 1076
+1076: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+1090: EX_Jump 987
+987: EX_CallMulticastDelegate StartedMoving__DelegateSignature
+996:     EX_InstanceVariable [StartedMoving]
+1006: EX_PopExecutionFlow
+
+=== Block @ 5066 ===
+    Successors: 1041 (JumpFalse), 5111 (JumpTrue)
+
+5066: EX_LetBool
+5067:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+5076:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+5085:         EX_InstanceVariable [ElevatorCurrentMode]
+5094:         EX_ByteConst 1
+5097: EX_JumpIfNot 1041
+5102:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+
+=== Block @ 1041 ===
+    Successors: 987
+
+1041: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1051: EX_Let
+1060:     EX_InstanceVariable [ElevatorCurrentMode]
+1069:     EX_ByteConst 3
+1071: EX_Jump 1007
+1007: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1016:     EX_Self
+1017:     EX_IntConst 11
+1022:     EX_NameConst ElevatorCurrentMode
+1036: EX_Jump 973
+973: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+
+=== Block @ 5111 ===
+    Successors: 1041 (JumpFalse), 5156 (JumpTrue)
+
+5111: EX_LetBool
+5112:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+5121:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+5130:         EX_InstanceVariable [ElevatorCurrentMode]
+5139:         EX_ByteConst 2
+5142: EX_JumpIfNot 1041
+5147:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+
+=== Block @ 5156 ===
+    Successors: 5202 (JumpFalse), 5201 (JumpTrue)
+
+5156: EX_LetBool
+5157:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+5166:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+5175:         EX_InstanceVariable [ElevatorCurrentMode]
+5184:         EX_ByteConst 3
+5187: EX_JumpIfNot 5202
+5192:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_2]
+
+=== Block @ 5202 ===
+    Successors: 
+
+5202: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+5211:     EX_Self
+5212:     EX_StringConst Elevator is already on its way down
+5249:     EX_True
+5250:     EX_True
+5251:     EX_StructConst import /Script/CoreUObject->LinearColor
+5264:         EX_FloatConst 0
+5269:         EX_FloatConst 0.66
+5274:         EX_FloatConst 1
+5279:         EX_FloatConst 1
+5285:     EX_FloatConst 2
+5290:     EX_NameConst None
+5304: EX_PopExecutionFlow
+
+=== Block @ 5201 ===
+    Successors: 
+
+5201: EX_PopExecutionFlow
+
+=== Block @ 5305 ===
+    Successors: 
+
+5305: EX_LetObj
+5306:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+5315:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+5324:         EX_InstanceVariable [SFX_ElevatorStart]
+5333:         EX_InstanceVariable [Audio]
+5342:         EX_NameConst None
+5355:         EX_VectorConst 0,0,0
+5380:         EX_RotationConst 0,0,0
+5405:         EX_ByteConst 0
+5407:         EX_False
+5408:         EX_FloatConst 1
+5413:         EX_FloatConst 1
+5418:         EX_FloatConst 0
+5423:         EX_NoObject
+5424:         EX_NoObject
+5425:         EX_True
+5427: EX_PopExecutionFlow
+
+=== Block @ 5447 ===
+    Successors: 3072 (Push), 4036
+
+5447: EX_Jump 4031
+4031: EX_PushExecutionFlow 3072
+
+=== Block @ 5428 ===
+    Successors: 1814 (JumpFalse), 1748 (JumpTrue)
+
+5428: EX_LocalVirtualFunction CheckInitialSetup
+5442: EX_Jump 1868
+1868: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1878: EX_Let
+1887:     EX_LocalVariable [Temp_byte_Variable]
+1896:     EX_ByteConst 1
+1898: EX_Let
+1907:     EX_LocalVariable [Temp_byte_Variable_1]
+1916:     EX_ByteConst 0
+1918: EX_LetBool
+1919:     EX_LocalVariable [Temp_bool_Variable]
+1928:     EX_LocalVariable [K2Node_CustomEvent_Top]
+1937: EX_Let
+1946:     EX_InstanceVariable [ElevatorCurrentMode]
+1955:     EX_SwitchValue
+1962:         EX_LocalVariable [Temp_bool_Variable]
+1955:         case 0:
+1971:             EX_False
+1976:             EX_LocalVariable [Temp_byte_Variable_1]
+1955:         case 1:
+1985:             EX_True
+1990:             EX_LocalVariable [Temp_byte_Variable]
+1955:         default:
+1999:             EX_LocalVariable [K2Node_Select_Default]
+2008: EX_Jump 1834
+1834: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1843:     EX_Self
+1844:     EX_IntConst 11
+1849:     EX_NameConst ElevatorCurrentMode
+1863: EX_Jump 1426
+1426: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+1440: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1450: EX_Let
+1459:     EX_LocalVariable [Temp_byte_Variable_2]
+1468:     EX_InstanceVariable [ElevatorCurrentMode]
+1477: EX_Let
+1486:     EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_2]
+1495:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Zero
+1505: EX_Let
+1514:     EX_InstanceVariable [ElevatorServerRelativePosition]
+1523:     EX_SwitchValue
+1530:         EX_LocalVariable [Temp_byte_Variable_2]
+1523:         case 0:
+1539:             EX_ByteConst 0
+1545:             EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_2]
+1523:         case 1:
+1554:             EX_ByteConst 1
+1560:             EX_InstanceVariable [ElevatorTopPosition]
+1523:         case 2:
+1569:             EX_ByteConst 2
+1575:             EX_InstanceVariable [ElevatorTopPosition]
+1523:         case 3:
+1584:             EX_ByteConst 3
+1590:             EX_LocalVariable [CallFunc_Vector_Zero_ReturnValue_2]
+1523:         default:
+1599:             EX_LocalVariable [K2Node_Select_Default_4]
+1608: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1617:     EX_Self
+1618:     EX_IntConst 10
+1623:     EX_NameConst ElevatorServerRelativePosition
+1637: EX_LocalVirtualFunction OnRep_ElevatorServerRelativePosition
+1651: EX_Context
+1652:     EX_InstanceVariable [ElevatorMesh]
+1673:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+1682:         EX_InstanceVariable [ElevatorServerRelativePosition]
+1691:         EX_False
+1692:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+1701:         EX_True
+1703: EX_LetBool
+1704:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_5]
+1713:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1722:         EX_InstanceVariable [ElevatorCurrentMode]
+1731:         EX_ByteConst 0
+1734: EX_JumpIfNot 1814
+1739:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_5]
+
+=== Block @ 4714 ===
+    Successors: 4031
+
+4714: EX_Jump 4031
+
+=== Block @ 4042 ===
+    Successors: 4557 (JumpFalse), 4087 (JumpTrue)
+
+4042: EX_LetBool
+4043:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+4052:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4061:         EX_InstanceVariable [ElevatorCurrentMode]
+4070:         EX_ByteConst 0
+4073: EX_JumpIfNot 4557
+4078:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 4041 ===
+    Successors: 
+
+4041: EX_PopExecutionFlow
+
+=== Block @ 5011 ===
+    Successors: 5021 (JumpTrue)
+
+5011: EX_PopExecutionFlowIfNot
+5012:     EX_LocalVariable [K2Node_CustomEvent_Activated]
+
+=== Block @ 4719 ===
+    Successors: 4729 (JumpTrue)
+
+4719: EX_PopExecutionFlowIfNot
+4720:     EX_LocalVariable [K2Node_CustomEvent_Activated_1]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 273 ===
+    Successors: 664 (JumpFalse), 287 (JumpTrue)
+
+273: EX_JumpIfNot 664
+278:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+=== Block @ 2221 ===
+    Successors: 
+
+2221: EX_BindDelegate TryPressTopButton
+2234:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+2243:     EX_Self
+2244: EX_Context
+2245:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2266:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+2275:         EX_InstanceVariable [Buttons_Top]
+2284:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+2293:         EX_LocalVariable [CallFunc_Array_Get_Item_3]
+2303: EX_AddMulticastDelegate
+2304:     EX_Context
+2305:         EX_LocalVariable [CallFunc_Array_Get_Item_3]
+2326:         EX_InstanceVariable [ButtonPressed]
+2335:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+2344: EX_PopExecutionFlow
+
+=== Block @ 2604 ===
+    Successors: 
+
+2604: EX_BindDelegate TryPressBottomButton
+2617:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2626:     EX_Self
+2627: EX_Context
+2628:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2649:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+2658:         EX_InstanceVariable [Buttons_Bottom]
+2667:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2676:         EX_LocalVariable [CallFunc_Array_Get_Item]
+2686: EX_AddMulticastDelegate
+2687:     EX_Context
+2688:         EX_LocalVariable [CallFunc_Array_Get_Item]
+2709:         EX_InstanceVariable [ButtonPressed]
+2718:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2727: EX_PopExecutionFlow
+
+=== Block @ 3138 ===
+    Successors: 3745 (Push), 3143
+
+3138: EX_PushExecutionFlow 3745
+
+=== Block @ 3379 ===
+    Successors: 2802 (Push), 2032
+
+3379: EX_Jump 2927
+2927: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+2937: EX_Let
+2946:     EX_LocalVariable [Temp_byte_Variable_3]
+2955:     EX_ByteConst 1
+2957: EX_Let
+2966:     EX_LocalVariable [Temp_byte_Variable_4]
+2975:     EX_ByteConst 0
+2977: EX_LetBool
+2978:     EX_LocalVariable [Temp_bool_Variable_1]
+2987:     EX_InstanceVariable [StartAtTop]
+2996: EX_Let
+3005:     EX_InstanceVariable [ElevatorCurrentMode]
+3014:     EX_SwitchValue
+3021:         EX_LocalVariable [Temp_bool_Variable_1]
+3014:         case 0:
+3030:             EX_False
+3035:             EX_LocalVariable [Temp_byte_Variable_4]
+3014:         case 1:
+3044:             EX_True
+3049:             EX_LocalVariable [Temp_byte_Variable_3]
+3014:         default:
+3058:             EX_LocalVariable [K2Node_Select_Default_1]
+3067: EX_Jump 2893
+2893: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2902:     EX_Self
+2903:     EX_IntConst 11
+2908:     EX_NameConst ElevatorCurrentMode
+2922: EX_Jump 2013
+2013: EX_LocalVirtualFunction OnRep_ElevatorCurrentMode
+2027: EX_PushExecutionFlow 2802
+
+=== Block @ 4713 ===
+    Successors: 
+
+4713: EX_PopExecutionFlow
+
+=== Block @ 4036 ===
+    Successors: 3991 (JumpFalse), 4030 (JumpTrue)
+
+4036: EX_Jump 4016
+4016: EX_JumpIfNot 3991
+4021:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable_1]
+
+=== Block @ 3143 ===
+    Successors: 3153 (JumpTrue)
+
+3143: EX_PopExecutionFlowIfNot
+3144:     EX_InstanceVariable [AttachBottom_Idx_0_ButtonToLift]
+
+=== Block @ 2032 ===
+    Successors: 2078
+
+2032: EX_Let
+2041:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2050:     EX_IntConst 0
+2055: EX_Let
+2064:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+2073:     EX_IntConst 0
+
+FunctionExport GetPluggedInDeviceCount
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Count]
+18:     EX_IntConst 0
+23: EX_Return
+24:     EX_Nothing
+
+FunctionExport GetPowerParentIndex
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Index]
+18:     EX_IntConst 0
+23: EX_Return
+24:     EX_Nothing
+
+FunctionExport HasBatteryInParentChain
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_False
+11: EX_Return
+12:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport IsElevatorMoving
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+19:         EX_InstanceVariable [ElevatorCurrentMode]
+28:         EX_ByteConst 3
+31: EX_LetBool
+32:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue_1]
+41:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+50:         EX_InstanceVariable [ElevatorCurrentMode]
+59:         EX_ByteConst 2
+62: EX_LetBool
+63:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+72:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+81:         EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue_1]
+90:         EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+100: EX_LetBool
+101:     EX_LocalOutVariable [ReturnValue]
+110:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+119: EX_Return
+120:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport IsLocationWithinHorizontalBounds
+=== Block @ 0 ===
+    Successors: 580 (Push), 5
+
+0: EX_PushExecutionFlow 580
+
+=== Block @ 580 ===
+    Successors: 
+
+580: EX_Return
+581:     EX_Nothing
+
+=== Block @ 569 ===
+    Successors: 580
+
+569: EX_LetBool
+570:     EX_LocalOutVariable [WithinBounds]
+579:     EX_False
+
+=== Block @ 107 ===
+    Successors: 580
+
+107: EX_Let
+116:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+125:     EX_Context
+126:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+147:         EX_FinalFunction import /Script/Engine->Actor->GetTransform
+157: EX_Let
+166:     EX_LocalVariable [CallFunc_InverseTransformLocation_ReturnValue]
+175:     EX_CallMath import /Script/Engine->KismetMathLibrary->InverseTransformLocation
+184:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+193:         EX_LocalVariable [Location]
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_Vector_GetAbs_ReturnValue]
+221:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_GetAbs
+230:         EX_LocalVariable [CallFunc_InverseTransformLocation_ReturnValue]
+240: EX_Let
+249:     EX_LocalVariable [RelativeLocation]
+258:     EX_LocalVariable [CallFunc_Vector_GetAbs_ReturnValue]
+267: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+276:     EX_LocalVariable [RelativeLocation]
+285:     EX_LocalVariable [CallFunc_BreakVector_X]
+294:     EX_LocalVariable [CallFunc_BreakVector_Y]
+303:     EX_LocalVariable [CallFunc_BreakVector_Z]
+313: EX_Let
+322:     EX_LocalVariable [CallFunc_GetScaledBoxExtent_ReturnValue]
+331:     EX_Context
+332:         EX_Context
+333:             EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+354:             EX_InstanceVariable [BuffVolume]
+375:         EX_FinalFunction import /Script/Engine->BoxComponent->GetScaledBoxExtent
+385: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+394:     EX_LocalVariable [CallFunc_GetScaledBoxExtent_ReturnValue]
+403:     EX_LocalVariable [CallFunc_BreakVector_X_1]
+412:     EX_LocalVariable [CallFunc_BreakVector_Y_1]
+421:     EX_LocalVariable [CallFunc_BreakVector_Z_1]
+431: EX_LetBool
+432:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+441:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+450:         EX_LocalVariable [CallFunc_BreakVector_Y]
+459:         EX_LocalVariable [CallFunc_BreakVector_Y_1]
+469: EX_LetBool
+470:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue_1]
+479:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+488:         EX_LocalVariable [CallFunc_BreakVector_X]
+497:         EX_LocalVariable [CallFunc_BreakVector_X_1]
+507: EX_LetBool
+508:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+517:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+526:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue_1]
+535:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+545: EX_LetBool
+546:     EX_LocalOutVariable [WithinBounds]
+555:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+564: EX_Jump 580
+
+=== Block @ 5 ===
+    Successors: 569 (Push), 10
+
+5: EX_PushExecutionFlow 569
+
+=== Block @ 10 ===
+    Successors: 107 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+28:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+37:         EX_Context
+38:             EX_InstanceVariable [TeleportZone]
+59:             EX_InstanceVariable [ChildActor]
+68: EX_Let
+77:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+86:     EX_PrimitiveCast 1
+88:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+97: EX_PopExecutionFlowIfNot
+98:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport IsPowered
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [PowerOn]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport IsPowerSocket
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [CanBePluggedInto]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport OnElevatorServerRelativePositionUpdated
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 171 (JumpFalse), 119 (JumpTrue)
+
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+50:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+59:         EX_InstanceVariable [ElevatorServerRelativePosition]
+68:         EX_Context
+69:             EX_InstanceVariable [ElevatorMesh]
+90:             EX_InstanceVariable [RelativeLocation]
+99:         EX_FloatConst 50
+105: EX_JumpIfNot 171
+110:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 35 ===
+    Successors: 171
+
+35: EX_Jump 171
+
+=== Block @ 171 ===
+    Successors: 
+
+171: EX_Return
+172:     EX_Nothing
+
+=== Block @ 119 ===
+    Successors: 171
+
+119: EX_Context
+120:     EX_InstanceVariable [ElevatorMesh]
+141:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+150:         EX_InstanceVariable [ElevatorServerRelativePosition]
+159:         EX_False
+160:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+169:         EX_True
+
+FunctionExport OnLoadedFromSave
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:5428 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Top]
+9:     EX_LocalVariable [Top]
+18: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+27:     EX_IntConst 5428
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_ElevatorCurrentMode
+=== Block @ 0 ===
+    Successors: 730 (Push), 5
+
+0: EX_PushExecutionFlow 730
+
+=== Block @ 730 ===
+    Successors: 
+
+730: EX_Return
+731:     EX_Nothing
+
+=== Block @ 191 ===
+    Successors: 206 (JumpFalse), 205 (JumpTrue)
+
+191: EX_JumpIfNot 206
+196:     EX_InstanceVariable [SilentElevator]
+
+=== Block @ 392 ===
+    Successors: 489 (JumpTrue)
+
+392: EX_Let
+401:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+410:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+419:         EX_Context
+420:             EX_InstanceVariable [TeleportZone]
+441:             EX_InstanceVariable [ChildActor]
+450: EX_Let
+459:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+468:     EX_PrimitiveCast 1
+470:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+479: EX_PopExecutionFlowIfNot
+480:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 55 ===
+    Successors: 392 (JumpFalse), 100 (JumpTrue)
+
+55: EX_LetBool
+56:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+65:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+74:         EX_InstanceVariable [ElevatorCurrentMode]
+83:         EX_ByteConst 1
+86: EX_JumpIfNot 392
+91:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 100 ===
+    Successors: 527 (JumpFalse), 145 (JumpTrue)
+
+100: EX_LetBool
+101:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+110:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+119:         EX_InstanceVariable [ElevatorCurrentMode]
+128:         EX_ByteConst 2
+131: EX_JumpIfNot 527
+136:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 527 ===
+    Successors: 624 (JumpTrue)
+
+527: EX_Let
+536:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone_1]
+545:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+554:         EX_Context
+555:             EX_InstanceVariable [TeleportZone]
+576:             EX_InstanceVariable [ChildActor]
+585: EX_Let
+594:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+603:     EX_PrimitiveCast 1
+605:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone_1]
+614: EX_PopExecutionFlowIfNot
+615:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 145 ===
+    Successors: 527 (JumpFalse), 190 (JumpTrue)
+
+145: EX_LetBool
+146:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+155:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+164:         EX_InstanceVariable [ElevatorCurrentMode]
+173:         EX_ByteConst 3
+176: EX_JumpIfNot 527
+181:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 190 ===
+    Successors: 
+
+190: EX_PopExecutionFlow
+
+=== Block @ 206 ===
+    Successors: 
+
+206: EX_Let
+215:     EX_LocalVariable [Temp_byte_Variable]
+224:     EX_InstanceVariable [ElevatorCurrentMode]
+233: EX_Context
+234:     EX_InstanceVariable [Audio]
+255:     EX_FinalFunction import /Script/Engine->AudioComponent->SetSound
+264:         EX_SwitchValue
+271:             EX_LocalVariable [Temp_byte_Variable]
+264:             case 0:
+280:                 EX_ByteConst 0
+286:                 EX_InstanceVariable [SFX_ElevatorStop]
+264:             case 1:
+295:                 EX_ByteConst 1
+301:                 EX_InstanceVariable [SFX_ElevatorStop]
+264:             case 2:
+310:                 EX_ByteConst 2
+316:                 EX_InstanceVariable [SFX_ElevatorMovingLoop]
+264:             case 3:
+325:                 EX_ByteConst 3
+331:                 EX_InstanceVariable [SFX_ElevatorMovingLoop]
+264:             default:
+340:                 EX_LocalVariable [K2Node_Select_Default]
+350: EX_Context
+351:     EX_InstanceVariable [Audio]
+372:     EX_VirtualFunction Play
+385:         EX_FloatConst 0
+391: EX_PopExecutionFlow
+
+=== Block @ 205 ===
+    Successors: 
+
+205: EX_PopExecutionFlow
+
+=== Block @ 489 ===
+    Successors: 
+
+489: EX_Context
+490:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+511:     EX_VirtualFunction SetActorTickEnabled
+524:         EX_False
+526: EX_PopExecutionFlow
+
+=== Block @ 624 ===
+    Successors: 
+
+624: EX_Context
+625:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+646:     EX_LocalVirtualFunction WakePhysicsOnMovingPlatform
+659:         EX_Context
+660:             EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone_1]
+681:             EX_InstanceVariable [BuffVolume]
+690:         EX_Self
+692: EX_Context
+693:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone_1]
+714:     EX_VirtualFunction SetActorTickEnabled
+727:         EX_True
+729: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 191 (Push), 10
+
+5: EX_PushExecutionFlow 191
+
+=== Block @ 10 ===
+    Successors: 392 (JumpFalse), 55 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+20:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+29:         EX_InstanceVariable [ElevatorCurrentMode]
+38:         EX_ByteConst 0
+41: EX_JumpIfNot 392
+46:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+FunctionExport OnRep_ElevatorServerRelativePosition
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction OnElevatorServerRelativePositionUpdated
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport PlugCordAttachLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [RelativeLocation]
+18:     EX_VectorConst 0,0,0
+43: EX_Return
+44:     EX_Nothing
+
+FunctionExport PowerParent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ParentPowerSource]
+10:     EX_NoObject
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport ReachedBottom__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ReachedTop__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:4714 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+9:     EX_IntConst 4714
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:4042 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+27:     EX_IntConst 4042
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport RequiresPowerSocket
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [MustBePluggedIn]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport RestoresSanityNearbyWhenPowered
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [RestoresSanity]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport SaveElevatorStateToWorldSave
+=== Block @ 0 ===
+    Successors: 161 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 161
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 161 ===
+    Successors: 
+
+161: EX_Return
+162:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 161
+
+35: EX_LetObj
+36:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+45:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+54:         EX_Self
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+74:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+83:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+92: EX_Let
+101:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+110:     EX_PrimitiveCast 1
+112:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+121: EX_Context
+122:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+143:     EX_LocalVirtualFunction UpdateActorToWorldSave
+156:         EX_Self
+157:         EX_False
+158:         EX_ByteConst 11
+
+FunctionExport StartedMoving__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:4041 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+9:     EX_IntConst 4041
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport TryPressBottomButton
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:5011 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+27:     EX_IntConst 5011
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TryPressTopButton
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Elevator_ParentBP:4719 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Activated_1]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_Elevator_ParentBP
+27:     EX_IntConst 4719
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 1458 (Push), 5
+
+0: EX_PushExecutionFlow 1458
+
+=== Block @ 1458 ===
+    Successors: 
+
+1458: EX_Return
+1459:     EX_Nothing
+
+=== Block @ 753 ===
+    Successors: 850 (JumpTrue)
+
+753: EX_Let
+762:     EX_LocalVariable [K2Node_DynamicCast_AsNo_Loading_Freeze_Zone]
+771:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/NoLoadingFreezeZone->NoLoadingFreezeZone_C
+780:         EX_Context
+781:             EX_InstanceVariable [LoadIgnoreZone]
+802:             EX_InstanceVariable [ChildActor]
+811: EX_Let
+820:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+829:     EX_PrimitiveCast 1
+831:         EX_LocalVariable [K2Node_DynamicCast_AsNo_Loading_Freeze_Zone]
+840: EX_PopExecutionFlowIfNot
+841:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 520 ===
+    Successors: 617 (JumpTrue)
+
+520: EX_Let
+529:     EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+538:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/ElevatorZone->ElevatorZone_C
+547:         EX_Context
+548:             EX_InstanceVariable [TeleportZone]
+569:             EX_InstanceVariable [ChildActor]
+578: EX_Let
+587:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+596:     EX_PrimitiveCast 1
+598:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+607: EX_PopExecutionFlowIfNot
+608:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 986 ===
+    Successors: 
+
+986: EX_Let
+995:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+1004:     EX_Context
+1005:         EX_InstanceVariable [ElevatorMesh]
+1026:         EX_FinalFunction import /Script/Engine->SceneComponent->GetRelativeTransform
+1036: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+1045:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+1054:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+1063:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+1072:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+1082: EX_Let
+1091:     EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+1100:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectVector
+1109:         EX_VectorConst 0,0,0
+1134:         EX_InstanceVariable [ElevatorTopPosition]
+1143:         EX_InstanceVariable [StartAtTop]
+1153: EX_Let
+1162:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1171:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1180:         EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+1189:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+1198:         EX_LocalVariable [CallFunc_BreakTransform_Scale]
+1208: EX_Context
+1209:     EX_InstanceVariable [HologramStopPoint]
+1230:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeTransform
+1239:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1248:         EX_False
+1249:         EX_LocalVariable [CallFunc_K2_SetRelativeTransform_SweepHitResult]
+1258:         EX_False
+1260: EX_Let
+1269:     EX_LocalVariable [CallFunc_SelectVector_ReturnValue_1]
+1278:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectVector
+1287:         EX_InstanceVariable [ElevatorTopPosition]
+1296:         EX_VectorConst 0,0,0
+1321:         EX_InstanceVariable [StartAtTop]
+1331: EX_Context
+1332:     EX_InstanceVariable [ElevatorMesh]
+1353:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+1362:         EX_LocalVariable [CallFunc_SelectVector_ReturnValue_1]
+1371:         EX_False
+1372:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+1381:         EX_False
+1383: EX_PopExecutionFlow
+
+=== Block @ 433 ===
+    Successors: 1384 (Push), 465
+
+433: EX_Let
+442:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+451:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+460: EX_PushExecutionFlow 1384
+
+=== Block @ 1384 ===
+    Successors: 986 (JumpFalse), 433 (JumpTrue)
+
+1384: EX_Let
+1393:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1402:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1411:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1420:         EX_IntConst 1
+1426: EX_Let
+1435:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1444:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1453: EX_Jump 268
+268: EX_Let
+277:     EX_LocalVariable [CallFunc_GetMaterials_ReturnValue]
+286:     EX_Context
+287:         EX_InstanceVariable [HologramStopPoint]
+308:         EX_VirtualFunction GetMaterials
+322: EX_Let
+331:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+340:     EX_Context
+341:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+362:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+371:             EX_LocalVariable [CallFunc_GetMaterials_ReturnValue]
+381: EX_LetBool
+382:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+391:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+400:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+409:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+419: EX_JumpIfNot 986
+424:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 617 ===
+    Successors: 
+
+617: EX_Let
+626:     EX_Context
+627:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+648:         EX_InstanceVariable [RadiationZoneSize]
+657:     EX_InstanceVariable [TeleportVolumeSize]
+666: EX_Context
+667:     EX_Context
+668:         EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+689:         EX_InstanceVariable [BuffVolume]
+710:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+719:         EX_Context
+720:             EX_LocalVariable [K2Node_DynamicCast_AsElevator_Zone]
+741:             EX_InstanceVariable [RadiationZoneSize]
+750:         EX_True
+752: EX_PopExecutionFlow
+
+=== Block @ 850 ===
+    Successors: 
+
+850: EX_Let
+859:     EX_Context
+860:         EX_LocalVariable [K2Node_DynamicCast_AsNo_Loading_Freeze_Zone]
+881:         EX_InstanceVariable [RadiationZoneSize]
+890:     EX_InstanceVariable [LoadIgnoreVolumeSize]
+899: EX_Context
+900:     EX_Context
+901:         EX_LocalVariable [K2Node_DynamicCast_AsNo_Loading_Freeze_Zone]
+922:         EX_InstanceVariable [BuffVolume]
+943:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+952:         EX_Context
+953:             EX_LocalVariable [K2Node_DynamicCast_AsNo_Loading_Freeze_Zone]
+974:             EX_InstanceVariable [RadiationZoneSize]
+983:         EX_True
+985: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 753 (Push), 10
+
+5: EX_PushExecutionFlow 753
+
+=== Block @ 465 ===
+    Successors: 
+
+465: EX_Context
+466:     EX_InstanceVariable [HologramStopPoint]
+487:     EX_VirtualFunction SetMaterial
+500:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+509:         EX_ObjectConst import /Game/Textures/M_AbioticHologram_Master->M_AbioticHologram_Master
+519: EX_PopExecutionFlow
+
+=== Block @ 10 ===
+    Successors: 520 (Push), 15
+
+10: EX_PushExecutionFlow 520
+
+=== Block @ 15 ===
+    Successors: 268
+
+15: EX_Context
+16:     EX_InstanceVariable [LightFixture]
+37:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+46:         EX_InstanceVariable [HasVisibleLight]
+55:         EX_False
+57: EX_LetBool
+58:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue_1]
+67:     EX_Context
+68:         EX_InstanceVariable [ElevatorMesh]
+89:         EX_VirtualFunction SetStaticMesh
+102:             EX_InstanceVariable [ElevatorVisualMesh]
+112: EX_LetBool
+113:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue_2]
+122:     EX_Context
+123:         EX_InstanceVariable [HologramStopPoint]
+144:         EX_VirtualFunction SetStaticMesh
+157:             EX_InstanceVariable [ElevatorVisualMesh]
+167: EX_LetBool
+168:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+177:     EX_Context
+178:         EX_InstanceVariable [RailingsMesh]
+199:         EX_VirtualFunction SetStaticMesh
+212:             EX_InstanceVariable [ElevatorRailingsMesh]
+222: EX_Let
+231:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+240:     EX_IntConst 0
+245: EX_Let
+254:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+263:     EX_IntConst 0
+

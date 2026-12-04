@@ -1,0 +1,567 @@
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_PlayerSkill_Row:751 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_PlayerSkill_Row
+9:     EX_IntConst 751
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DoesSkillHavePerks?
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_PlayerSkill_Row
+=== Block @ 0 ===
+    Successors: 1051 (Push), 5
+
+0: EX_PushExecutionFlow 1051
+
+=== Block @ 1051 ===
+    Successors: 
+
+1051: EX_Return
+1052:     EX_Nothing
+
+=== Block @ 500 ===
+    Successors: 736 (JumpFalse), 731 (JumpTrue)
+
+500: EX_Let
+509:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+518:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+527:         EX_LocalVariable [Temp_int_Variable]
+536:         EX_IntConst 1
+542: EX_Let
+551:     EX_LocalVariable [Temp_int_Variable]
+560:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+569: EX_Context
+570:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+591:     EX_LocalVirtualFunction GetAbioticGameInstance
+604:         EX_Self
+605:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+615: EX_Let
+624:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+633:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+642:         EX_Context
+643:             EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+664:             EX_InstanceVariable [MaxSkillLevel]
+673:         EX_IntConst 1
+679: EX_LetBool
+680:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+689:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_IntInt
+698:         EX_LocalVariable [Temp_int_Variable]
+707:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+717: EX_JumpIfNot 736
+722:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+
+=== Block @ 399 ===
+    Successors: 
+
+399: EX_Context
+400:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+421:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+430:         EX_LocalVariable [CallFunc_Get_Skill_Perks_FoundPerkRows]
+439:         EX_IntConst 0
+444:         EX_LocalVariable [CallFunc_Array_Get_Item]
+454: EX_Context
+455:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+476:     EX_LocalVirtualFunction SetPerk
+489:         EX_LocalVariable [CallFunc_Array_Get_Item]
+499: EX_PopExecutionFlow
+
+=== Block @ 736 ===
+    Successors: 
+
+736: EX_LocalVirtualFunction RefreshSkillInfo
+750: EX_PopExecutionFlow
+
+=== Block @ 731 ===
+    Successors: 500 (Push), 20
+
+731: EX_Jump 15
+15: EX_PushExecutionFlow 500
+
+=== Block @ 850 ===
+    Successors: 1023 (JumpTrue)
+
+850: EX_LetObj
+851:     EX_LocalVariable [CallFunc_Create_ReturnValue_1]
+860:     EX_Context
+861:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+882:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+891:             EX_Self
+892:             EX_ObjectConst import /Game/Blueprints/Widgets/W_PipTooltip->W_PipTooltip_C
+901:             EX_NoObject
+903: EX_LetObj
+904:     EX_InstanceVariable [PipTooltip]
+913:     EX_LocalVariable [CallFunc_Create_ReturnValue_1]
+922: EX_LetObj
+923:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+932:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+941:         EX_Self
+942:         EX_IntConst 0
+948: EX_Let
+957:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+966:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+975:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+984: EX_Let
+993:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1002:     EX_PrimitiveCast 1
+1004:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1013: EX_PopExecutionFlowIfNot
+1014:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 849 ===
+    Successors: 
+
+849: EX_PopExecutionFlow
+
+=== Block @ 1023 ===
+    Successors: 569
+
+1023: EX_Let
+1032:     EX_LocalVariable [Temp_int_Variable]
+1041:     EX_IntConst 0
+1046: EX_Jump 569
+
+=== Block @ 751 ===
+    Successors: 850 (JumpFalse), 849 (JumpTrue)
+
+751: EX_Let
+760:     EX_LocalVariable [CallFunc_GetChildrenCount_ReturnValue]
+769:     EX_Context
+770:         EX_InstanceVariable [HBox_SkillLevels]
+791:         EX_FinalFunction import /Script/UMG->PanelWidget->GetChildrenCount
+801: EX_LetBool
+802:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+811:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+820:         EX_LocalVariable [CallFunc_GetChildrenCount_ReturnValue]
+829:         EX_IntConst 0
+835: EX_JumpIfNot 850
+840:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 399 (JumpTrue)
+
+20: EX_LetObj
+21:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+30:     EX_Context
+31:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+52:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+61:             EX_Self
+62:             EX_ObjectConst import /Game/Blueprints/Widgets/W_PlayerSkill_Pip->W_PlayerSkill_Pip_C
+71:             EX_NoObject
+73: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetIntPropertyByName
+82:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+91:     EX_NameConst PipIndex
+104:     EX_LocalVariable [Temp_int_Variable]
+114: EX_Let
+123:     EX_LocalVariable [CallFunc_Array_Add_ReturnValue]
+132:     EX_Context
+133:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+154:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Add
+163:             EX_InstanceVariable [Pips]
+172:             EX_LocalVariable [CallFunc_Create_ReturnValue]
+182: EX_LetObj
+183:     EX_LocalVariable [CallFunc_AddChildToHorizontalBox_ReturnValue]
+192:     EX_Context
+193:         EX_InstanceVariable [HBox_SkillLevels]
+214:         EX_FinalFunction import /Script/UMG->HorizontalBox->AddChildToHorizontalBox
+223:             EX_LocalVariable [CallFunc_Create_ReturnValue]
+233: EX_Context
+234:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+255:     EX_FinalFunction import /Script/UMG->Widget->SetToolTip
+264:         EX_InstanceVariable [PipTooltip]
+274: EX_Let
+283:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+292:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+301:         EX_LocalVariable [Temp_int_Variable]
+310:         EX_IntConst 1
+316: EX_Context
+317:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+338:     EX_LocalVirtualFunction Get Skill Perks
+351:         EX_InstanceVariable [SkillRow]
+360:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+369:         EX_Self
+370:         EX_LocalVariable [CallFunc_Get_Skill_Perks_Success]
+379:         EX_LocalVariable [CallFunc_Get_Skill_Perks_FoundPerkRows]
+389: EX_PopExecutionFlowIfNot
+390:     EX_LocalVariable [CallFunc_Get_Skill_Perks_Success]
+
+FunctionExport RefreshSkillInfo
+=== Block @ 0 ===
+    Successors: 2403 (Push), 5
+
+0: EX_PushExecutionFlow 2403
+
+=== Block @ 2403 ===
+    Successors: 
+
+2403: EX_Return
+2404:     EX_Nothing
+
+=== Block @ 106 ===
+    Successors: 189 (JumpFalse), 188 (JumpTrue)
+
+106: EX_CallMath import /Script/AbioticFactor->SkillHandleFunctionLibrary->GetSkillRow
+115:     EX_InstanceVariable [SkillRow]
+124:     EX_LocalVariable [CallFunc_GetSkillRow_Data]
+133:     EX_LocalVariable [CallFunc_GetSkillRow_ReturnPath]
+143: EX_LetBool
+144:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+153:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+162:         EX_LocalVariable [CallFunc_GetSkillRow_ReturnPath]
+171:         EX_ByteConst 0
+174: EX_JumpIfNot 189
+179:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 189 ===
+    Successors: 1075 (JumpFalse), 290 (JumpTrue)
+
+189: EX_Let
+198:     EX_InstanceVariable [Type]
+207:     EX_StructMemberContext [SkillType]
+216:         EX_LocalVariable [CallFunc_GetSkillRow_Data]
+225: EX_LetBool
+226:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+235:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+244:         EX_Context
+245:             EX_InstanceVariable [SkillIcon]
+266:             EX_InstanceVariable [ToolTipWidget]
+276: EX_JumpIfNot 1075
+281:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 188 ===
+    Successors: 
+
+188: EX_PopExecutionFlow
+
+=== Block @ 1075 ===
+    Successors: 290
+
+1075: EX_Context
+1076:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+1097:     EX_LocalVirtualFunction CreateNewButtonGenericTooltip
+1110:         EX_InstanceVariable [SkillIcon]
+1119:         EX_StructMemberContext [DisplayName]
+1128:             EX_LocalVariable [CallFunc_GetSkillRow_Data]
+1137:         EX_StructMemberContext [DisplayDescription]
+1146:             EX_LocalVariable [CallFunc_GetSkillRow_Data]
+1155:         EX_TextConst
+1157:         EX_Self
+1159: EX_Jump 290
+
+=== Block @ 290 ===
+    Successors: 1164 (Push), 295
+
+290: EX_PushExecutionFlow 1164
+
+=== Block @ 1164 ===
+    Successors: 
+
+1164: EX_Context
+1165:     EX_InstanceVariable [SkillIcon]
+1186:     EX_VirtualFunction SetBrushFromSoftTexture
+1199:         EX_StructMemberContext [Icon]
+1208:             EX_LocalVariable [CallFunc_GetSkillRow_Data]
+1217:         EX_False
+1219: EX_PopExecutionFlow
+
+=== Block @ 725 ===
+    Successors: 1220 (Push), 757
+
+725: EX_Let
+734:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+743:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+752: EX_PushExecutionFlow 1220
+
+=== Block @ 1220 ===
+    Successors: 725 (JumpTrue)
+
+1220: EX_Let
+1229:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1238:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1247:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1256:         EX_IntConst 1
+1262: EX_Let
+1271:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1280:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1289: EX_Jump 618
+618: EX_Let
+627:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+636:     EX_Context
+637:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+658:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+667:             EX_InstanceVariable [Pips]
+677: EX_LetBool
+678:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+687:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+696:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+705:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+715: EX_PopExecutionFlowIfNot
+716:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 1294 ===
+    Successors: 1808 (JumpFalse), 1476 (JumpTrue)
+
+1294: EX_Let
+1303:     EX_LocalVariable [CallFunc_MakeLiteralByte_ReturnValue]
+1312:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralByte
+1321:         EX_InstanceVariable [Type]
+1331: EX_Let
+1340:     EX_LocalVariable [CallFunc_GetValidValue_ReturnValue]
+1349:     EX_CallMath import /Script/Engine->KismetNodeHelperLibrary->GetValidValue
+1358:         EX_ObjectConst import /Script/AbioticFactor->ECharacterSkills
+1367:         EX_LocalVariable [CallFunc_MakeLiteralByte_ReturnValue]
+1377: EX_Context
+1378:     EX_Context
+1379:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1400:         EX_InstanceVariable [CharacterProgressionComponent]
+1421:     EX_LocalVirtualFunction CheckForTrait_FearOfViolence
+1434:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1443:         EX_LocalVariable [CallFunc_GetValidValue_ReturnValue]
+1452:         EX_LocalVariable [CallFunc_CheckForTrait_FearOfViolence_TraitBlocked]
+1462: EX_JumpIfNot 1808
+1467:     EX_LocalVariable [CallFunc_CheckForTrait_FearOfViolence_TraitBlocked]
+
+=== Block @ 977 ===
+    Successors: 
+
+977: EX_Context
+978:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+999:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1008:         EX_InstanceVariable [Pips]
+1017:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1026:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1036: EX_Context
+1037:     EX_LocalVariable [CallFunc_Array_Get_Item]
+1058:     EX_VirtualFunction SetVisibility
+1071:         EX_ByteConst 2
+1074: EX_PopExecutionFlow
+
+=== Block @ 1808 ===
+    Successors: 1968 (JumpFalse), 1860 (JumpTrue)
+
+1808: EX_LetBool
+1809:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+1818:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_DoubleDouble
+1827:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_CurrentXP]
+1836:         EX_DoubleConst 0
+1846: EX_JumpIfNot 1968
+1851:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 1476 ===
+    Successors: 
+
+1476: EX_Context
+1477:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1498:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1507:         EX_InstanceVariable [Pips]
+1516:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1525:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1535: EX_Context
+1536:     EX_LocalVariable [CallFunc_Array_Get_Item]
+1557:     EX_LocalVirtualFunction SetPipState
+1570:         EX_DoubleConst 0
+1579:         EX_True
+1580:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_MenuText.StringTable_MenuText
+            TableKey             = trait_fearofviolence_skilltooltip
+1688: EX_Context
+1689:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1710:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1719:         EX_InstanceVariable [Pips]
+1728:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1737:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1747: EX_Context
+1748:     EX_Context
+1749:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1770:         EX_InstanceVariable [PerkIcon]
+1791:     EX_VirtualFunction SetVisibility
+1804:         EX_ByteConst 2
+1807: EX_PopExecutionFlow
+
+=== Block @ 1968 ===
+    Successors: 2295 (JumpFalse), 2062 (JumpTrue)
+
+1968: EX_Let
+1977:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+1986:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+1995:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_Level]
+2004:         EX_IntConst 1
+2010: EX_LetBool
+2011:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue_1]
+2020:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+2029:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2038:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+2048: EX_JumpIfNot 2295
+2053:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue_1]
+
+=== Block @ 1860 ===
+    Successors: 
+
+1860: EX_Context
+1861:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1882:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1891:         EX_InstanceVariable [Pips]
+1900:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1909:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1919: EX_Context
+1920:     EX_LocalVariable [CallFunc_Array_Get_Item]
+1941:     EX_LocalVirtualFunction SetPipState
+1954:         EX_DoubleConst 0
+1963:         EX_False
+1964:         EX_TextConst
+1967: EX_PopExecutionFlow
+
+=== Block @ 2295 ===
+    Successors: 
+
+2295: EX_Context
+2296:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2317:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+2326:         EX_InstanceVariable [Pips]
+2335:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2344:         EX_LocalVariable [CallFunc_Array_Get_Item]
+2354: EX_Context
+2355:     EX_LocalVariable [CallFunc_Array_Get_Item]
+2376:     EX_LocalVirtualFunction SetPipState
+2389:         EX_DoubleConst 1
+2398:         EX_False
+2399:         EX_TextConst
+2402: EX_PopExecutionFlow
+
+=== Block @ 2062 ===
+    Successors: 1860 (JumpFalse), 2114 (JumpTrue)
+
+2062: EX_LetBool
+2063:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+2072:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+2081:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2090:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_Level]
+2100: EX_JumpIfNot 1860
+2105:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+
+=== Block @ 2114 ===
+    Successors: 
+
+2114: EX_Let
+2123:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+2132:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+2141:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_CurrentXP]
+2150:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_LastLevelXP]
+2159:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_NextLevelXP]
+2168:         EX_DoubleConst 0
+2177:         EX_DoubleConst 1
+2187: EX_Context
+2188:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2209:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+2218:         EX_InstanceVariable [Pips]
+2227:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+2236:         EX_LocalVariable [CallFunc_Array_Get_Item]
+2246: EX_Context
+2247:     EX_LocalVariable [CallFunc_Array_Get_Item]
+2268:     EX_LocalVirtualFunction SetPipState
+2281:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+2290:         EX_False
+2291:         EX_TextConst
+2294: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 106 (JumpTrue)
+
+5: EX_LetObj
+6:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+15:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+24:         EX_Self
+25:         EX_IntConst 0
+31: EX_Let
+40:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+49:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+58:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+67: EX_Let
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+85:     EX_PrimitiveCast 1
+87:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+96: EX_PopExecutionFlowIfNot
+97:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 295 ===
+    Successors: 618
+
+295: EX_Let
+304:     EX_LocalVariable [CallFunc_MakeLiteralByte_ReturnValue_1]
+313:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralByte
+322:         EX_InstanceVariable [Type]
+332: EX_Let
+341:     EX_LocalVariable [CallFunc_GetValidValue_ReturnValue_1]
+350:     EX_CallMath import /Script/Engine->KismetNodeHelperLibrary->GetValidValue
+359:         EX_ObjectConst import /Script/AbioticFactor->ECharacterSkills
+368:         EX_LocalVariable [CallFunc_MakeLiteralByte_ReturnValue_1]
+378: EX_Context
+379:     EX_Context
+380:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+401:         EX_InstanceVariable [CharacterProgressionComponent]
+422:     EX_LocalVirtualFunction GetCurrentSkillLevel
+435:         EX_LocalVariable [CallFunc_GetValidValue_ReturnValue_1]
+444:         EX_True
+445:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_Level]
+454:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_XPToNextLevel]
+463:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_NextLevelXP]
+472:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_LastLevelXP]
+481:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_Max]
+490:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_CurrentXP]
+499:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_CurrentXPMultiplier]
+509: EX_Context
+510:     EX_InstanceVariable [PipTooltip]
+531:     EX_LocalVirtualFunction RefreshTooltipSkill
+544:         EX_StructMemberContext [DisplayName]
+553:             EX_LocalVariable [CallFunc_GetSkillRow_Data]
+562:         EX_LocalVariable [CallFunc_GetCurrentSkillLevel_CurrentXP]
+572: EX_Let
+581:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+590:     EX_IntConst 0
+595: EX_Let
+604:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+613:     EX_IntConst 0
+
+=== Block @ 757 ===
+    Successors: 1294 (JumpFalse), 977 (JumpTrue)
+
+757: EX_Context
+758:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+779:     EX_LocalVirtualFunction GetAbioticGameInstance
+792:         EX_Self
+793:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+803: EX_Let
+812:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+821:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+830:         EX_Context
+831:             EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+852:             EX_InstanceVariable [MaxSkillLevel]
+861:         EX_IntConst 1
+867: EX_LetBool
+868:     EX_LocalVariable [CallFunc_IsDemoMode_ReturnValue]
+877:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsDemoMode
+887: EX_LetBool
+888:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+897:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+906:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+915:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+925: EX_LetBool
+926:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+935:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+944:         EX_LocalVariable [CallFunc_IsDemoMode_ReturnValue]
+953:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+963: EX_JumpIfNot 1294
+968:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+

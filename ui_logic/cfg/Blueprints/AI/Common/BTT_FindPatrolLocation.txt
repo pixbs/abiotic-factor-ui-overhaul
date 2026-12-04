@@ -1,0 +1,267 @@
+FunctionExport ExecuteUbergraph_BTT_FindPatrolLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_LocalVirtualFunction FindPatrolLocation
+23:     EX_LocalVariable [K2Node_Event_OwnerController]
+32:     EX_LocalVariable [K2Node_Event_ControlledPawn]
+41:     EX_LocalVariable [CallFunc_FindPatrolLocation_Success]
+51: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+60:     EX_LocalVariable [CallFunc_FindPatrolLocation_Success]
+70: EX_Return
+71:     EX_Nothing
+
+FunctionExport FindPatrolLocation
+=== Block @ 0 ===
+    Successors: 1282 (Push), 5
+
+0: EX_PushExecutionFlow 1282
+
+=== Block @ 1282 ===
+    Successors: 
+
+1282: EX_Return
+1283:     EX_Nothing
+
+=== Block @ 783 ===
+    Successors: 1106 (JumpTrue)
+
+783: EX_Let
+792:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+801:     EX_Context
+802:         EX_LocalVariable [PatrolReference]
+823:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+833: EX_Let
+842:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_Radius_ImplicitCast]
+851:     EX_PrimitiveCast 3
+853:         EX_InstanceVariable [AveragePatrolDistance]
+862: EX_LetBool
+863:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_ReturnValue]
+872:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->K2_GetRandomReachablePointInRadius
+881:         EX_Self
+882:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+891:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+900:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_Radius_ImplicitCast]
+909:         EX_NoObject
+910:         EX_LocalVariable [NavQuery]
+920: EX_Let
+929:     EX_InstanceVariable [Random Location]
+938:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+947: EX_LetObj
+948:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+957:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+966:         EX_LocalVariable [Controller]
+976: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsVector
+985:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+994:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+1007:         EX_NameConst TargetLocation
+1021:     EX_InstanceVariable [Random Location]
+1031: EX_Let
+1040:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+1049:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+1058:         EX_LocalVariable [Controller]
+1067: EX_Let
+1076:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+1085:     EX_PrimitiveCast 1
+1087:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+1096: EX_PopExecutionFlowIfNot
+1097:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 645 ===
+    Successors: 708 (JumpFalse), 688 (JumpTrue)
+
+645: EX_LetBool
+646:     EX_LocalVariable [CallFunc_IsValidClass_ReturnValue]
+655:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValidClass
+664:         EX_InstanceVariable [OverrideNavQuery]
+674: EX_JumpIfNot 708
+679:     EX_LocalVariable [CallFunc_IsValidClass_ReturnValue]
+
+=== Block @ 1262 ===
+    Successors: 
+
+1262: EX_LetObj
+1263:     EX_LocalVariable [PatrolReference]
+1272:     EX_LocalVariable [Pawn]
+1281: EX_PopExecutionFlow
+
+=== Block @ 94 ===
+    Successors: 1262 (JumpFalse), 253 (JumpTrue)
+
+94: EX_LetObj
+95:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+104:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+113:         EX_Context
+114:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+135:             EX_InstanceVariable [SpawnerOwner]
+145: EX_Let
+154:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+163:     EX_DynamicCast import /Script/Engine->Actor
+172:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+181: EX_Let
+190:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+199:     EX_PrimitiveCast 1
+201:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+210: EX_LetBool
+211:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+220:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+229:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+239: EX_JumpIfNot 1262
+244:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 253 ===
+    Successors: 1262 (JumpFalse), 509 (JumpTrue)
+
+253: EX_LetObj
+254:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+263:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+272:         EX_Context
+273:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+294:             EX_InstanceVariable [SpawnerOwner]
+304: EX_Let
+313:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+322:     EX_DynamicCast import /Script/Engine->Actor
+331:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+340: EX_Let
+349:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+358:     EX_PrimitiveCast 1
+360:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+369: EX_Let
+378:     EX_LocalVariable [CallFunc_GetDistanceTo_ReturnValue]
+387:     EX_Context
+388:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+409:         EX_FinalFunction import /Script/Engine->Actor->GetDistanceTo
+418:             EX_LocalVariable [Pawn]
+428: EX_Let
+437:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_A_ImplicitCast]
+446:     EX_PrimitiveCast 4
+448:         EX_LocalVariable [CallFunc_GetDistanceTo_ReturnValue]
+457: EX_LetBool
+458:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+467:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+476:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_A_ImplicitCast]
+485:         EX_DoubleConst 2000
+495: EX_JumpIfNot 1262
+500:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 509 ===
+    Successors: 
+
+509: EX_LetObj
+510:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+519:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+528:         EX_Context
+529:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+550:             EX_InstanceVariable [SpawnerOwner]
+560: EX_Let
+569:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+578:     EX_DynamicCast import /Script/Engine->Actor
+587:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+596: EX_Let
+605:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+614:     EX_PrimitiveCast 1
+616:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+625: EX_LetObj
+626:     EX_LocalVariable [PatrolReference]
+635:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+644: EX_PopExecutionFlow
+
+=== Block @ 708 ===
+    Successors: 771 (JumpFalse), 751 (JumpTrue)
+
+708: EX_LetBool
+709:     EX_LocalVariable [CallFunc_IsTamedPet_ReturnValue]
+718:     EX_CallMath import /Script/AbioticFactor->PetFunctionLibrary->IsTamedPet
+727:         EX_LocalVariable [Pawn]
+737: EX_JumpIfNot 771
+742:     EX_LocalVariable [CallFunc_IsTamedPet_ReturnValue]
+
+=== Block @ 688 ===
+    Successors: 
+
+688: EX_LetObj
+689:     EX_LocalVariable [NavQuery]
+698:     EX_InstanceVariable [OverrideNavQuery]
+707: EX_PopExecutionFlow
+
+=== Block @ 771 ===
+    Successors: 
+
+771: EX_LetObj
+772:     EX_LocalVariable [NavQuery]
+781:     EX_NoObject
+782: EX_PopExecutionFlow
+
+=== Block @ 751 ===
+    Successors: 
+
+751: EX_LetObj
+752:     EX_LocalVariable [NavQuery]
+761:     EX_ObjectConst import /Game/Blueprints/AI/NavArea/NavFilter_PetsRestricted->NavFilter_PetsRestricted_C
+770: EX_PopExecutionFlow
+
+=== Block @ 1106 ===
+    Successors: 1282
+
+1106: EX_Let
+1115:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1124:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+1133:         EX_Self
+1135: EX_Let
+1144:     EX_Context
+1145:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+1166:         EX_InstanceVariable [TimeOfLastIdlePatrol]
+1175:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1184: EX_LetBool
+1185:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+1194:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqualExactly_VectorVector
+1203:         EX_InstanceVariable [Random Location]
+1212:         EX_VectorConst 0,0,0
+1238: EX_LetBool
+1239:     EX_LocalOutVariable [Success]
+1248:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+1257: EX_Jump 1282
+
+=== Block @ 5 ===
+    Successors: 783 (Push), 10
+
+5: EX_PushExecutionFlow 783
+
+=== Block @ 10 ===
+    Successors: 645 (Push), 15
+
+10: EX_PushExecutionFlow 645
+
+=== Block @ 15 ===
+    Successors: 1262 (JumpFalse), 94 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+33:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+42:         EX_LocalVariable [Pawn]
+51: EX_Let
+60:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+69:     EX_PrimitiveCast 1
+71:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+80: EX_JumpIfNot 1262
+85:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_FindPatrolLocation:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_FindPatrolLocation
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

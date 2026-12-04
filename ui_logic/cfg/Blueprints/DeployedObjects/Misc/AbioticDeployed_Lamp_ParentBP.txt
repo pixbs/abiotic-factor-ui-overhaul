@@ -1,0 +1,1272 @@
+FunctionExport Broadcast_LightswitchSound
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2590 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2590
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Broadcast_ShowElectricalDisturbance
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:698 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 698
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction IsPowered
+13:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+23: EX_LetBool
+24:     EX_LocalOutVariable [Success]
+33:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+42: EX_LetObj
+43:     EX_LocalOutVariable [OptionalCrosshairIcon]
+52:     EX_NoObject
+53: EX_Let
+62:     EX_LocalOutVariable [OptionalTextLines]
+71:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+85: EX_Return
+86:     EX_Nothing
+
+FunctionExport ElectricalFlickerTimeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2585 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2585
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ElectricalFlickerTimeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2580 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2580
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 424 ===
+    Successors: 2742
+
+424: EX_LocalVirtualFunction TogglePowerFX
+438: EX_Jump 2742
+
+=== Block @ 320 ===
+    Successors: 2742
+
+320: EX_LetBool
+321:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+330:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+339:         EX_InstanceVariable [SwitchOn]
+349: EX_LetBool
+350:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+359:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+368:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+377:         EX_InstanceVariable [ConstructionModeActive]
+387: EX_LocalVirtualFunction Server_ToggleLight
+400:     EX_InstanceVariable [SwitchOn]
+409:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+419: EX_Jump 2742
+
+=== Block @ 2742 ===
+    Successors: 
+
+2742: EX_Return
+2743:     EX_Nothing
+
+=== Block @ 575 ===
+    Successors: 2742
+
+575: EX_Let
+584:     EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+593:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->BreakGlobalItemRowHandle
+602:         EX_InstanceVariable [DeconstructedItemData]
+612: EX_Context
+613:     EX_Context
+614:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+635:         EX_InstanceVariable [CharacterProgressionComponent]
+656:     EX_VirtualFunction Server_CheckNewItemPickedUp
+669:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+679: EX_VirtualFunction Broadcast_LightswitchSound
+693: EX_Jump 2742
+
+=== Block @ 1118 ===
+    Successors: 2742
+
+1118: EX_Context
+1119:     EX_InstanceVariable [FadeOutLight]
+1140:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+1150: EX_Jump 2742
+
+=== Block @ 865 ===
+    Successors: 2742
+
+865: EX_Context
+866:     EX_InstanceVariable [FurnitureMesh]
+887:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+896:         EX_NameConst EmissiveIntensity
+909:         EX_FloatConst 1
+915: EX_LetObj
+916:     EX_LocalVariable [Temp_object_Variable]
+925:     EX_NoObject
+926: EX_LetObj
+927:     EX_LocalVariable [Temp_object_Variable_1]
+936:     EX_NoObject
+937: EX_Let
+946:     EX_LocalVariable [Temp_byte_Variable]
+955:     EX_InstanceVariable [Light Source Type]
+964: EX_Context
+965:     EX_SwitchValue
+972:         EX_LocalVariable [Temp_byte_Variable]
+965:         case 0:
+981:             EX_ByteConst 0
+987:             EX_LocalVariable [Temp_object_Variable_1]
+965:         case 1:
+996:             EX_ByteConst 1
+1002:             EX_InstanceVariable [SpotLight]
+965:         case 2:
+1011:             EX_ByteConst 2
+1017:             EX_InstanceVariable [PointLight]
+965:         case 3:
+1026:             EX_ByteConst 3
+1032:             EX_LocalVariable [Temp_object_Variable]
+965:         default:
+1041:             EX_LocalVariable [K2Node_Select_Default]
+1062:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+1071:         EX_InstanceVariable [DefaultPointLightIntensity]
+1081: EX_Context
+1082:     EX_InstanceVariable [FadeOutLight]
+1103:     EX_FinalFunction import /Script/Engine->TimelineComponent->Stop
+1113: EX_Jump 2742
+
+=== Block @ 2590 ===
+    Successors: 2742
+
+2590: EX_Let
+2599:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+2608:     EX_Context
+2609:         EX_InstanceVariable [ButtonPrompt]
+2630:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+2640: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+2649:     EX_Self
+2650:     EX_ObjectConst import /Game/Audio/Environment/Buttons/s_lightswitch_01_Cue->s_lightswitch_01_Cue
+2659:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+2668:     EX_RotationConst 0,0,0
+2693:     EX_FloatConst 1
+2698:     EX_FloatConst 0.75
+2703:     EX_FloatConst 0
+2708:     EX_NoObject
+2709:     EX_NoObject
+2710:     EX_NoObject
+2711:     EX_NoObject
+2713: EX_Jump 2742
+
+=== Block @ 698 ===
+    Successors: 2742
+
+698: EX_Let
+707:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+716:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+725:         EX_DoubleConst 0.9
+734:         EX_DoubleConst 1.5
+744: EX_Let
+753:     EX_LocalVariable [CallFunc_SetPlayRate_NewRate_ImplicitCast]
+762:     EX_PrimitiveCast 3
+764:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+773: EX_Context
+774:     EX_InstanceVariable [ElectricalFlickerTimeline]
+795:     EX_FinalFunction import /Script/Engine->TimelineComponent->SetPlayRate
+804:         EX_LocalVariable [CallFunc_SetPlayRate_NewRate_ImplicitCast]
+814: EX_Context
+815:     EX_InstanceVariable [ElectricalFlickerTimeline]
+836:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+846: EX_Jump 2742
+
+=== Block @ 2585 ===
+    Successors: 2742
+
+2585: EX_Jump 1545
+1545: EX_LetObj
+1546:     EX_LocalVariable [Temp_object_Variable_4]
+1555:     EX_NoObject
+1556: EX_LetObj
+1557:     EX_LocalVariable [Temp_object_Variable_5]
+1566:     EX_NoObject
+1567: EX_Let
+1576:     EX_LocalVariable [Temp_byte_Variable_2]
+1585:     EX_InstanceVariable [Light Source Type]
+1594: EX_Context
+1595:     EX_SwitchValue
+1602:         EX_LocalVariable [Temp_byte_Variable_2]
+1595:         case 0:
+1611:             EX_ByteConst 0
+1617:             EX_LocalVariable [Temp_object_Variable_5]
+1595:         case 1:
+1626:             EX_ByteConst 1
+1632:             EX_InstanceVariable [SpotLight]
+1595:         case 2:
+1641:             EX_ByteConst 2
+1647:             EX_InstanceVariable [PointLight]
+1595:         case 3:
+1656:             EX_ByteConst 3
+1662:             EX_LocalVariable [Temp_object_Variable_4]
+1595:         default:
+1671:             EX_LocalVariable [K2Node_Select_Default_2]
+1692:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+1701:         EX_InstanceVariable [DefaultPointLightIntensity]
+1711: EX_Context
+1712:     EX_InstanceVariable [FurnitureMesh]
+1733:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+1742:         EX_NameConst EmissiveIntensity
+1755:         EX_FloatConst 1
+1761: EX_Jump 2742
+
+=== Block @ 2580 ===
+    Successors: 2742
+
+2580: EX_Jump 2203
+2203: EX_LetObj
+2204:     EX_LocalVariable [Temp_object_Variable_4]
+2213:     EX_NoObject
+2214: EX_LetObj
+2215:     EX_LocalVariable [Temp_object_Variable_5]
+2224:     EX_NoObject
+2225: EX_Let
+2234:     EX_LocalVariable [Temp_byte_Variable_2]
+2243:     EX_InstanceVariable [Light Source Type]
+2252: EX_Let
+2261:     EX_LocalVariable [CallFunc_Lerp_B_ImplicitCast]
+2270:     EX_PrimitiveCast 4
+2272:         EX_InstanceVariable [DefaultPointLightIntensity]
+2281: EX_Let
+2290:     EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast_1]
+2299:     EX_PrimitiveCast 4
+2301:         EX_InstanceVariable [ElectricalFlickerTimeline_NewTrack_0_2CB46D1143FFDEC778282A9214D1A849]
+2310: EX_Let
+2319:     EX_LocalVariable [CallFunc_Lerp_ReturnValue_1]
+2328:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+2337:         EX_DoubleConst 0
+2346:         EX_LocalVariable [CallFunc_Lerp_B_ImplicitCast]
+2355:         EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast_1]
+2365: EX_Let
+2374:     EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast_1]
+2383:     EX_PrimitiveCast 3
+2385:         EX_LocalVariable [CallFunc_Lerp_ReturnValue_1]
+2394: EX_Context
+2395:     EX_SwitchValue
+2402:         EX_LocalVariable [Temp_byte_Variable_2]
+2395:         case 0:
+2411:             EX_ByteConst 0
+2417:             EX_LocalVariable [Temp_object_Variable_5]
+2395:         case 1:
+2426:             EX_ByteConst 1
+2432:             EX_InstanceVariable [SpotLight]
+2395:         case 2:
+2441:             EX_ByteConst 2
+2447:             EX_InstanceVariable [PointLight]
+2395:         case 3:
+2456:             EX_ByteConst 3
+2462:             EX_LocalVariable [Temp_object_Variable_4]
+2395:         default:
+2471:             EX_LocalVariable [K2Node_Select_Default_2]
+2492:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+2501:         EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast_1]
+2511: EX_Context
+2512:     EX_InstanceVariable [FurnitureMesh]
+2533:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+2542:         EX_NameConst EmissiveIntensity
+2555:         EX_InstanceVariable [ElectricalFlickerTimeline_NewTrack_0_2CB46D1143FFDEC778282A9214D1A849]
+2565: EX_Jump 2742
+
+=== Block @ 2575 ===
+    Successors: 2742
+
+2575: EX_Jump 1766
+1766: EX_Context
+1767:     EX_InstanceVariable [FurnitureMesh]
+1788:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+1797:         EX_NameConst EmissiveIntensity
+1810:         EX_FloatConst 0
+1816: EX_Jump 1206
+1206: EX_LetObj
+1207:     EX_LocalVariable [Temp_object_Variable]
+1216:     EX_NoObject
+1217: EX_LetObj
+1218:     EX_LocalVariable [Temp_object_Variable_1]
+1227:     EX_NoObject
+1228: EX_Let
+1237:     EX_LocalVariable [Temp_byte_Variable]
+1246:     EX_InstanceVariable [Light Source Type]
+1255: EX_Context
+1256:     EX_SwitchValue
+1263:         EX_LocalVariable [Temp_byte_Variable]
+1256:         case 0:
+1272:             EX_ByteConst 0
+1278:             EX_LocalVariable [Temp_object_Variable_1]
+1256:         case 1:
+1287:             EX_ByteConst 1
+1293:             EX_InstanceVariable [SpotLight]
+1256:         case 2:
+1302:             EX_ByteConst 2
+1308:             EX_InstanceVariable [PointLight]
+1256:         case 3:
+1317:             EX_ByteConst 3
+1323:             EX_LocalVariable [Temp_object_Variable]
+1256:         default:
+1332:             EX_LocalVariable [K2Node_Select_Default]
+1353:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+1362:         EX_FloatConst 0
+1368: EX_Jump 2742
+
+=== Block @ 2570 ===
+    Successors: 2742
+
+2570: EX_Jump 1821
+1821: EX_Context
+1822:     EX_InstanceVariable [FurnitureMesh]
+1843:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+1852:         EX_NameConst EmissiveIntensity
+1865:         EX_InstanceVariable [FadeOutLight_NewTrack_0_7C05B27445434E119530A681E2E1751C]
+1875: EX_LetObj
+1876:     EX_LocalVariable [Temp_object_Variable]
+1885:     EX_NoObject
+1886: EX_LetObj
+1887:     EX_LocalVariable [Temp_object_Variable_1]
+1896:     EX_NoObject
+1897: EX_Let
+1906:     EX_LocalVariable [Temp_byte_Variable]
+1915:     EX_InstanceVariable [Light Source Type]
+1924: EX_Let
+1933:     EX_LocalVariable [CallFunc_Lerp_A_ImplicitCast]
+1942:     EX_PrimitiveCast 4
+1944:         EX_InstanceVariable [DefaultPointLightIntensity]
+1953: EX_Let
+1962:     EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+1971:     EX_PrimitiveCast 4
+1973:         EX_InstanceVariable [FadeOutLight_NewTrack_0_7C05B27445434E119530A681E2E1751C]
+1982: EX_Let
+1991:     EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+2000:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+2009:         EX_LocalVariable [CallFunc_Lerp_A_ImplicitCast]
+2018:         EX_DoubleConst 0
+2027:         EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+2037: EX_Let
+2046:     EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast]
+2055:     EX_PrimitiveCast 3
+2057:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+2066: EX_Context
+2067:     EX_SwitchValue
+2074:         EX_LocalVariable [Temp_byte_Variable]
+2067:         case 0:
+2083:             EX_ByteConst 0
+2089:             EX_LocalVariable [Temp_object_Variable_1]
+2067:         case 1:
+2098:             EX_ByteConst 1
+2104:             EX_InstanceVariable [SpotLight]
+2067:         case 2:
+2113:             EX_ByteConst 2
+2119:             EX_InstanceVariable [PointLight]
+2067:         case 3:
+2128:             EX_ByteConst 3
+2134:             EX_LocalVariable [Temp_object_Variable]
+2067:         default:
+2143:             EX_LocalVariable [K2Node_Select_Default]
+2164:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+2173:         EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast]
+2183: EX_Jump 2742
+
+=== Block @ 443 ===
+    Successors: 2742 (JumpFalse), 575 (JumpTrue)
+
+443: EX_LetBool
+444:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+453:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+462:         EX_InstanceVariable [SwitchOn]
+472: EX_LocalVirtualFunction Server_ToggleLight
+485:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+494:     EX_False
+496: EX_Let
+505:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+514:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+523:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+532: EX_Let
+541:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+550:     EX_PrimitiveCast 1
+552:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+561: EX_JumpIfNot 2742
+566:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2718 ===
+    Successors: 2742
+
+2718: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->OnLoadedFromSave
+2727:     EX_LocalVariable [K2Node_Event_NewLifespan]
+2737: EX_Jump 58
+58: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+68: EX_LetBool
+69:     EX_InstanceVariable [SwitchOn]
+78:     EX_StructMemberContext [DynamicState]
+87:         EX_InstanceVariable [ChangeableData]
+96: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_Self
+20:     EX_IntConst 27
+25:     EX_NameConst SwitchOn
+39: EX_LocalVirtualFunction OnRep_SwitchOn
+53: EX_Jump 2742
+
+=== Block @ 101 ===
+    Successors: 424 (JumpFalse), 320 (JumpTrue)
+
+101: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveBeginPlay
+111: EX_LetObj
+112:     EX_LocalVariable [Temp_object_Variable_2]
+121:     EX_NoObject
+122: EX_LetObj
+123:     EX_LocalVariable [Temp_object_Variable_3]
+132:     EX_NoObject
+133: EX_Let
+142:     EX_LocalVariable [Temp_byte_Variable_1]
+151:     EX_InstanceVariable [Light Source Type]
+160: EX_Let
+169:     EX_InstanceVariable [DefaultPointLightIntensity]
+178:     EX_Context
+179:         EX_SwitchValue
+186:             EX_LocalVariable [Temp_byte_Variable_1]
+179:             case 0:
+195:                 EX_ByteConst 0
+201:                 EX_LocalVariable [Temp_object_Variable_3]
+179:             case 1:
+210:                 EX_ByteConst 1
+216:                 EX_InstanceVariable [SpotLight]
+179:             case 2:
+225:                 EX_ByteConst 2
+231:                 EX_InstanceVariable [PointLight]
+179:             case 3:
+240:                 EX_ByteConst 3
+246:                 EX_LocalVariable [Temp_object_Variable_2]
+179:             default:
+255:                 EX_LocalVariable [K2Node_Select_Default_1]
+276:         EX_InstanceVariable [Intensity]
+285: EX_LetBool
+286:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+295:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+304:         EX_Self
+306: EX_JumpIfNot 424
+311:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 2188 ===
+    Successors: 1118 (JumpFalse), 865 (JumpTrue)
+
+2188: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+2198: EX_Jump 1373
+1373: EX_LetObj
+1374:     EX_LocalVariable [Temp_object_Variable]
+1383:     EX_NoObject
+1384: EX_LetObj
+1385:     EX_LocalVariable [Temp_object_Variable_1]
+1394:     EX_NoObject
+1395: EX_Let
+1404:     EX_LocalVariable [Temp_byte_Variable]
+1413:     EX_InstanceVariable [Light Source Type]
+1422: EX_Context
+1423:     EX_SwitchValue
+1430:         EX_LocalVariable [Temp_byte_Variable]
+1423:         case 0:
+1439:             EX_ByteConst 0
+1445:             EX_LocalVariable [Temp_object_Variable_1]
+1423:         case 1:
+1454:             EX_ByteConst 1
+1460:             EX_InstanceVariable [SpotLight]
+1423:         case 2:
+1469:             EX_ByteConst 2
+1475:             EX_InstanceVariable [PointLight]
+1423:         case 3:
+1484:             EX_ByteConst 3
+1490:             EX_LocalVariable [Temp_object_Variable]
+1423:         default:
+1499:             EX_LocalVariable [K2Node_Select_Default]
+1520:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1529:         EX_InstanceVariable [SwitchOn]
+1538:         EX_False
+1540: EX_Jump 1155
+1155: EX_Context
+1156:     EX_InstanceVariable [PoweredHum]
+1177:     EX_VirtualFunction SetActive
+1190:         EX_InstanceVariable [SwitchOn]
+1199:         EX_False
+1201: EX_Jump 851
+851: EX_JumpIfNot 1118
+856:     EX_InstanceVariable [SwitchOn]
+
+FunctionExport FadeOutLight__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2575 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2575
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport FadeOutLight__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2570 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2570
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->GetInteractText
+9:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+18:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+27:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+36:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+46: EX_Let
+55:     EX_LocalVariable [Temp_text_Variable]
+64:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+        TableKey         = interact_off
+158: EX_Let
+167:     EX_LocalVariable [Temp_text_Variable_1]
+176:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+        TableKey         = interact_on
+269: EX_LetBool
+270:     EX_LocalVariable [Temp_bool_Variable]
+279:     EX_InstanceVariable [SwitchOn]
+288: EX_Let
+297:     EX_LocalOutVariable [InteractText]
+306:     EX_SwitchValue
+313:         EX_LocalVariable [Temp_bool_Variable]
+306:         case 0:
+322:             EX_False
+327:             EX_LocalVariable [Temp_text_Variable_1]
+306:         case 1:
+336:             EX_True
+341:             EX_LocalVariable [Temp_text_Variable]
+306:         default:
+350:             EX_LocalVariable [K2Node_Select_Default]
+359: EX_Let
+368:     EX_LocalOutVariable [LongInteractText]
+377:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+386: EX_Let
+395:     EX_LocalOutVariable [PackageText]
+404:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+413: EX_Let
+422:     EX_LocalOutVariable [LongPackageText]
+431:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+440: EX_Return
+441:     EX_Nothing
+
+FunctionExport GetPowerParentIndex
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Index]
+18:     EX_IntConst 0
+23: EX_Return
+24:     EX_Nothing
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:443 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+45:     EX_IntConst 443
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport IsPowered
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [PowerOn]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport OnLoadedFromSave
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2718 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewLifespan]
+9:     EX_LocalVariable [NewLifespan]
+18: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+27:     EX_IntConst 2718
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_SwitchOn
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction TogglePowerFX
+14: EX_LetBool
+15:     EX_StructMemberContext [DynamicState]
+24:         EX_InstanceVariable [ChangeableData]
+33:     EX_InstanceVariable [SwitchOn]
+42: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+52: EX_Let
+61:     EX_InstanceVariable [ChangeableData]
+70:     EX_InstanceVariable [ChangeableData]
+79: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+88:     EX_Self
+89:     EX_IntConst 10
+94:     EX_NameConst ChangeableData
+108: EX_Return
+109:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:101 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 101
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_ToggleLight
+=== Block @ 0 ===
+    Successors: 141 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 141
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 141 ===
+    Successors: 
+
+141: EX_Return
+142:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 126 (JumpFalse), 121 (JumpTrue)
+
+35: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+45: EX_LetBool
+46:     EX_InstanceVariable [SwitchOn]
+55:     EX_LocalVariable [On]
+64: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+73:     EX_Self
+74:     EX_IntConst 27
+79:     EX_NameConst SwitchOn
+93: EX_LocalVirtualFunction OnRep_SwitchOn
+107: EX_JumpIfNot 126
+112:     EX_LocalVariable [SkipSave]
+
+=== Block @ 126 ===
+    Successors: 141
+
+126: EX_LocalVirtualFunction SaveDeployable
+139:     EX_False
+
+=== Block @ 121 ===
+    Successors: 141
+
+121: EX_Jump 141
+
+FunctionExport SetupPaintAndTexture
+=== Block @ 0 ===
+    Successors: 2904 (JumpFalse), 2314 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->SetupPaintAndTexture
+10: EX_Let
+19:     EX_LocalVariable [Temp_struct_Variable]
+28:     EX_StructConst import /Script/CoreUObject->LinearColor
+41:         EX_FloatConst 1
+46:         EX_FloatConst 1
+51:         EX_FloatConst 1
+56:         EX_FloatConst 1
+62: EX_Let
+71:     EX_LocalVariable [Temp_struct_Variable_1]
+80:     EX_StructConst import /Script/CoreUObject->LinearColor
+93:         EX_FloatConst 0.411458
+98:         EX_FloatConst 0.220126
+103:         EX_FloatConst 0.04511
+108:         EX_FloatConst 1
+114: EX_Let
+123:     EX_LocalVariable [Temp_struct_Variable_2]
+132:     EX_StructConst import /Script/CoreUObject->LinearColor
+145:         EX_FloatConst 1
+150:         EX_FloatConst 0.099455
+155:         EX_FloatConst 0.831174
+160:         EX_FloatConst 1
+166: EX_Let
+175:     EX_LocalVariable [Temp_struct_Variable_3]
+184:     EX_StructConst import /Script/CoreUObject->LinearColor
+197:         EX_FloatConst 0.5
+202:         EX_FloatConst 1
+207:         EX_FloatConst 0
+212:         EX_FloatConst 1
+218: EX_Let
+227:     EX_LocalVariable [Temp_struct_Variable_4]
+236:     EX_StructConst import /Script/CoreUObject->LinearColor
+249:         EX_FloatConst 0.018841
+254:         EX_FloatConst 0.940276
+259:         EX_FloatConst 1
+264:         EX_FloatConst 1
+270: EX_Let
+279:     EX_LocalVariable [Temp_struct_Variable_5]
+288:     EX_StructConst import /Script/CoreUObject->LinearColor
+301:         EX_FloatConst 0.619792
+306:         EX_FloatConst 0.619792
+311:         EX_FloatConst 0.619792
+316:         EX_FloatConst 1
+322: EX_Let
+331:     EX_LocalVariable [Temp_struct_Variable_6]
+340:     EX_StructConst import /Script/CoreUObject->LinearColor
+353:         EX_FloatConst 0.930075
+358:         EX_FloatConst 1
+363:         EX_FloatConst 0
+368:         EX_FloatConst 1
+374: EX_Let
+383:     EX_LocalVariable [Temp_struct_Variable_7]
+392:     EX_StructConst import /Script/CoreUObject->LinearColor
+405:         EX_FloatConst 0.226379
+410:         EX_FloatConst 0
+415:         EX_FloatConst 1
+420:         EX_FloatConst 1
+426: EX_Let
+435:     EX_LocalVariable [Temp_struct_Variable_8]
+444:     EX_StructConst import /Script/CoreUObject->LinearColor
+457:         EX_FloatConst 1
+462:         EX_FloatConst 0.573943
+467:         EX_FloatConst 0.003206
+472:         EX_FloatConst 1
+478: EX_Let
+487:     EX_LocalVariable [Temp_struct_Variable_9]
+496:     EX_StructConst import /Script/CoreUObject->LinearColor
+509:         EX_FloatConst 0
+514:         EX_FloatConst 1
+519:         EX_FloatConst 0.171689
+524:         EX_FloatConst 1
+530: EX_Let
+539:     EX_LocalVariable [Temp_struct_Variable_10]
+548:     EX_StructConst import /Script/CoreUObject->LinearColor
+561:         EX_FloatConst 1
+566:         EX_FloatConst 0.124938
+571:         EX_FloatConst 0.134885
+576:         EX_FloatConst 1
+582: EX_Let
+591:     EX_LocalVariable [Temp_struct_Variable_11]
+600:     EX_StructConst import /Script/CoreUObject->LinearColor
+613:         EX_FloatConst 0.109375
+618:         EX_FloatConst 0.160976
+623:         EX_FloatConst 1
+628:         EX_FloatConst 1
+634: EX_Let
+643:     EX_LocalVariable [Temp_struct_Variable_12]
+652:     EX_StructConst import /Script/CoreUObject->LinearColor
+665:         EX_FloatConst 0.994835
+670:         EX_FloatConst 1
+675:         EX_FloatConst 0.953125
+680:         EX_FloatConst 1
+686: EX_Let
+695:     EX_LocalVariable [Temp_byte_Variable]
+704:     EX_InstanceVariable [PaintedColor]
+713: EX_Context
+714:     EX_InstanceVariable [PointLight]
+735:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightColor
+744:         EX_SwitchValue
+751:             EX_LocalVariable [Temp_byte_Variable]
+744:             case 0:
+760:                 EX_ByteConst 0
+766:                 EX_LocalVariable [Temp_struct_Variable_12]
+744:             case 1:
+775:                 EX_ByteConst 1
+781:                 EX_LocalVariable [Temp_struct_Variable_11]
+744:             case 2:
+790:                 EX_ByteConst 2
+796:                 EX_LocalVariable [Temp_struct_Variable_10]
+744:             case 3:
+805:                 EX_ByteConst 3
+811:                 EX_LocalVariable [Temp_struct_Variable_9]
+744:             case 4:
+820:                 EX_ByteConst 4
+826:                 EX_LocalVariable [Temp_struct_Variable_8]
+744:             case 5:
+835:                 EX_ByteConst 5
+841:                 EX_LocalVariable [Temp_struct_Variable_7]
+744:             case 6:
+850:                 EX_ByteConst 6
+856:                 EX_LocalVariable [Temp_struct_Variable_6]
+744:             case 7:
+865:                 EX_ByteConst 7
+871:                 EX_LocalVariable [Temp_struct_Variable_5]
+744:             case 8:
+880:                 EX_ByteConst 8
+886:                 EX_LocalVariable [Temp_struct_Variable_4]
+744:             case 9:
+895:                 EX_ByteConst 9
+901:                 EX_LocalVariable [Temp_struct_Variable_3]
+744:             case 10:
+910:                 EX_ByteConst 10
+916:                 EX_LocalVariable [Temp_struct_Variable_2]
+744:             case 11:
+925:                 EX_ByteConst 11
+931:                 EX_LocalVariable [Temp_struct_Variable_1]
+744:             case 12:
+940:                 EX_ByteConst 12
+946:                 EX_InstanceVariable [DefaultLightColor]
+744:             case 13:
+955:                 EX_ByteConst 13
+961:                 EX_LocalVariable [Temp_struct_Variable]
+744:             default:
+970:                 EX_LocalVariable [K2Node_Select_Default]
+979:         EX_True
+981: EX_Context
+982:     EX_InstanceVariable [SpotLight]
+1003:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightColor
+1012:         EX_SwitchValue
+1019:             EX_LocalVariable [Temp_byte_Variable]
+1012:             case 0:
+1028:                 EX_ByteConst 0
+1034:                 EX_LocalVariable [Temp_struct_Variable_12]
+1012:             case 1:
+1043:                 EX_ByteConst 1
+1049:                 EX_LocalVariable [Temp_struct_Variable_11]
+1012:             case 2:
+1058:                 EX_ByteConst 2
+1064:                 EX_LocalVariable [Temp_struct_Variable_10]
+1012:             case 3:
+1073:                 EX_ByteConst 3
+1079:                 EX_LocalVariable [Temp_struct_Variable_9]
+1012:             case 4:
+1088:                 EX_ByteConst 4
+1094:                 EX_LocalVariable [Temp_struct_Variable_8]
+1012:             case 5:
+1103:                 EX_ByteConst 5
+1109:                 EX_LocalVariable [Temp_struct_Variable_7]
+1012:             case 6:
+1118:                 EX_ByteConst 6
+1124:                 EX_LocalVariable [Temp_struct_Variable_6]
+1012:             case 7:
+1133:                 EX_ByteConst 7
+1139:                 EX_LocalVariable [Temp_struct_Variable_5]
+1012:             case 8:
+1148:                 EX_ByteConst 8
+1154:                 EX_LocalVariable [Temp_struct_Variable_4]
+1012:             case 9:
+1163:                 EX_ByteConst 9
+1169:                 EX_LocalVariable [Temp_struct_Variable_3]
+1012:             case 10:
+1178:                 EX_ByteConst 10
+1184:                 EX_LocalVariable [Temp_struct_Variable_2]
+1012:             case 11:
+1193:                 EX_ByteConst 11
+1199:                 EX_LocalVariable [Temp_struct_Variable_1]
+1012:             case 12:
+1208:                 EX_ByteConst 12
+1214:                 EX_InstanceVariable [DefaultLightColor]
+1012:             case 13:
+1223:                 EX_ByteConst 13
+1229:                 EX_LocalVariable [Temp_struct_Variable]
+1012:             default:
+1238:                 EX_LocalVariable [K2Node_Select_Default]
+1247:         EX_True
+1249: EX_Let
+1258:     EX_LocalVariable [Temp_struct_Variable]
+1267:     EX_StructConst import /Script/CoreUObject->LinearColor
+1280:         EX_FloatConst 1
+1285:         EX_FloatConst 1
+1290:         EX_FloatConst 1
+1295:         EX_FloatConst 1
+1301: EX_Let
+1310:     EX_LocalVariable [Temp_struct_Variable_1]
+1319:     EX_StructConst import /Script/CoreUObject->LinearColor
+1332:         EX_FloatConst 0.411458
+1337:         EX_FloatConst 0.220126
+1342:         EX_FloatConst 0.04511
+1347:         EX_FloatConst 1
+1353: EX_Let
+1362:     EX_LocalVariable [Temp_struct_Variable_2]
+1371:     EX_StructConst import /Script/CoreUObject->LinearColor
+1384:         EX_FloatConst 1
+1389:         EX_FloatConst 0.099455
+1394:         EX_FloatConst 0.831174
+1399:         EX_FloatConst 1
+1405: EX_Let
+1414:     EX_LocalVariable [Temp_struct_Variable_3]
+1423:     EX_StructConst import /Script/CoreUObject->LinearColor
+1436:         EX_FloatConst 0.5
+1441:         EX_FloatConst 1
+1446:         EX_FloatConst 0
+1451:         EX_FloatConst 1
+1457: EX_Let
+1466:     EX_LocalVariable [Temp_struct_Variable_4]
+1475:     EX_StructConst import /Script/CoreUObject->LinearColor
+1488:         EX_FloatConst 0.018841
+1493:         EX_FloatConst 0.940276
+1498:         EX_FloatConst 1
+1503:         EX_FloatConst 1
+1509: EX_Let
+1518:     EX_LocalVariable [Temp_struct_Variable_5]
+1527:     EX_StructConst import /Script/CoreUObject->LinearColor
+1540:         EX_FloatConst 0.619792
+1545:         EX_FloatConst 0.619792
+1550:         EX_FloatConst 0.619792
+1555:         EX_FloatConst 1
+1561: EX_Let
+1570:     EX_LocalVariable [Temp_struct_Variable_6]
+1579:     EX_StructConst import /Script/CoreUObject->LinearColor
+1592:         EX_FloatConst 0.930075
+1597:         EX_FloatConst 1
+1602:         EX_FloatConst 0
+1607:         EX_FloatConst 1
+1613: EX_Let
+1622:     EX_LocalVariable [Temp_struct_Variable_7]
+1631:     EX_StructConst import /Script/CoreUObject->LinearColor
+1644:         EX_FloatConst 0.226379
+1649:         EX_FloatConst 0
+1654:         EX_FloatConst 1
+1659:         EX_FloatConst 1
+1665: EX_Let
+1674:     EX_LocalVariable [Temp_struct_Variable_8]
+1683:     EX_StructConst import /Script/CoreUObject->LinearColor
+1696:         EX_FloatConst 1
+1701:         EX_FloatConst 0.573943
+1706:         EX_FloatConst 0.003206
+1711:         EX_FloatConst 1
+1717: EX_Let
+1726:     EX_LocalVariable [Temp_struct_Variable_9]
+1735:     EX_StructConst import /Script/CoreUObject->LinearColor
+1748:         EX_FloatConst 0
+1753:         EX_FloatConst 1
+1758:         EX_FloatConst 0.171689
+1763:         EX_FloatConst 1
+1769: EX_Let
+1778:     EX_LocalVariable [Temp_struct_Variable_10]
+1787:     EX_StructConst import /Script/CoreUObject->LinearColor
+1800:         EX_FloatConst 1
+1805:         EX_FloatConst 0.124938
+1810:         EX_FloatConst 0.134885
+1815:         EX_FloatConst 1
+1821: EX_Let
+1830:     EX_LocalVariable [Temp_struct_Variable_11]
+1839:     EX_StructConst import /Script/CoreUObject->LinearColor
+1852:         EX_FloatConst 0.109375
+1857:         EX_FloatConst 0.160976
+1862:         EX_FloatConst 1
+1867:         EX_FloatConst 1
+1873: EX_Let
+1882:     EX_LocalVariable [Temp_struct_Variable_12]
+1891:     EX_StructConst import /Script/CoreUObject->LinearColor
+1904:         EX_FloatConst 0.994835
+1909:         EX_FloatConst 1
+1914:         EX_FloatConst 0.953125
+1919:         EX_FloatConst 1
+1925: EX_Let
+1934:     EX_LocalVariable [Temp_byte_Variable]
+1943:     EX_InstanceVariable [PaintedColor]
+1952: EX_Let
+1961:     EX_LocalVariable [CallFunc_Conv_LinearColorToVector_ReturnValue]
+1970:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_LinearColorToVector
+1979:         EX_SwitchValue
+1986:             EX_LocalVariable [Temp_byte_Variable]
+1979:             case 0:
+1995:                 EX_ByteConst 0
+2001:                 EX_LocalVariable [Temp_struct_Variable_12]
+1979:             case 1:
+2010:                 EX_ByteConst 1
+2016:                 EX_LocalVariable [Temp_struct_Variable_11]
+1979:             case 2:
+2025:                 EX_ByteConst 2
+2031:                 EX_LocalVariable [Temp_struct_Variable_10]
+1979:             case 3:
+2040:                 EX_ByteConst 3
+2046:                 EX_LocalVariable [Temp_struct_Variable_9]
+1979:             case 4:
+2055:                 EX_ByteConst 4
+2061:                 EX_LocalVariable [Temp_struct_Variable_8]
+1979:             case 5:
+2070:                 EX_ByteConst 5
+2076:                 EX_LocalVariable [Temp_struct_Variable_7]
+1979:             case 6:
+2085:                 EX_ByteConst 6
+2091:                 EX_LocalVariable [Temp_struct_Variable_6]
+1979:             case 7:
+2100:                 EX_ByteConst 7
+2106:                 EX_LocalVariable [Temp_struct_Variable_5]
+1979:             case 8:
+2115:                 EX_ByteConst 8
+2121:                 EX_LocalVariable [Temp_struct_Variable_4]
+1979:             case 9:
+2130:                 EX_ByteConst 9
+2136:                 EX_LocalVariable [Temp_struct_Variable_3]
+1979:             case 10:
+2145:                 EX_ByteConst 10
+2151:                 EX_LocalVariable [Temp_struct_Variable_2]
+1979:             case 11:
+2160:                 EX_ByteConst 11
+2166:                 EX_LocalVariable [Temp_struct_Variable_1]
+1979:             case 12:
+2175:                 EX_ByteConst 12
+2181:                 EX_InstanceVariable [DefaultLightColor]
+1979:             case 13:
+2190:                 EX_ByteConst 13
+2196:                 EX_LocalVariable [Temp_struct_Variable]
+1979:             default:
+2205:                 EX_LocalVariable [K2Node_Select_Default]
+2215: EX_Context
+2216:     EX_InstanceVariable [FurnitureMesh]
+2237:     EX_FinalFunction import /Script/Engine->MeshComponent->SetVectorParameterValueOnMaterials
+2246:         EX_NameConst EmissiveColor
+2259:         EX_LocalVariable [CallFunc_Conv_LinearColorToVector_ReturnValue]
+2269: EX_LetBool
+2270:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2279:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2288:         EX_InstanceVariable [PaintedColor]
+2297:         EX_ByteConst 0
+2300: EX_JumpIfNot 2904
+2305:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2904 ===
+    Successors: 
+
+2904: EX_Context
+2905:     EX_InstanceVariable [PointLight]
+2926:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightFunctionMaterial
+2935:         EX_NoObject
+2937: EX_Context
+2938:     EX_InstanceVariable [SpotLight]
+2959:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightFunctionMaterial
+2968:         EX_NoObject
+2970: EX_Jump 3057
+3057: EX_Return
+3058:     EX_Nothing
+
+=== Block @ 2314 ===
+    Successors: 2904 (JumpFalse), 2359 (JumpTrue)
+
+2314: EX_LetBool
+2315:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2324:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2333:         EX_InstanceVariable [PaintedColor]
+2342:         EX_ByteConst 1
+2345: EX_JumpIfNot 2904
+2350:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2359 ===
+    Successors: 2904 (JumpFalse), 2404 (JumpTrue)
+
+2359: EX_LetBool
+2360:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2369:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2378:         EX_InstanceVariable [PaintedColor]
+2387:         EX_ByteConst 2
+2390: EX_JumpIfNot 2904
+2395:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2404 ===
+    Successors: 2904 (JumpFalse), 2449 (JumpTrue)
+
+2404: EX_LetBool
+2405:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2414:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2423:         EX_InstanceVariable [PaintedColor]
+2432:         EX_ByteConst 3
+2435: EX_JumpIfNot 2904
+2440:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2449 ===
+    Successors: 2904 (JumpFalse), 2494 (JumpTrue)
+
+2449: EX_LetBool
+2450:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2459:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2468:         EX_InstanceVariable [PaintedColor]
+2477:         EX_ByteConst 4
+2480: EX_JumpIfNot 2904
+2485:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2494 ===
+    Successors: 2904 (JumpFalse), 2539 (JumpTrue)
+
+2494: EX_LetBool
+2495:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2504:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2513:         EX_InstanceVariable [PaintedColor]
+2522:         EX_ByteConst 5
+2525: EX_JumpIfNot 2904
+2530:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2539 ===
+    Successors: 2904 (JumpFalse), 2584 (JumpTrue)
+
+2539: EX_LetBool
+2540:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2549:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2558:         EX_InstanceVariable [PaintedColor]
+2567:         EX_ByteConst 6
+2570: EX_JumpIfNot 2904
+2575:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2584 ===
+    Successors: 2904 (JumpFalse), 2629 (JumpTrue)
+
+2584: EX_LetBool
+2585:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2594:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2603:         EX_InstanceVariable [PaintedColor]
+2612:         EX_ByteConst 7
+2615: EX_JumpIfNot 2904
+2620:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2629 ===
+    Successors: 2904 (JumpFalse), 2674 (JumpTrue)
+
+2629: EX_LetBool
+2630:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2639:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2648:         EX_InstanceVariable [PaintedColor]
+2657:         EX_ByteConst 8
+2660: EX_JumpIfNot 2904
+2665:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2674 ===
+    Successors: 2904 (JumpFalse), 2719 (JumpTrue)
+
+2674: EX_LetBool
+2675:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2684:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2693:         EX_InstanceVariable [PaintedColor]
+2702:         EX_ByteConst 9
+2705: EX_JumpIfNot 2904
+2710:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2719 ===
+    Successors: 2904 (JumpFalse), 2764 (JumpTrue)
+
+2719: EX_LetBool
+2720:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2729:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2738:         EX_InstanceVariable [PaintedColor]
+2747:         EX_ByteConst 10
+2750: EX_JumpIfNot 2904
+2755:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2764 ===
+    Successors: 2904 (JumpFalse), 2809 (JumpTrue)
+
+2764: EX_LetBool
+2765:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2774:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2783:         EX_InstanceVariable [PaintedColor]
+2792:         EX_ByteConst 11
+2795: EX_JumpIfNot 2904
+2800:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2809 ===
+    Successors: 2904 (JumpFalse), 2854 (JumpTrue)
+
+2809: EX_LetBool
+2810:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2819:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2828:         EX_InstanceVariable [PaintedColor]
+2837:         EX_ByteConst 12
+2840: EX_JumpIfNot 2904
+2845:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2854 ===
+    Successors: 2975 (JumpFalse), 2899 (JumpTrue)
+
+2854: EX_LetBool
+2855:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2864:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2873:         EX_InstanceVariable [PaintedColor]
+2882:         EX_ByteConst 13
+2885: EX_JumpIfNot 2975
+2890:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2975 ===
+    Successors: 3057
+
+2975: EX_Context
+2976:     EX_InstanceVariable [SpotLight]
+2997:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightFunctionMaterial
+3006:         EX_ObjectConst import /Game/Textures/LightFunctions/LF_Light_Glitched->LF_Light_Glitched
+3016: EX_Context
+3017:     EX_InstanceVariable [PointLight]
+3038:     EX_FinalFunction import /Script/Engine->LightComponent->SetLightFunctionMaterial
+3047:         EX_ObjectConst import /Game/Textures/LightFunctions/LF_Light_Glitched->LF_Light_Glitched
+
+=== Block @ 2899 ===
+    Successors: 3057
+
+2899: EX_Jump 3057
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP:2188 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_Lamp_ParentBP
+9:     EX_IntConst 2188
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->UserConstructionScript
+10: EX_LetObj
+11:     EX_LocalVariable [Temp_object_Variable]
+20:     EX_NoObject
+21: EX_LetObj
+22:     EX_LocalVariable [Temp_object_Variable_1]
+31:     EX_NoObject
+32: EX_Let
+41:     EX_LocalVariable [Temp_byte_Variable]
+50:     EX_InstanceVariable [Light Source Type]
+59: EX_Let
+68:     EX_InstanceVariable [DefaultPointLightIntensity]
+77:     EX_Context
+78:         EX_SwitchValue
+85:             EX_LocalVariable [Temp_byte_Variable]
+78:             case 0:
+94:                 EX_ByteConst 0
+100:                 EX_LocalVariable [Temp_object_Variable_1]
+78:             case 1:
+109:                 EX_ByteConst 1
+115:                 EX_InstanceVariable [SpotLight]
+78:             case 2:
+124:                 EX_ByteConst 2
+130:                 EX_InstanceVariable [PointLight]
+78:             case 3:
+139:                 EX_ByteConst 3
+145:                 EX_LocalVariable [Temp_object_Variable]
+78:             default:
+154:                 EX_LocalVariable [K2Node_Select_Default]
+175:         EX_InstanceVariable [Intensity]
+184: EX_Return
+185:     EX_Nothing
+

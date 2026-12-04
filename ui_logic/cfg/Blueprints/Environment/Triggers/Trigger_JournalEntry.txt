@@ -1,0 +1,122 @@
+FunctionExport BndEvt__Trigger_CompendiumExploration_TriggerVolume_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Trigger_JournalEntry:494 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OverlappedComponent]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherActor]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherComp]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherBodyIndex]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_bFromSweep]
+81:     EX_LocalVariable [bFromSweep]
+90: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_SweepResult]
+99:     EX_LocalOutVariable [SweepResult]
+108: EX_LocalFinalFunction ExecuteUbergraph_Trigger_JournalEntry
+117:     EX_IntConst 494
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Trigger_JournalEntry
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 499 ===
+    Successors: 
+
+499: EX_Return
+500:     EX_Nothing
+
+=== Block @ 45 ===
+    Successors: 499 (JumpFalse), 124 (JumpTrue)
+
+45: EX_Let
+54:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+63:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+72:         EX_LocalVariable [K2Node_ComponentBoundEvent_OtherActor]
+81: EX_Let
+90:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+99:     EX_PrimitiveCast 1
+101:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+110: EX_JumpIfNot 499
+115:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 124 ===
+    Successors: 256 (JumpFalse), 206 (JumpTrue)
+
+124: EX_CallMath import /Script/AbioticFactor->JournalEntryHandleFunctionLibrary->GetJournalEntryRow
+133:     EX_InstanceVariable [JournalRow]
+142:     EX_LocalVariable [CallFunc_GetJournalEntryRow_Data]
+151:     EX_LocalVariable [CallFunc_GetJournalEntryRow_ReturnPath]
+161: EX_LetBool
+162:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+171:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+180:         EX_LocalVariable [CallFunc_GetJournalEntryRow_ReturnPath]
+189:         EX_ByteConst 0
+192: EX_JumpIfNot 256
+197:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 256 ===
+    Successors: 499
+
+256: EX_Let
+265:     EX_LocalVariable [CallFunc_Conv_JournalEntryToName_ReturnValue]
+274:     EX_CallMath import /Script/AbioticFactor->JournalEntryHandleFunctionLibrary->Conv_JournalEntryToName
+283:         EX_InstanceVariable [JournalRow]
+293: EX_Context
+294:     EX_Context
+295:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+316:         EX_InstanceVariable [CharacterProgressionComponent]
+337:     EX_LocalVirtualFunction Server_AddNoteToJournal
+350:         EX_LocalVariable [CallFunc_Conv_JournalEntryToName_ReturnValue]
+360: EX_Jump 499
+
+=== Block @ 206 ===
+    Successors: 365 (JumpFalse), 251 (JumpTrue)
+
+206: EX_LetBool
+207:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+216:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+225:         EX_LocalVariable [CallFunc_GetJournalEntryRow_ReturnPath]
+234:         EX_ByteConst 1
+237: EX_JumpIfNot 365
+242:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 365 ===
+    Successors: 499
+
+365: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+374:     EX_Self
+375:     EX_StringConst HIT JOURNAL UNLOCK TRIGGER BUT JOURNAL ROW DOES NOT EXIST
+434:     EX_True
+435:     EX_True
+436:     EX_StructConst import /Script/CoreUObject->LinearColor
+449:         EX_FloatConst 0.976
+454:         EX_FloatConst 0.161458
+459:         EX_FloatConst 0.161458
+464:         EX_FloatConst 1
+470:     EX_FloatConst 22
+475:     EX_NameConst None
+489: EX_Jump 499
+
+=== Block @ 251 ===
+    Successors: 499
+
+251: EX_Jump 499
+
+=== Block @ 494 ===
+    Successors: 499 (JumpFalse), 45 (JumpTrue)
+
+494: EX_Jump 10
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+29:         EX_Self
+31: EX_JumpIfNot 499
+36:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+

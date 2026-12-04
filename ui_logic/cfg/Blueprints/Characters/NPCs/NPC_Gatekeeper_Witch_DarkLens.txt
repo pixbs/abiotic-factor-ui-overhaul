@@ -1,0 +1,773 @@
+FunctionExport Broadcast_CombatAbility3
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:3253 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+9:     EX_IntConst 3253
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CheckForStagger
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport CheckJetpackActiveState
+=== Block @ 0 ===
+    Successors: 260 (JumpFalse), 196 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+19:         EX_Context
+20:             EX_InstanceVariable [CharacterMovement]
+41:             EX_InstanceVariable [MovementMode]
+50:         EX_ByteConst 5
+53: EX_LetBool
+54:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue_1]
+63:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+72:         EX_Context
+73:             EX_InstanceVariable [CharacterMovement]
+94:             EX_InstanceVariable [MovementMode]
+103:         EX_ByteConst 3
+106: EX_LetBool
+107:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+116:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+125:         EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue_1]
+134:         EX_InstanceVariable [JetpackActive]
+144: EX_LetBool
+145:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+154:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+163:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+172:         EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+182: EX_JumpIfNot 260
+187:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+=== Block @ 260 ===
+    Successors: 
+
+260: EX_Return
+261:     EX_Nothing
+
+=== Block @ 196 ===
+    Successors: 260
+
+196: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+206: EX_LetBool
+207:     EX_InstanceVariable [JetpackActive]
+216:     EX_False
+217: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+226:     EX_Self
+227:     EX_IntConst 122
+232:     EX_NameConst JetpackActive
+246: EX_LocalVirtualFunction OnRep_JetpackActive
+
+FunctionExport ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+=== Block @ 0 ===
+    Successors: 3380 (Push), 5
+
+0: EX_PushExecutionFlow 3380
+
+=== Block @ 3380 ===
+    Successors: 
+
+3380: EX_Return
+3381:     EX_Nothing
+
+=== Block @ 120 ===
+    Successors: 
+
+120: EX_Jump 42
+42: EX_Context
+43:     EX_InstanceVariable [NPC_Controller]
+64:     EX_LocalVirtualFunction TryDialogQuip
+77:         EX_ByteConst 15
+80: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetBool
+16:     EX_InstanceVariable [LockedInPlaceMontage]
+25:     EX_False
+26: EX_LocalVirtualFunction EndAbility_DoCombatReset
+39:     EX_True
+41: EX_PopExecutionFlow
+
+=== Block @ 345 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:404 (Latent), 403
+
+345: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+354:     EX_Self
+355:     EX_InstanceVariable [JetpackDuration]
+364:     EX_StructConst import /Script/Engine->LatentActionInfo
+377:         EX_SkipOffsetConst 404
+382:         EX_IntConst 45522055
+387:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+400:         EX_Self
+
+=== Block @ 290 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:125 (Latent), 344
+
+290: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+299:     EX_Self
+300:     EX_FloatConst 0.2
+305:     EX_StructConst import /Script/Engine->LatentActionInfo
+318:         EX_SkipOffsetConst 125
+323:         EX_IntConst -1385260344
+328:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+341:         EX_Self
+
+=== Block @ 125 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:15 (Latent), 219
+
+125: EX_Context
+126:     EX_InstanceVariable [CharacterMovement]
+147:     EX_VirtualFunction SetMovementMode
+160:         EX_ByteConst 5
+162:         EX_ByteConst 0
+165: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+174:     EX_Self
+175:     EX_FloatConst 1
+180:     EX_StructConst import /Script/Engine->LatentActionInfo
+193:         EX_SkipOffsetConst 15
+198:         EX_IntConst 708837664
+203:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+216:         EX_Self
+
+=== Block @ 404 ===
+    Successors: 941 (JumpFalse), 447 (JumpTrue)
+
+404: EX_LetBool
+405:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+414:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+423:         EX_InstanceVariable [LockedInPlaceMontage]
+433: EX_JumpIfNot 941
+438:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 941 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:996 (Latent), 995
+
+941: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+950:     EX_Self
+951:     EX_FloatConst 0.2
+956:     EX_StructConst import /Script/Engine->LatentActionInfo
+969:         EX_SkipOffsetConst 996
+974:         EX_IntConst -1309194607
+979:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+992:         EX_Self
+
+=== Block @ 447 ===
+    Successors: 510 (JumpTrue)
+
+447: EX_LocalVirtualFunction IsDeadOrDBNO?
+460:     EX_False
+461:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+471: EX_LetBool
+472:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_2]
+481:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+490:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+500: EX_PopExecutionFlowIfNot
+501:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_2]
+
+=== Block @ 510 ===
+    Successors: 566 (JumpTrue)
+
+510: EX_LetBool
+511:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue_1]
+520:     EX_Context
+521:         EX_InstanceVariable [CharacterMovement]
+542:         EX_VirtualFunction IsFlying
+556: EX_PopExecutionFlowIfNot
+557:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue_1]
+
+=== Block @ 566 ===
+    Successors: 819 (Push), 571
+
+566: EX_PushExecutionFlow 819
+
+=== Block @ 819 ===
+    Successors: 
+
+819: EX_LetBool
+820:     EX_InstanceVariable [FlameOnLanding]
+829:     EX_True
+830: EX_Context
+831:     EX_InstanceVariable [CharacterMovement]
+852:     EX_VirtualFunction SetMovementMode
+865:         EX_ByteConst 3
+867:         EX_ByteConst 0
+870: EX_LetBool
+871:     EX_InstanceVariable [LockedInPlaceMontage]
+880:     EX_True
+881: EX_Context
+882:     EX_InstanceVariable [CharacterMovement]
+903:     EX_VirtualFunction StopMovementImmediately
+917: EX_LocalVirtualFunction JetpackToLocation
+930:     EX_InstanceVariable [ReturnFlyLocation]
+940: EX_PopExecutionFlow
+
+=== Block @ 610 ===
+    Successors: 695 (JumpTrue)
+
+610: EX_LetObj
+611:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+620:     EX_Context
+621:         EX_InstanceVariable [NPC_Controller]
+642:         EX_LocalVirtualFunction GetCurrentCombatTarget
+656: EX_LetBool
+657:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+666:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+675:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+685: EX_PopExecutionFlowIfNot
+686:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 695 ===
+    Successors: 
+
+695: EX_LetObj
+696:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+705:     EX_Context
+706:         EX_InstanceVariable [NPC_Controller]
+727:         EX_LocalVirtualFunction GetCurrentCombatTarget
+741: EX_Let
+750:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+759:     EX_Context
+760:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+781:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+791: EX_Let
+800:     EX_InstanceVariable [ReturnFlyLocation]
+809:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+818: EX_PopExecutionFlow
+
+=== Block @ 996 ===
+    Successors: 404
+
+996: EX_Jump 404
+
+=== Block @ 1035 ===
+    Successors: 345 (Push), 280
+
+1035: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1045: EX_LetBool
+1046:     EX_InstanceVariable [JetpackActive]
+1055:     EX_True
+1056: EX_Jump 1001
+1001: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1010:     EX_Self
+1011:     EX_IntConst 122
+1016:     EX_NameConst JetpackActive
+1030: EX_Jump 220
+220: EX_LocalVirtualFunction OnRep_JetpackActive
+234: EX_VirtualFunction LaunchCharacter
+247:     EX_VectorConst 0,0,1000
+272:     EX_True
+273:     EX_True
+275: EX_PushExecutionFlow 345
+
+=== Block @ 1120 ===
+    Successors: 
+
+1120: EX_LetObj
+1121:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_1]
+1130:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1139:         EX_InstanceVariable [NPC_Controller]
+1149: EX_Let
+1158:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue_1]
+1167:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+1176:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_1]
+1185:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1198:             EX_NameConst TargetLocation
+1213: EX_Let
+1222:     EX_InstanceVariable [ReturnFlyLocation]
+1231:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue_1]
+1240: EX_PopExecutionFlow
+
+=== Block @ 1608 ===
+    Successors: 
+
+1608: EX_LetBool
+1609:     EX_InstanceVariable [LockedInPlaceMontage]
+1618:     EX_False
+1619: EX_LocalVirtualFunction EndAbility_DoCombatReset
+1632:     EX_False
+1634: EX_PopExecutionFlow
+
+=== Block @ 1323 ===
+    Successors: 1608 (JumpFalse), 1366 (JumpTrue)
+
+1323: EX_LetBool
+1324:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+1333:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1342:         EX_InstanceVariable [NPC_Controller]
+1352: EX_JumpIfNot 1608
+1357:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 1366 ===
+    Successors: 
+
+1366: EX_LetObj
+1367:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1376:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1385:         EX_InstanceVariable [NPC_Controller]
+1395: EX_Let
+1404:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+1413:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+1422:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1431:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1444:             EX_NameConst TargetLocation
+1459: EX_Let
+1468:     EX_InstanceVariable [ReturnFlyLocation]
+1477:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+1486: EX_LetBool
+1487:     EX_InstanceVariable [FlameOnLanding]
+1496:     EX_True
+1497: EX_Context
+1498:     EX_InstanceVariable [CharacterMovement]
+1519:     EX_VirtualFunction SetMovementMode
+1532:         EX_ByteConst 3
+1534:         EX_ByteConst 0
+1537: EX_LetBool
+1538:     EX_InstanceVariable [LockedInPlaceMontage]
+1547:     EX_True
+1548: EX_Context
+1549:     EX_InstanceVariable [CharacterMovement]
+1570:     EX_VirtualFunction StopMovementImmediately
+1584: EX_LocalVirtualFunction JetpackToLocation
+1597:     EX_InstanceVariable [ReturnFlyLocation]
+1607: EX_PopExecutionFlow
+
+=== Block @ 1061 ===
+    Successors: 1035 (Push), 1081
+
+1061: EX_VirtualFunction UnCrouch
+1074:     EX_False
+1076: EX_PushExecutionFlow 1035
+
+=== Block @ 1881 ===
+    Successors: 1635 (JumpFalse), 1919 (JumpTrue)
+
+1881: EX_LetBool
+1882:     EX_LocalVariable [CallFunc_RequiresReload_ReturnValue]
+1891:     EX_LocalVirtualFunction RequiresReload
+1905: EX_JumpIfNot 1635
+1910:     EX_LocalVariable [CallFunc_RequiresReload_ReturnValue]
+
+=== Block @ 1876 ===
+    Successors: 
+
+1876: EX_Jump 1716
+1716: EX_LocalVirtualFunction EndAbility_DoCombatReset
+1729:     EX_False
+1731: EX_PopExecutionFlow
+
+=== Block @ 1635 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:1061 (Latent), 1715
+
+1635: EX_LetBool
+1636:     EX_InstanceVariable [LockedInPlaceMontage]
+1645:     EX_True
+1646: EX_VirtualFunction Crouch
+1659:     EX_False
+1661: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1670:     EX_Self
+1671:     EX_FloatConst 0.6
+1676:     EX_StructConst import /Script/Engine->LatentActionInfo
+1689:         EX_SkipOffsetConst 1061
+1694:         EX_IntConst -1125501924
+1699:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+1712:         EX_Self
+
+=== Block @ 1919 ===
+    Successors: 
+
+1919: EX_LocalVirtualFunction NormalJump
+1933: EX_PopExecutionFlow
+
+=== Block @ 1984 ===
+    Successors: 1994 (JumpTrue)
+
+1984: EX_PopExecutionFlowIfNot
+1985:     EX_InstanceVariable [FlameOnLanding]
+
+=== Block @ 1994 ===
+    Successors: 
+
+1994: EX_LetBool
+1995:     EX_InstanceVariable [FlameOnLanding]
+2004:     EX_False
+2005: EX_Let
+2014:     EX_LocalVariable [CallFunc_Conv_IntToVector_ReturnValue]
+2023:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToVector
+2032:         EX_IntConst 2000
+2038: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+2047:     EX_LocalVariable [K2Node_Event_Hit]
+2056:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+2065:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+2074:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+2083:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+2092:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+2101:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+2110:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+2119:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+2128:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+2137:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+2146:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+2155:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+2164:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+2173:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+2182:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+2191:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+2200:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+2209:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+2219: EX_Let
+2228:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+2237:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+2246:         EX_LocalVariable [CallFunc_BreakHitResult_Location]
+2255:         EX_VectorConst 0,0,5
+2281: EX_SetArray
+2282:     EX_LocalVariable [K2Node_MakeArray_Array]
+2291:     EX_ByteConst 0
+2294: EX_Let
+2303:     EX_LocalVariable [CallFunc_Vector_Down_ReturnValue]
+2312:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Down
+2322: EX_Let
+2331:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+2340:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+2349:         EX_LocalVariable [CallFunc_Vector_Down_ReturnValue]
+2358:         EX_LocalVariable [CallFunc_Conv_IntToVector_ReturnValue]
+2368: EX_Let
+2377:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+2386:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+2395:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+2404:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+2414: EX_LetBool
+2415:     EX_LocalVariable [CallFunc_LineTraceSingleForObjects_ReturnValue]
+2424:     EX_CallMath import /Script/Engine->KismetSystemLibrary->LineTraceSingleForObjects
+2433:         EX_Self
+2434:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+2443:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+2452:         EX_LocalVariable [K2Node_MakeArray_Array]
+2461:         EX_False
+2462:         EX_LocalVariable [Temp_object_Variable]
+2471:         EX_ByteConst 0
+2473:         EX_LocalVariable [CallFunc_LineTraceSingleForObjects_OutHit]
+2482:         EX_True
+2483:         EX_StructConst import /Script/CoreUObject->LinearColor
+2496:             EX_FloatConst 1
+2501:             EX_FloatConst 0
+2506:             EX_FloatConst 0
+2511:             EX_FloatConst 1
+2517:         EX_StructConst import /Script/CoreUObject->LinearColor
+2530:             EX_FloatConst 0
+2535:             EX_FloatConst 1
+2540:             EX_FloatConst 0
+2545:             EX_FloatConst 1
+2551:         EX_FloatConst 10
+2557: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+2566:     EX_LocalVariable [CallFunc_LineTraceSingleForObjects_OutHit]
+2575:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit_1]
+2584:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap_1]
+2593:     EX_LocalVariable [CallFunc_BreakHitResult_Time_1]
+2602:     EX_LocalVariable [CallFunc_BreakHitResult_Distance_1]
+2611:     EX_LocalVariable [CallFunc_BreakHitResult_Location_1]
+2620:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint_1]
+2629:     EX_LocalVariable [CallFunc_BreakHitResult_Normal_1]
+2638:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal_1]
+2647:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat_1]
+2656:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor_1]
+2665:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent_1]
+2674:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName_1]
+2683:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName_1]
+2692:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem_1]
+2701:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex_1]
+2710:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex_1]
+2719:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart_1]
+2728:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd_1]
+2738: EX_Let
+2747:     EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+2756:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotFromZ
+2765:         EX_LocalVariable [CallFunc_BreakHitResult_Normal_1]
+2775: EX_Let
+2784:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2793:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2802:         EX_LocalVariable [CallFunc_BreakHitResult_Location_1]
+2811:         EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+2820:         EX_VectorConst 1,1,1
+2846: EX_LetObj
+2847:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2856:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+2865:         EX_Self
+2866:         EX_ObjectConst import /Game/Blueprints/AreaEffects/AreaEffect_MolotovBurn_Mage->AreaEffect_MolotovBurn_Mage_C
+2875:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2884:         EX_ByteConst 2
+2886:         EX_NoObject
+2887:         EX_ByteConst 0
+2890: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+2899:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2908:     EX_NameConst Instigator
+2921:     EX_Self
+2923: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+2932:     EX_LocalVariable [CallFunc_LineTraceSingleForObjects_OutHit]
+2941:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit_1]
+2950:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap_1]
+2959:     EX_LocalVariable [CallFunc_BreakHitResult_Time_1]
+2968:     EX_LocalVariable [CallFunc_BreakHitResult_Distance_1]
+2977:     EX_LocalVariable [CallFunc_BreakHitResult_Location_1]
+2986:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint_1]
+2995:     EX_LocalVariable [CallFunc_BreakHitResult_Normal_1]
+3004:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal_1]
+3013:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat_1]
+3022:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor_1]
+3031:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent_1]
+3040:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName_1]
+3049:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName_1]
+3058:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem_1]
+3067:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex_1]
+3076:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex_1]
+3085:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart_1]
+3094:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd_1]
+3104: EX_Let
+3113:     EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+3122:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotFromZ
+3131:         EX_LocalVariable [CallFunc_BreakHitResult_Normal_1]
+3141: EX_Let
+3150:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+3159:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+3168:         EX_LocalVariable [CallFunc_BreakHitResult_Location_1]
+3177:         EX_LocalVariable [CallFunc_MakeRotFromZ_ReturnValue]
+3186:         EX_VectorConst 1,1,1
+3212: EX_LetObj
+3213:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+3222:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+3231:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+3240:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+3249:         EX_ByteConst 0
+3252: EX_PopExecutionFlow
+
+=== Block @ 3284 ===
+    Successors: 1881 (JumpFalse), 1876 (JumpTrue)
+
+3284: EX_Jump 1732
+1732: EX_LetBool
+1733:     EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+1742:     EX_Context
+1743:         EX_InstanceVariable [CharacterMovement]
+1764:         EX_VirtualFunction IsFalling
+1778: EX_LetBool
+1779:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+1788:     EX_Context
+1789:         EX_InstanceVariable [CharacterMovement]
+1810:         EX_VirtualFunction IsFlying
+1824: EX_LetBool
+1825:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+1834:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+1843:         EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+1852:         EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+1862: EX_JumpIfNot 1881
+1867:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 1241 ===
+    Successors: 1608 (JumpFalse), 1323 (JumpTrue)
+
+1241: EX_VirtualFunction UnCrouch
+1254:     EX_False
+1256: EX_LocalVirtualFunction IsDeadOrDBNO?
+1269:     EX_False
+1270:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+1280: EX_LetBool
+1281:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+1290:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1299:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+1309: EX_JumpIfNot 1608
+1314:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+
+=== Block @ 3253 ===
+    Successors: 3284 (JumpTrue)
+
+3253: EX_LetBool
+3254:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+3263:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+3272:         EX_Self
+3274: EX_PopExecutionFlowIfNot
+3275:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 3375 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:1241 (Latent), 3358
+
+3375: EX_Jump 3359
+3359: EX_LetBool
+3360:     EX_InstanceVariable [LockedInPlaceMontage]
+3369:     EX_True
+3370: EX_Jump 3289
+3289: EX_VirtualFunction Crouch
+3302:     EX_False
+3304: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+3313:     EX_Self
+3314:     EX_FloatConst 0.6
+3319:     EX_StructConst import /Script/Engine->LatentActionInfo
+3332:         EX_SkipOffsetConst 1241
+3337:         EX_IntConst -1348405141
+3342:         EX_NameConst ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+3355:         EX_Self
+
+=== Block @ 1934 ===
+    Successors: 1984 (JumpTrue)
+
+1934: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->OnLanded
+1943:     EX_LocalVariable [K2Node_Event_Hit]
+1953: EX_LetBool
+1954:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1963:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1972:         EX_Self
+1974: EX_PopExecutionFlowIfNot
+1975:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 403 ===
+    Successors: 
+
+403: EX_PopExecutionFlow
+
+=== Block @ 344 ===
+    Successors: 
+
+344: EX_PopExecutionFlow
+
+=== Block @ 219 ===
+    Successors: 
+
+219: EX_PopExecutionFlow
+
+=== Block @ 995 ===
+    Successors: 
+
+995: EX_PopExecutionFlow
+
+=== Block @ 571 ===
+    Successors: 610 (JumpTrue)
+
+571: EX_LetBool
+572:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+581:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+590:         EX_InstanceVariable [NPC_Controller]
+600: EX_PopExecutionFlowIfNot
+601:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 280 ===
+    Successors: 290 (Push), 285
+
+280: EX_PushExecutionFlow 290
+
+=== Block @ 1081 ===
+    Successors: 1120 (JumpTrue)
+
+1081: EX_LetBool
+1082:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+1091:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1100:         EX_InstanceVariable [NPC_Controller]
+1110: EX_PopExecutionFlowIfNot
+1111:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+
+=== Block @ 1715 ===
+    Successors: 
+
+1715: EX_PopExecutionFlow
+
+=== Block @ 3358 ===
+    Successors: 
+
+3358: EX_PopExecutionFlow
+
+=== Block @ 285 ===
+    Successors: 120 (JumpTrue)
+
+285: EX_Jump 81
+81: EX_LetBool
+82:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+91:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+100:         EX_InstanceVariable [NPC_Controller]
+110: EX_PopExecutionFlowIfNot
+111:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport NormalJump
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:3375 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+9:     EX_IntConst 3375
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OnLanded
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens:1934 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit]
+9:     EX_LocalOutVariable [Hit]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Gatekeeper_Witch_DarkLens
+27:     EX_IntConst 1934
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnKilledBy
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_OnKilledBy
+9:     EX_LocalVariable [FoundController]
+19: EX_LetObj
+20:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+29:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+38:         EX_Self
+39:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+49: EX_Context
+50:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+71:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+80:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+93:             EX_NameConst Fracture_DL_Witch_Dead
+107:         EX_True
+108:         EX_Self
+110: EX_Return
+111:     EX_Nothing
+
+FunctionExport Server_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: 147 (JumpFalse), 56 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C->Server_PerformDeathSequence
+10: EX_LocalVirtualFunction WasLastDamagePlayerAligned
+23:     EX_LocalVariable [CallFunc_WasLastDamagePlayerAligned_IsPlayerFaction]
+32:     EX_LocalVariable [CallFunc_WasLastDamagePlayerAligned_SpecificFaction]
+42: EX_JumpIfNot 147
+47:     EX_LocalVariable [CallFunc_WasLastDamagePlayerAligned_IsPlayerFaction]
+
+=== Block @ 147 ===
+    Successors: 
+
+147: EX_Return
+148:     EX_Nothing
+
+=== Block @ 56 ===
+    Successors: 147
+
+56: EX_LetObj
+57:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+66:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+75:         EX_Self
+76:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+86: EX_Context
+87:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+108:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+117:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+130:             EX_NameConst Fracture_DL_Witch_Dead
+144:         EX_True
+145:         EX_Self
+

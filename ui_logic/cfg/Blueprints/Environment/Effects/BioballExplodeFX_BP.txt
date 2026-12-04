@@ -1,0 +1,143 @@
+FunctionExport ExecuteUbergraph_BioballExplodeFX_BP
+=== Block @ 0 ===
+    Successors: 590 (Push), 5
+
+0: EX_PushExecutionFlow 590
+
+=== Block @ 590 ===
+    Successors: 
+
+590: EX_Return
+591:     EX_Nothing
+
+=== Block @ 188 ===
+    Successors: 
+
+188: EX_Let
+197:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+206:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+216: EX_LetObj
+217:     EX_LocalVariable [CallFunc_SpawnSoundAtLocation_ReturnValue]
+226:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAtLocation
+235:         EX_Self
+236:         EX_InstanceVariable [ExplodeSFX]
+245:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+254:         EX_RotationConst 0,0,0
+279:         EX_FloatConst 1
+284:         EX_FloatConst 1
+289:         EX_FloatConst 0
+294:         EX_NoObject
+295:         EX_NoObject
+296:         EX_True
+298: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 188 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+33:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+43: EX_Let
+52:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+61:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+71: EX_LetObj
+72:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+81:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+90:         EX_Self
+91:         EX_InstanceVariable [ExplodeParticle]
+100:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+109:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+118:         EX_VectorConst 1,1,1
+143:         EX_True
+144:         EX_True
+145:         EX_ByteConst 1
+147:         EX_True
+149: EX_LetBool
+150:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+159:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+168:         EX_InstanceVariable [ExplodeSFX]
+178: EX_PopExecutionFlowIfNot
+179:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 299 ===
+    Successors: ExecuteUbergraph_BioballExplodeFX_BP:15 (Latent), 357
+
+299: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+308:     EX_Self
+309:     EX_InstanceVariable [Delay]
+318:     EX_StructConst import /Script/Engine->LatentActionInfo
+331:         EX_SkipOffsetConst 15
+336:         EX_IntConst 1570824837
+341:         EX_NameConst ExecuteUbergraph_BioballExplodeFX_BP
+354:         EX_Self
+
+=== Block @ 573 ===
+    Successors: 
+
+573: EX_LetObj
+574:     EX_InstanceVariable [ExplodeSFX]
+583:     EX_NoObject
+584: EX_PopExecutionFlow
+
+=== Block @ 426 ===
+    Successors: 573 (JumpTrue)
+
+426: EX_LetObj
+427:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+436:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+446: EX_Let
+455:     EX_LocalVariable [CallFunc_GetGameTimeSinceCreation_ReturnValue]
+464:     EX_Context
+465:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+486:         EX_FinalFunction import /Script/Engine->Actor->GetGameTimeSinceCreation
+496: EX_Let
+505:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+514:     EX_PrimitiveCast 4
+516:         EX_LocalVariable [CallFunc_GetGameTimeSinceCreation_ReturnValue]
+525: EX_LetBool
+526:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+535:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+544:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+553:         EX_DoubleConst 0.2
+563: EX_PopExecutionFlowIfNot
+564:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 585 ===
+    Successors: 299 (Push), 363
+
+585: EX_Jump 358
+358: EX_PushExecutionFlow 299
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 357 ===
+    Successors: 
+
+357: EX_PopExecutionFlow
+
+=== Block @ 363 ===
+    Successors: 573 (JumpFalse), 426 (JumpTrue)
+
+363: EX_LetObj
+364:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+373:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+383: EX_LetBool
+384:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+393:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+402:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+412: EX_JumpIfNot 573
+417:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BioballExplodeFX_BP:585 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BioballExplodeFX_BP
+9:     EX_IntConst 585
+15: EX_Return
+16:     EX_Nothing
+

@@ -1,0 +1,191 @@
+FunctionExport ExecuteUbergraph_NPC_VOTV_Wisp_Green
+=== Block @ 0 ===
+    Successors: 194 (Push), 5
+
+0: EX_PushExecutionFlow 194
+
+=== Block @ 194 ===
+    Successors: 
+
+194: EX_Return
+195:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 50 (JumpFalse), 49 (JumpTrue)
+
+35: EX_JumpIfNot 50
+40:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 169 ===
+    Successors: 182 (JumpTrue)
+
+169: EX_LetBool
+170:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+179:     EX_True
+180: EX_PopExecutionFlowIfNot
+181:     EX_False
+
+=== Block @ 34 ===
+    Successors: 
+
+34: EX_PopExecutionFlow
+
+=== Block @ 50 ===
+    Successors: 132 (JumpTrue)
+
+50: EX_LetBool
+51:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+60:     EX_True
+61: EX_LocalVirtualFunction TeleportPlayer
+74:     EX_LocalVariable [K2Node_Event_Player]
+83:     EX_LocalVariable [CallFunc_TeleportPlayer_Success]
+93: EX_LetBool
+94:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+112:         EX_InstanceVariable [NPC_Controller]
+122: EX_PopExecutionFlowIfNot
+123:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 49 ===
+    Successors: 
+
+49: EX_PopExecutionFlow
+
+=== Block @ 132 ===
+    Successors: 
+
+132: EX_Context
+133:     EX_InstanceVariable [NPC_Controller]
+154:     EX_LocalVirtualFunction Despawn
+168: EX_PopExecutionFlow
+
+=== Block @ 182 ===
+    Successors: 
+
+182: EX_LetBool
+183:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+192:     EX_True
+193: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 35 (Push), 20
+
+15: EX_PushExecutionFlow 35
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 169 (JumpFalse), 34 (JumpTrue)
+
+20: EX_JumpIfNot 169
+25:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+FunctionExport TeleportPlayer
+=== Block @ 0 ===
+    Successors: 655 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 655
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 655 ===
+    Successors: 
+
+655: EX_Return
+656:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 655
+
+35: EX_Let
+44:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+53:     EX_Context
+54:         EX_LocalVariable [AffectedCharacter]
+75:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+85: EX_Let
+94:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+112:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+121:         EX_RotationConst 0,0,0
+146:         EX_VectorConst 1,1,1
+172: EX_LetObj
+173:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+182:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+191:         EX_Self
+193: EX_Let
+202:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+211:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+220:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+229: EX_Let
+238:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+247:     EX_PrimitiveCast 1
+249:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+258: EX_Context
+259:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+280:     EX_VirtualFunction Broadcast_SpawnParticleSystemAtLocation
+293:         EX_ObjectConst import /Game/Particles/Trailer/Niagara_ExorMonk_Blink->Niagara_ExorMonk_Blink
+302:         EX_ObjectConst import /Game/Audio/Monsters/Exor/NPC_Monk_Blink_Cue->NPC_Monk_Blink_Cue
+311:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+321: EX_Context
+322:     EX_LocalVariable [AffectedCharacter]
+343:     EX_VirtualFunction Client_TeleportFX
+356:         EX_StructConst import /Script/CoreUObject->LinearColor
+369:             EX_FloatConst 0.287673
+374:             EX_FloatConst 0
+379:             EX_FloatConst 1
+384:             EX_FloatConst 1
+390:         EX_DoubleConst 3
+399:         EX_False
+400:         EX_False
+401:         EX_False
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+421:     EX_Context
+422:         EX_LocalVariable [AffectedCharacter]
+443:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+453: EX_LetBool
+454:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_ReturnValue]
+463:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->K2_GetRandomReachablePointInRadius
+472:         EX_Self
+473:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+482:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+491:         EX_FloatConst 5000
+496:         EX_NoObject
+497:         EX_NoObject
+499: EX_Let
+508:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+517:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+526:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+535:         EX_VectorConst 0,0,90
+561: EX_LetBool
+562:     EX_LocalVariable [CallFunc_TeleportPlayer_ReturnValue]
+571:     EX_Context
+572:         EX_LocalVariable [AffectedCharacter]
+593:         EX_LocalVirtualFunction TeleportPlayer
+606:             EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+615:             EX_RotationConst 0,0,0
+640:             EX_True
+641:             EX_False
+642:             EX_True
+644: EX_LetBool
+645:     EX_LocalOutVariable [Success]
+654:     EX_True
+
+FunctionExport TriggerWispEvent
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_Wisp_Green:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Player]
+9:     EX_LocalVariable [Player]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_VOTV_Wisp_Green
+27:     EX_IntConst 15
+33: EX_Return
+34:     EX_Nothing
+

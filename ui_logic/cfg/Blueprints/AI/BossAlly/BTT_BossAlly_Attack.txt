@@ -1,0 +1,269 @@
+FunctionExport AttackReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_BossAlly_Attack:757 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BTT_BossAlly_Attack
+9:     EX_IntConst 757
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_BossAlly_Attack
+=== Block @ 0 ===
+    Successors: 762 (Push), 5
+
+0: EX_PushExecutionFlow 762
+
+=== Block @ 762 ===
+    Successors: 
+
+762: EX_Return
+763:     EX_Nothing
+
+=== Block @ 102 ===
+    Successors: 
+
+102: EX_BindDelegate AttackReset_Event
+115:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+124:     EX_Self
+125: EX_AddMulticastDelegate
+126:     EX_Context
+127:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_1]
+148:         EX_InstanceVariable [AttackReset]
+157:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+166: EX_Context
+167:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_1]
+188:     EX_LocalVirtualFunction AttackTarget
+201:         EX_LocalVariable [CallFunc_GetAttackTarget_Target]
+211: EX_PopExecutionFlow
+
+=== Block @ 27 ===
+    Successors: 102 (JumpTrue)
+
+27: EX_Let
+36:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_1]
+45:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly->AI_Controller_NPC_BossAlly_C
+54:         EX_LocalVariable [K2Node_Event_OwnerController]
+63: EX_Let
+72:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+81:     EX_PrimitiveCast 1
+83:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_1]
+92: EX_PopExecutionFlowIfNot
+93:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 238 ===
+    Successors: 27 (JumpFalse), 281 (JumpTrue)
+
+238: EX_LetBool
+239:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+248:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+257:         EX_LocalVariable [CallFunc_GetAttackTarget_Target]
+267: EX_JumpIfNot 27
+272:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 281 ===
+    Successors: ExecuteUbergraph_BTT_BossAlly_Attack:27 (Latent), 491
+
+281: EX_Let
+290:     EX_LocalVariable [CallFunc_GetTargetDotProduct_ReturnValue]
+299:     EX_LocalVirtualFunction GetTargetDotProduct
+312:         EX_LocalVariable [K2Node_Event_OwnerController]
+321:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+331: EX_Let
+340:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+349:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+358:         EX_LocalVariable [CallFunc_GetTargetDotProduct_ReturnValue]
+367:         EX_DoubleConst 0.5
+376:         EX_DoubleConst -1
+385:         EX_DoubleConst 0
+394:         EX_DoubleConst 0.75
+404: EX_Let
+413:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+422:     EX_PrimitiveCast 3
+424:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+433: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+442:     EX_Self
+443:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+452:     EX_StructConst import /Script/Engine->LatentActionInfo
+465:         EX_SkipOffsetConst 27
+470:         EX_IntConst -2085781927
+475:         EX_NameConst ExecuteUbergraph_BTT_BossAlly_Attack
+488:         EX_Self
+
+=== Block @ 567 ===
+    Successors: 15 (JumpFalse), 683 (JumpTrue)
+
+567: EX_LocalVirtualFunction GetAttackTarget
+580:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+589:     EX_LocalVariable [CallFunc_GetAttackTarget_Target]
+599: EX_Context
+600:     EX_LocalVariable [K2Node_Event_OwnerController]
+621:     EX_FinalFunction import /Script/AIModule->AIController->K2_SetFocus
+630:         EX_LocalVariable [CallFunc_GetAttackTarget_Target]
+640: EX_LetBool
+641:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+650:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+659:         EX_LocalVariable [CallFunc_GetAttackTarget_Target]
+669: EX_JumpIfNot 15
+674:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+24:     EX_False
+26: EX_PopExecutionFlow
+
+=== Block @ 683 ===
+    Successors: 27 (JumpFalse), 238 (JumpTrue)
+
+683: EX_Jump 224
+224: EX_JumpIfNot 27
+229:     EX_InstanceVariable [TurnBeforeFiring]
+
+=== Block @ 757 ===
+    Successors: 
+
+757: EX_Jump 688
+688: EX_BindDelegate AttackReset_Event
+701:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+710:     EX_Self
+711: EX_RemoveMulticastDelegate
+712:     EX_Context
+713:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_1]
+734:         EX_InstanceVariable [AttackReset]
+743:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+752: EX_Jump 212
+212: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+221:     EX_True
+223: EX_PopExecutionFlow
+
+=== Block @ 492 ===
+    Successors: 567 (JumpTrue)
+
+492: EX_Let
+501:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+510:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly->AI_Controller_NPC_BossAlly_C
+519:         EX_LocalVariable [K2Node_Event_OwnerController]
+528: EX_Let
+537:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+546:     EX_PrimitiveCast 1
+548:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+557: EX_PopExecutionFlowIfNot
+558:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 491 ===
+    Successors: 
+
+491: EX_PopExecutionFlow
+
+FunctionExport GetAttackTarget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [Target]
+10:     EX_NoObject
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport GetTargetDotProduct
+=== Block @ 0 ===
+    Successors: 568 (JumpFalse), 164 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+19:         EX_LocalVariable [OwnerController]
+29: EX_LetObj
+30:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+39:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsObject
+48:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+57:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+70:             EX_NameConst TargetActor
+85: EX_Let
+94:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+103:     EX_DynamicCast import /Script/Engine->Actor
+112:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+121: EX_Let
+130:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+139:     EX_PrimitiveCast 1
+141:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+150: EX_JumpIfNot 568
+155:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 568 ===
+    Successors: 
+
+568: EX_Let
+577:     EX_LocalOutVariable [ReturnValue]
+586:     EX_DoubleConst 0
+595: EX_Return
+596:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 164 ===
+    Successors: 595
+
+164: EX_Let
+173:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+182:     EX_Context
+183:         EX_LocalVariable [ControlledPawn]
+204:         EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+214: EX_Let
+223:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+232:     EX_Context
+233:         EX_LocalVariable [ControlledPawn]
+254:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+264: EX_Let
+273:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+282:     EX_Context
+283:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+304:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+314: EX_Let
+323:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+341:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+350:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+360: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+369:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+378:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+387:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+396:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+406: EX_Let
+415:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+424:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+433:         EX_FloatConst 0
+438:         EX_FloatConst 0
+443:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+453: EX_Let
+462:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+471:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+480:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+490: EX_Let
+499:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+508:     EX_CallMath import /Script/Engine->KismetMathLibrary->Dot_VectorVector
+517:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+526:         EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+536: EX_Let
+545:     EX_LocalOutVariable [ReturnValue]
+554:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+563: EX_Jump 595
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_BossAlly_Attack:492 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_BossAlly_Attack
+45:     EX_IntConst 492
+51: EX_Return
+52:     EX_Nothing
+

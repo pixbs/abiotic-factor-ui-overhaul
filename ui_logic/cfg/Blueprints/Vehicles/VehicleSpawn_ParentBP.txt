@@ -1,0 +1,696 @@
+FunctionExport ApplyRecallSave
+=== Block @ 0 ===
+    Successors: 683 (JumpFalse), 111 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_InstanceVariable [ApplySaveData]
+10:     EX_False
+11: EX_LetObj
+12:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+21:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+30:         EX_Self
+32: EX_Let
+41:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+50:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+59:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+68: EX_Let
+77:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+86:     EX_PrimitiveCast 1
+88:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+97: EX_JumpIfNot 683
+102:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 683 ===
+    Successors: 
+
+683: EX_Return
+684:     EX_Nothing
+
+=== Block @ 111 ===
+    Successors: 683 (JumpFalse), 221 (JumpTrue)
+
+111: EX_Let
+120:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+129:     EX_LocalVirtualFunction GetVehicleID
+143: EX_LetBool
+144:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+153:     EX_Context
+154:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+175:         EX_LocalVirtualFunction DoesVehicleSaveExist
+188:             EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+197:             EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+207: EX_JumpIfNot 683
+212:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+
+=== Block @ 221 ===
+    Successors: 637 (JumpFalse), 300 (JumpTrue)
+
+221: EX_Let
+230:     EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+239:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Vehicle->I_Vehicle_C
+248:         EX_LocalVariable [Vehicle]
+257: EX_Let
+266:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+275:     EX_PrimitiveCast 2
+277:         EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+286: EX_JumpIfNot 637
+291:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 637 ===
+    Successors: 683 (JumpFalse), 441 (JumpTrue)
+
+637: EX_Context
+638:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+659:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+668:         EX_LocalVariable [CallFunc_GetVehicleContainers_ReturnValue]
+678: EX_Jump 355
+355: EX_Context
+356:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+377:     EX_LocalVirtualFunction ApplySaveDataToInventories
+390:         EX_LocalVariable [CallFunc_GetVehicleContainers_ReturnValue]
+399:         EX_StructMemberContext [ContainerInventories]
+408:             EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+418: EX_JumpIfNot 683
+423:     EX_StructMemberContext [bDriveable]
+432:         EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+
+=== Block @ 300 ===
+    Successors: 355
+
+300: EX_Let
+309:     EX_LocalVariable [CallFunc_GetVehicleContainers_ReturnValue]
+318:     EX_Context
+319:         EX_InterfaceContext
+320:             EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+341:         EX_LocalVirtualFunction GetVehicleContainers
+
+=== Block @ 441 ===
+    Successors: 683
+
+441: EX_Context
+442:     EX_LocalVariable [Vehicle]
+463:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+473: EX_LetBool
+474:     EX_Context
+475:         EX_LocalVariable [Vehicle]
+496:         EX_InstanceVariable [VehicleDriveable]
+505:     EX_StructMemberContext [bDriveable]
+514:         EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+523: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+532:     EX_LocalVariable [Vehicle]
+541:     EX_IntConst 15
+546:     EX_NameConst VehicleDriveable
+560: EX_Context
+561:     EX_LocalVariable [Vehicle]
+582:     EX_LocalVirtualFunction OnRep_VehicleDriveable
+596: EX_Context
+597:     EX_LocalVariable [Vehicle]
+618:     EX_LocalVirtualFunction Server_DriveableStateChanged
+632: EX_Jump 683
+
+FunctionExport AttemptRecall
+=== Block @ 0 ===
+    Successors: 1426 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_LocalVariable [InteractingPlayer]
+29: EX_JumpIfNot 1426
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1426 ===
+    Successors: 
+
+1426: EX_Return
+1427:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 1426 (JumpFalse), 143 (JumpTrue)
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+53:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+62:         EX_Self
+64: EX_Let
+73:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+82:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+91:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+100: EX_Let
+109:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+118:     EX_PrimitiveCast 1
+120:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+129: EX_JumpIfNot 1426
+134:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 143 ===
+    Successors: 1426 (JumpFalse), 203 (JumpTrue)
+
+143: EX_Context
+144:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+165:     EX_LocalVirtualFunction IsActorReadyToSave
+178:         EX_Self
+179:         EX_LocalVariable [CallFunc_IsActorReadyToSave_Ready]
+189: EX_JumpIfNot 1426
+194:     EX_LocalVariable [CallFunc_IsActorReadyToSave_Ready]
+
+=== Block @ 203 ===
+    Successors: 979 (JumpFalse), 313 (JumpTrue)
+
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_1]
+221:     EX_LocalVirtualFunction GetVehicleID
+235: EX_LetBool
+236:     EX_LocalVariable [CallFunc_DoesVehicleIDExist_ReturnValue]
+245:     EX_Context
+246:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+267:         EX_LocalVirtualFunction DoesVehicleIDExist
+280:             EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_1]
+289:             EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+299: EX_JumpIfNot 979
+304:     EX_LocalVariable [CallFunc_DoesVehicleIDExist_ReturnValue]
+
+=== Block @ 979 ===
+    Successors: 1100 (JumpFalse), 1089 (JumpTrue)
+
+979: EX_Let
+988:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+997:     EX_LocalVirtualFunction GetVehicleID
+1011: EX_LetBool
+1012:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+1021:     EX_Context
+1022:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1043:         EX_LocalVirtualFunction DoesVehicleSaveExist
+1056:             EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+1065:             EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+1075: EX_JumpIfNot 1100
+1080:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+
+=== Block @ 313 ===
+    Successors: 1247 (JumpFalse), 392 (JumpTrue)
+
+313: EX_Let
+322:     EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+331:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Vehicle->I_Vehicle_C
+340:         EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+349: EX_Let
+358:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+367:     EX_PrimitiveCast 2
+369:         EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+378: EX_JumpIfNot 1247
+383:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1247 ===
+    Successors: 1293 (JumpFalse), 503 (JumpTrue)
+
+1247: EX_Context
+1248:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1269:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+1278:         EX_LocalVariable [CallFunc_HasOccupants__Occupants]
+1288: EX_Jump 438
+438: EX_LetBool
+439:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+448:     EX_Context
+449:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+470:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+479:             EX_LocalVariable [CallFunc_HasOccupants__Occupants]
+489: EX_JumpIfNot 1293
+494:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+
+=== Block @ 392 ===
+    Successors: 438
+
+392: EX_Context
+393:     EX_InterfaceContext
+394:         EX_LocalVariable [K2Node_DynamicCast_AsI_Vehicle]
+415:     EX_LocalVirtualFunction HasOccupants?
+428:         EX_LocalVariable [CallFunc_HasOccupants__Occupants]
+
+=== Block @ 1293 ===
+    Successors: 1426
+
+1293: EX_Context
+1294:     EX_LocalVariable [InteractingPlayer]
+1315:     EX_VirtualFunction Client_DisplayWarningMessage
+1328:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_warn_vehicle_recall_failed
+1422:         EX_ByteConst 2
+1424:         EX_True
+
+=== Block @ 503 ===
+    Successors: 1426 (JumpFalse), 582 (JumpTrue)
+
+503: EX_Let
+512:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Wheeled_Vehicle_Pawn]
+521:     EX_DynamicCast import /Script/AbioticFactor->AbioticWheeledVehiclePawn
+530:         EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+539: EX_Let
+548:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+557:     EX_PrimitiveCast 1
+559:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Wheeled_Vehicle_Pawn]
+568: EX_JumpIfNot 1426
+573:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 582 ===
+    Successors: 1426
+
+582: EX_Context
+583:     EX_Context
+584:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Wheeled_Vehicle_Pawn]
+605:         EX_InstanceVariable [Mesh]
+626:     EX_VirtualFunction SetPhysicsLinearVelocity
+639:         EX_VectorConst 0,0,0
+664:         EX_False
+665:         EX_NameConst None
+679: EX_Let
+688:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+697:     EX_Context
+698:         EX_InstanceVariable [SpawnNode]
+719:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentToWorld
+729: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+738:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+747:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+756:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+765:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+775: EX_LetBool
+776:     EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_ReturnValue]
+785:     EX_Context
+786:         EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+807:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocationAndRotation
+816:             EX_LocalVariable [CallFunc_BreakTransform_Location]
+825:             EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+834:             EX_False
+835:             EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_SweepHitResult]
+844:             EX_True
+846: EX_Context
+847:     EX_LocalVariable [InteractingPlayer]
+868:     EX_VirtualFunction Client_DisplayWarningMessage
+881:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_warn_vehicle_recalled
+970:         EX_ByteConst 0
+972:         EX_False
+974: EX_Jump 1426
+
+=== Block @ 1100 ===
+    Successors: 1426
+
+1100: EX_LocalVirtualFunction CheckVehicleSpawn
+1114: EX_Context
+1115:     EX_LocalVariable [InteractingPlayer]
+1136:     EX_VirtualFunction Client_DisplayWarningMessage
+1149:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_warn_vehicle_recalled
+1238:         EX_ByteConst 1
+1240:         EX_False
+1242: EX_Jump 1426
+
+=== Block @ 1089 ===
+    Successors: 1100
+
+1089: EX_LetBool
+1090:     EX_InstanceVariable [ApplySaveData]
+1099:     EX_True
+
+FunctionExport CheckVehicleSpawn
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_VehicleSpawn_ParentBP:1772 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_VehicleSpawn_ParentBP
+9:     EX_IntConst 1772
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_VehicleSpawn_ParentBP
+=== Block @ 0 ===
+    Successors: 1881 (Push), 5
+
+0: EX_PushExecutionFlow 1881
+
+=== Block @ 1881 ===
+    Successors: 
+
+1881: EX_Return
+1882:     EX_Nothing
+
+=== Block @ 124 ===
+    Successors: 654 (JumpTrue)
+
+124: EX_Let
+133:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+142:     EX_Context
+143:         EX_InstanceVariable [SpawnNode]
+164:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentToWorld
+174: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+183:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+192:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+201:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+210:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+220: EX_Let
+229:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+238:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+247:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+256:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+265:         EX_VectorConst 1,1,1
+291: EX_LetObj
+292:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+301:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+310:         EX_Self
+311:         EX_LocalVariable [K2Node_ClassDynamicCast_AsABF_Vehicle_Parent_BP]
+320:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+329:         EX_ByteConst 2
+331:         EX_NoObject
+332:         EX_ByteConst 2
+335: EX_Let
+344:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_1]
+353:     EX_LocalVirtualFunction GetVehicleID
+367: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetStringPropertyByName
+376:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+385:     EX_NameConst VehicleID
+398:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_1]
+408: EX_Let
+417:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+426:     EX_Context
+427:         EX_InstanceVariable [SpawnNode]
+448:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentToWorld
+458: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+467:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+476:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+485:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+494:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+504: EX_Let
+513:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+522:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+531:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+540:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+549:         EX_VectorConst 1,1,1
+575: EX_LetObj
+576:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+585:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+594:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+603:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+612:         EX_ByteConst 2
+615: EX_LetBool
+616:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+625:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+634:         EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+644: EX_PopExecutionFlowIfNot
+645:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 654 ===
+    Successors: 691 (JumpFalse), 668 (JumpTrue)
+
+654: EX_JumpIfNot 691
+659:     EX_InstanceVariable [ApplySaveData]
+
+=== Block @ 691 ===
+    Successors: 
+
+691: EX_Context
+692:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+713:     EX_LocalVirtualFunction UpdateWorldSave
+726:         EX_False
+728: EX_BindDelegate OnVehicleDestroyed
+741:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+750:     EX_Self
+751: EX_AddMulticastDelegate
+752:     EX_Context
+753:         EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+774:         EX_InstanceVariable [OnDestroyed]
+783:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+792: EX_Let
+801:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+810:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+819:         EX_TextConst
+            SourceString             = VSpawn: Spawned
+            LocalizedKey             = EC654AD54CB8AD49D583EB92823E4721
+            LocalizedNamespace             = 
+875: EX_Context
+876:     EX_InstanceVariable [DebugText]
+897:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+906:         EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+916: EX_PopExecutionFlow
+
+=== Block @ 668 ===
+    Successors: 691
+
+668: EX_LocalVirtualFunction ApplyRecallSave
+681:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+
+=== Block @ 1039 ===
+    Successors: ExecuteUbergraph_VehicleSpawn_ParentBP:15 (Latent), 1172
+
+1039: EX_Let
+1048:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1057:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1066:         EX_DoubleConst 2
+1075:         EX_DoubleConst 3
+1085: EX_Let
+1094:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1103:     EX_PrimitiveCast 3
+1105:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1114: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1123:     EX_Self
+1124:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1133:     EX_StructConst import /Script/Engine->LatentActionInfo
+1146:         EX_SkipOffsetConst 15
+1151:         EX_IntConst -824904302
+1156:         EX_NameConst ExecuteUbergraph_VehicleSpawn_ParentBP
+1169:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalVirtualFunction CheckVehicleSpawn
+29: EX_PopExecutionFlow
+
+=== Block @ 1269 ===
+    Successors: 1325 (JumpTrue)
+
+1269: EX_Context
+1270:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1291:     EX_LocalVirtualFunction IsActorReadyToSave
+1304:         EX_Self
+1305:         EX_LocalVariable [CallFunc_IsActorReadyToSave_Ready]
+1315: EX_PopExecutionFlowIfNot
+1316:     EX_LocalVariable [CallFunc_IsActorReadyToSave_Ready]
+
+=== Block @ 1325 ===
+    Successors: 1632 (JumpFalse), 1435 (JumpTrue)
+
+1325: EX_Let
+1334:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+1343:     EX_LocalVirtualFunction GetVehicleID
+1357: EX_LetBool
+1358:     EX_LocalVariable [CallFunc_DoesVehicleIDExist_ReturnValue]
+1367:     EX_Context
+1368:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1389:         EX_LocalVirtualFunction DoesVehicleIDExist
+1402:             EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue]
+1411:             EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+1421: EX_JumpIfNot 1632
+1426:     EX_LocalVariable [CallFunc_DoesVehicleIDExist_ReturnValue]
+
+=== Block @ 1632 ===
+    Successors: 917 (JumpFalse), 1742 (JumpTrue)
+
+1632: EX_Let
+1641:     EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_2]
+1650:     EX_LocalVirtualFunction GetVehicleID
+1664: EX_LetBool
+1665:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+1674:     EX_Context
+1675:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1696:         EX_LocalVirtualFunction DoesVehicleSaveExist
+1709:             EX_LocalVariable [CallFunc_GetVehicleID_ReturnValue_2]
+1718:             EX_LocalVariable [CallFunc_DoesVehicleSaveExist_VehicleSave]
+1728: EX_JumpIfNot 917
+1733:     EX_LocalVariable [CallFunc_DoesVehicleSaveExist_ReturnValue]
+
+=== Block @ 1435 ===
+    Successors: 
+
+1435: EX_BindDelegate OnVehicleDestroyed
+1448:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+1457:     EX_Self
+1458: EX_AddMulticastDelegate
+1459:     EX_Context
+1460:         EX_LocalVariable [CallFunc_DoesVehicleIDExist_Vehicle]
+1481:         EX_InstanceVariable [OnDestroyed]
+1490:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+1499: EX_Let
+1508:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+1517:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+1526:         EX_TextConst
+            SourceString             = VSpawn: Found from save
+            LocalizedKey             = AB173F684A6C1C4E025203B751FEB934
+            LocalizedNamespace             = 
+1590: EX_Context
+1591:     EX_InstanceVariable [DebugText]
+1612:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+1621:         EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+1631: EX_PopExecutionFlow
+
+=== Block @ 917 ===
+    Successors: 
+
+917: EX_BindDelegate OnLoaded_A1C1702B413FA8732D3D70854653154D
+930:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+939:     EX_Self
+940: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAssetClass
+949:     EX_Self
+950:     EX_InstanceVariable [SpawnClass]
+959:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+968:     EX_StructConst import /Script/Engine->LatentActionInfo
+981:         EX_IntConst -1
+986:         EX_IntConst 384116458
+991:         EX_NameConst ExecuteUbergraph_VehicleSpawn_ParentBP
+1004:         EX_Self
+1007: EX_PopExecutionFlow
+
+=== Block @ 1742 ===
+    Successors: 1752 (JumpTrue)
+
+1742: EX_PopExecutionFlowIfNot
+1743:     EX_InstanceVariable [ApplySaveData]
+
+=== Block @ 1752 ===
+    Successors: 917
+
+1752: EX_Jump 917
+
+=== Block @ 1811 ===
+    Successors: 917 (JumpFalse), 1871 (JumpTrue)
+
+1811: EX_Context
+1812:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+1833:     EX_LocalVirtualFunction IsSaveableGame?
+1846:         EX_Self
+1847:         EX_LocalVariable [CallFunc_IsSaveableGame__SaveAllowed]
+1857: EX_JumpIfNot 917
+1862:     EX_LocalVariable [CallFunc_IsSaveableGame__SaveAllowed]
+
+=== Block @ 1871 ===
+    Successors: 1269 (JumpTrue)
+
+1871: EX_Jump 1173
+1173: EX_LetObj
+1174:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+1183:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+1192:         EX_Self
+1194: EX_Let
+1203:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1212:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+1221:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+1230: EX_Let
+1239:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1248:     EX_PrimitiveCast 1
+1250:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1259: EX_PopExecutionFlowIfNot
+1260:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1772 ===
+    Successors: 1811 (JumpTrue)
+
+1772: EX_LetBool
+1773:     EX_LocalVariable [CallFunc_IsValidSoftClassReference_ReturnValue]
+1782:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValidSoftClassReference
+1791:         EX_InstanceVariable [SpawnClass]
+1801: EX_PopExecutionFlowIfNot
+1802:     EX_LocalVariable [CallFunc_IsValidSoftClassReference_ReturnValue]
+
+=== Block @ 30 ===
+    Successors: 124 (JumpTrue)
+
+30: EX_LetObj
+31:     EX_LocalVariable [Temp_class_Variable]
+40:     EX_LocalVariable [K2Node_CustomEvent_Loaded]
+49: EX_Let
+58:     EX_LocalVariable [K2Node_ClassDynamicCast_AsABF_Vehicle_Parent_BP]
+67:     EX_MetaCast import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C
+76:         EX_LocalVariable [Temp_class_Variable]
+85: EX_Let
+94:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+103:     EX_PrimitiveCast 1
+105:         EX_LocalVariable [K2Node_ClassDynamicCast_AsABF_Vehicle_Parent_BP]
+114: EX_PopExecutionFlowIfNot
+115:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+
+=== Block @ 1757 ===
+    Successors: 
+
+1757: EX_LocalVirtualFunction CheckVehicleSpawn
+1771: EX_PopExecutionFlow
+
+=== Block @ 1876 ===
+    Successors: 1039 (JumpTrue)
+
+1876: EX_Jump 1008
+1008: EX_LetBool
+1009:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1018:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1027:         EX_Self
+1029: EX_PopExecutionFlowIfNot
+1030:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1172 ===
+    Successors: 
+
+1172: EX_PopExecutionFlow
+
+FunctionExport GetVehicleID
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_MakeSavedObjectPath_ReturnValue]
+18:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->MakeSavedObjectPath
+27:         EX_Self
+29: EX_CallMath import /Script/Engine->KismetSystemLibrary->BreakSoftObjectPath
+38:     EX_LocalVariable [CallFunc_MakeSavedObjectPath_ReturnValue]
+47:     EX_LocalVariable [CallFunc_BreakSoftObjectPath_PathString]
+57: EX_Let
+66:     EX_LocalOutVariable [ReturnValue]
+75:     EX_LocalVariable [CallFunc_BreakSoftObjectPath_PathString]
+84: EX_Return
+85:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport OnLoaded_A1C1702B413FA8732D3D70854653154D
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_VehicleSpawn_ParentBP:30 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_VehicleSpawn_ParentBP
+27:     EX_IntConst 30
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnVehicleDestroyed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_VehicleSpawn_ParentBP:1757 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DestroyedActor]
+9:     EX_LocalVariable [DestroyedActor]
+18: EX_LocalFinalFunction ExecuteUbergraph_VehicleSpawn_ParentBP
+27:     EX_IntConst 1757
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_VehicleSpawn_ParentBP:1876 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_VehicleSpawn_ParentBP
+9:     EX_IntConst 1876
+15: EX_Return
+16:     EX_Nothing
+

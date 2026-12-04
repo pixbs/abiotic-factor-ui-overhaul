@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Compare a generated tab with a real screenshot.  cmp.html?tab=health&mode=gen|real|mix|diff
+     The real screenshot is scaled to 1920 wide, so both use the same coordinates. -->
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #000; overflow: hidden }
+  #gen, #real { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0 }
+</style>
+<iframe id="gen"></iframe>
+<img id="real">
+<script>
+  const q = new URLSearchParams(location.search), tab = q.get("tab"), mode = q.get("mode") || "mix";
+  const gen = document.getElementById("gen"), real = document.getElementById("real");
+  gen.src = "m/" + tab + "/index.html?v=" + Date.now();
+  real.src = "real_" + tab + ".webp";
+  if (mode === "gen") real.style.display = "none";
+  if (mode === "real") gen.style.display = "none";
+  if (mode === "mix") real.style.opacity = "0.5";
+  if (mode === "diff") real.style.mixBlendMode = "difference";
+  // &x=..&y=..&k=..  magnify: page point (x, y) goes to the top-left corner, scaled k times
+  const k = parseFloat(q.get("k") || "1"), ox = parseFloat(q.get("x") || "0"), oy = parseFloat(q.get("y") || "0");
+  for (const el of [gen, real]) { el.style.transformOrigin = "0 0"; el.style.transform = `scale(${k}) translate(${-ox}px, ${-oy}px)`; }
+  // pixel access to the real screenshot, in 1920x1080 coordinates
+  window.realPixels = async () => {
+    await real.decode();
+    const c = document.createElement("canvas");
+    c.width = 1920; c.height = 1080;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.drawImage(real, 0, 0, 1920, 1080);
+    return x;
+  };
+</script>

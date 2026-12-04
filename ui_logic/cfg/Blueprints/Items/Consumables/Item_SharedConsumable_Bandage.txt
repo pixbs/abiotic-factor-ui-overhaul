@@ -1,0 +1,191 @@
+FunctionExport TryApplyConsumableStats
+=== Block @ 0 ===
+    Successors: 680 (JumpFalse), 180 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [BasicBleedStopChance]
+18:     EX_DoubleConst 0.6
+27: EX_LocalFinalFunction import /Game/Blueprints/Items/Consumables/Item_Consumable_ParentBP->Item_Consumable_ParentBP_C->TryApplyConsumableStats
+36:     EX_LocalVariable [AffectedCharacter]
+45:     EX_LocalVariable [UsingCharacter]
+55: EX_Context
+56:     EX_Context
+57:         EX_LocalVariable [AffectedCharacter]
+78:         EX_InstanceVariable [BuffDebuffComponent]
+99:     EX_LocalVirtualFunction HasBuff?
+112:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+125:             EX_NameConst Debuff_SevereBleeding
+139:         EX_False
+140:         EX_ByteConst 0
+142:         EX_IntConst 1
+147:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff_1]
+156:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs_1]
+166: EX_JumpIfNot 680
+171:     EX_LocalVariable [CallFunc_HasBuff__FoundBuff_1]
+
+=== Block @ 680 ===
+    Successors: 1363 (JumpFalse), 805 (JumpTrue)
+
+680: EX_Context
+681:     EX_Context
+682:         EX_LocalVariable [AffectedCharacter]
+703:         EX_InstanceVariable [BuffDebuffComponent]
+724:     EX_LocalVirtualFunction HasBuff?
+737:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+750:             EX_NameConst Debuff_Bleeding
+764:         EX_False
+765:         EX_ByteConst 0
+767:         EX_IntConst 1
+772:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+781:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+791: EX_JumpIfNot 1363
+796:     EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+
+=== Block @ 180 ===
+    Successors: 1078 (JumpFalse), 258 (JumpTrue)
+
+180: EX_Context
+181:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+202:     EX_LocalVirtualFunction CalculatePercentageChance
+215:         EX_LocalVariable [BasicBleedStopChance]
+224:         EX_Self
+225:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+234:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+244: EX_JumpIfNot 1078
+249:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+
+=== Block @ 1078 ===
+    Successors: 1363 (JumpFalse), 1233 (JumpTrue)
+
+1078: EX_LetBool
+1079:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1088:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1097:         EX_LocalVariable [UsingCharacter]
+1107: EX_LetObj
+1108:     EX_LocalVariable [CallFunc_SelectObject_ReturnValue]
+1117:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectObject
+1126:         EX_LocalVariable [UsingCharacter]
+1135:         EX_LocalVariable [AffectedCharacter]
+1144:         EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1154: EX_Let
+1163:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1172:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1181:         EX_LocalVariable [CallFunc_SelectObject_ReturnValue]
+1190: EX_Let
+1199:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1208:     EX_PrimitiveCast 1
+1210:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1219: EX_JumpIfNot 1363
+1224:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 258 ===
+    Successors: 1363 (JumpFalse), 567 (JumpTrue)
+
+258: EX_Context
+259:     EX_Context
+260:         EX_LocalVariable [AffectedCharacter]
+281:         EX_InstanceVariable [BuffDebuffComponent]
+302:     EX_LocalVirtualFunction HasBuff?
+315:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+328:             EX_NameConst Debuff_SevereBleeding
+342:         EX_False
+343:         EX_ByteConst 0
+345:         EX_IntConst 1
+350:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff_1]
+359:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs_1]
+369: EX_Context
+370:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+391:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+400:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs_1]
+409:         EX_IntConst 0
+414:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+424: EX_Let
+433:     EX_LocalVariable [LimbFound]
+442:     EX_LocalVariable [CallFunc_Array_Get_Item_1]
+451: EX_LetBool
+452:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue_1]
+461:     EX_Context
+462:         EX_Context
+463:             EX_LocalVariable [AffectedCharacter]
+484:             EX_InstanceVariable [BuffDebuffComponent]
+505:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+514:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+527:                 EX_NameConst Debuff_SevereBleeding
+541:             EX_True
+542:             EX_LocalVariable [LimbFound]
+551:             EX_False
+553: EX_JumpIfNot 1363
+558:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue_1]
+
+=== Block @ 1363 ===
+    Successors: 
+
+1363: EX_Return
+1364:     EX_Nothing
+
+=== Block @ 567 ===
+    Successors: 1363
+
+567: EX_LetBool
+568:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+577:     EX_Context
+578:         EX_Context
+579:             EX_LocalVariable [AffectedCharacter]
+600:             EX_InstanceVariable [BuffDebuffComponent]
+621:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+630:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+643:                 EX_NameConst Debuff_Bleeding
+657:             EX_False
+658:             EX_FloatConst 10
+663:             EX_LocalVariable [LimbFound]
+672:             EX_NoObject
+673:             EX_False
+675: EX_Jump 1363
+
+=== Block @ 805 ===
+    Successors: 1363
+
+805: EX_Context
+806:     EX_Context
+807:         EX_LocalVariable [AffectedCharacter]
+828:         EX_InstanceVariable [BuffDebuffComponent]
+849:     EX_LocalVirtualFunction HasBuff?
+862:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+875:             EX_NameConst Debuff_Bleeding
+889:         EX_False
+890:         EX_ByteConst 0
+892:         EX_IntConst 1
+897:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+906:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+916: EX_Context
+917:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+938:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+947:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+956:         EX_IntConst 0
+961:         EX_LocalVariable [CallFunc_Array_Get_Item]
+971: EX_LetBool
+972:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+981:     EX_Context
+982:         EX_Context
+983:             EX_LocalVariable [AffectedCharacter]
+1004:             EX_InstanceVariable [BuffDebuffComponent]
+1025:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+1034:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+1047:                 EX_NameConst Debuff_Bleeding
+1061:             EX_True
+1062:             EX_LocalVariable [CallFunc_Array_Get_Item]
+1071:             EX_False
+1073: EX_Jump 1363
+
+=== Block @ 1233 ===
+    Successors: 1363
+
+1233: EX_Context
+1234:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1255:     EX_VirtualFunction Client_DisplayWarningMessage
+1268:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_notice_bleedstop_failed
+1359:         EX_ByteConst 2
+1361:         EX_True
+

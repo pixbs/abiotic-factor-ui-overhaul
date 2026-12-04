@@ -1,0 +1,205 @@
+FunctionExport ExecuteUbergraph_Trigger_ForceSpawnNPC
+=== Block @ 0 ===
+    Successors: 990 (Push), 5
+
+0: EX_PushExecutionFlow 990
+
+=== Block @ 990 ===
+    Successors: 
+
+990: EX_Return
+991:     EX_Nothing
+
+=== Block @ 122 ===
+    Successors: 304 (Push), 127
+
+122: EX_PushExecutionFlow 304
+
+=== Block @ 304 ===
+    Successors: ExecuteUbergraph_Trigger_ForceSpawnNPC:15 (Latent), 427
+
+304: EX_Let
+313:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+322:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+331:         EX_LocalVariable [Temp_int_Variable]
+340:         EX_IntConst 1
+346: EX_Let
+355:     EX_LocalVariable [Temp_int_Variable]
+364:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+373: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+382:     EX_Self
+383:     EX_FloatConst 0.1
+388:     EX_StructConst import /Script/Engine->LatentActionInfo
+401:         EX_SkipOffsetConst 15
+406:         EX_IntConst 378816041
+411:         EX_NameConst ExecuteUbergraph_Trigger_ForceSpawnNPC
+424:         EX_Self
+
+=== Block @ 428 ===
+    Successors: 572 (JumpTrue)
+
+428: EX_Context
+429:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+450:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+459:         EX_InstanceVariable [NPCSpawnsToForce]
+468:         EX_LocalVariable [Temp_int_Variable]
+477:         EX_LocalVariable [CallFunc_Array_Get_Item]
+487: EX_Context
+488:     EX_LocalVariable [CallFunc_Array_Get_Item]
+509:     EX_LocalVirtualFunction TrySpawnNPCNew
+522:         EX_False
+523:         EX_True
+524:         EX_False
+525:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_Success]
+534:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+543:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_DebugMessage]
+552:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_Response]
+562: EX_PopExecutionFlowIfNot
+563:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Success]
+
+=== Block @ 141 ===
+    Successors: 428 (JumpFalse), 303 (JumpTrue)
+
+141: EX_Context
+142:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+163:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+172:         EX_InstanceVariable [NPCSpawnsToForce]
+181:         EX_LocalVariable [Temp_int_Variable]
+190:         EX_LocalVariable [CallFunc_Array_Get_Item]
+200: EX_Let
+209:     EX_LocalVariable [CallFunc_GetCurrentSpawnedCount_ReturnValue]
+218:     EX_Context
+219:         EX_LocalVariable [CallFunc_Array_Get_Item]
+240:         EX_LocalVirtualFunction GetCurrentSpawnedCount
+253:             EX_False
+255: EX_LetBool
+256:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+265:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+274:         EX_LocalVariable [CallFunc_GetCurrentSpawnedCount_ReturnValue]
+283:         EX_IntConst 0
+289: EX_JumpIfNot 428
+294:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 303 ===
+    Successors: 
+
+303: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 122 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+33:     EX_Context
+34:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+55:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+64:             EX_InstanceVariable [NPCSpawnsToForce]
+74: EX_LetBool
+75:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+84:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_IntInt
+93:         EX_LocalVariable [Temp_int_Variable]
+102:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+112: EX_PopExecutionFlowIfNot
+113:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+
+=== Block @ 572 ===
+    Successors: 
+
+572: EX_Let
+581:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+590:     EX_CallMath import /Script/Engine->KismetStringLibrary->Concat_StrStr
+599:         EX_StringConst NPC Spawn Trigger: 
+620:         EX_StringConst  
+624: EX_Let
+633:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue_1]
+642:     EX_CallMath import /Script/Engine->KismetStringLibrary->Concat_StrStr
+651:         EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+660:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_DebugMessage]
+670: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+679:     EX_Self
+680:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue_1]
+689:     EX_True
+690:     EX_True
+691:     EX_StructConst import /Script/CoreUObject->LinearColor
+704:         EX_FloatConst 1
+709:         EX_FloatConst 0.04617
+714:         EX_FloatConst 0
+719:         EX_FloatConst 1
+725:     EX_FloatConst 20
+730:     EX_NameConst None
+744: EX_PopExecutionFlow
+
+=== Block @ 814 ===
+    Successors: 745 (JumpFalse), 879 (JumpTrue)
+
+814: EX_LetBool
+815:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+824:     EX_Context
+825:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+846:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+855:             EX_InstanceVariable [NPCSpawnsToForce]
+865: EX_JumpIfNot 745
+870:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+
+=== Block @ 745 ===
+    Successors: 15
+
+745: EX_Let
+754:     EX_LocalVariable [Temp_int_Variable]
+763:     EX_IntConst 0
+768: EX_Jump 15
+
+=== Block @ 879 ===
+    Successors: 
+
+879: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+888:     EX_Self
+889:     EX_StringConst NPC FORCE SPAWN TRIGGER HAS NO NPCS IN LIST
+934:     EX_True
+935:     EX_True
+936:     EX_StructConst import /Script/CoreUObject->LinearColor
+949:         EX_FloatConst 1
+954:         EX_FloatConst 0.04617
+959:         EX_FloatConst 0
+964:         EX_FloatConst 1
+970:     EX_FloatConst 20
+975:     EX_NameConst None
+989: EX_PopExecutionFlow
+
+=== Block @ 773 ===
+    Successors: 814 (JumpTrue)
+
+773: EX_LocalFinalFunction import /Game/Blueprints/Environment/Triggers/Abiotic_TriggerVolume_ParentBP->Abiotic_TriggerVolume_ParentBP_C->OnTrigger
+783: EX_LetBool
+784:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+793:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+802:         EX_Self
+804: EX_PopExecutionFlowIfNot
+805:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 127 ===
+    Successors: 428 (JumpFalse), 141 (JumpTrue)
+
+127: EX_JumpIfNot 428
+132:     EX_InstanceVariable [OnlySpawnIfNothingSpawned]
+
+=== Block @ 427 ===
+    Successors: 
+
+427: EX_PopExecutionFlow
+
+FunctionExport OnTrigger
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Trigger_ForceSpawnNPC:773 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Trigger_ForceSpawnNPC
+9:     EX_IntConst 773
+15: EX_Return
+16:     EX_Nothing
+

@@ -1,0 +1,36 @@
+FunctionExport GetOverlapVolume
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_InstanceVariable [Sphere]
+19: EX_Return
+20:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetZoneRadiation
+=== Block @ 0 ===
+    Successors: 65 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 65
+5:     EX_InstanceVariable [Powered]
+
+=== Block @ 65 ===
+    Successors: 
+
+65: EX_Let
+74:     EX_LocalOutVariable [RadiationPerTick]
+83:     EX_DoubleConst 0
+92: EX_Return
+93:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 92
+
+14: EX_LocalFinalFunction import /Game/Blueprints/Environment/Radiation/RadioactiveZone_ParentBP->RadioactiveZone_ParentBP_C->GetZoneRadiation
+23:     EX_LocalVariable [CallFunc_GetZoneRadiation_RadiationPerTick]
+33: EX_Let
+42:     EX_LocalOutVariable [RadiationPerTick]
+51:     EX_LocalVariable [CallFunc_GetZoneRadiation_RadiationPerTick]
+60: EX_Jump 92
+

@@ -1,0 +1,123 @@
+FunctionExport TryUniqueIdleAbility
+=== Block @ 0 ===
+    Successors: 574 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [MyPawn]
+29: EX_JumpIfNot 574
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 574 ===
+    Successors: 619
+
+574: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->UniqueIdleReset__DelegateSignature
+583:     EX_InstanceVariable [UniqueIdleReset]
+592:     EX_False
+594: EX_Jump 619
+
+=== Block @ 43 ===
+    Successors: 574 (JumpFalse), 122 (JumpTrue)
+
+43: EX_Let
+52:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy_1]
+61:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Gatekeeper_Heavy->NPC_Gatekeeper_Heavy_C
+70:         EX_InstanceVariable [MyPawn]
+79: EX_Let
+88:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+97:     EX_PrimitiveCast 1
+99:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy_1]
+108: EX_JumpIfNot 574
+113:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 122 ===
+    Successors: 574 (JumpFalse), 158 (JumpTrue)
+
+122: EX_JumpIfNot 574
+127:     EX_Context
+128:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy_1]
+149:         EX_InstanceVariable [BannerSpeech]
+
+=== Block @ 158 ===
+    Successors: 619 (JumpFalse), 258 (JumpTrue)
+
+158: EX_LetObj
+159:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+168:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+177:         EX_Self
+179: EX_Let
+188:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+197:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+206:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+215: EX_Let
+224:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+233:     EX_PrimitiveCast 1
+235:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+244: EX_JumpIfNot 619
+249:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 619 ===
+    Successors: 
+
+619: EX_Return
+620:     EX_Nothing
+
+=== Block @ 258 ===
+    Successors: 599 (JumpFalse), 454 (JumpTrue)
+
+258: EX_Let
+267:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+276:     EX_Context
+277:         EX_InstanceVariable [MyPawn]
+298:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+308: EX_Let
+317:     EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+326:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->SortActorsByDistanceFromOrigin
+335:         EX_Context
+336:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+357:             EX_InstanceVariable [PlayerCharacterInGame]
+366:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+375:         EX_False
+376:         EX_FloatConst 0
+381:         EX_True
+382:         EX_FloatConst 6000
+387:         EX_False
+389: EX_LetBool
+390:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+399:     EX_Context
+400:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+421:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+430:             EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+440: EX_JumpIfNot 599
+445:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+=== Block @ 599 ===
+    Successors: 619
+
+599: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->UniqueIdleReset__DelegateSignature
+608:     EX_InstanceVariable [UniqueIdleReset]
+617:     EX_True
+
+=== Block @ 454 ===
+    Successors: 619 (JumpFalse), 533 (JumpTrue)
+
+454: EX_Let
+463:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy]
+472:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Gatekeeper_Heavy->NPC_Gatekeeper_Heavy_C
+481:         EX_InstanceVariable [MyPawn]
+490: EX_Let
+499:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+508:     EX_PrimitiveCast 1
+510:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy]
+519: EX_JumpIfNot 619
+524:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 533 ===
+    Successors: 619
+
+533: EX_Context
+534:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Gatekeeper_Heavy]
+555:     EX_LocalVirtualFunction Server_PerformBannerSpeechSequence
+569: EX_Jump 619
+

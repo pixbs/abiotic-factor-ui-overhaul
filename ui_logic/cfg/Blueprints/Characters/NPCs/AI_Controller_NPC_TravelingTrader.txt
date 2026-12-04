@@ -1,0 +1,100 @@
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_TravelingTrader
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 25 ===
+    Successors: 
+
+25: EX_Jump 10
+10: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_Narrative->AI_Controller_NPC_Narrative_C->ReceiveBeginPlay
+20: EX_Jump 30
+30: EX_Return
+31:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_TravelingTrader:25 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_TravelingTrader
+9:     EX_IntConst 25
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport WasShoved
+=== Block @ 0 ===
+    Successors: 544 (JumpFalse), 99 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+10:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+20: EX_Let
+29:     EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+38:     EX_DynamicCast import /Script/Engine->Character
+47:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+74:     EX_PrimitiveCast 1
+76:         EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+85: EX_JumpIfNot 544
+90:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 544 ===
+    Successors: 
+
+544: EX_Return
+545:     EX_Nothing
+
+=== Block @ 99 ===
+    Successors: 544
+
+99: EX_Let
+108:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+117:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+126:         EX_DoubleConst 500
+136: EX_Let
+145:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+154:     EX_Context
+155:         EX_LocalVariable [Shover]
+176:         EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+186: EX_Let
+195:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+204:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+213:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+222:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+232: EX_LetObj
+233:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue_1]
+242:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+252: EX_Let
+261:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+270:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+279:         EX_DoubleConst 0.1
+289: EX_Let
+298:     EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+307:     EX_Context
+308:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue_1]
+329:         EX_VirtualFunction GetVelocity
+343: EX_Let
+352:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+361:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+370:         EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+379:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+389: EX_Let
+398:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+407:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+416:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+425:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+435: EX_Let
+444:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+453:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+462:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+471:         EX_VectorConst 0,0,100
+497: EX_Context
+498:     EX_LocalVariable [K2Node_DynamicCast_AsCharacter]
+519:     EX_VirtualFunction LaunchCharacter
+532:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue_1]
+541:         EX_True
+542:         EX_True
+

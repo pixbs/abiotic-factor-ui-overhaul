@@ -1,0 +1,113 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_GenericMeshHideShow
+=== Block @ 0 ===
+    Successors: 411 (Push), 5
+
+0: EX_PushExecutionFlow 411
+
+=== Block @ 411 ===
+    Successors: 
+
+411: EX_Return
+412:     EX_Nothing
+
+=== Block @ 96 ===
+    Successors: 147 (JumpFalse), 110 (JumpTrue)
+
+96: EX_JumpIfNot 147
+101:     EX_LocalVariable [K2Node_Event_Activated]
+
+=== Block @ 147 ===
+    Successors: 
+
+147: EX_Context
+148:     EX_InstanceVariable [Niagara]
+169:     EX_VirtualFunction SetActive
+182:         EX_True
+183:         EX_True
+185: EX_PopExecutionFlow
+
+=== Block @ 110 ===
+    Successors: 
+
+110: EX_Context
+111:     EX_InstanceVariable [Niagara]
+132:     EX_VirtualFunction Deactivate
+146: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 96 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetAsset_ReturnValue]
+25:     EX_Context
+26:         EX_InstanceVariable [Niagara]
+47:         EX_FinalFunction import /Script/Niagara->NiagaraComponent->GetAsset
+57: EX_LetBool
+58:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+67:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+76:         EX_LocalVariable [CallFunc_GetAsset_ReturnValue]
+86: EX_PopExecutionFlowIfNot
+87:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 262 ===
+    Successors: 
+
+262: EX_Let
+271:     EX_LocalVariable [Temp_byte_Variable]
+280:     EX_ByteConst 0
+282: EX_Let
+291:     EX_LocalVariable [Temp_byte_Variable_1]
+300:     EX_ByteConst 3
+302: EX_LetBool
+303:     EX_LocalVariable [Temp_bool_Variable]
+312:     EX_LocalVariable [K2Node_Event_Activated]
+321: EX_Context
+322:     EX_InstanceVariable [StaticMesh]
+343:     EX_VirtualFunction SetCollisionEnabled
+356:         EX_SwitchValue
+363:             EX_LocalVariable [Temp_bool_Variable]
+356:             case 0:
+372:                 EX_False
+377:                 EX_LocalVariable [Temp_byte_Variable_1]
+356:             case 1:
+386:                 EX_True
+391:                 EX_LocalVariable [Temp_byte_Variable]
+356:             default:
+400:                 EX_LocalVariable [K2Node_Select_Default]
+410: EX_PopExecutionFlow
+
+=== Block @ 186 ===
+    Successors: 15 (Push), 252
+
+186: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+195:     EX_LocalVariable [K2Node_Event_Activated]
+205: EX_Context
+206:     EX_InstanceVariable [StaticMesh]
+227:     EX_FinalFunction import /Script/Engine->SceneComponent->SetHiddenInGame
+236:         EX_LocalVariable [K2Node_Event_Activated]
+245:         EX_False
+247: EX_PushExecutionFlow 15
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 252 ===
+    Successors: 262 (JumpTrue)
+
+252: EX_PopExecutionFlowIfNot
+253:     EX_InstanceVariable [ToggleCollision]
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_GenericMeshHideShow:186 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_GenericMeshHideShow
+27:     EX_IntConst 186
+33: EX_Return
+34:     EX_Nothing
+

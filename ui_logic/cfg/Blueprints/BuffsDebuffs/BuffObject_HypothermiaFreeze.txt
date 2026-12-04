@@ -1,0 +1,98 @@
+FunctionExport ExecuteUbergraph_BuffObject_HypothermiaFreeze
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 409 ===
+    Successors: 
+
+409: EX_Return
+410:     EX_Nothing
+
+=== Block @ 233 ===
+    Successors: 409
+
+233: EX_LetObj
+234:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+243:     EX_Context
+244:         EX_LocalVariable [K2Node_Event_Character]
+265:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+274:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_CharacterBuffComponent->Abiotic_CharacterBuffComponent_C
+284: EX_Let
+293:     EX_LocalVariable [CallFunc_Server_ApplyBuff_NewDuration_ImplicitCast]
+302:     EX_PrimitiveCast 3
+304:         EX_InstanceVariable [FreezeDuration]
+313: EX_LetBool
+314:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+323:     EX_Context
+324:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+345:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+354:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+367:                 EX_NameConst Debuff_Frost
+381:             EX_True
+382:             EX_LocalVariable [CallFunc_Server_ApplyBuff_NewDuration_ImplicitCast]
+391:             EX_ByteConst 0
+393:             EX_LocalVariable [K2Node_Event_Character]
+402:             EX_False
+404: EX_Jump 29
+29: EX_BindDelegate RandomFreezeUp
+42:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+51:     EX_Self
+52: EX_Let
+61:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+70:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+79:         EX_InstanceVariable [FreezeFrequencyMin]
+88:         EX_InstanceVariable [FreezeFrequencyMax]
+98: EX_Let
+107:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+116:     EX_PrimitiveCast 3
+118:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+127: EX_Let
+136:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+145:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+154:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+163:         EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+172:         EX_False
+173:         EX_False
+174:         EX_FloatConst 0
+179:         EX_FloatConst 0
+185: EX_Jump 409
+
+=== Block @ 190 ===
+    Successors: 409 (JumpFalse), 233 (JumpTrue)
+
+190: EX_LetBool
+191:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+200:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+209:         EX_LocalVariable [K2Node_Event_Character]
+219: EX_JumpIfNot 409
+224:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 29
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffApply
+19:     EX_LocalVariable [K2Node_Event_Character]
+
+FunctionExport RandomFreezeUp
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_HypothermiaFreeze:190 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_HypothermiaFreeze
+9:     EX_IntConst 190
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_HypothermiaFreeze:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_HypothermiaFreeze
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

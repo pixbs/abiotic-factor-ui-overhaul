@@ -1,0 +1,64 @@
+FunctionExport ExecuteUbergraph_BuffObject_ZombieBite
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 204 ===
+    Successors: 
+
+204: EX_Return
+205:     EX_Nothing
+
+=== Block @ 24 ===
+    Successors: 204 (JumpFalse), 103 (JumpTrue)
+
+24: EX_Let
+33:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+42:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+51:         EX_LocalVariable [K2Node_Event_Character]
+60: EX_Let
+69:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+78:     EX_PrimitiveCast 1
+80:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+89: EX_JumpIfNot 204
+94:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 103 ===
+    Successors: 204
+
+103: EX_LetBool
+104:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+113:     EX_Context
+114:         EX_Context
+115:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+136:             EX_InstanceVariable [BuffDebuffComponent]
+157:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+166:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+179:                 EX_NameConst Debuff_ZombieVirus
+193:             EX_False
+194:             EX_FloatConst 10
+199:             EX_ByteConst 0
+201:             EX_NoObject
+202:             EX_False
+
+=== Block @ 10 ===
+    Successors: 204 (JumpFalse), 24 (JumpTrue)
+
+10: EX_JumpIfNot 204
+15:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_ZombieBite:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_ZombieBite
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

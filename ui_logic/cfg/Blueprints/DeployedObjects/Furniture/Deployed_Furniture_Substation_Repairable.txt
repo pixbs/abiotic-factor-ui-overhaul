@@ -1,0 +1,415 @@
+FunctionExport ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+=== Block @ 0 ===
+    Successors: 1521 (Push), 5
+
+0: EX_PushExecutionFlow 1521
+
+=== Block @ 1521 ===
+    Successors: 
+
+1521: EX_Return
+1522:     EX_Nothing
+
+=== Block @ 125 ===
+    Successors: 273 (JumpTrue)
+
+125: EX_FinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->ReceivePointDamage
+134:     EX_LocalVariable [K2Node_Event_Damage]
+143:     EX_LocalVariable [K2Node_Event_DamageType]
+152:     EX_LocalVariable [K2Node_Event_HitLocation]
+161:     EX_LocalVariable [K2Node_Event_HitNormal]
+170:     EX_LocalVariable [K2Node_Event_HitComponent]
+179:     EX_LocalVariable [K2Node_Event_BoneName]
+188:     EX_LocalVariable [K2Node_Event_ShotFromDirection]
+197:     EX_LocalVariable [K2Node_Event_InstigatedBy]
+206:     EX_LocalVariable [K2Node_Event_DamageCauser]
+215:     EX_LocalVariable [K2Node_Event_HitInfo]
+225: EX_LetBool
+226:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+235:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+244:         EX_InstanceVariable [CurrentDurability]
+253:         EX_InstanceVariable [MaxDurability]
+263: EX_PopExecutionFlowIfNot
+264:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 273 ===
+    Successors: 412 (JumpTrue)
+
+273: EX_LetObj
+274:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+283:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+292:         EX_Self
+293:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+303: EX_LetBool
+304:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+313:     EX_Context
+314:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+335:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+344:             EX_Self
+345:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+358:                 EX_NameConst V_Signal_FixedSubstation
+373: EX_LetBool
+374:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+383:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+392:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+402: EX_PopExecutionFlowIfNot
+403:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 412 ===
+    Successors: 
+
+412: EX_LetObj
+413:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+422:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+431:         EX_Self
+432:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+442: EX_Context
+443:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+464:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+473:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+486:             EX_NameConst V_Signal_FixedSubstation
+500:         EX_True
+501:         EX_Self
+503: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+513: EX_LetBool
+514:     EX_InstanceVariable [SubstationRepaired]
+523:     EX_True
+524: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+533:     EX_Self
+534:     EX_IntConst 27
+539:     EX_NameConst SubstationRepaired
+553: EX_LocalVirtualFunction OnRep_SubstationRepaired
+567: EX_Context
+568:     EX_InstanceVariable [CinematicOnRepair]
+589:     EX_LocalVirtualFunction BeginCinematic
+603: EX_PopExecutionFlow
+
+=== Block @ 783 ===
+    Successors: 
+
+783: EX_Let
+792:     EX_LocalVariable [CallFunc_Vector_Up_ReturnValue]
+801:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Up
+811: EX_Let
+820:     EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+829:     EX_CallMath import /Script/Engine->GameplayStatics->MakeHitResult
+838:         EX_False
+839:         EX_False
+840:         EX_FloatConst 0
+845:         EX_FloatConst 0
+850:         EX_VectorConst 0,0,0
+875:         EX_VectorConst 0,0,0
+900:         EX_VectorConst 0,0,1
+925:         EX_VectorConst 0,0,1
+950:         EX_NoObject
+951:         EX_NoObject
+952:         EX_NoObject
+953:         EX_NameConst None
+966:         EX_NameConst None
+979:         EX_IntConst 0
+984:         EX_IntConst 0
+989:         EX_IntConst 0
+994:         EX_VectorConst 0,0,0
+1019:         EX_VectorConst 0,0,0
+1045: EX_Let
+1054:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+1063:     EX_Context
+1064:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1085:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+1094:             EX_Self
+1095:             EX_FloatConst 3000
+1100:             EX_LocalVariable [CallFunc_Vector_Up_ReturnValue]
+1109:             EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+1118:             EX_NoObject
+1119:             EX_NoObject
+1120:             EX_ObjectConst import /Game/Blueprints/DamageTypes/DamageType_Blunt->DamageType_Blunt_C
+1130: EX_PopExecutionFlow
+
+=== Block @ 718 ===
+    Successors: 
+
+718: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+728: EX_LetBool
+729:     EX_InstanceVariable [SubstationRepaired]
+738:     EX_True
+739: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+748:     EX_Self
+749:     EX_IntConst 27
+754:     EX_NameConst SubstationRepaired
+768: EX_LocalVirtualFunction OnRep_SubstationRepaired
+782: EX_PopExecutionFlow
+
+=== Block @ 1435 ===
+    Successors: 1466 (JumpTrue)
+
+1435: EX_LetBool
+1436:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1445:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1454:         EX_Self
+1456: EX_PopExecutionFlowIfNot
+1457:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 1380 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:1207 (Latent), 1434
+
+1380: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1389:     EX_Self
+1390:     EX_FloatConst 0.05
+1395:     EX_StructConst import /Script/Engine->LatentActionInfo
+1408:         EX_SkipOffsetConst 1207
+1413:         EX_IntConst -2134712394
+1418:         EX_NameConst ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+1431:         EX_Self
+
+=== Block @ 1325 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:1169 (Latent), 1379
+
+1325: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1334:     EX_Self
+1335:     EX_FloatConst 0.07
+1340:     EX_StructConst import /Script/Engine->LatentActionInfo
+1353:         EX_SkipOffsetConst 1169
+1358:         EX_IntConst 1616395236
+1363:         EX_NameConst ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+1376:         EX_Self
+
+=== Block @ 1131 ===
+    Successors: 
+
+1131: EX_Context
+1132:     EX_InstanceVariable [Niagara_Sparks_02]
+1153:     EX_VirtualFunction Activate
+1166:         EX_False
+1168: EX_PopExecutionFlow
+
+=== Block @ 1169 ===
+    Successors: 
+
+1169: EX_Context
+1170:     EX_InstanceVariable [Niagara_Sparks_03]
+1191:     EX_VirtualFunction Activate
+1204:         EX_False
+1206: EX_PopExecutionFlow
+
+=== Block @ 1207 ===
+    Successors: 
+
+1207: EX_Context
+1208:     EX_InstanceVariable [Niagara_Sparks_04]
+1229:     EX_VirtualFunction Activate
+1242:         EX_False
+1244: EX_PopExecutionFlow
+
+=== Block @ 1466 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:604 (Latent), 1520
+
+1466: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1475:     EX_Self
+1476:     EX_FloatConst 1
+1481:     EX_StructConst import /Script/Engine->LatentActionInfo
+1494:         EX_SkipOffsetConst 604
+1499:         EX_IntConst 1178181741
+1504:         EX_NameConst ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+1517:         EX_Self
+
+=== Block @ 604 ===
+    Successors: 783 (JumpFalse), 718 (JumpTrue)
+
+604: EX_LetObj
+605:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+614:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+623:         EX_Self
+624:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+634: EX_LetBool
+635:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+644:     EX_Context
+645:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+666:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+675:             EX_Self
+676:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+689:                 EX_NameConst V_Signal_FixedSubstation
+704: EX_JumpIfNot 783
+709:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 1245 ===
+    Successors: 1435 (Push), 1260
+
+1245: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveBeginPlay
+1255: EX_PushExecutionFlow 1435
+
+=== Block @ 15 ===
+    Successors: 125 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_3]
+25:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+34:         EX_Self
+35:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_2]
+55:     EX_Context
+56:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_3]
+77:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+86:             EX_Self
+87:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+100:                 EX_NameConst V_Signal_EncounteredHudson
+115: EX_PopExecutionFlowIfNot
+116:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_2]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1434 ===
+    Successors: 
+
+1434: EX_PopExecutionFlow
+
+=== Block @ 1379 ===
+    Successors: 
+
+1379: EX_PopExecutionFlow
+
+=== Block @ 1520 ===
+    Successors: 
+
+1520: EX_PopExecutionFlow
+
+=== Block @ 1260 ===
+    Successors: 1380 (Push), 1265
+
+1260: EX_PushExecutionFlow 1380
+
+=== Block @ 1265 ===
+    Successors: 1325 (Push), 1270
+
+1265: EX_PushExecutionFlow 1325
+
+=== Block @ 1270 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:1131 (Latent), 1324
+
+1270: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1279:     EX_Self
+1280:     EX_FloatConst 0.03
+1285:     EX_StructConst import /Script/Engine->LatentActionInfo
+1298:         EX_SkipOffsetConst 1131
+1303:         EX_IntConst 110456182
+1308:         EX_NameConst ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+1321:         EX_Self
+
+=== Block @ 1324 ===
+    Successors: 
+
+1324: EX_PopExecutionFlow
+
+FunctionExport OnRep_SubstationRepaired
+=== Block @ 0 ===
+    Successors: 182 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 182
+5:     EX_InstanceVariable [SubstationRepaired]
+
+=== Block @ 182 ===
+    Successors: 
+
+182: EX_Return
+183:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 182
+
+14: EX_LocalVirtualFunction ShutOffFX
+28: EX_Context
+29:     EX_InstanceVariable [SubstationLoop]
+50:     EX_VirtualFunction FadeIn
+63:         EX_FloatConst 1
+68:         EX_FloatConst 1
+73:         EX_FloatConst 0
+78:         EX_ByteConst 0
+81: EX_Let
+90:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+99:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+109: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+118:     EX_Self
+119:     EX_ObjectConst import /Game/Audio/Equipment/Lasers/s_lasercollector_powerup->s_lasercollector_powerup
+128:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+137:     EX_RotationConst 0,0,0
+162:     EX_FloatConst 3
+167:     EX_FloatConst 1
+172:     EX_FloatConst 0
+177:     EX_NoObject
+178:     EX_NoObject
+179:     EX_NoObject
+180:     EX_NoObject
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:1245 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+9:     EX_IntConst 1245
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceivePointDamage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Substation_Repairable:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Damage]
+9:     EX_LocalVariable [Damage]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_DamageType]
+27:     EX_LocalVariable [DamageType]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_HitLocation]
+45:     EX_LocalVariable [HitLocation]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_HitNormal]
+63:     EX_LocalVariable [HitNormal]
+72: EX_LetValueOnPersistentFrame [K2Node_Event_HitComponent]
+81:     EX_LocalVariable [HitComponent]
+90: EX_LetValueOnPersistentFrame [K2Node_Event_BoneName]
+99:     EX_LocalVariable [BoneName]
+108: EX_LetValueOnPersistentFrame [K2Node_Event_ShotFromDirection]
+117:     EX_LocalVariable [ShotFromDirection]
+126: EX_LetValueOnPersistentFrame [K2Node_Event_InstigatedBy]
+135:     EX_LocalVariable [InstigatedBy]
+144: EX_LetValueOnPersistentFrame [K2Node_Event_DamageCauser]
+153:     EX_LocalVariable [DamageCauser]
+162: EX_LetValueOnPersistentFrame [K2Node_Event_HitInfo]
+171:     EX_LocalOutVariable [HitInfo]
+180: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Substation_Repairable
+189:     EX_IntConst 15
+195: EX_Return
+196:     EX_Nothing
+
+FunctionExport ShutOffFX
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [Niagara_Sparks_02]
+22:     EX_VirtualFunction Deactivate
+36: EX_Context
+37:     EX_InstanceVariable [Niagara_Sparks_03]
+58:     EX_VirtualFunction Deactivate
+72: EX_Context
+73:     EX_InstanceVariable [Niagara_Sparks_04]
+94:     EX_VirtualFunction Deactivate
+108: EX_Context
+109:     EX_InstanceVariable [FurnitureMesh]
+130:     EX_VirtualFunction SetMaterial
+143:         EX_IntConst 1
+148:         EX_ObjectConst import /Game/Models/Environment/VOTV/Textures/M_votv_Substation_Emissive_Green->M_votv_Substation_Emissive_Green
+158: EX_Context
+159:     EX_InstanceVariable [FurnitureMesh]
+180:     EX_VirtualFunction SetMaterial
+193:         EX_IntConst 2
+198:         EX_ObjectConst import /Game/Models/Environment/VOTV/Textures/M_votv_Substation_Emissive_Green->M_votv_Substation_Emissive_Green
+208: EX_Context
+209:     EX_InstanceVariable [FurnitureMesh]
+230:     EX_VirtualFunction SetMaterial
+243:         EX_IntConst 3
+248:         EX_ObjectConst import /Game/Models/Environment/VOTV/Textures/M_votv_Substation_Emissive_Green->M_votv_Substation_Emissive_Green
+258: EX_Return
+259:     EX_Nothing
+

@@ -1,0 +1,196 @@
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: 174 (JumpFalse), 33 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+9:     EX_LocalVariable [Activated]
+19: EX_JumpIfNot 174
+24:     EX_LocalVariable [Activated]
+
+=== Block @ 174 ===
+    Successors: 
+
+174: EX_Let
+183:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue_1]
+192:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+202: EX_Let
+211:     EX_LocalVariable [CallFunc_TransformLocation_ReturnValue_1]
+220:     EX_CallMath import /Script/Engine->KismetMathLibrary->TransformLocation
+229:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue_1]
+238:         EX_InstanceVariable [InactiveLocation]
+248: EX_LetBool
+249:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue_1]
+258:     EX_Context
+259:         EX_InstanceVariable [ActorToMove]
+280:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+289:             EX_LocalVariable [CallFunc_TransformLocation_ReturnValue_1]
+298:             EX_False
+299:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult_1]
+308:             EX_True
+310: EX_Return
+311:     EX_Nothing
+
+=== Block @ 33 ===
+    Successors: 310
+
+33: EX_Let
+42:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+51:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+61: EX_Let
+70:     EX_LocalVariable [CallFunc_TransformLocation_ReturnValue]
+79:     EX_CallMath import /Script/Engine->KismetMathLibrary->TransformLocation
+88:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+97:         EX_InstanceVariable [ActiveLocation]
+107: EX_LetBool
+108:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+117:     EX_Context
+118:         EX_InstanceVariable [ActorToMove]
+139:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+148:             EX_LocalVariable [CallFunc_TransformLocation_ReturnValue]
+157:             EX_False
+158:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+167:             EX_True
+169: EX_Jump 310
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 911 (Push), 5
+
+0: EX_PushExecutionFlow 911
+
+=== Block @ 911 ===
+    Successors: 
+
+911: EX_Return
+912:     EX_Nothing
+
+=== Block @ 45 ===
+    Successors: 301 (JumpTrue)
+
+45: EX_Let
+54:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+63:     EX_Context
+64:         EX_InstanceVariable [ActorToMove]
+85:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+95: EX_Let
+104:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+113:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+122:         EX_InstanceVariable [ActiveLocation]
+131:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+140:         EX_VectorConst 1,1,1
+166: EX_LetObj
+167:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+176:     EX_FinalFunction import /Script/Engine->Actor->AddComponent
+185:         EX_NameConst NODE_AddStaticMeshComponent-0
+198:         EX_False
+199:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+208:         EX_Self
+209:         EX_False
+211: EX_LetObj
+212:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+221:     EX_Context
+222:         EX_InstanceVariable [ActorToMove]
+243:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+252:             EX_ObjectConst import /Script/Engine->StaticMeshComponent
+262: EX_LetBool
+263:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+272:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+281:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+291: EX_PopExecutionFlowIfNot
+292:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 301 ===
+    Successors: 750 (JumpTrue)
+
+301: EX_LetObj
+302:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+311:     EX_Context
+312:         EX_InstanceVariable [ActorToMove]
+333:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+342:             EX_ObjectConst import /Script/Engine->StaticMeshComponent
+352: EX_LetBool
+353:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+362:     EX_Context
+363:         EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+384:         EX_VirtualFunction SetStaticMesh
+397:             EX_Context
+398:                 EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+419:                 EX_InstanceVariable [StaticMesh]
+429: EX_LetObj
+430:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+439:     EX_Context
+440:         EX_InstanceVariable [ActorToMove]
+461:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+470:             EX_ObjectConst import /Script/Engine->StaticMeshComponent
+480: EX_Context
+481:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+502:     EX_FinalFunction import /Script/Engine->SceneComponent->SetRelativeScale3D
+511:         EX_Context
+512:             EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+533:             EX_InstanceVariable [RelativeScale3D]
+543: EX_Let
+552:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+561:     EX_IntConst 0
+566: EX_Let
+575:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+584:     EX_IntConst 0
+589: EX_Let
+598:     EX_LocalVariable [CallFunc_GetMaterials_ReturnValue]
+607:     EX_Context
+608:         EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+629:         EX_VirtualFunction GetMaterials
+643: EX_Let
+652:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+661:     EX_Context
+662:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+683:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+692:             EX_LocalVariable [CallFunc_GetMaterials_ReturnValue]
+702: EX_LetBool
+703:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+712:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+721:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+730:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+740: EX_PopExecutionFlowIfNot
+741:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 750 ===
+    Successors: 837 (Push), 782
+
+750: EX_Let
+759:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+768:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+777: EX_PushExecutionFlow 837
+
+=== Block @ 837 ===
+    Successors: 589
+
+837: EX_Let
+846:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+855:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+864:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+873:         EX_IntConst 1
+879: EX_Let
+888:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+897:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+906: EX_Jump 589
+
+=== Block @ 5 ===
+    Successors: 45 (JumpTrue)
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->UserConstructionScript
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsEditor_ReturnValue]
+25:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsEditor
+35: EX_PopExecutionFlowIfNot
+36:     EX_LocalVariable [CallFunc_IsEditor_ReturnValue]
+
+=== Block @ 782 ===
+    Successors: 
+
+782: EX_Context
+783:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+804:     EX_VirtualFunction SetMaterial
+817:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+826:         EX_ObjectConst import /Game/Textures/M_AbioticHologram_Purple->M_AbioticHologram_Purple
+836: EX_PopExecutionFlow
+

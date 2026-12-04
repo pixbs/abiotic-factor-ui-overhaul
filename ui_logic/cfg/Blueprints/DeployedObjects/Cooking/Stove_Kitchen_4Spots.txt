@@ -1,0 +1,84 @@
+FunctionExport ExecuteUbergraph_Stove_Kitchen_4Spots
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 100 ===
+    Successors: 298 (JumpFalse), 179 (JumpTrue)
+
+100: EX_Let
+109:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+118:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+127:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+136: EX_Let
+145:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+154:     EX_PrimitiveCast 1
+156:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+165: EX_JumpIfNot 298
+170:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 67 ===
+    Successors: 298
+
+67: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Cooking/Stove_ParentBP->Stove_ParentBP_C->InteractWith_A
+76:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+85:     EX_LocalVariable [K2Node_Event_ComponentUsed]
+95: EX_Jump 298
+
+=== Block @ 298 ===
+    Successors: 
+
+298: EX_Return
+299:     EX_Nothing
+
+=== Block @ 179 ===
+    Successors: 298
+
+179: EX_Context
+180:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+201:     EX_VirtualFunction Client_DisplayWarningMessage
+214:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_warn_nopower
+294:         EX_ByteConst 2
+296:         EX_True
+
+=== Block @ 30 ===
+    Successors: 100 (JumpFalse), 67 (JumpTrue)
+
+30: EX_LocalVirtualFunction IsPowered
+43:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+53: EX_JumpIfNot 100
+58:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+=== Block @ 25 ===
+    Successors: 298
+
+25: EX_Jump 10
+10: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Cooking/Stove_ParentBP->Stove_ParentBP_C->ReceiveBeginPlay
+20: EX_Jump 298
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Stove_Kitchen_4Spots:30 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Stove_Kitchen_4Spots
+45:     EX_IntConst 30
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Stove_Kitchen_4Spots:25 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Stove_Kitchen_4Spots
+9:     EX_IntConst 25
+15: EX_Return
+16:     EX_Nothing
+

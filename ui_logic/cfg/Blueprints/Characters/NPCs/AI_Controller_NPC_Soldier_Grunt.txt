@@ -1,0 +1,378 @@
+FunctionExport AdditionalAbilityCheck
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Result]
+10:     EX_InstanceVariable [CanThrowGrenades]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport CheckIfSquadAlreadyInCombat
+=== Block @ 0 ===
+    Successors: 658 (Push), 5
+
+0: EX_PushExecutionFlow 658
+
+=== Block @ 658 ===
+    Successors: 
+
+658: EX_Return
+659:     EX_Nothing
+
+=== Block @ 541 ===
+    Successors: 658
+
+541: EX_LetBool
+542:     EX_LocalOutVariable [AtLeast1InCombat]
+551:     EX_LocalVariable [InCombat]
+560: EX_LetBool
+561:     EX_LocalOutVariable [InCombatExcludingSelf]
+570:     EX_LocalVariable [NotSelf]
+579: EX_Jump 658
+
+=== Block @ 285 ===
+    Successors: 584 (Push), 317
+
+285: EX_Let
+294:     EX_LocalVariable [Temp_int_Variable]
+303:     EX_LocalVariable [Temp_int_Variable_1]
+312: EX_PushExecutionFlow 584
+
+=== Block @ 584 ===
+    Successors: 541 (JumpFalse), 285 (JumpTrue)
+
+584: EX_Let
+593:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+602:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+611:         EX_LocalVariable [Temp_int_Variable_1]
+620:         EX_IntConst 1
+626: EX_Let
+635:     EX_LocalVariable [Temp_int_Variable_1]
+644:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+653: EX_Jump 107
+107: EX_LetBool
+108:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+117:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+126:         EX_LocalVariable [Temp_bool_Variable]
+136: EX_Let
+145:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+154:     EX_Context
+155:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+176:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+185:             EX_LocalVariable [CallFunc_GetSquadMemberAI_AIControllers]
+195: EX_LetBool
+196:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+205:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+214:         EX_LocalVariable [Temp_int_Variable_1]
+223:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+233: EX_LetBool
+234:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+243:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+252:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+261:         EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+271: EX_JumpIfNot 541
+276:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 408 ===
+    Successors: 518 (JumpTrue)
+
+408: EX_LetBool
+409:     EX_LocalVariable [InCombat]
+418:     EX_True
+419: EX_Context
+420:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+441:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+450:         EX_LocalVariable [CallFunc_GetSquadMemberAI_AIControllers]
+459:         EX_LocalVariable [Temp_int_Variable]
+468:         EX_LocalVariable [CallFunc_Array_Get_Item]
+478: EX_LetBool
+479:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+488:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+497:         EX_LocalVariable [CallFunc_Array_Get_Item]
+506:         EX_Self
+508: EX_PopExecutionFlowIfNot
+509:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 518 ===
+    Successors: 
+
+518: EX_LetBool
+519:     EX_LocalVariable [NotSelf]
+528:     EX_True
+529: EX_LetBool
+530:     EX_LocalVariable [Temp_bool_Variable]
+539:     EX_True
+540: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 107
+
+5: EX_LetBool
+6:     EX_LocalVariable [InCombat]
+15:     EX_False
+16: EX_LetBool
+17:     EX_LocalVariable [NotSelf]
+26:     EX_False
+27: EX_LocalVirtualFunction GetSquadMemberAI
+40:     EX_LocalVariable [CallFunc_GetSquadMemberAI_AIControllers]
+50: EX_LetBool
+51:     EX_LocalVariable [Temp_bool_Variable]
+60:     EX_False
+61: EX_Let
+70:     EX_LocalVariable [Temp_int_Variable_1]
+79:     EX_IntConst 0
+84: EX_Let
+93:     EX_LocalVariable [Temp_int_Variable]
+102:     EX_IntConst 0
+
+=== Block @ 317 ===
+    Successors: 408 (JumpTrue)
+
+317: EX_Context
+318:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+339:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+348:         EX_LocalVariable [CallFunc_GetSquadMemberAI_AIControllers]
+357:         EX_LocalVariable [Temp_int_Variable]
+366:         EX_LocalVariable [CallFunc_Array_Get_Item]
+376: EX_PopExecutionFlowIfNot
+377:     EX_Context
+378:         EX_LocalVariable [CallFunc_Array_Get_Item]
+399:         EX_InstanceVariable [IsInCombat]
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 883 ===
+    Successors: 
+
+883: EX_Return
+884:     EX_Nothing
+
+=== Block @ 95 ===
+    Successors: 463 (JumpFalse), 109 (JumpTrue)
+
+95: EX_JumpIfNot 463
+100:     EX_InstanceVariable [UseLegacyVoiceLines]
+
+=== Block @ 463 ===
+    Successors: 883
+
+463: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->TrySpeakAggroLine
+472:     EX_LocalVariable [K2Node_Event_PlayerCharacterIsTarget]
+482: EX_Jump 883
+
+=== Block @ 109 ===
+    Successors: 883
+
+109: EX_SetArray
+110:     EX_LocalVariable [K2Node_MakeArray_Array]
+119:     EX_SoftObjectConst
+120:         EX_StringConst /Game/Audio/Monsters/Grunt/Grunt_HF/S_Grunt_HF_Aggro_01.S_Grunt_HF_Aggro_01
+197:     EX_SoftObjectConst
+198:         EX_StringConst /Game/Audio/Monsters/Grunt/Grunt_HF/S_Grunt_HF_Aggro_02.S_Grunt_HF_Aggro_02
+275:     EX_SoftObjectConst
+276:         EX_StringConst /Game/Audio/Monsters/Grunt/Grunt_HF/S_Grunt_HF_Aggro_3.S_Grunt_HF_Aggro_3
+352: EX_Context
+353:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+374:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Random
+383:         EX_LocalVariable [K2Node_MakeArray_Array]
+392:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+401:         EX_LocalVariable [CallFunc_Array_Random_OutIndex]
+411: EX_Context
+412:     EX_InstanceVariable [MyPawn]
+433:     EX_VirtualFunction Broadcast_DialogSpeakLegacy
+446:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+455:         EX_ByteConst 0
+458: EX_Jump 883
+
+=== Block @ 632 ===
+    Successors: 883 (JumpFalse), 730 (JumpTrue)
+
+632: EX_LetObj
+633:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+642:     EX_LocalVirtualFunction GetCurrentCombatTarget
+656: EX_LetBool
+657:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+666:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+675:         EX_Context
+676:             EX_InstanceVariable [MyPawn]
+697:             EX_InstanceVariable [StationaryTarget]
+706:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+716: EX_JumpIfNot 883
+721:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 730 ===
+    Successors: 883
+
+730: EX_Jump 487
+487: EX_Context
+488:     EX_InstanceVariable [MyPawn]
+509:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+519: EX_LetObj
+520:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+529:     EX_LocalVirtualFunction GetCurrentCombatTarget
+543: EX_LetObj
+544:     EX_Context
+545:         EX_InstanceVariable [MyPawn]
+566:         EX_InstanceVariable [StationaryTarget]
+575:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+584: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_InstanceVariable [MyPawn]
+28:     EX_IntConst 112
+33:     EX_NameConst StationaryTarget
+47: EX_Jump 883
+
+=== Block @ 52 ===
+    Successors: 883 (JumpFalse), 95 (JumpTrue)
+
+52: EX_LetBool
+53:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+62:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+71:         EX_InstanceVariable [MyPawn]
+81: EX_JumpIfNot 883
+86:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 781 ===
+    Successors: 883
+
+781: EX_Jump 883
+
+=== Block @ 786 ===
+    Successors: 883
+
+786: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+796: EX_BindDelegate UpdateStationaryTarget
+809:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+818:     EX_Self
+819: EX_Let
+828:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+837:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+846:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+855:         EX_FloatConst 0.25
+860:         EX_True
+861:         EX_True
+862:         EX_FloatConst 0
+867:         EX_FloatConst 0
+873: EX_Jump 883
+
+=== Block @ 735 ===
+    Successors: 52 (JumpFalse), 781 (JumpTrue)
+
+735: EX_LocalVirtualFunction CheckIfSquadAlreadyInCombat
+748:     EX_LocalVariable [CallFunc_CheckIfSquadAlreadyInCombat_AtLeast1InCombat]
+757:     EX_LocalVariable [CallFunc_CheckIfSquadAlreadyInCombat_InCombatExcludingSelf]
+767: EX_JumpIfNot 52
+772:     EX_LocalVariable [CallFunc_CheckIfSquadAlreadyInCombat_InCombatExcludingSelf]
+
+=== Block @ 878 ===
+    Successors: 883 (JumpFalse), 632 (JumpTrue)
+
+878: EX_Jump 589
+589: EX_LetBool
+590:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+599:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+608:         EX_InstanceVariable [MyPawn]
+618: EX_JumpIfNot 883
+623:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+FunctionExport GetQuipDurationWithVoicePitch
+=== Block @ 0 ===
+    Successors: 351 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [MyPawn]
+29: EX_JumpIfNot 351
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 351 ===
+    Successors: 
+
+351: EX_Let
+360:     EX_LocalOutVariable [ReturnValue]
+369:     EX_DoubleConst 1
+378: EX_Return
+379:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 43 ===
+    Successors: 378
+
+43: EX_Let
+52:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+61:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C
+70:         EX_InstanceVariable [MyPawn]
+79: EX_Let
+88:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+97:     EX_PrimitiveCast 1
+99:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+108: EX_Let
+117:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+126:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+135:         EX_DoubleConst 1
+144:         EX_Context
+145:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+166:             EX_InstanceVariable [VoicePitch]
+176: EX_Let
+185:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+194:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+203:         EX_DoubleConst 1
+212:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+222: EX_Let
+231:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+240:     EX_PrimitiveCast 4
+242:         EX_Context
+243:             EX_LocalVariable [Sound]
+264:             EX_InstanceVariable [Duration]
+273: EX_Let
+282:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+291:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+300:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+309:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+319: EX_Let
+328:     EX_LocalOutVariable [ReturnValue]
+337:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+346: EX_Jump 378
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt:786 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt
+9:     EX_IntConst 786
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetSquadLastIdleQuipTime
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport TrySpeakAggroLine
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt:735 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_PlayerCharacterIsTarget]
+9:     EX_LocalVariable [PlayerCharacterIsTarget]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt
+27:     EX_IntConst 735
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateStationaryTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt:878 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Soldier_Grunt
+9:     EX_IntConst 878
+15: EX_Return
+16:     EX_Nothing
+

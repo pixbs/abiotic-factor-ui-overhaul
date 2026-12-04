@@ -1,0 +1,272 @@
+FunctionExport CombatReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoCombatAbility:984 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Success]
+9:     EX_LocalVariable [Success]
+18: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoCombatAbility
+27:     EX_IntConst 984
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_DoCombatAbility
+=== Block @ 0 ===
+    Successors: 1080 (Push), 5
+
+0: EX_PushExecutionFlow 1080
+
+=== Block @ 1080 ===
+    Successors: 
+
+1080: EX_Return
+1081:     EX_Nothing
+
+=== Block @ 531 ===
+    Successors: 
+
+531: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+540:     EX_False
+542: EX_LetObj
+543:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+552:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+561:         EX_LocalVariable [K2Node_Event_OwnerController]
+571: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+580:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+589:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+602:         EX_NameConst TargetLocked
+616:     EX_False
+618: EX_PopExecutionFlow
+
+=== Block @ 94 ===
+    Successors: 531 (JumpFalse), 256 (JumpTrue)
+
+94: EX_LetObj
+95:     EX_InstanceVariable [NPCPawn]
+104:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+113: EX_BindDelegate CombatReset_Event
+126:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+135:     EX_Self
+136: EX_AddMulticastDelegate
+137:     EX_Context
+138:         EX_InstanceVariable [NPCPawn]
+159:         EX_InstanceVariable [CombatReset]
+168:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+177: EX_Let
+186:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+195:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+204:         EX_LocalVariable [K2Node_Event_OwnerController]
+213: EX_Let
+222:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+231:     EX_PrimitiveCast 1
+233:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+242: EX_JumpIfNot 531
+247:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 256 ===
+    Successors: 619 (JumpFalse), 324 (JumpTrue)
+
+256: EX_Context
+257:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+278:     EX_LocalVirtualFunction AdditionalAbilityCheck
+291:         EX_InstanceVariable [Ability]
+300:         EX_LocalVariable [CallFunc_AdditionalAbilityCheck_Result]
+310: EX_JumpIfNot 619
+315:     EX_LocalVariable [CallFunc_AdditionalAbilityCheck_Result]
+
+=== Block @ 619 ===
+    Successors: 
+
+619: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+628:     EX_False
+630: EX_PopExecutionFlow
+
+=== Block @ 324 ===
+    Successors: 680 (Push), 329
+
+324: EX_PushExecutionFlow 680
+
+=== Block @ 680 ===
+    Successors: 972 (JumpFalse), 725 (JumpTrue)
+
+680: EX_LetBool
+681:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+690:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+699:         EX_InstanceVariable [Ability]
+708:         EX_ByteConst 0
+711: EX_JumpIfNot 972
+716:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 631 ===
+    Successors: 641 (JumpTrue)
+
+631: EX_PopExecutionFlowIfNot
+632:     EX_InstanceVariable [TurnTowardsTarget]
+
+=== Block @ 344 ===
+    Successors: 400 (JumpTrue)
+
+344: EX_LetBool
+345:     EX_LocalVariable [CallFunc_BT_UpdateLastKnownLocation_ReturnValue]
+354:     EX_Context
+355:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+376:         EX_LocalVirtualFunction BT_UpdateLastKnownLocation
+390: EX_PopExecutionFlowIfNot
+391:     EX_LocalVariable [CallFunc_BT_UpdateLastKnownLocation_ReturnValue]
+
+=== Block @ 400 ===
+    Successors: 
+
+400: EX_Context
+401:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+422:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Random
+431:         EX_Context
+432:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+453:             EX_InstanceVariable [LastSpottablePointsSeen]
+462:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+471:         EX_LocalVariable [CallFunc_Array_Random_OutIndex]
+481: EX_Let
+490:     EX_Context
+491:         EX_InstanceVariable [NPCPawn]
+512:         EX_InstanceVariable [LastRangedAttackLocation]
+521:     EX_LocalVariable [CallFunc_Array_Random_OutItem]
+530: EX_PopExecutionFlow
+
+=== Block @ 641 ===
+    Successors: 
+
+641: EX_Context
+642:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+663:     EX_LocalVirtualFunction TurnTowardsTarget
+676:         EX_True
+677:         EX_False
+679: EX_PopExecutionFlow
+
+=== Block @ 972 ===
+    Successors: 
+
+972: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+981:     EX_False
+983: EX_PopExecutionFlow
+
+=== Block @ 725 ===
+    Successors: 935 (JumpFalse), 770 (JumpTrue)
+
+725: EX_LetBool
+726:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+735:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+744:         EX_InstanceVariable [Ability]
+753:         EX_ByteConst 1
+756: EX_JumpIfNot 935
+761:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 935 ===
+    Successors: 
+
+935: EX_Context
+936:     EX_InstanceVariable [NPCPawn]
+957:     EX_VirtualFunction Broadcast_CombatAbility1
+971: EX_PopExecutionFlow
+
+=== Block @ 770 ===
+    Successors: 898 (JumpFalse), 815 (JumpTrue)
+
+770: EX_LetBool
+771:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+780:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+789:         EX_InstanceVariable [Ability]
+798:         EX_ByteConst 2
+801: EX_JumpIfNot 898
+806:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 898 ===
+    Successors: 
+
+898: EX_Context
+899:     EX_InstanceVariable [NPCPawn]
+920:     EX_VirtualFunction Broadcast_CombatAbility2
+934: EX_PopExecutionFlow
+
+=== Block @ 815 ===
+    Successors: 861 (JumpFalse), 860 (JumpTrue)
+
+815: EX_LetBool
+816:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+825:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+834:         EX_InstanceVariable [Ability]
+843:         EX_ByteConst 3
+846: EX_JumpIfNot 861
+851:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 861 ===
+    Successors: 
+
+861: EX_Context
+862:     EX_InstanceVariable [NPCPawn]
+883:     EX_VirtualFunction Broadcast_CombatAbility3
+897: EX_PopExecutionFlow
+
+=== Block @ 860 ===
+    Successors: 
+
+860: EX_PopExecutionFlow
+
+=== Block @ 984 ===
+    Successors: 
+
+984: EX_LetObj
+985:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+994:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1003:         EX_LocalVariable [K2Node_Event_OwnerController]
+1013: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+1022:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1031:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+1044:         EX_NameConst TargetLocked
+1058:     EX_False
+1060: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+1069:     EX_LocalVariable [K2Node_CustomEvent_Success]
+1079: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 531 (JumpFalse), 94 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+33:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+42:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+51: EX_Let
+60:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+69:     EX_PrimitiveCast 1
+71:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+80: EX_JumpIfNot 531
+85:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 329 ===
+    Successors: 631 (Push), 334
+
+329: EX_PushExecutionFlow 631
+
+=== Block @ 334 ===
+    Successors: 344 (JumpTrue)
+
+334: EX_PopExecutionFlowIfNot
+335:     EX_InstanceVariable [UpdateLastKnownLocation]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoCombatAbility:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoCombatAbility
+45:     EX_IntConst 15
+51: EX_Return
+52:     EX_Nothing
+

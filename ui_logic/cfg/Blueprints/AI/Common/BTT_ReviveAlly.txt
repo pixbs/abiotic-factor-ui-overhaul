@@ -1,0 +1,123 @@
+FunctionExport CombatReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ReviveAlly:500 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Success]
+9:     EX_LocalVariable [Success]
+18: EX_LocalFinalFunction ExecuteUbergraph_BTT_ReviveAlly
+27:     EX_IntConst 500
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_ReviveAlly
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 484 ===
+    Successors: 511
+
+484: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+493:     EX_True
+495: EX_Jump 511
+
+=== Block @ 89 ===
+    Successors: 484 (JumpFalse), 317 (JumpTrue)
+
+89: EX_BindDelegate CombatReset_Event
+102:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+111:     EX_Self
+112: EX_AddMulticastDelegate
+113:     EX_Context
+114:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+135:         EX_InstanceVariable [CombatReset]
+144:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+153: EX_LetObj
+154:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+163:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+172:         EX_LocalVariable [K2Node_Event_OwnerController]
+182: EX_LetObj
+183:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+192:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsObject
+201:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+210:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+223:             EX_NameConst AllyTarget
+238: EX_Let
+247:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+256:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+265:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+274: EX_Let
+283:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+292:     EX_PrimitiveCast 1
+294:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+303: EX_JumpIfNot 484
+308:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 317 ===
+    Successors: 511 (JumpFalse), 441 (JumpTrue)
+
+317: EX_Context
+318:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+339:     EX_LocalVirtualFunction AttemptMedicRevive
+352:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+362: EX_Let
+371:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+380:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+389:         EX_LocalVariable [K2Node_Event_OwnerController]
+398: EX_Let
+407:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+416:     EX_PrimitiveCast 1
+418:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+427: EX_JumpIfNot 511
+432:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 511 ===
+    Successors: 
+
+511: EX_Return
+512:     EX_Nothing
+
+=== Block @ 441 ===
+    Successors: 511
+
+441: EX_Context
+442:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+463:     EX_LocalVirtualFunction TryDialogQuip
+476:         EX_ByteConst 20
+479: EX_Jump 511
+
+=== Block @ 500 ===
+    Successors: 511
+
+500: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+509:     EX_True
+
+=== Block @ 10 ===
+    Successors: 484 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C
+37:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Soldier_Grunt]
+75: EX_JumpIfNot 484
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ReviveAlly:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_ReviveAlly
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

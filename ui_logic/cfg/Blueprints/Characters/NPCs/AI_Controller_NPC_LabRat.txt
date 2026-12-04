@@ -1,0 +1,82 @@
+FunctionExport CheckCombatTargetValidity
+=== Block @ 0 ===
+    Successors: 180 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+18:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Targetable->I_Targetable_C
+27:         EX_LocalVariable [TargetToCheck]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 2
+56:         EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+65: EX_JumpIfNot 180
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 180 ===
+    Successors: 
+
+180: EX_Let
+189:     EX_LocalVariable [CallFunc_GetFactionTeam_Faction]
+198:     EX_ByteConst 0
+200: EX_Jump 125
+125: EX_LetBool
+126:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+135:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+144:         EX_LocalVariable [CallFunc_GetFactionTeam_Faction]
+153:         EX_ByteConst 2
+156: EX_LetBool
+157:     EX_LocalOutVariable [Valid]
+166:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+175: EX_Jump 205
+205: EX_Return
+206:     EX_Nothing
+
+=== Block @ 79 ===
+    Successors: 125
+
+79: EX_Context
+80:     EX_InterfaceContext
+81:         EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+102:     EX_LocalVirtualFunction GetFactionTeam
+115:         EX_LocalVariable [CallFunc_GetFactionTeam_Faction]
+
+FunctionExport OnUniqueIdleAbilityAborted
+=== Block @ 0 ===
+    Successors: 168 (JumpFalse), 53 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->OnUniqueIdleAbilityAborted
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [MyPawn]
+39: EX_JumpIfNot 168
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 168 ===
+    Successors: 
+
+168: EX_Return
+169:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 168 (JumpFalse), 132 (JumpTrue)
+
+53: EX_Let
+62:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Lab_Rat]
+71:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_LabRat->NPC_LabRat_C
+80:         EX_InstanceVariable [MyPawn]
+89: EX_Let
+98:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+107:     EX_PrimitiveCast 1
+109:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Lab_Rat]
+118: EX_JumpIfNot 168
+123:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 132 ===
+    Successors: 168
+
+132: EX_Context
+133:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Lab_Rat]
+154:     EX_VirtualFunction Broadcast_AbortScanEnvironment
+

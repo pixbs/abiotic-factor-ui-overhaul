@@ -1,0 +1,501 @@
+FunctionExport CheckForFogBuff
+=== Block @ 0 ===
+    Successors: 647 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+27:         EX_InstanceVariable [Instigator]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+65: EX_JumpIfNot 647
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 647 ===
+    Successors: 
+
+647: EX_Return
+648:     EX_Nothing
+
+=== Block @ 79 ===
+    Successors: 355 (JumpFalse), 163 (JumpTrue)
+
+79: EX_LocalVirtualFunction ShouldApplyFogBuff?
+92:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+101:     EX_LocalVariable [CallFunc_ShouldApplyFogBuff__ShouldApply]
+111: EX_LetBool
+112:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+121:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+130:         EX_LocalVariable [CallFunc_ShouldApplyFogBuff__ShouldApply]
+139:         EX_InstanceVariable [IsFoggy]
+149: EX_JumpIfNot 355
+154:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 355 ===
+    Successors: 647 (JumpFalse), 547 (JumpTrue)
+
+355: EX_Context
+356:     EX_Context
+357:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+378:         EX_InstanceVariable [BuffDebuffComponent]
+399:     EX_LocalVirtualFunction HasBuff?
+412:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+425:             EX_NameConst buff_foglantern
+439:         EX_False
+440:         EX_ByteConst 0
+442:         EX_IntConst 1
+447:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+456:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+466: EX_LetBool
+467:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+476:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+485:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+495: EX_LetBool
+496:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+505:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+514:         EX_InstanceVariable [IsFoggy]
+523:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+533: EX_JumpIfNot 647
+538:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 163 ===
+    Successors: 552 (JumpFalse), 249 (JumpTrue)
+
+163: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+173: EX_LetBool
+174:     EX_InstanceVariable [IsFoggy]
+183:     EX_LocalVariable [CallFunc_ShouldApplyFogBuff__ShouldApply]
+192: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+201:     EX_Self
+202:     EX_IntConst 21
+207:     EX_NameConst IsFoggy
+221: EX_LocalVirtualFunction OnRep_IsFoggy
+235: EX_JumpIfNot 552
+240:     EX_InstanceVariable [IsFoggy]
+
+=== Block @ 552 ===
+    Successors: 647
+
+552: EX_LetBool
+553:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+562:     EX_Context
+563:         EX_Context
+564:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+585:             EX_InstanceVariable [BuffDebuffComponent]
+606:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+615:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+628:                 EX_NameConst buff_foglantern
+642:             EX_True
+643:             EX_ByteConst 0
+645:             EX_False
+
+=== Block @ 249 ===
+    Successors: 647
+
+249: EX_LetBool
+250:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+259:     EX_Context
+260:         EX_Context
+261:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+282:             EX_InstanceVariable [BuffDebuffComponent]
+303:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+312:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+325:                 EX_NameConst buff_foglantern
+339:             EX_False
+340:             EX_FloatConst 10
+345:             EX_ByteConst 0
+347:             EX_NoObject
+348:             EX_False
+350: EX_Jump 647
+
+=== Block @ 547 ===
+    Successors: 163
+
+547: EX_Jump 163
+
+FunctionExport ExecuteUbergraph_Gear_Trinket_FogLantern
+=== Block @ 0 ===
+    Successors: 739 (Push), 5
+
+0: EX_PushExecutionFlow 739
+
+=== Block @ 739 ===
+    Successors: 
+
+739: EX_Return
+740:     EX_Nothing
+
+=== Block @ 157 ===
+    Successors: 
+
+157: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Item_Gear_ParentBP->Item_Gear_ParentBP_C->Update Gear State
+166:     EX_LocalVariable [K2Node_Event_Equipped]
+176: EX_PopExecutionFlow
+
+=== Block @ 177 ===
+    Successors: 219 (JumpTrue)
+
+177: EX_LetBool
+178:     EX_InstanceVariable [IsBeingRemoved]
+187:     EX_True
+188: EX_LetBool
+189:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+198:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+207:         EX_Self
+209: EX_PopExecutionFlowIfNot
+210:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 34 ===
+    Successors: 65 (JumpTrue)
+
+34: EX_LetBool
+35:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+44:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+53:         EX_Self
+55: EX_PopExecutionFlowIfNot
+56:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 65 ===
+    Successors: 
+
+65: EX_BindDelegate CheckForFogBuff
+78:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+87:     EX_Self
+88: EX_Let
+97:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+106:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+115:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+124:         EX_FloatConst 5
+129:         EX_True
+130:         EX_False
+131:         EX_FloatConst 0
+136:         EX_FloatConst 0
+142: EX_LocalVirtualFunction CheckForFogBuff
+156: EX_PopExecutionFlow
+
+=== Block @ 219 ===
+    Successors: 294 (JumpTrue)
+
+219: EX_Let
+228:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+237:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+246:         EX_InstanceVariable [Instigator]
+255: EX_Let
+264:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+273:     EX_PrimitiveCast 1
+275:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+284: EX_PopExecutionFlowIfNot
+285:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 294 ===
+    Successors: 
+
+294: EX_LetBool
+295:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+304:     EX_Context
+305:         EX_Context
+306:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+327:             EX_InstanceVariable [BuffDebuffComponent]
+348:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+357:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+370:                 EX_NameConst buff_foglantern
+384:             EX_True
+385:             EX_ByteConst 0
+387:             EX_False
+389: EX_PopExecutionFlow
+
+=== Block @ 619 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_FogLantern:390 (Latent), 673
+
+619: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+628:     EX_Self
+629:     EX_FloatConst 0.2
+634:     EX_StructConst import /Script/Engine->LatentActionInfo
+647:         EX_SkipOffsetConst 390
+652:         EX_IntConst -456131484
+657:         EX_NameConst ExecuteUbergraph_Gear_Trinket_FogLantern
+670:         EX_Self
+
+=== Block @ 433 ===
+    Successors: 
+
+433: EX_LetObj
+434:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+443:     EX_Context
+444:         EX_InstanceVariable [TrinketMesh]
+465:         EX_VirtualFunction CreateDynamicMaterialInstance
+478:             EX_IntConst 0
+483:             EX_NoObject
+484:             EX_NameConst None
+498: EX_Let
+507:     EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+516:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_BoolToDouble
+525:         EX_InstanceVariable [IsFoggy]
+535: EX_Let
+544:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+553:     EX_PrimitiveCast 3
+555:         EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+564: EX_Context
+565:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+586:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+595:         EX_NameConst EmissiveIntensity
+608:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+618: EX_PopExecutionFlow
+
+=== Block @ 390 ===
+    Successors: 619 (JumpFalse), 433 (JumpTrue)
+
+390: EX_LetBool
+391:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+400:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+409:         EX_InstanceVariable [TrinketMesh]
+419: EX_JumpIfNot 619
+424:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 724 ===
+    Successors: 
+
+724: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Gear_Trinket_ParentBP->Gear_Trinket_ParentBP_C->OnTrinketAttachComplete
+734: EX_Jump 709
+709: EX_LocalVirtualFunction UpdateFogTrinketEmissive
+723: EX_PopExecutionFlow
+
+=== Block @ 679 ===
+    Successors: 
+
+679: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Item_Gear_ParentBP->Item_Gear_ParentBP_C->ReceiveBeginPlay
+689: EX_LocalVirtualFunction UpdateFogTrinketEmissive
+703: EX_PopExecutionFlow
+
+=== Block @ 704 ===
+    Successors: 157 (Push), 20
+
+704: EX_Jump 15
+15: EX_PushExecutionFlow 157
+
+=== Block @ 674 ===
+    Successors: 390
+
+674: EX_Jump 390
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 673 ===
+    Successors: 
+
+673: EX_PopExecutionFlow
+
+=== Block @ 20 ===
+    Successors: 177 (JumpFalse), 34 (JumpTrue)
+
+20: EX_JumpIfNot 177
+25:     EX_LocalVariable [K2Node_Event_Equipped]
+
+FunctionExport IsFogWeather?
+=== Block @ 0 ===
+    Successors: 250 (Push), 5
+
+0: EX_PushExecutionFlow 250
+
+=== Block @ 250 ===
+    Successors: 
+
+250: EX_Return
+251:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 180 ===
+    Successors: 250
+
+180: EX_LetBool
+181:     EX_LocalOutVariable [ReturnValue]
+190:     EX_False
+191: EX_Jump 250
+
+=== Block @ 196 ===
+    Successors: 53
+
+196: EX_LetObj
+197:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+206:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+215:         EX_Self
+216:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+226: EX_LetObj
+227:     EX_InstanceVariable [DayNightManager]
+236:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+245: EX_Jump 53
+
+=== Block @ 53 ===
+    Successors: 92 (JumpTrue)
+
+53: EX_LetBool
+54:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+63:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+72:         EX_InstanceVariable [DayNightManager]
+82: EX_PopExecutionFlowIfNot
+83:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 92 ===
+    Successors: 250
+
+92: EX_LetBool
+93:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+102:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_NameName
+111:         EX_Context
+112:             EX_InstanceVariable [DayNightManager]
+133:             EX_InstanceVariable [CurrentWeatherEvent]
+142:         EX_NameConst Fog
+156: EX_LetBool
+157:     EX_LocalOutVariable [ReturnValue]
+166:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+175: EX_Jump 250
+
+=== Block @ 5 ===
+    Successors: 180 (Push), 10
+
+5: EX_PushExecutionFlow 180
+
+=== Block @ 10 ===
+    Successors: 196 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [DayNightManager]
+39: EX_JumpIfNot 196
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport OnRep_IsFoggy
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateFogTrinketEmissive
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport OnTrinketAttachComplete
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_FogLantern:724 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_FogLantern
+9:     EX_IntConst 724
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_FogLantern:679 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_FogLantern
+9:     EX_IntConst 679
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ShouldApplyFogBuff?
+=== Block @ 0 ===
+    Successors: 223 (Push), 5
+
+0: EX_PushExecutionFlow 223
+
+=== Block @ 223 ===
+    Successors: 
+
+223: EX_Return
+224:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 212 (Push), 40
+
+35: EX_PushExecutionFlow 212
+
+=== Block @ 19 ===
+    Successors: 223
+
+19: EX_LetBool
+20:     EX_LocalOutVariable [ShouldApply]
+29:     EX_False
+30: EX_Jump 223
+
+=== Block @ 212 ===
+    Successors: 223
+
+212: EX_LetBool
+213:     EX_LocalOutVariable [ShouldApply]
+222:     EX_False
+
+=== Block @ 95 ===
+    Successors: 196 (JumpTrue)
+
+95: EX_LetBool
+96:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+105:     EX_Context
+106:         EX_Context
+107:             EX_LocalVariable [Character]
+128:             EX_InstanceVariable [BuffDebuffComponent]
+149:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+158:             EX_StructConst import /Script/GameplayTags->GameplayTag
+171:                 EX_NameConst Buff.Foggy
+186: EX_PopExecutionFlowIfNot
+187:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 79 ===
+    Successors: 223
+
+79: EX_LetBool
+80:     EX_LocalOutVariable [ShouldApply]
+89:     EX_True
+90: EX_Jump 223
+
+=== Block @ 196 ===
+    Successors: 223
+
+196: EX_LetBool
+197:     EX_LocalOutVariable [ShouldApply]
+206:     EX_True
+207: EX_Jump 223
+
+=== Block @ 5 ===
+    Successors: 35 (JumpFalse), 19 (JumpTrue)
+
+5: EX_JumpIfNot 35
+10:     EX_InstanceVariable [IsBeingRemoved]
+
+=== Block @ 40 ===
+    Successors: 95 (Push), 45
+
+40: EX_PushExecutionFlow 95
+
+=== Block @ 45 ===
+    Successors: 79 (JumpTrue)
+
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_IsFogWeather__ReturnValue]
+55:     EX_LocalVirtualFunction IsFogWeather?
+69: EX_PopExecutionFlowIfNot
+70:     EX_LocalVariable [CallFunc_IsFogWeather__ReturnValue]
+
+FunctionExport Update Gear State
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_FogLantern:704 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Equipped]
+9:     EX_LocalVariable [Equipped]
+18: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_FogLantern
+27:     EX_IntConst 704
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateFogTrinketEmissive
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_FogLantern:674 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_FogLantern
+9:     EX_IntConst 674
+15: EX_Return
+16:     EX_Nothing
+

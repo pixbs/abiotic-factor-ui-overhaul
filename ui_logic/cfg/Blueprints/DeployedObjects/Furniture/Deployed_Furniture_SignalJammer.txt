@@ -1,0 +1,419 @@
+FunctionExport AdvanceQuest
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+10:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+19:         EX_Self
+20:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+30: EX_Context
+31:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+52:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+61:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+74:             EX_NameConst V_Signal_DisabledJammer
+88:         EX_True
+89:         EX_Self
+91: EX_Context
+92:     EX_InstanceVariable [CinematicOnDestroy]
+113:     EX_LocalVirtualFunction BeginCinematic
+127: EX_Return
+128:     EX_Nothing
+
+FunctionExport Broadcast_JammerDestroyFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_SignalJammer:260 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_SignalJammer
+9:     EX_IntConst 260
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DestroyDeployable
+=== Block @ 0 ===
+    Successors: 19 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 19
+5:     EX_InstanceVariable [Cloaked]
+
+=== Block @ 19 ===
+    Successors: 
+
+19: EX_LocalVirtualFunction AdvanceQuest
+33: EX_VirtualFunction Broadcast_JammerDestroyFX
+47: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->DestroyDeployable
+56:     EX_LocalVariable [NoLoot]
+65:     EX_LocalVariable [Extra Loot Quantity]
+74:     EX_LocalVariable [LootBagLocationOverride]
+83:     EX_LocalVariable [LocationOverride]
+93: EX_Return
+94:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 93
+
+14: EX_Jump 93
+
+FunctionExport ExecuteUbergraph_Deployed_Furniture_SignalJammer
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 313 ===
+    Successors: 
+
+313: EX_Return
+314:     EX_Nothing
+
+=== Block @ 191 ===
+    Successors: 313
+
+191: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+201: EX_LetBool
+202:     EX_InstanceVariable [Cloaked]
+211:     EX_False
+212: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+221:     EX_Self
+222:     EX_IntConst 27
+227:     EX_NameConst Cloaked
+241: EX_LocalVirtualFunction OnRep_Cloaked
+255: EX_Jump 313
+
+=== Block @ 260 ===
+    Successors: 313
+
+260: EX_LocalVirtualFunction PlayDestroyedFX
+274: EX_Jump 313
+
+=== Block @ 308 ===
+    Successors: 313 (JumpFalse), 191 (JumpTrue)
+
+308: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+20:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+29:         EX_Self
+30:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+50:     EX_Context
+51:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+72:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+81:             EX_Self
+82:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+95:                 EX_NameConst V_Signal_DisabledJammer
+110: EX_LetBool
+111:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+120:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+129:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+139: EX_LetBool
+140:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+149:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+158:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+167:         EX_InstanceVariable [Cloaked]
+177: EX_JumpIfNot 313
+182:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 279 ===
+    Successors: 313
+
+279: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveBeginPlay
+289: EX_LocalVirtualFunction UpdateCloaked
+303: EX_Jump 313
+
+FunctionExport OnCloakScrambled
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_SignalJammer:308 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_CloakScrambler]
+9:     EX_LocalVariable [CloakScrambler]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_SignalJammer
+27:     EX_IntConst 308
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_Cloaked
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateCloaked
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport PlayDestroyedFX
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 
+
+40: EX_Let
+49:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+58:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+68: EX_Let
+77:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+86:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+95:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+104:         EX_VectorConst 0,0,50
+130: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+139:     EX_Self
+140:     EX_ObjectConst import /Game/Audio/Deployables/SignalJammer/SC_Signal_Jammer_Destroyed->SC_Signal_Jammer_Destroyed
+149:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+158:     EX_RotationConst 0,0,0
+183:     EX_FloatConst 0.88
+188:     EX_FloatConst 1.5
+193:     EX_FloatConst 0
+198:     EX_NoObject
+199:     EX_NoObject
+200:     EX_NoObject
+201:     EX_NoObject
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+221:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+230:         EX_DoubleConst -180
+239:         EX_DoubleConst 180
+249: EX_Let
+258:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+267:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+277: EX_Let
+286:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast_1]
+295:     EX_PrimitiveCast 3
+297:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+306: EX_Let
+315:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+324:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+333:         EX_FloatConst 0
+338:         EX_FloatConst 0
+343:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast_1]
+353: EX_Let
+362:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+371:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+380:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+389:         EX_VectorConst 0,0,50
+415: EX_LetObj
+416:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue_1]
+425:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+434:         EX_Self
+435:         EX_ObjectConst import /Game/Particles/Niagara_ElectroPest_Ground_Attack->Niagara_ElectroPest_Ground_Attack
+444:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+453:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+462:         EX_VectorConst 1,1,1
+487:         EX_True
+488:         EX_True
+489:         EX_ByteConst 1
+491:         EX_True
+493: EX_Let
+502:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+511:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+520:         EX_DoubleConst -180
+529:         EX_DoubleConst 180
+539: EX_Let
+548:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+557:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+567: EX_Let
+576:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+585:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+594:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+603:         EX_VectorConst 0,0,50
+629: EX_Let
+638:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+647:     EX_PrimitiveCast 3
+649:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+658: EX_Let
+667:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue_1]
+676:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+685:         EX_FloatConst 0
+690:         EX_FloatConst 0
+695:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+705: EX_LetObj
+706:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+715:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+724:         EX_Self
+725:         EX_ObjectConst import /Game/Particles/Niagara_ElectroPest_ShockRing_Attack->Niagara_ElectroPest_ShockRing_Attack
+734:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+743:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue_1]
+752:         EX_VectorConst 1,1,1
+777:         EX_True
+778:         EX_True
+779:         EX_ByteConst 1
+781:         EX_True
+783: EX_Return
+784:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 783
+
+35: EX_Jump 783
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_SignalJammer:279 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_SignalJammer
+9:     EX_IntConst 279
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdateCloaked
+=== Block @ 0 ===
+    Successors: 119 (JumpFalse), 114 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+10:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+19:         EX_Self
+20:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+40:     EX_Context
+41:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+62:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+71:             EX_Self
+72:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+85:                 EX_NameConst V_Signal_DisabledJammer
+100: EX_JumpIfNot 119
+105:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 119 ===
+    Successors: 330 (JumpFalse), 133 (JumpTrue)
+
+119: EX_JumpIfNot 330
+124:     EX_InstanceVariable [Cloaked]
+
+=== Block @ 114 ===
+    Successors: 
+
+114: EX_Jump 897
+897: EX_Return
+898:     EX_Nothing
+
+=== Block @ 330 ===
+    Successors: 518 (JumpFalse), 513 (JumpTrue)
+
+330: EX_SetArray
+331:     EX_LocalVariable [K2Node_MakeArray_Array]
+340:     EX_ByteConst 2
+343: EX_Let
+352:     EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+361:     EX_Context
+362:         EX_InstanceVariable [FurnitureMesh]
+383:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentToWorld
+393: EX_SetArray
+394:     EX_LocalVariable [CallFunc_ComponentOverlapActors_OutActors]
+404: EX_LetBool
+405:     EX_LocalVariable [CallFunc_ComponentOverlapActors_ReturnValue]
+414:     EX_CallMath import /Script/Engine->KismetSystemLibrary->ComponentOverlapActors
+423:         EX_InstanceVariable [FurnitureMesh]
+432:         EX_LocalVariable [CallFunc_K2_GetComponentToWorld_ReturnValue]
+441:         EX_LocalVariable [K2Node_MakeArray_Array]
+450:         EX_NoObject
+451:         EX_LocalVariable [Temp_object_Variable]
+460:         EX_LocalVariable [CallFunc_ComponentOverlapActors_OutActors]
+470: EX_LetBool
+471:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+480:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+489:         EX_LocalVariable [CallFunc_ComponentOverlapActors_ReturnValue]
+499: EX_JumpIfNot 518
+504:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 133 ===
+    Successors: 583 (JumpFalse), 325 (JumpTrue)
+
+133: EX_VirtualFunction SetActorHiddenInGame
+146:     EX_InstanceVariable [Cloaked]
+156: EX_Context
+157:     EX_InstanceVariable [CloakedAudio]
+178:     EX_VirtualFunction SetActive
+191:         EX_InstanceVariable [Cloaked]
+200:         EX_True
+202: EX_Let
+211:     EX_LocalVariable [CallFunc_SelectName_ReturnValue]
+220:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectName
+229:         EX_NameConst CloakedJammer
+242:         EX_NameConst Furniture
+255:         EX_InstanceVariable [Cloaked]
+265: EX_Context
+266:     EX_InstanceVariable [FurnitureMesh]
+287:     EX_VirtualFunction SetCollisionProfileName
+300:         EX_LocalVariable [CallFunc_SelectName_ReturnValue]
+309:         EX_True
+311: EX_JumpIfNot 583
+316:     EX_InstanceVariable [Cloaked]
+
+=== Block @ 583 ===
+    Successors: 897
+
+583: EX_Let
+592:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+601:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+611: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+620:     EX_Self
+621:     EX_ObjectConst import /Game/Audio/Deployables/SignalJammer/SC_Signal_Jammer_Destroyed->SC_Signal_Jammer_Destroyed
+630:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+639:     EX_RotationConst 0,0,0
+664:     EX_FloatConst 1
+669:     EX_FloatConst 1
+674:     EX_FloatConst 0
+679:     EX_NoObject
+680:     EX_NoObject
+681:     EX_NoObject
+682:     EX_NoObject
+684: EX_Let
+693:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+702:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+712: EX_LetObj
+713:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+722:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+731:         EX_Self
+732:         EX_ObjectConst import /Game/Particles/Niagara_ElectroPest_ShockRing_Attack->Niagara_ElectroPest_ShockRing_Attack
+741:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+750:         EX_RotationConst 0,0,0
+775:         EX_VectorConst 1,1,1
+800:         EX_True
+801:         EX_True
+802:         EX_ByteConst 0
+804:         EX_True
+806: EX_LetObj
+807:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+816:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+825:         EX_Self
+826:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+836: EX_Context
+837:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+858:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+867:         EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+880:             EX_NameConst V_Signal_RevealedJammer
+894:         EX_True
+895:         EX_Self
+
+=== Block @ 325 ===
+    Successors: 897
+
+325: EX_Jump 897
+
+=== Block @ 518 ===
+    Successors: 897
+
+518: EX_BindDelegate UpdateCloaked
+531:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+540:     EX_Self
+541: EX_Let
+550:     EX_LocalVariable [CallFunc_K2_SetTimerForNextTickDelegate_ReturnValue]
+559:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerForNextTickDelegate
+568:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+578: EX_Jump 897
+
+=== Block @ 513 ===
+    Successors: 133
+
+513: EX_Jump 133
+

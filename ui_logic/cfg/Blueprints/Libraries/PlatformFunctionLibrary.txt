@@ -1,0 +1,223 @@
+FunctionExport FilterLANSupport
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsConsoleBuild_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsConsoleBuild
+20: EX_Context
+21:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+42:     EX_LocalVirtualFunction GetAbioticGameInstance
+55:         EX_LocalVariable [__WorldContext]
+64:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+74: EX_LetBool
+75:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+84:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+93:         EX_LocalVariable [CallFunc_IsConsoleBuild_ReturnValue]
+103: EX_LetBool
+104:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+113:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+122:         EX_Context
+123:             EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+144:             EX_InstanceVariable [bIsSoloOrLanPlayOnly]
+153:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+163: EX_LetBool
+164:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+173:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+182:         EX_LocalVariable [InLAN]
+191:         EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+201: EX_LetBool
+202:     EX_LocalOutVariable [OutLAN]
+211:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+220: EX_Return
+221:     EX_Nothing
+
+FunctionExport IsUGCAllowed
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsBuildType_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsBuildType
+19:         EX_ByteConst 1
+22: EX_LetBool
+23:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+32:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+41:         EX_LocalVariable [CallFunc_IsBuildType_ReturnValue]
+51: EX_LetBool
+52:     EX_LocalOutVariable [Allowed]
+61:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+70: EX_Return
+71:     EX_Nothing
+
+FunctionExport ShouldHomeworldBeActive
+=== Block @ 0 ===
+    Successors: 599 (Push), 5
+
+0: EX_PushExecutionFlow 599
+
+=== Block @ 599 ===
+    Successors: 
+
+599: EX_Return
+600:     EX_Nothing
+
+=== Block @ 588 ===
+    Successors: 599
+
+588: EX_LetBool
+589:     EX_LocalOutVariable [Active]
+598:     EX_False
+
+=== Block @ 291 ===
+    Successors: 330 (JumpTrue)
+
+291: EX_LetBool
+292:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_2]
+301:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+310:         EX_LocalOutVariable [RequiredDLC]
+320: EX_PopExecutionFlowIfNot
+321:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_2]
+
+=== Block @ 66 ===
+    Successors: 110 (JumpFalse), 109 (JumpTrue)
+
+66: EX_LetBool
+67:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+76:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+85:         EX_LocalOutVariable [RequiredDLC]
+95: EX_JumpIfNot 110
+100:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+
+=== Block @ 50 ===
+    Successors: 599
+
+50: EX_LetBool
+51:     EX_LocalOutVariable [Active]
+60:     EX_True
+61: EX_Jump 599
+
+=== Block @ 110 ===
+    Successors: 214 (JumpTrue)
+
+110: EX_LetObj
+111:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+120:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+129:         EX_LocalVariable [__WorldContext]
+139: EX_Let
+148:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+157:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+166:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+175: EX_Let
+184:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+193:     EX_PrimitiveCast 1
+195:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+204: EX_PopExecutionFlowIfNot
+205:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 109 ===
+    Successors: 
+
+109: EX_PopExecutionFlow
+
+=== Block @ 214 ===
+    Successors: 275 (JumpTrue)
+
+214: EX_LetBool
+215:     EX_LocalVariable [CallFunc_HasServerGameEntitlement_ReturnValue]
+224:     EX_Context
+225:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+246:         EX_FinalFunction import /Script/AbioticFactor->AbioticGameState->HasServerGameEntitlement
+255:             EX_LocalOutVariable [RequiredDLC]
+265: EX_PopExecutionFlowIfNot
+266:     EX_LocalVariable [CallFunc_HasServerGameEntitlement_ReturnValue]
+
+=== Block @ 275 ===
+    Successors: 599
+
+275: EX_LetBool
+276:     EX_LocalOutVariable [Active]
+285:     EX_True
+286: EX_Jump 599
+
+=== Block @ 330 ===
+    Successors: 374 (JumpFalse), 373 (JumpTrue)
+
+330: EX_LetBool
+331:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+340:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+349:         EX_LocalVariable [RequiredWorldFlag]
+359: EX_JumpIfNot 374
+364:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+
+=== Block @ 374 ===
+    Successors: 464 (JumpTrue)
+
+374: EX_LetObj
+375:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+384:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+393:         EX_LocalVariable [__WorldContext]
+402:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+412: EX_LetBool
+413:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+422:     EX_Context
+423:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+444:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+454: EX_PopExecutionFlowIfNot
+455:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+=== Block @ 373 ===
+    Successors: 
+
+373: EX_PopExecutionFlow
+
+=== Block @ 464 ===
+    Successors: 572 (JumpTrue)
+
+464: EX_LetObj
+465:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+474:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+483:         EX_LocalVariable [__WorldContext]
+492:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+502: EX_LetBool
+503:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+512:     EX_Context
+513:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+534:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+543:             EX_LocalVariable [__WorldContext]
+552:             EX_LocalVariable [RequiredWorldFlag]
+562: EX_PopExecutionFlowIfNot
+563:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 572 ===
+    Successors: 599
+
+572: EX_LetBool
+573:     EX_LocalOutVariable [Active]
+582:     EX_True
+583: EX_Jump 599
+
+=== Block @ 5 ===
+    Successors: 588 (Push), 10
+
+5: EX_PushExecutionFlow 588
+
+=== Block @ 10 ===
+    Successors: 291 (Push), 15
+
+10: EX_PushExecutionFlow 291
+
+=== Block @ 15 ===
+    Successors: 66 (Push), 20
+
+15: EX_PushExecutionFlow 66
+
+=== Block @ 20 ===
+    Successors: 50 (JumpTrue)
+
+20: EX_LetBool
+21:     EX_LocalVariable [CallFunc_IsTRMode_ReturnValue]
+30:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsTRMode
+40: EX_PopExecutionFlowIfNot
+41:     EX_LocalVariable [CallFunc_IsTRMode_ReturnValue]
+

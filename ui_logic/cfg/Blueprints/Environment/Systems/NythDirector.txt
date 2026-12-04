@@ -1,0 +1,138 @@
+FunctionExport BindMaggotBoss
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_InstanceVariable [MaggotBoss]
+10:     EX_LocalVariable [Boss]
+19: EX_BindDelegate BossTakeDamage
+32:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+41:     EX_Self
+42: EX_AddMulticastDelegate
+43:     EX_Context
+44:         EX_InstanceVariable [MaggotBoss]
+65:         EX_InstanceVariable [OnTakeAnyDamage]
+74:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+83: EX_BindDelegate BossEndPlay
+96:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+105:     EX_Self
+106: EX_AddMulticastDelegate
+107:     EX_Context
+108:         EX_InstanceVariable [MaggotBoss]
+129:         EX_InstanceVariable [OnEndPlay]
+138:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+147: EX_Return
+148:     EX_Nothing
+
+FunctionExport BossEndPlay
+=== Block @ 0 ===
+    Successors: 50 (JumpFalse), 45 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+19:         EX_LocalVariable [EndPlayReason]
+28:         EX_ByteConst 0
+31: EX_JumpIfNot 50
+36:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 50 ===
+    Successors: 203 (JumpFalse), 124 (JumpTrue)
+
+50: EX_LetBool
+51:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+60:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+69:         EX_Context
+70:             EX_InstanceVariable [MaggotBoss]
+91:             EX_InstanceVariable [Health]
+100:         EX_DoubleConst 0
+110: EX_JumpIfNot 203
+115:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 45 ===
+    Successors: 203
+
+45: EX_Jump 203
+
+=== Block @ 203 ===
+    Successors: 
+
+203: EX_Return
+204:     EX_Nothing
+
+=== Block @ 124 ===
+    Successors: 203
+
+124: EX_LetObj
+125:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+134:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+143:         EX_Self
+144:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+154: EX_Let
+163:     EX_InstanceVariable [LastEncounterDay]
+172:     EX_Context
+173:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+194:         EX_InstanceVariable [CurrentDay]
+
+FunctionExport BossTakeDamage
+=== Block @ 0 ===
+    Successors: 128 (JumpFalse), 87 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_SetNextPhase_ReturnValue_1]
+10:     EX_Context
+11:         EX_InstanceVariable [MaggotBoss]
+32:         EX_LocalVirtualFunction SetNextPhase
+45:             EX_InstanceVariable [Phase2Path]
+54:             EX_InstanceVariable [Phase3Path]
+63:             EX_DoubleConst 0.3
+73: EX_JumpIfNot 128
+78:     EX_LocalVariable [CallFunc_SetNextPhase_ReturnValue_1]
+
+=== Block @ 128 ===
+    Successors: 
+
+128: EX_LetBool
+129:     EX_LocalVariable [CallFunc_SetNextPhase_ReturnValue]
+138:     EX_Context
+139:         EX_InstanceVariable [MaggotBoss]
+160:         EX_LocalVirtualFunction SetNextPhase
+173:             EX_InstanceVariable [Phase1Path]
+182:             EX_InstanceVariable [Phase2Path]
+191:             EX_DoubleConst 0.7
+201: EX_Return
+202:     EX_Nothing
+
+=== Block @ 87 ===
+    Successors: 201
+
+87: EX_Context
+88:     EX_InstanceVariable [MaggotBoss]
+109:     EX_LocalVirtualFunction SetDamagedMaterial
+123: EX_Jump 201
+
+FunctionExport StartEncounter
+=== Block @ 0 ===
+    Successors: 81 (JumpFalse), 45 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/EncounterDirector_ParentBP->EncounterDirector_ParentBP_C->StartEncounter
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+29:         EX_Self
+31: EX_JumpIfNot 81
+36:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 81 ===
+    Successors: 
+
+81: EX_Return
+82:     EX_Nothing
+
+=== Block @ 45 ===
+    Successors: 81
+
+45: EX_Context
+46:     EX_InstanceVariable [Phase1Path]
+67:     EX_LocalVirtualFunction CheckForBallSpawn
+

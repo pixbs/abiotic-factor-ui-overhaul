@@ -1,0 +1,121 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_CableBreak
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 354 ===
+    Successors: 
+
+354: EX_Return
+355:     EX_Nothing
+
+=== Block @ 271 ===
+    Successors: 354
+
+271: EX_LetBool
+272:     EX_Context
+273:         EX_InstanceVariable [Cable]
+294:         EX_InstanceVariable [bAttachEnd]
+303:     EX_False
+304: EX_Let
+313:     EX_Context
+314:         EX_InstanceVariable [Cable]
+335:         EX_InstanceVariable [CableLength]
+344:     EX_FloatConst 100
+349: EX_Jump 124
+124: EX_Let
+133:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+142:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+152: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+161:     EX_Self
+162:     EX_ObjectConst import /Game/Audio/Environment/Elevators/elevator_break_far->elevator_break_far
+171:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+180:     EX_RotationConst 0,0,0
+205:     EX_FloatConst 1
+210:     EX_FloatConst 1
+215:     EX_FloatConst 0
+220:     EX_ObjectConst import /Game/Audio/Att_Explosion_NoOcclude->Att_Explosion_NoOcclude
+229:     EX_NoObject
+230:     EX_NoObject
+231:     EX_NoObject
+233: EX_Jump 10
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+28:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+38: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+47:     EX_Self
+48:     EX_ObjectConst import /Game/Audio/Environment/Elevators/elevator_break->elevator_break
+57:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+66:     EX_RotationConst 0,0,0
+91:     EX_FloatConst 1
+96:     EX_FloatConst 1
+101:     EX_FloatConst 0
+106:     EX_ObjectConst import /Game/Audio/Att_Gunshot_MechanicalShorterRange->Att_Gunshot_MechanicalShorterRange
+115:     EX_NoObject
+116:     EX_NoObject
+117:     EX_NoObject
+119: EX_Jump 354
+
+=== Block @ 238 ===
+    Successors: 354 (JumpFalse), 271 (JumpTrue)
+
+238: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+247:     EX_LocalVariable [K2Node_Event_Activated]
+257: EX_JumpIfNot 354
+262:     EX_LocalVariable [K2Node_Event_Activated]
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_CableBreak:238 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_CableBreak
+27:     EX_IntConst 238
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 259 (JumpFalse), 53 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->UserConstructionScript
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [AttachActor]
+39: EX_JumpIfNot 259
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 259 ===
+    Successors: 
+
+259: EX_Return
+260:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 259
+
+53: EX_Context
+54:     EX_InstanceVariable [Cable]
+75:     EX_FinalFunction import /Script/CableComponent->CableComponent->SetAttachEndTo
+84:         EX_InstanceVariable [AttachActor]
+93:         EX_NameConst SkeletalMesh
+106:         EX_InstanceVariable [AttachActorSocket]
+116: EX_Let
+125:     EX_Context
+126:         EX_InstanceVariable [Cable]
+147:         EX_InstanceVariable [EndLocation]
+156:     EX_VectorConst 0,0,0
+181: EX_Let
+190:     EX_LocalVariable [K2Node_VariableSet_CableLength_ImplicitCast]
+199:     EX_PrimitiveCast 3
+201:         EX_InstanceVariable [CableLength]
+210: EX_Let
+219:     EX_Context
+220:         EX_InstanceVariable [Cable]
+241:         EX_InstanceVariable [CableLength]
+250:     EX_LocalVariable [K2Node_VariableSet_CableLength_ImplicitCast]
+

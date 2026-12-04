@@ -1,0 +1,220 @@
+FunctionExport AttemptMedicRevive
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Soldier_Grunt_Medic:949 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Soldier_Grunt_Medic
+27:     EX_IntConst 949
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Soldier_Grunt_Medic
+=== Block @ 0 ===
+    Successors: 969 (Push), 5
+
+0: EX_PushExecutionFlow 969
+
+=== Block @ 969 ===
+    Successors: 
+
+969: EX_Return
+970:     EX_Nothing
+
+=== Block @ 152 ===
+    Successors: 
+
+152: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+161:     EX_InstanceVariable [CombatReset]
+170:     EX_False
+172: EX_PopExecutionFlow
+
+=== Block @ 58 ===
+    Successors: 173 (JumpFalse), 94 (JumpTrue)
+
+58: EX_JumpIfNot 173
+63:     EX_Context
+64:         EX_LocalVariable [K2Node_Event_Target]
+85:         EX_InstanceVariable [IsDBNO]
+
+=== Block @ 173 ===
+    Successors: 
+
+173: EX_LetBool
+174:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue_1]
+183:     EX_Context
+184:         EX_Context
+185:             EX_LocalVariable [K2Node_Event_Target]
+206:             EX_InstanceVariable [BuffDebuffComponent]
+227:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+236:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+249:                 EX_NameConst Debuff_Bleeding
+263:             EX_True
+264:             EX_ByteConst 0
+266:             EX_False
+268: EX_LetBool
+269:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+278:     EX_Context
+279:         EX_Context
+280:             EX_LocalVariable [K2Node_Event_Target]
+301:             EX_InstanceVariable [BuffDebuffComponent]
+322:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+331:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+344:                 EX_NameConst Debuff_SevereBleeding
+358:             EX_True
+359:             EX_ByteConst 0
+361:             EX_False
+363: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+372:     EX_InstanceVariable [CombatReset]
+381:     EX_False
+383: EX_PopExecutionFlow
+
+=== Block @ 94 ===
+    Successors: 
+
+94: EX_Context
+95:     EX_LocalVariable [K2Node_Event_Target]
+116:     EX_LocalVirtualFunction AttemptRevive
+129:         EX_NoObject
+131: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+140:     EX_InstanceVariable [CombatReset]
+149:     EX_False
+151: EX_PopExecutionFlow
+
+=== Block @ 808 ===
+    Successors: ExecuteUbergraph_NPC_Soldier_Grunt_Medic:384 (Latent), 862
+
+808: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+817:     EX_Self
+818:     EX_FloatConst 0.2
+823:     EX_StructConst import /Script/Engine->LatentActionInfo
+836:         EX_SkipOffsetConst 384
+841:         EX_IntConst -977922623
+846:         EX_NameConst ExecuteUbergraph_NPC_Soldier_Grunt_Medic
+859:         EX_Self
+
+=== Block @ 470 ===
+    Successors: 580 (JumpTrue)
+
+470: EX_LetObj
+471:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+480:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+489:         EX_Self
+490:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+500: EX_LetBool
+501:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+510:     EX_Context
+511:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+532:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+541:             EX_Self
+542:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+555:                 EX_NameConst Security_ExitOpened
+570: EX_PopExecutionFlowIfNot
+571:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 580 ===
+    Successors: 
+
+580: EX_Let
+589:     EX_LocalVariable [CallFunc_MakeLiteralSalvageRowHandle_ReturnValue]
+598:     EX_CallMath import /Script/AbioticFactor->SalvageHandleFunctionLibrary->MakeLiteralSalvageRowHandle
+607:         EX_StructConst import /Script/AbioticFactor->SalvageRowHandle
+620:             EX_NameConst gibbed_medic_t2
+635: EX_LetBool
+636:     EX_StructMemberContext [CanBeGibbed]
+645:         EX_LocalVariable [K2Node_MakeStruct_AbioticGib]
+654:     EX_StructMemberContext [CanBeGibbed]
+663:         EX_StructMemberContext [GibInfo]
+672:             EX_InstanceVariable [NPCData]
+681: EX_Let
+690:     EX_StructMemberContext [PostDeathDamageToGib]
+699:         EX_LocalVariable [K2Node_MakeStruct_AbioticGib]
+708:     EX_StructMemberContext [PostDeathDamageToGib]
+717:         EX_StructMemberContext [GibInfo]
+726:             EX_InstanceVariable [NPCData]
+735: EX_Let
+744:     EX_StructMemberContext [GibSalvage]
+753:         EX_LocalVariable [K2Node_MakeStruct_AbioticGib]
+762:     EX_LocalVariable [CallFunc_MakeLiteralSalvageRowHandle_ReturnValue]
+771: EX_Let
+780:     EX_StructMemberContext [GibInfo]
+789:         EX_InstanceVariable [NPCData]
+798:     EX_LocalVariable [K2Node_MakeStruct_AbioticGib]
+807: EX_PopExecutionFlow
+
+=== Block @ 384 ===
+    Successors: 808 (JumpFalse), 470 (JumpTrue)
+
+384: EX_LetObj
+385:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+394:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+403:         EX_Self
+404:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+414: EX_LetBool
+415:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+424:     EX_Context
+425:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+446:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+456: EX_JumpIfNot 808
+461:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+=== Block @ 15 ===
+    Successors: 152 (JumpFalse), 58 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_LocalVariable [K2Node_Event_Target]
+44: EX_JumpIfNot 152
+49:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 949 ===
+    Successors: ExecuteUbergraph_NPC_Soldier_Grunt_Medic:15 (Latent), 948
+
+949: EX_Jump 863
+863: EX_VirtualFunction PlayThirdPersonMontage
+876:     EX_True
+877:     EX_ObjectConst import /Game/Animations/Characters/GruntRework/Anim_Medic_Revive_Montage->Anim_Medic_Revive_Montage
+886:     EX_False
+887:     EX_FloatConst 1
+892:     EX_False
+894: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+903:     EX_Self
+904:     EX_FloatConst 2.75
+909:     EX_StructConst import /Script/Engine->LatentActionInfo
+922:         EX_SkipOffsetConst 15
+927:         EX_IntConst -319371871
+932:         EX_NameConst ExecuteUbergraph_NPC_Soldier_Grunt_Medic
+945:         EX_Self
+
+=== Block @ 954 ===
+    Successors: 384
+
+954: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C->ReceiveBeginPlay
+964: EX_Jump 384
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 862 ===
+    Successors: 
+
+862: EX_PopExecutionFlow
+
+=== Block @ 948 ===
+    Successors: 
+
+948: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Soldier_Grunt_Medic:954 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Soldier_Grunt_Medic
+9:     EX_IntConst 954
+15: EX_Return
+16:     EX_Nothing
+

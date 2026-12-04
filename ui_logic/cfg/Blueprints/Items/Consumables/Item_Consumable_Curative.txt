@@ -1,0 +1,93 @@
+FunctionExport ApplyStatsFromItemData
+=== Block @ 0 ===
+    Successors: 501 (Push), 5
+
+0: EX_PushExecutionFlow 501
+
+=== Block @ 501 ===
+    Successors: 
+
+501: EX_Return
+502:     EX_Nothing
+
+=== Block @ 422 ===
+    Successors: 501
+
+422: EX_Jump 501
+
+=== Block @ 235 ===
+    Successors: 427 (Push), 267
+
+235: EX_Let
+244:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+253:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+262: EX_PushExecutionFlow 427
+
+=== Block @ 427 ===
+    Successors: 422 (JumpFalse), 235 (JumpTrue)
+
+427: EX_Let
+436:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+445:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+454:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+463:         EX_IntConst 1
+469: EX_Let
+478:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+487:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+496: EX_Jump 106
+106: EX_Let
+115:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+124:     EX_Context
+125:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+146:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+155:             EX_StructMemberContext [BuffsToRemove]
+164:                 EX_StructMemberContext [ConsumableData]
+173:                     EX_LocalOutVariable [InItemData]
+183: EX_LetBool
+184:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+193:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+202:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+211:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+221: EX_JumpIfNot 422
+226:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 106
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Items/Consumables/Item_Consumable_ParentBP->Item_Consumable_ParentBP_C->ApplyStatsFromItemData
+14:     EX_LocalVariable [AffectedCharacter]
+23:     EX_LocalVariable [UsingCharacter]
+32:     EX_LocalOutVariable [InItemData]
+41:     EX_LocalVariable [AlreadyRefilledThirst]
+50:     EX_LocalVariable [StatMultiplier]
+60: EX_Let
+69:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+78:     EX_IntConst 0
+83: EX_Let
+92:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+101:     EX_IntConst 0
+
+=== Block @ 267 ===
+    Successors: 
+
+267: EX_Context
+268:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+289:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+298:         EX_StructMemberContext [BuffsToRemove]
+307:             EX_StructMemberContext [ConsumableData]
+316:                 EX_LocalOutVariable [InItemData]
+325:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+334:         EX_LocalVariable [CallFunc_Array_Get_Item]
+344: EX_LetBool
+345:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+354:     EX_Context
+355:         EX_Context
+356:             EX_LocalVariable [AffectedCharacter]
+377:             EX_InstanceVariable [BuffDebuffComponent]
+398:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+407:             EX_LocalVariable [CallFunc_Array_Get_Item]
+416:             EX_True
+417:             EX_ByteConst 0
+419:             EX_False
+421: EX_PopExecutionFlow
+

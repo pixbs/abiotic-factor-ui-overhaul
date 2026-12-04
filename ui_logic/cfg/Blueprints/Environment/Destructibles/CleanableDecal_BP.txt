@@ -1,0 +1,68 @@
+FunctionExport ExecuteUbergraph_CleanableDecal_BP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Return
+11:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CleanableDecal_BP:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_CleanableDecal_BP
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_RemoveDecal
+=== Block @ 0 ===
+    Successors: 189 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 189
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 189 ===
+    Successors: 
+
+189: EX_Return
+190:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 189 (JumpFalse), 135 (JumpTrue)
+
+35: EX_LetObj
+36:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+45:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+54:         EX_Self
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+74:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+83:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+92: EX_Let
+101:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+110:     EX_PrimitiveCast 1
+112:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+121: EX_JumpIfNot 189
+126:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 135 ===
+    Successors: 189
+
+135: EX_Context
+136:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+157:     EX_LocalVirtualFunction UpdateActorToWorldSave
+170:         EX_Self
+171:         EX_False
+172:         EX_ByteConst 20
+175: EX_VirtualFunction K2_DestroyActor
+

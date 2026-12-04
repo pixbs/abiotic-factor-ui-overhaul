@@ -1,0 +1,276 @@
+FunctionExport Broadcast_DoRangedAttackFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:540 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Preacher
+9:     EX_IntConst 540
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Pillager_Preacher
+=== Block @ 0 ===
+    Successors: 600 (Push), 5
+
+0: EX_PushExecutionFlow 600
+
+=== Block @ 600 ===
+    Successors: 
+
+600: EX_Return
+601:     EX_Nothing
+
+=== Block @ 68 ===
+    Successors: 159 (Push), 104
+
+68: EX_VirtualFunction PlayThirdPersonMontage
+81:     EX_True
+82:     EX_ObjectConst import /Game/Animations/Characters/Pillager/Anim_Preacher_Preaching_Montage->Anim_Preacher_Preaching_Montage
+91:     EX_False
+92:     EX_FloatConst 1
+97:     EX_False
+99: EX_PushExecutionFlow 159
+
+=== Block @ 159 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:15 (Latent), 217
+
+159: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+168:     EX_Self
+169:     EX_InstanceVariable [PreacherQuipLength]
+178:     EX_StructConst import /Script/Engine->LatentActionInfo
+191:         EX_SkipOffsetConst 15
+196:         EX_IntConst -514097756
+201:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Preacher
+214:         EX_Self
+
+=== Block @ 218 ===
+    Successors: 68 (JumpTrue)
+
+218: EX_Jump 58
+58: EX_PopExecutionFlowIfNot
+59:     EX_InstanceVariable [IsPreaching]
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->UniqueIdleReset__DelegateSignature
+24:     EX_Context
+25:         EX_InstanceVariable [NPC_Controller]
+46:         EX_InstanceVariable [UniqueIdleReset]
+55:     EX_True
+57: EX_PopExecutionFlow
+
+=== Block @ 223 ===
+    Successors: 
+
+223: EX_LetBool
+224:     EX_InstanceVariable [LockedInPlaceMontage]
+233:     EX_False
+234: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+243:     EX_InstanceVariable [CombatReset]
+252:     EX_True
+254: EX_PopExecutionFlow
+
+=== Block @ 255 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:223 (Latent), 354
+
+255: EX_LocalVirtualFunction FireRanged_Projectile
+268:     EX_InstanceVariable [MagicProjectile]
+277:     EX_StructMemberContext [RangedAttackDamagePerHit]
+286:         EX_InstanceVariable [NPCData]
+296: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+305:     EX_Self
+306:     EX_InstanceVariable [DelayAfterFire]
+315:     EX_StructConst import /Script/Engine->LatentActionInfo
+328:         EX_SkipOffsetConst 223
+333:         EX_IntConst 31228518
+338:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Preacher
+351:         EX_Self
+
+=== Block @ 497 ===
+    Successors: 68
+
+497: EX_Context
+498:     EX_InstanceVariable [NPC_Controller]
+519:     EX_LocalVirtualFunction TryDialogQuip
+532:         EX_ByteConst 2
+535: EX_Jump 68
+
+=== Block @ 540 ===
+    Successors: 
+
+540: EX_Let
+549:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue]
+558:     EX_VirtualFunction PlayAnimMontage
+571:         EX_ObjectConst import /Game/Animations/Characters/GruntRework/Anim_Grunt_Grenade_Throw_Montage->Anim_Grunt_Grenade_Throw_Montage
+580:         EX_FloatConst 2
+585:         EX_NameConst None
+599: EX_PopExecutionFlow
+
+=== Block @ 355 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:255 (Latent), 457
+
+355: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_DoRangedAttack
+364:     EX_LocalVariable [K2Node_Event_ShootAtTarget]
+373:     EX_LocalVariable [K2Node_Event_ShootAtLocation]
+382:     EX_LocalVariable [K2Node_Event_BurstCount]
+392: EX_LetBool
+393:     EX_InstanceVariable [LockedInPlaceMontage]
+402:     EX_True
+403: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+412:     EX_Self
+413:     EX_FloatConst 1.2
+418:     EX_StructConst import /Script/Engine->LatentActionInfo
+431:         EX_SkipOffsetConst 255
+436:         EX_IntConst 1179187501
+441:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Preacher
+454:         EX_Self
+
+=== Block @ 458 ===
+    Successors: 497 (JumpTrue)
+
+458: EX_LetBool
+459:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+468:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+477:         EX_InstanceVariable [NPC_Controller]
+487: EX_PopExecutionFlowIfNot
+488:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 104 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:218 (Latent), 158
+
+104: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+113:     EX_Self
+114:     EX_FloatConst 15
+119:     EX_StructConst import /Script/Engine->LatentActionInfo
+132:         EX_SkipOffsetConst 218
+137:         EX_IntConst 1189893244
+142:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Preacher
+155:         EX_Self
+
+=== Block @ 217 ===
+    Successors: 
+
+217: EX_PopExecutionFlow
+
+=== Block @ 354 ===
+    Successors: 
+
+354: EX_PopExecutionFlow
+
+=== Block @ 457 ===
+    Successors: 
+
+457: EX_PopExecutionFlow
+
+=== Block @ 158 ===
+    Successors: 
+
+158: EX_PopExecutionFlow
+
+FunctionExport Server_DoRangedAttack
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:355 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_ShootAtTarget]
+9:     EX_LocalVariable [ShootAtTarget]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ShootAtLocation]
+27:     EX_LocalVariable [ShootAtLocation]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_BurstCount]
+45:     EX_LocalVariable [BurstCount]
+54: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Preacher
+63:     EX_IntConst 355
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport Server_PerformPreacherSequence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Preacher:458 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Preacher
+9:     EX_IntConst 458
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_SelectGender
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport SetVoiceFromGender
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ToggleCombatStateFX
+=== Block @ 0 ===
+    Successors: 239 (JumpFalse), 33 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ToggleCombatStateFX
+9:     EX_LocalVariable [IsInCombat]
+19: EX_JumpIfNot 239
+24:     EX_LocalVariable [IsInCombat]
+
+=== Block @ 239 ===
+    Successors: 
+
+239: EX_Return
+240:     EX_Nothing
+
+=== Block @ 33 ===
+    Successors: 239 (JumpFalse), 151 (JumpTrue)
+
+33: EX_LetBool
+34:     EX_InstanceVariable [IsPreaching]
+43:     EX_False
+44: EX_LetObj
+45:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+54:     EX_Context
+55:         EX_InstanceVariable [Mesh]
+76:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+86: EX_LetBool
+87:     EX_LocalVariable [CallFunc_Montage_IsPlaying_ReturnValue]
+96:     EX_Context
+97:         EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+118:         EX_FinalFunction import /Script/Engine->AnimInstance->Montage_IsPlaying
+127:             EX_ObjectConst import /Game/Animations/Characters/Pillager/Anim_Preacher_Preaching_Montage->Anim_Preacher_Preaching_Montage
+137: EX_JumpIfNot 239
+142:     EX_LocalVariable [CallFunc_Montage_IsPlaying_ReturnValue]
+
+=== Block @ 151 ===
+    Successors: 239
+
+151: EX_LetObj
+152:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+161:     EX_Context
+162:         EX_InstanceVariable [Mesh]
+183:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+193: EX_Context
+194:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+215:     EX_FinalFunction import /Script/Engine->AnimInstance->Montage_Stop
+224:         EX_FloatConst 0.25
+229:         EX_ObjectConst import /Game/Animations/Characters/Pillager/Anim_Preacher_Preaching_Montage->Anim_Preacher_Preaching_Montage
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Pillager_ParentBP->NPC_Pillager_ParentBP_C->UserConstructionScript
+10: EX_Context
+11:     EX_InstanceVariable [ShieldMesh]
+32:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+41:         EX_InstanceVariable [Mesh]
+50:         EX_False
+51:         EX_False
+53: EX_Return
+54:     EX_Nothing
+

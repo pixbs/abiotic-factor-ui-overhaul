@@ -1,0 +1,72 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_DamRotator
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 237 ===
+    Successors: 
+
+237: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+246:     EX_LocalVariable [K2Node_Event_Activated]
+256: EX_VirtualFunction SetActorTickEnabled
+269:     EX_LocalVariable [K2Node_Event_Activated]
+279: EX_Return
+280:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 279
+
+10: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+19:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+29: EX_Let
+38:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+47:     EX_PrimitiveCast 4
+49:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+58: EX_Let
+67:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+76:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+85:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+94:         EX_DoubleConst -450
+104: EX_Let
+113:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+122:     EX_PrimitiveCast 3
+124:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+133: EX_Let
+142:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+151:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+160:         EX_FloatConst 0
+165:         EX_FloatConst 0
+170:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+180: EX_Context
+181:     EX_InstanceVariable [RotationMesh]
+202:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+211:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+220:         EX_False
+221:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+230:         EX_False
+232: EX_Jump 279
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DamRotator:237 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DamRotator
+27:     EX_IntConst 237
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DamRotator:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DamRotator
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

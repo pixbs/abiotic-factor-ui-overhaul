@@ -1,0 +1,719 @@
+FunctionExport CanFireLaser
+=== Block @ 0 ===
+    Successors: 199 (Push), 5
+
+0: EX_PushExecutionFlow 199
+
+=== Block @ 199 ===
+    Successors: 
+
+199: EX_Return
+200:     EX_Nothing
+
+=== Block @ 40 ===
+    Successors: 199
+
+40: EX_LetBool
+41:     EX_LocalOutVariable [CanFire]
+50:     EX_False
+51: EX_Jump 199
+
+=== Block @ 56 ===
+    Successors: 135 (JumpFalse), 99 (JumpTrue)
+
+56: EX_LetBool
+57:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+66:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+75:         EX_InstanceVariable [OwningMage]
+85: EX_JumpIfNot 135
+90:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 24 ===
+    Successors: 199
+
+24: EX_LetBool
+25:     EX_LocalOutVariable [CanFire]
+34:     EX_False
+35: EX_Jump 199
+
+=== Block @ 135 ===
+    Successors: 199
+
+135: EX_LetBool
+136:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+145:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+154:         EX_InstanceVariable [StationaryTarget]
+164: EX_LetBool
+165:     EX_LocalOutVariable [CanFire]
+174:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+183: EX_Jump 199
+
+=== Block @ 99 ===
+    Successors: 188 (JumpFalse), 135 (JumpTrue)
+
+99: EX_JumpIfNot 188
+104:     EX_Context
+105:         EX_InstanceVariable [OwningMage]
+126:         EX_InstanceVariable [IsDead]
+
+=== Block @ 188 ===
+    Successors: 199
+
+188: EX_LetBool
+189:     EX_LocalOutVariable [CanFire]
+198:     EX_False
+
+=== Block @ 5 ===
+    Successors: 40 (Push), 10
+
+5: EX_PushExecutionFlow 40
+
+=== Block @ 10 ===
+    Successors: 56 (JumpFalse), 24 (JumpTrue)
+
+10: EX_JumpIfNot 56
+15:     EX_InstanceVariable [IsDead]
+
+FunctionExport DestroyEye
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1274 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1274
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport EndLaserBeamLoop
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1787 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1787
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_MageEye
+=== Block @ 0 ===
+    Successors: 1824 (Push), 5
+
+0: EX_PushExecutionFlow 1824
+
+=== Block @ 1824 ===
+    Successors: 
+
+1824: EX_Return
+1825:     EX_Nothing
+
+=== Block @ 101 ===
+    Successors: 
+
+101: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+111: EX_LetBool
+112:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+121:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+130:         EX_InstanceVariable [NPCEnraged]
+140: EX_LetBool
+141:     EX_InstanceVariable [NPCEnraged]
+150:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+159: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+168:     EX_Self
+169:     EX_IntConst 115
+174:     EX_NameConst NPCEnraged
+188: EX_LocalVirtualFunction OnRep_NPCEnraged
+202: EX_PopExecutionFlow
+
+=== Block @ 336 ===
+    Successors: 
+
+336: EX_BindDelegate OwningMageDeath
+349:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+358:     EX_Self
+359: EX_AddMulticastDelegate
+360:     EX_Context
+361:         EX_InstanceVariable [OwningMage]
+382:         EX_InstanceVariable [DeadAlive_Changed]
+391:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+400: EX_BindDelegate OwningMageEndPlay
+413:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+422:     EX_Self
+423: EX_AddMulticastDelegate
+424:     EX_Context
+425:         EX_InstanceVariable [OwningMage]
+446:         EX_InstanceVariable [OnEndPlay]
+455:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+464: EX_PopExecutionFlow
+
+=== Block @ 568 ===
+    Successors: 599 (JumpTrue)
+
+568: EX_LetBool
+569:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+578:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+587:         EX_Self
+589: EX_PopExecutionFlowIfNot
+590:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+
+=== Block @ 567 ===
+    Successors: 
+
+567: EX_PopExecutionFlow
+
+=== Block @ 599 ===
+    Successors: 
+
+599: EX_LetBool
+600:     EX_Context
+601:         EX_InstanceVariable [LaserComponent]
+622:         EX_InstanceVariable [LaserActive]
+631:     EX_True
+632: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+641:     EX_InstanceVariable [LaserComponent]
+650:     EX_IntConst 18
+655:     EX_NameConst LaserActive
+669: EX_Context
+670:     EX_InstanceVariable [LaserComponent]
+691:     EX_LocalVirtualFunction OnRep_LaserActive
+705: EX_PopExecutionFlow
+
+=== Block @ 726 ===
+    Successors: 741 (JumpFalse), 740 (JumpTrue)
+
+726: EX_JumpIfNot 741
+731:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 757 ===
+    Successors: 770 (JumpTrue)
+
+757: EX_LetBool
+758:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+767:     EX_True
+768: EX_PopExecutionFlowIfNot
+769:     EX_False
+
+=== Block @ 725 ===
+    Successors: 
+
+725: EX_PopExecutionFlow
+
+=== Block @ 741 ===
+    Successors: 
+
+741: EX_LetBool
+742:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+751:     EX_True
+752: EX_Jump 465
+465: EX_LetObj
+466:     EX_LocalVariable [CallFunc_SpawnObject_ReturnValue]
+475:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnObject
+484:         EX_ObjectConst import /Game/Blueprints/DamageTypes/DamageType_DeathFan->DamageType_DeathFan_C
+493:         EX_Self
+495: EX_LocalVirtualFunction TryGibbingNPC
+508:     EX_LocalVariable [CallFunc_SpawnObject_ReturnValue]
+517:     EX_Self
+518:     EX_False
+519:     EX_True
+521: EX_PopExecutionFlow
+
+=== Block @ 740 ===
+    Successors: 
+
+740: EX_PopExecutionFlow
+
+=== Block @ 770 ===
+    Successors: 
+
+770: EX_LetBool
+771:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+780:     EX_True
+781: EX_PopExecutionFlow
+
+=== Block @ 833 ===
+    Successors: 
+
+833: EX_BindDelegate StartLaserBeamLoop
+846:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+855:     EX_Self
+856: EX_AddMulticastDelegate
+857:     EX_Context
+858:         EX_InstanceVariable [LaserComponent]
+879:         EX_InstanceVariable [LaserFX_Start]
+888:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+897: EX_BindDelegate EndLaserBeamLoop
+910:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+919:     EX_Self
+920: EX_AddMulticastDelegate
+921:     EX_Context
+922:         EX_InstanceVariable [LaserComponent]
+943:         EX_InstanceVariable [LaserFX_End]
+952:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+961: EX_PopExecutionFlow
+
+=== Block @ 828 ===
+    Successors: 336 (JumpTrue)
+
+828: EX_Jump 297
+297: EX_LetBool
+298:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+307:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+316:         EX_InstanceVariable [OwningMage]
+326: EX_PopExecutionFlowIfNot
+327:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1018 ===
+    Successors: 
+
+1018: EX_PopExecutionFlow
+
+=== Block @ 1355 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:30 (Latent), 1409
+
+1355: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1364:     EX_Self
+1365:     EX_FloatConst 0.5
+1370:     EX_StructConst import /Script/Engine->LatentActionInfo
+1383:         EX_SkipOffsetConst 30
+1388:         EX_IntConst -665567309
+1393:         EX_NameConst ExecuteUbergraph_NPC_MageEye
+1406:         EX_Self
+
+=== Block @ 30 ===
+    Successors: 101 (JumpTrue)
+
+30: EX_LocalVirtualFunction CanFireLaser
+43:     EX_LocalVariable [CallFunc_CanFireLaser_CanFire]
+53: EX_LetBool
+54:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+63:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+72:         EX_LocalVariable [CallFunc_CanFireLaser_CanFire]
+81:         EX_InstanceVariable [NPCEnraged]
+91: EX_PopExecutionFlowIfNot
+92:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 1472 ===
+    Successors: 1487 (Push), 1477
+
+1472: EX_PushExecutionFlow 1487
+
+=== Block @ 1429 ===
+    Successors: 1439 (Push), 1434
+
+1429: EX_PushExecutionFlow 1439
+
+=== Block @ 1439 ===
+    Successors: 
+
+1439: EX_Context
+1440:     EX_InstanceVariable [LaserRotateTimeline]
+1461:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+1471: EX_PopExecutionFlow
+
+=== Block @ 1487 ===
+    Successors: 1518 (JumpTrue)
+
+1487: EX_LetBool
+1488:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_3]
+1497:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1506:         EX_Self
+1508: EX_PopExecutionFlowIfNot
+1509:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_3]
+
+=== Block @ 1625 ===
+    Successors: 
+
+1625: EX_Context
+1626:     EX_InstanceVariable [LaserRotateTimeline]
+1647:     EX_FinalFunction import /Script/Engine->TimelineComponent->Stop
+1657: EX_PopExecutionFlow
+
+=== Block @ 1518 ===
+    Successors: 
+
+1518: EX_LetBool
+1519:     EX_Context
+1520:         EX_InstanceVariable [LaserComponent]
+1541:         EX_InstanceVariable [LaserActive]
+1550:     EX_False
+1551: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1560:     EX_InstanceVariable [LaserComponent]
+1569:     EX_IntConst 18
+1574:     EX_NameConst LaserActive
+1588: EX_Context
+1589:     EX_InstanceVariable [LaserComponent]
+1610:     EX_LocalVirtualFunction OnRep_LaserActive
+1624: EX_PopExecutionFlow
+
+=== Block @ 1274 ===
+    Successors: 726 (Push), 711
+
+1274: EX_Jump 706
+706: EX_PushExecutionFlow 726
+
+=== Block @ 1787 ===
+    Successors: 
+
+1787: EX_Context
+1788:     EX_InstanceVariable [Audio_LaserLoop]
+1809:     EX_VirtualFunction Stop
+1823: EX_PopExecutionFlow
+
+=== Block @ 1279 ===
+    Successors: 
+
+1279: EX_PopExecutionFlow
+
+=== Block @ 1020 ===
+    Successors: 
+
+1020: EX_Let
+1029:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1038:     EX_PrimitiveCast 4
+1040:         EX_InstanceVariable [LaserRotateTimeline_RotateAmount_286BD9CE4AC74E49B79BCA96CEF0664D]
+1049: EX_Let
+1058:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_B_ImplicitCast]
+1067:     EX_PrimitiveCast 4
+1069:         EX_InstanceVariable [LaserRotateSpeed]
+1078: EX_Let
+1087:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1096:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1105:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1114:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_B_ImplicitCast]
+1124: EX_Let
+1133:     EX_LocalVariable [CallFunc_MakeRotator_Pitch_ImplicitCast]
+1142:     EX_PrimitiveCast 3
+1144:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1153: EX_Let
+1162:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1171:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+1180:         EX_FloatConst 0
+1185:         EX_LocalVariable [CallFunc_MakeRotator_Pitch_ImplicitCast]
+1194:         EX_FloatConst 0
+1200: EX_Let
+1209:     EX_LocalVariable [CallFunc_NormalizedDeltaRotator_ReturnValue]
+1218:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizedDeltaRotator
+1227:         EX_InstanceVariable [LaserSpinRotation]
+1236:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1246: EX_Let
+1255:     EX_InstanceVariable [LaserSpinRotation]
+1264:     EX_LocalVariable [CallFunc_NormalizedDeltaRotator_ReturnValue]
+1273: EX_PopExecutionFlow
+
+=== Block @ 1658 ===
+    Successors: 
+
+1658: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->LocalPerformDeathSequence
+1668: EX_Context
+1669:     EX_InstanceVariable [Mesh]
+1690:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1699:         EX_False
+1700:         EX_False
+1702: EX_Context
+1703:     EX_InstanceVariable [Mesh]
+1724:     EX_VirtualFunction SetCollisionEnabled
+1737:         EX_ByteConst 0
+1740: EX_Jump 15
+15: EX_LocalVirtualFunction EndLaserBeamLoop
+29: EX_PopExecutionFlow
+
+=== Block @ 1415 ===
+    Successors: 1472 (JumpFalse), 1429 (JumpTrue)
+
+1415: EX_JumpIfNot 1472
+1420:     EX_LocalVariable [K2Node_Event_Enabled]
+
+=== Block @ 962 ===
+    Successors: 1018 (JumpTrue)
+
+962: EX_Context
+963:     EX_LocalVariable [K2Node_CustomEvent_Character]
+984:     EX_LocalVirtualFunction IsDeadOrDBNO?
+997:         EX_True
+998:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+1008: EX_PopExecutionFlowIfNot
+1009:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 1019 ===
+    Successors: 
+
+1019: EX_PopExecutionFlow
+
+=== Block @ 782 ===
+    Successors: 833 (Push), 797
+
+782: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ReceiveBeginPlay
+792: EX_PushExecutionFlow 833
+
+=== Block @ 1305 ===
+    Successors: 1355 (JumpTrue)
+
+1305: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ReceiveTick
+1314:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+1324: EX_LetBool
+1325:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+1334:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1343:         EX_Self
+1345: EX_PopExecutionFlowIfNot
+1346:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 1280 ===
+    Successors: 
+
+1280: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_PerformDeathSequence
+1290: EX_LocalVirtualFunction DestroyEye
+1304: EX_PopExecutionFlow
+
+=== Block @ 1745 ===
+    Successors: 
+
+1745: EX_Context
+1746:     EX_InstanceVariable [Audio_LaserLoop]
+1767:     EX_VirtualFunction Play
+1780:         EX_FloatConst 0
+1786: EX_PopExecutionFlow
+
+=== Block @ 1410 ===
+    Successors: 568 (JumpFalse), 567 (JumpTrue)
+
+1410: EX_Jump 522
+522: EX_LetBool
+523:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+532:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+541:         EX_InstanceVariable [StartLaserTimeline__Direction_CC89262C4DF5E8A92604E8911634D7C8]
+550:         EX_ByteConst 0
+553: EX_JumpIfNot 568
+558:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 203 ===
+    Successors: 
+
+203: EX_Let
+212:     EX_InstanceVariable [LaserRotateSpeed]
+221:     EX_InstanceVariable [StartLaserTimeline_LaserSpeed_CC89262C4DF5E8A92604E8911634D7C8]
+230: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1409 ===
+    Successors: 
+
+1409: EX_PopExecutionFlow
+
+=== Block @ 1477 ===
+    Successors: 1625 (Push), 1482
+
+1477: EX_PushExecutionFlow 1625
+
+=== Block @ 1434 ===
+    Successors: 
+
+1434: EX_Jump 264
+264: EX_Context
+265:     EX_InstanceVariable [StartLaserTimeline]
+286:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+296: EX_PopExecutionFlow
+
+=== Block @ 711 ===
+    Successors: 757 (JumpFalse), 725 (JumpTrue)
+
+711: EX_JumpIfNot 757
+716:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+=== Block @ 797 ===
+    Successors: 828 (JumpTrue)
+
+797: EX_LetBool
+798:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+807:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+816:         EX_Self
+818: EX_PopExecutionFlowIfNot
+819:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 1482 ===
+    Successors: 
+
+1482: EX_Jump 231
+231: EX_Context
+232:     EX_InstanceVariable [StartLaserTimeline]
+253:     EX_FinalFunction import /Script/Engine->TimelineComponent->Stop
+263: EX_PopExecutionFlow
+
+FunctionExport LaserRotateTimeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1279 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1279
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport LaserRotateTimeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1020 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1020
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport LocalPerformDeathSequence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1658 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1658
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OnNPCEnraged
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1415 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Enabled]
+9:     EX_LocalVariable [Enabled]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+27:     EX_IntConst 1415
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OwningMageDeath
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:962 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+27:     EX_IntConst 962
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OwningMageEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1019 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Actor]
+9:     EX_LocalVariable [Actor]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_EndPlayReason]
+27:     EX_LocalVariable [EndPlayReason]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+45:     EX_IntConst 1019
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ProcessDamage
+=== Block @ 0 ===
+    Successors: 218 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [OwningMage]
+29: EX_JumpIfNot 218
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 218 ===
+    Successors: 
+
+218: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ProcessDamage
+227:     EX_LocalVariable [Damage]
+236:     EX_LocalVariable [DamageType]
+245:     EX_LocalVariable [HitLocation]
+254:     EX_LocalVariable [HitNormal]
+263:     EX_LocalVariable [HitComponent]
+272:     EX_LocalVariable [BoneHitName]
+281:     EX_LocalVariable [DirectionOfSource]
+290:     EX_NoObject
+291:     EX_NoObject
+292:     EX_LocalVariable [HitInfo]
+302: EX_Return
+303:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 218 (JumpFalse), 213 (JumpTrue)
+
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+53:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+62:         EX_LocalVariable [DamageCauser]
+71:         EX_InstanceVariable [OwningMage]
+81: EX_LetObj
+82:     EX_LocalVariable [CallFunc_GetInstigatorController_ReturnValue]
+91:     EX_Context
+92:         EX_InstanceVariable [OwningMage]
+113:         EX_FinalFunction import /Script/Engine->Actor->GetInstigatorController
+123: EX_LetBool
+124:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue_1]
+133:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+142:         EX_LocalVariable [CallFunc_GetInstigatorController_ReturnValue]
+151:         EX_LocalVariable [Instigator]
+161: EX_LetBool
+162:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+171:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+180:         EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue_1]
+189:         EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+199: EX_JumpIfNot 218
+204:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 213 ===
+    Successors: 302
+
+213: EX_Jump 302
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:782 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 782
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1305 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+27:     EX_IntConst 1305
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1280 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1280
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartLaserBeamLoop
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1745 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1745
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartLaserTimeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:1410 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 1410
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartLaserTimeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_MageEye:203 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_MageEye
+9:     EX_IntConst 203
+15: EX_Return
+16:     EX_Nothing
+

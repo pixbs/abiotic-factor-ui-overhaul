@@ -1,0 +1,286 @@
+FunctionExport Broadcast_PlayHarvestFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_FarmingPlot_Digital:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_FarmingPlot_Digital
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_FarmingPlot_Digital
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 176 ===
+    Successors: 
+
+176: EX_Return
+177:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 176
+
+53: EX_Let
+62:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+71:     EX_Context
+72:         EX_InstanceVariable [PlantLocation]
+93:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+103: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+112:     EX_Self
+113:     EX_InstanceVariable [PlantHarvestSound]
+122:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+131:     EX_RotationConst 0,0,0
+156:     EX_FloatConst 1
+161:     EX_FloatConst 1
+166:     EX_FloatConst 0
+171:     EX_NoObject
+172:     EX_NoObject
+173:     EX_NoObject
+174:     EX_NoObject
+
+=== Block @ 10 ===
+    Successors: 176 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [PlantHarvestSound]
+39: EX_JumpIfNot 176
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C->GetInteractText
+9:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+18:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+27:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+36:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+46: EX_Let
+55:     EX_LocalOutVariable [InteractText]
+64:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+73: EX_Let
+82:     EX_LocalOutVariable [LongInteractText]
+91:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+        TableKey         = interaction_retrievecartridge
+202: EX_Let
+211:     EX_LocalOutVariable [PackageText]
+220:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+229: EX_Let
+238:     EX_LocalOutVariable [LongPackageText]
+247:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+256: EX_Return
+257:     EX_Nothing
+
+FunctionExport GetSeedItem
+=== Block @ 0 ===
+    Successors: 393 (Push), 5
+
+0: EX_PushExecutionFlow 393
+
+=== Block @ 393 ===
+    Successors: 
+
+393: EX_Return
+394:     EX_Nothing
+
+=== Block @ 205 ===
+    Successors: 393
+
+205: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C->GetSeedItem
+214:     EX_LocalVariable [CallFunc_GetSeedItem_SeedItem]
+224: EX_Let
+233:     EX_LocalOutVariable [SeedItem]
+242:     EX_LocalVariable [CallFunc_GetSeedItem_SeedItem]
+251: EX_Jump 393
+
+=== Block @ 49 ===
+    Successors: 122 (JumpTrue)
+
+49: EX_Let
+58:     EX_LocalVariable [CallFunc_GetCurrentGrowthStage_ReturnValue]
+67:     EX_LocalVirtualFunction GetCurrentGrowthStage
+81: EX_LetBool
+82:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+91:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+100:         EX_LocalVariable [CallFunc_GetCurrentGrowthStage_ReturnValue]
+109:         EX_ByteConst 7
+112: EX_PopExecutionFlowIfNot
+113:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+
+=== Block @ 122 ===
+    Successors: 256 (JumpFalse), 204 (JumpTrue)
+
+122: EX_CallMath import /Script/AbioticFactor->PlantItemHandleFunctionLibrary->GetPlantItemRow
+131:     EX_InstanceVariable [DeadPlantRow]
+140:     EX_LocalVariable [CallFunc_GetPlantItemRow_Data]
+149:     EX_LocalVariable [CallFunc_GetPlantItemRow_ReturnPath]
+159: EX_LetBool
+160:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+169:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+178:         EX_LocalVariable [CallFunc_GetPlantItemRow_ReturnPath]
+187:         EX_ByteConst 0
+190: EX_JumpIfNot 256
+195:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 256 ===
+    Successors: 357 (JumpFalse), 356 (JumpTrue)
+
+256: EX_CallMath import /Script/AbioticFactor->PlantHandleFunctionLibrary->GetPlantRow
+265:     EX_StructMemberContext [FarmableDataRow]
+274:         EX_StructMemberContext [CookableData]
+283:             EX_LocalVariable [CallFunc_GetPlantItemRow_Data]
+292:     EX_LocalVariable [CallFunc_GetPlantRow_Data]
+301:     EX_LocalVariable [CallFunc_GetPlantRow_ReturnPath]
+311: EX_LetBool
+312:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+321:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+330:         EX_LocalVariable [CallFunc_GetPlantRow_ReturnPath]
+339:         EX_ByteConst 0
+342: EX_JumpIfNot 357
+347:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 204 ===
+    Successors: 
+
+204: EX_PopExecutionFlow
+
+=== Block @ 357 ===
+    Successors: 393
+
+357: EX_Let
+366:     EX_LocalOutVariable [SeedItem]
+375:     EX_StructMemberContext [SeedItem]
+384:         EX_LocalVariable [CallFunc_GetPlantRow_Data]
+
+=== Block @ 356 ===
+    Successors: 
+
+356: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 205 (Push), 10
+
+5: EX_PushExecutionFlow 205
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [PlantProxy]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport HarvestPlant
+=== Block @ 0 ===
+    Successors: 198 (JumpFalse), 85 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C->HarvestPlant
+9:     EX_LocalVariable [Character]
+18:     EX_LocalVariable [Force]
+28: EX_VirtualFunction Broadcast_PlayHarvestFX
+42: EX_LetBool
+43:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+52:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+61:         EX_InstanceVariable [PlantProxy]
+71: EX_JumpIfNot 198
+76:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 198 ===
+    Successors: 
+
+198: EX_Return
+199:     EX_Nothing
+
+=== Block @ 85 ===
+    Successors: 198 (JumpFalse), 181 (JumpTrue)
+
+85: EX_LetBool
+86:     EX_LocalVariable [CallFunc_BooleanNOR_ReturnValue]
+95:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanNOR
+104:         EX_Context
+105:             EX_InstanceVariable [PlantProxy]
+126:             EX_InstanceVariable [DestroyPlantAfterHarvest]
+135:         EX_Context
+136:             EX_InstanceVariable [PlantProxy]
+157:             EX_InstanceVariable [KillPlantAfterHarvest]
+167: EX_JumpIfNot 198
+172:     EX_LocalVariable [CallFunc_BooleanNOR_ReturnValue]
+
+=== Block @ 181 ===
+    Successors: 198
+
+181: EX_LocalVirtualFunction SetCurrentGrowthStage
+194:     EX_ByteConst 0
+196:     EX_False
+
+FunctionExport PickupPlant
+=== Block @ 0 ===
+    Successors: 233 (Push), 5
+
+0: EX_PushExecutionFlow 233
+
+=== Block @ 233 ===
+    Successors: 
+
+233: EX_Return
+234:     EX_Nothing
+
+=== Block @ 213 ===
+    Successors: 
+
+213: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C->PickupPlant
+222:     EX_LocalVariable [Character]
+232: EX_PopExecutionFlow
+
+=== Block @ 85 ===
+    Successors: 128 (JumpTrue)
+
+85: EX_LetBool
+86:     EX_LocalVariable [CallFunc_PickUpOrDropPlantSeed_ReturnValue]
+95:     EX_LocalVirtualFunction PickUpOrDropPlantSeed
+108:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+118: EX_PopExecutionFlowIfNot
+119:     EX_LocalVariable [CallFunc_PickUpOrDropPlantSeed_ReturnValue]
+
+=== Block @ 128 ===
+    Successors: 
+
+128: EX_Let
+137:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+146:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+156: EX_Context
+157:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+178:     EX_VirtualFunction Broadcast_Play3DSoundEffect
+191:         EX_ObjectConst import /Game/Audio/Deployables/Farming/GrowthPlot_Digital/SC_DigitalPlot_RemoveCartridge->SC_DigitalPlot_RemoveCartridge
+200:         EX_False
+201:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+210:         EX_True
+212: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 213 (Push), 10
+
+5: EX_PushExecutionFlow 213
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+37:         EX_LocalVariable [Character]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+

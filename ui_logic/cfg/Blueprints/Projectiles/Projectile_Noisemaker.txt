@@ -1,0 +1,341 @@
+FunctionExport ExecuteUbergraph_Projectile_Noisemaker
+=== Block @ 0 ===
+    Successors: 1778 (Push), 5
+
+0: EX_PushExecutionFlow 1778
+
+=== Block @ 1778 ===
+    Successors: 
+
+1778: EX_Return
+1779:     EX_Nothing
+
+=== Block @ 297 ===
+    Successors: 585 (Push), 329
+
+297: EX_Let
+306:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+315:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+324: EX_PushExecutionFlow 585
+
+=== Block @ 585 ===
+    Successors: 297 (JumpTrue)
+
+585: EX_Let
+594:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+603:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+612:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+621:         EX_IntConst 1
+627: EX_Let
+636:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+645:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+654: EX_Jump 190
+190: EX_Let
+199:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+208:     EX_Context
+209:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+230:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+239:             EX_LocalVariable [CallFunc_SphereOverlapActors_OutActors]
+249: EX_LetBool
+250:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+259:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+268:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+277:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+287: EX_PopExecutionFlowIfNot
+288:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 463 ===
+    Successors: 524 (JumpTrue)
+
+463: EX_LetBool
+464:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+473:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+482:         EX_Context
+483:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+504:             EX_InstanceVariable [NPC_Controller]
+514: EX_PopExecutionFlowIfNot
+515:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 524 ===
+    Successors: 
+
+524: EX_Context
+525:     EX_Context
+526:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+547:         EX_InstanceVariable [NPC_Controller]
+568:     EX_LocalVirtualFunction BT_SetAwarenessState
+581:         EX_ByteConst 0
+584: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 190
+
+15: EX_LocalVirtualFunction Update Current State
+29: EX_SetArray
+30:     EX_LocalVariable [K2Node_MakeArray_Array]
+39:     EX_ByteConst 2
+42: EX_Let
+51:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+60:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+70: EX_SetArray
+71:     EX_LocalVariable [CallFunc_SphereOverlapActors_OutActors]
+81: EX_LetBool
+82:     EX_LocalVariable [CallFunc_SphereOverlapActors_ReturnValue]
+91:     EX_CallMath import /Script/Engine->KismetSystemLibrary->SphereOverlapActors
+100:         EX_Self
+101:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+110:         EX_FloatConst 1000
+115:         EX_LocalVariable [K2Node_MakeArray_Array]
+124:         EX_NoObject
+125:         EX_LocalVariable [Temp_object_Variable]
+134:         EX_LocalVariable [CallFunc_SphereOverlapActors_OutActors]
+144: EX_Let
+153:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+162:     EX_IntConst 0
+167: EX_Let
+176:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+185:     EX_IntConst 0
+
+=== Block @ 659 ===
+    Successors: 
+
+659: EX_Let
+668:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_3]
+677:     EX_Context
+678:         EX_InstanceVariable [SM_Appearance]
+699:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+709: EX_CallMath import /Script/AIModule->AISense_Hearing->ReportNoiseEvent
+718:     EX_Self
+719:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_3]
+728:     EX_FloatConst 3
+733:     EX_Self
+734:     EX_FloatConst 3000
+739:     EX_NameConst stinky
+753: EX_PopExecutionFlow
+
+=== Block @ 1375 ===
+    Successors: 
+
+1375: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+1384:     EX_Self
+1385:     EX_InstanceVariable [UpdateState]
+1395: EX_PopExecutionFlow
+
+=== Block @ 1189 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:659 (Latent), 1136
+
+1189: EX_Let
+1198:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1207:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+1216:         EX_InstanceVariable [TimerCount]
+1225:         EX_InstanceVariable [TimerInterval]
+1235: EX_Let
+1244:     EX_InstanceVariable [TimerCount]
+1253:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1262: EX_VirtualFunction SFX_Beep
+1276: EX_Let
+1285:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_1]
+1294:     EX_Context
+1295:         EX_InstanceVariable [SM_Appearance]
+1316:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1326: EX_CallMath import /Script/AIModule->AISense_Hearing->ReportNoiseEvent
+1335:     EX_Self
+1336:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_1]
+1345:     EX_FloatConst 1
+1350:     EX_Self
+1351:     EX_FloatConst 1500
+1356:     EX_NameConst playersound
+1370: EX_Jump 1082
+1082: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1091:     EX_Self
+1092:     EX_FloatConst 0.5
+1097:     EX_StructConst import /Script/Engine->LatentActionInfo
+1110:         EX_SkipOffsetConst 659
+1115:         EX_IntConst -2126982162
+1120:         EX_NameConst ExecuteUbergraph_Projectile_Noisemaker
+1133:         EX_Self
+
+=== Block @ 754 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:15 (Latent), 818
+
+754: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/Projectile_Grenade_ParentBP->Projectile_Grenade_ParentBP_C->ReceiveBeginPlay
+764: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+773:     EX_Self
+774:     EX_FloatConst 2
+779:     EX_StructConst import /Script/Engine->LatentActionInfo
+792:         EX_SkipOffsetConst 15
+797:         EX_IntConst 1976347897
+802:         EX_NameConst ExecuteUbergraph_Projectile_Noisemaker
+815:         EX_Self
+
+=== Block @ 1396 ===
+    Successors: 
+
+1396: EX_Let
+1405:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1414:     EX_Context
+1415:         EX_InstanceVariable [SM_Appearance]
+1436:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1446: EX_Let
+1455:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+1464:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+1473:         EX_InstanceVariable [BeepCount]
+1483: EX_Let
+1492:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1501:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1510:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+1519:         EX_DoubleConst 0.05
+1529: EX_Let
+1538:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+1547:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+1556:         EX_DoubleConst 0.9
+1565:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1575: EX_Let
+1584:     EX_LocalVariable [CallFunc_PlaySoundAtLocation_PitchMultiplier_ImplicitCast]
+1593:     EX_PrimitiveCast 3
+1595:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+1604: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+1613:     EX_Self
+1614:     EX_InstanceVariable [Beep_FX]
+1623:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1632:     EX_RotationConst 0,0,0
+1657:     EX_FloatConst 1
+1662:     EX_LocalVariable [CallFunc_PlaySoundAtLocation_PitchMultiplier_ImplicitCast]
+1671:     EX_FloatConst 0
+1676:     EX_NoObject
+1677:     EX_NoObject
+1678:     EX_NoObject
+1679:     EX_NoObject
+1681: EX_Let
+1690:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1699:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1708:         EX_InstanceVariable [BeepCount]
+1717:         EX_IntConst 1
+1723: EX_Let
+1732:     EX_LocalVariable [Temp_int_Variable]
+1741:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1750: EX_Let
+1759:     EX_InstanceVariable [BeepCount]
+1768:     EX_LocalVariable [Temp_int_Variable]
+1777: EX_PopExecutionFlow
+
+=== Block @ 1137 ===
+    Successors: 1375 (JumpFalse), 1189 (JumpTrue)
+
+1137: EX_LetBool
+1138:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+1147:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+1156:         EX_InstanceVariable [TimerCount]
+1165:         EX_DoubleConst 20
+1175: EX_JumpIfNot 1375
+1180:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 819 ===
+    Successors: 1082
+
+819: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/Projectile_Grenade_ParentBP->Projectile_Grenade_ParentBP_C->Update Current State
+829: EX_VirtualFunction SFX_Beep
+843: EX_Let
+852:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_2]
+861:     EX_Context
+862:         EX_InstanceVariable [SM_Appearance]
+883:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+893: EX_CallMath import /Script/AIModule->AISense_Hearing->ReportNoiseEvent
+902:     EX_Self
+903:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue_2]
+912:     EX_FloatConst 1
+917:     EX_Self
+918:     EX_FloatConst 1500
+923:     EX_NameConst playersound
+937: EX_BindDelegate StartCountdownBeforeDestroy
+950:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+959:     EX_Self
+960: EX_Let
+969:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+978:     EX_PrimitiveCast 3
+980:         EX_InstanceVariable [TimerInterval]
+989: EX_Let
+998:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+1007:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+1016:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1025:         EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+1034:         EX_InstanceVariable [LoopTimer]
+1043:         EX_False
+1044:         EX_FloatConst 0
+1049:         EX_FloatConst 0
+1055: EX_Let
+1064:     EX_InstanceVariable [UpdateState]
+1073:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 329 ===
+    Successors: 463 (JumpTrue)
+
+329: EX_Context
+330:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+351:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+360:         EX_LocalVariable [CallFunc_SphereOverlapActors_OutActors]
+369:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+378:         EX_LocalVariable [CallFunc_Array_Get_Item]
+388: EX_Let
+397:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+406:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C
+415:         EX_LocalVariable [CallFunc_Array_Get_Item]
+424: EX_Let
+433:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+442:     EX_PrimitiveCast 1
+444:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+453: EX_PopExecutionFlowIfNot
+454:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1136 ===
+    Successors: 
+
+1136: EX_PopExecutionFlow
+
+=== Block @ 818 ===
+    Successors: 
+
+818: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:754 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Noisemaker
+9:     EX_IntConst 754
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SFX_Beep
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:1396 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Noisemaker
+9:     EX_IntConst 1396
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartCountdownBeforeDestroy
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:1137 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Noisemaker
+9:     EX_IntConst 1137
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Update Current State
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Noisemaker:819 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Noisemaker
+9:     EX_IntConst 819
+15: EX_Return
+16:     EX_Nothing
+

@@ -1,0 +1,2636 @@
+FunctionExport CanLaserTrace
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+27:         EX_Self
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+39:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_DoubleDouble
+48:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+57:         EX_InstanceVariable [LaserTimestamp]
+67: EX_LetBool
+68:     EX_LocalOutVariable [ReturnValue]
+77:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+86: EX_Return
+87:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ExecuteUbergraph_LaserComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1260 ===
+    Successors: 
+
+1260: EX_Return
+1261:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 1260
+
+53: EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->ForceDestroyComponent
+62:     EX_InstanceVariable [LaserEndComponent]
+72: EX_Jump 1260
+
+=== Block @ 208 ===
+    Successors: 1260
+
+208: EX_LetObj
+209:     EX_InstanceVariable [LastActorProcessed]
+218:     EX_NoObject
+219: EX_LetObj
+220:     EX_InstanceVariable [LastLaserReceived]
+229:     EX_NoObject
+230: EX_Jump 1260
+
+=== Block @ 170 ===
+    Successors: 208
+
+170: EX_Context
+171:     EX_InterfaceContext
+172:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+193:     EX_LocalVirtualFunction StopLaserHitUpdate
+206:         EX_Self
+
+=== Block @ 400 ===
+    Successors: 1260
+
+400: EX_LetObj
+401:     EX_InstanceVariable [LastActorProcessed]
+410:     EX_NoObject
+411: EX_LetObj
+412:     EX_InstanceVariable [LastLaserReceived]
+421:     EX_NoObject
+422: EX_Jump 1260
+
+=== Block @ 362 ===
+    Successors: 400
+
+362: EX_Context
+363:     EX_InterfaceContext
+364:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+385:     EX_LocalVirtualFunction StopLaserHitUpdate
+398:         EX_Self
+
+=== Block @ 553 ===
+    Successors: 1260
+
+553: EX_Jump 461
+461: EX_Context
+462:     EX_InstanceVariable [LaserEndComponent]
+483:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+492:         EX_Self
+494: EX_LetObj
+495:     EX_InstanceVariable [LaserEndComponent]
+504:     EX_NoObject
+505: EX_Jump 1260
+
+=== Block @ 593 ===
+    Successors: 1260 (JumpFalse), 733 (JumpTrue)
+
+593: EX_LetBool
+594:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+603:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+612:         EX_InstanceVariable [LaserEnd]
+621:         EX_VectorConst 0,0,0
+646:         EX_FloatConst 0
+652: EX_LetBool
+653:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+662:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+671:         EX_InstanceVariable [LaserActive]
+681: EX_LetBool
+682:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+691:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+700:         EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+709:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+719: EX_JumpIfNot 1260
+724:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 733 ===
+    Successors: 909 (JumpFalse), 776 (JumpTrue)
+
+733: EX_LetBool
+734:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+743:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+752:         EX_InstanceVariable [LastLaserReceived]
+762: EX_JumpIfNot 909
+767:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 909 ===
+    Successors: 1260 (JumpFalse), 982 (JumpTrue)
+
+909: EX_LetBool
+910:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_2]
+919:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+928:         EX_InstanceVariable [LaserEnd]
+937:         EX_VectorConst 0,0,0
+962:         EX_FloatConst 0
+968: EX_JumpIfNot 1260
+973:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_2]
+
+=== Block @ 776 ===
+    Successors: 1030 (JumpFalse), 904 (JumpTrue)
+
+776: EX_Let
+785:     EX_LocalVariable [CallFunc_GetActorsToIgnore_ReturnValue]
+794:     EX_LocalVirtualFunction GetActorsToIgnore
+808: EX_LetBool
+809:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+818:     EX_Context
+819:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+840:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+849:             EX_LocalVariable [CallFunc_GetActorsToIgnore_ReturnValue]
+858:             EX_Context
+859:                 EX_InstanceVariable [LastLaserReceived]
+880:                 EX_InstanceVariable [LastActorProcessed]
+890: EX_JumpIfNot 1030
+895:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+
+=== Block @ 1030 ===
+    Successors: 1260 (JumpFalse), 1103 (JumpTrue)
+
+1030: EX_LetBool
+1031:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_1]
+1040:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+1049:         EX_InstanceVariable [LaserEnd]
+1058:         EX_VectorConst 0,0,0
+1083:         EX_FloatConst 0
+1089: EX_JumpIfNot 1260
+1094:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_1]
+
+=== Block @ 904 ===
+    Successors: 1260
+
+904: EX_Jump 1260
+
+=== Block @ 982 ===
+    Successors: 208 (JumpFalse), 170 (JumpTrue)
+
+982: EX_Let
+991:     EX_InstanceVariable [LaserEnd]
+1000:     EX_VectorConst 0,0,0
+1025: EX_Jump 235
+235: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+244:     EX_Self
+245:     EX_IntConst 17
+250:     EX_NameConst LaserEnd
+264: EX_Jump 77
+77: EX_LocalVirtualFunction OnRep_LaserEnd
+91: EX_Let
+100:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+109:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+118:         EX_InstanceVariable [LastActorProcessed]
+127: EX_Let
+136:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+145:     EX_PrimitiveCast 2
+147:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+156: EX_JumpIfNot 208
+161:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1103 ===
+    Successors: 400 (JumpFalse), 362 (JumpTrue)
+
+1103: EX_Let
+1112:     EX_InstanceVariable [LaserEnd]
+1121:     EX_VectorConst 0,0,0
+1146: EX_Jump 427
+427: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+436:     EX_Self
+437:     EX_IntConst 17
+442:     EX_NameConst LaserEnd
+456: EX_Jump 269
+269: EX_LocalVirtualFunction OnRep_LaserEnd
+283: EX_Let
+292:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+301:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+310:         EX_InstanceVariable [LastActorProcessed]
+319: EX_Let
+328:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+337:     EX_PrimitiveCast 2
+339:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+348: EX_JumpIfNot 400
+353:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1151 ===
+    Successors: 1260 (JumpFalse), 553 (JumpTrue)
+
+1151: EX_Jump 510
+510: EX_LetBool
+511:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+520:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+529:         EX_InstanceVariable [LaserEndComponent]
+539: EX_JumpIfNot 1260
+544:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1245 ===
+    Successors: 1260
+
+1245: EX_LocalFinalFunction import /Script/Engine->ActorComponent->ReceiveBeginPlay
+1255: EX_Jump 1156
+1156: EX_BindDelegate OnDestroyed_Event
+1169:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1178:     EX_Self
+1179: EX_LetObj
+1180:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1189:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+1199: EX_AddMulticastDelegate
+1200:     EX_Context
+1201:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1222:         EX_InstanceVariable [OnDestroyed]
+1231:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1240: EX_Jump 1260
+
+=== Block @ 10 ===
+    Successors: 1260 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [LaserEndComponent]
+39: EX_JumpIfNot 1260
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 558 ===
+    Successors: 1260 (JumpFalse), 593 (JumpTrue)
+
+558: EX_LetBool
+559:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+568:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+577:         EX_Self
+579: EX_JumpIfNot 1260
+584:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport GetActorsToIgnore
+=== Block @ 0 ===
+    Successors: 321 (Push), 5
+
+0: EX_PushExecutionFlow 321
+
+=== Block @ 321 ===
+    Successors: 
+
+321: EX_Return
+322:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 254 ===
+    Successors: 321
+
+254: EX_LetObj
+255:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+264:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+274: EX_SetArray
+275:     EX_LocalVariable [K2Node_MakeArray_Array]
+284:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+294: EX_Let
+303:     EX_LocalOutVariable [ReturnValue]
+312:     EX_LocalVariable [K2Node_MakeArray_Array]
+
+=== Block @ 111 ===
+    Successors: 321
+
+111: EX_LetObj
+112:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+121:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+131: EX_LetObj
+132:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_2]
+141:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+151: EX_LetObj
+152:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_4]
+161:     EX_Context
+162:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_2]
+183:         EX_FinalFunction import /Script/Engine->Actor->GetOwner
+193: EX_SetArray
+194:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+203:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+212:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_4]
+222: EX_Let
+231:     EX_LocalOutVariable [ReturnValue]
+240:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+249: EX_Jump 321
+
+=== Block @ 5 ===
+    Successors: 254 (Push), 10
+
+5: EX_PushExecutionFlow 254
+
+=== Block @ 10 ===
+    Successors: 111 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_2]
+20:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+30: EX_LetObj
+31:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_3]
+40:     EX_Context
+41:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_2]
+62:         EX_FinalFunction import /Script/Engine->Actor->GetOwner
+72: EX_LetBool
+73:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+82:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+91:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_3]
+101: EX_PopExecutionFlowIfNot
+102:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport GetLaserDamage
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_FunctionResult_ReturnValue_ImplicitCast]
+18:     EX_PrimitiveCast 4
+20:         EX_InstanceVariable [LaserDamage]
+29: EX_Let
+38:     EX_LocalOutVariable [ReturnValue]
+47:     EX_LocalVariable [K2Node_FunctionResult_ReturnValue_ImplicitCast]
+56: EX_Return
+57:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetLaserIntensity
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+27:         EX_InstanceVariable [MaxLaserBounces]
+36:         EX_IntConst 1
+42: EX_Let
+51:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+60:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+69:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+78:         EX_InstanceVariable [CurrentBounceCount]
+88: EX_Let
+97:     EX_LocalOutVariable [ReturnValue]
+106:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+115: EX_Return
+116:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport InitParticleComponent
+=== Block @ 0 ===
+    Successors: 99 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [NiagaraComponent]
+29: EX_JumpIfNot 99
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 99 ===
+    Successors: 
+
+99: EX_LetObj
+100:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+109:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+119: EX_LetObj
+120:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+129:     EX_Context
+130:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+151:         EX_FinalFunction import /Script/Engine->Actor->AddComponentByClass
+160:             EX_ObjectConst import /Script/Niagara->NiagaraComponent
+169:             EX_True
+170:             EX_TransformConst [Rot=0,0,0,1] [Pos=0,0,0] [Scale=1,1,1]
+251:             EX_False
+253: EX_Context
+254:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+275:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetCullDistance
+284:         EX_FloatConst 5000
+290: EX_LetBool
+291:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue]
+300:     EX_Context
+301:         EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+322:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_AttachToComponent
+331:             EX_Self
+332:             EX_NameConst None
+345:             EX_ByteConst 2
+347:             EX_ByteConst 2
+349:             EX_ByteConst 1
+351:             EX_True
+353: EX_Context
+354:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+375:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetAsset
+384:         EX_InstanceVariable [NiagaraSystem]
+393:         EX_True
+395: EX_LetObj
+396:     EX_InstanceVariable [NiagaraComponent]
+405:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+414: EX_LocalVirtualFunction Local_ChangeLaserColor
+427:     EX_InstanceVariable [NiagaraComponent]
+436:     EX_InstanceVariable [LaserColor]
+446: EX_LocalVirtualFunction UpdateLaserVisuals
+460: EX_Return
+461:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 460
+
+43: EX_LetObj
+44:     EX_InstanceVariable [NiagaraComponent]
+53:     EX_InstanceVariable [NiagaraComponent]
+62: EX_LocalVirtualFunction Local_ChangeLaserColor
+75:     EX_InstanceVariable [NiagaraComponent]
+84:     EX_InstanceVariable [LaserColor]
+94: EX_Jump 460
+
+FunctionExport LaserFX_End__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport LaserFX_Start__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport LaserTrace
+=== Block @ 0 ===
+    Successors: 2108 (Push), 5
+
+0: EX_PushExecutionFlow 2108
+
+=== Block @ 2108 ===
+    Successors: 
+
+2108: EX_Return
+2109:     EX_Nothing
+
+=== Block @ 82 ===
+    Successors: 273 (JumpFalse), 152 (JumpTrue)
+
+82: EX_Let
+91:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+100:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+109:         EX_Self
+111: EX_Let
+120:     EX_InstanceVariable [LaserTimestamp]
+129:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+138: EX_JumpIfNot 273
+143:     EX_LocalVariable [OverrideLocation]
+
+=== Block @ 273 ===
+    Successors: 963 (JumpFalse), 815 (JumpTrue)
+
+273: EX_Let
+282:     EX_LocalVariable [CallFunc_GetActorsToIgnore_ReturnValue]
+291:     EX_LocalVirtualFunction GetActorsToIgnore
+305: EX_LetBool
+306:     EX_LocalVariable [Temp_bool_Variable]
+315:     EX_LocalVariable [OverrideLocation]
+324: EX_LetBool
+325:     EX_LocalVariable [Temp_bool_Variable_1]
+334:     EX_LocalVariable [OverrideLocation]
+343: EX_Let
+352:     EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+361:     EX_FinalFunction import /Script/Engine->SceneComponent->GetForwardVector
+371: EX_Let
+380:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+389:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+398:         EX_InstanceVariable [LaserMaxDistance]
+408: EX_Let
+417:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+426:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+436: EX_Let
+445:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+454:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+463:         EX_SwitchValue
+470:             EX_LocalVariable [Temp_bool_Variable]
+463:             case 0:
+479:                 EX_False
+484:                 EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+463:             case 1:
+493:                 EX_True
+498:                 EX_LocalVariable [InDirection]
+463:             default:
+507:                 EX_LocalVariable [K2Node_Select_Default]
+516:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+526: EX_Let
+535:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+544:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+553:         EX_SwitchValue
+560:             EX_LocalVariable [Temp_bool_Variable_1]
+553:             case 0:
+569:                 EX_False
+574:                 EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+553:             case 1:
+583:                 EX_True
+588:                 EX_LocalVariable [InLocation]
+553:             default:
+597:                 EX_LocalVariable [K2Node_Select_Default_1]
+606:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+616: EX_LetBool
+617:     EX_LocalVariable [CallFunc_SphereTraceSingle_ReturnValue]
+626:     EX_CallMath import /Script/Engine->KismetSystemLibrary->SphereTraceSingle
+635:         EX_Self
+636:         EX_SwitchValue
+643:             EX_LocalVariable [Temp_bool_Variable_1]
+636:             case 0:
+652:                 EX_False
+657:                 EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+636:             case 1:
+666:                 EX_True
+671:                 EX_LocalVariable [InLocation]
+636:             default:
+680:                 EX_LocalVariable [K2Node_Select_Default_1]
+689:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+698:         EX_FloatConst 8
+703:         EX_ByteConst 6
+705:         EX_False
+706:         EX_LocalVariable [CallFunc_GetActorsToIgnore_ReturnValue]
+715:         EX_ByteConst 0
+717:         EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+726:         EX_True
+727:         EX_StructConst import /Script/CoreUObject->LinearColor
+740:             EX_FloatConst 1
+745:             EX_FloatConst 1
+750:             EX_FloatConst 1
+755:             EX_FloatConst 1
+761:         EX_StructConst import /Script/CoreUObject->LinearColor
+774:             EX_FloatConst 0.224675
+779:             EX_FloatConst 0.603296
+784:             EX_FloatConst 1
+789:             EX_FloatConst 1
+795:         EX_FloatConst 0.1
+801: EX_JumpIfNot 963
+806:     EX_LocalVariable [CallFunc_SphereTraceSingle_ReturnValue]
+
+=== Block @ 152 ===
+    Successors: 273
+
+152: EX_LetBool
+153:     EX_LocalVariable [Temp_bool_Variable_1]
+162:     EX_LocalVariable [OverrideLocation]
+171: EX_Let
+180:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+189:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+199: EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetWorldLocation
+208:     EX_SwitchValue
+215:         EX_LocalVariable [Temp_bool_Variable_1]
+208:         case 0:
+224:             EX_False
+229:             EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+208:         case 1:
+238:             EX_True
+243:             EX_LocalVariable [InLocation]
+208:         default:
+252:             EX_LocalVariable [K2Node_Select_Default_1]
+261:     EX_False
+262:     EX_LocalVariable [CallFunc_K2_SetWorldLocation_SweepHitResult]
+271:     EX_True
+
+=== Block @ 963 ===
+    Successors: 1136 (Push), 968
+
+963: EX_PushExecutionFlow 1136
+
+=== Block @ 815 ===
+    Successors: 1622 (Push), 852
+
+815: EX_LocalVirtualFunction ProcessLaserHit
+828:     EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+837:     EX_LocalVariable [CallFunc_ProcessLaserHit_Handled]
+847: EX_PushExecutionFlow 1622
+
+=== Block @ 1622 ===
+    Successors: 1856 (JumpTrue)
+
+1622: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1631:     EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+1640:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1649:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1658:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1667:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1676:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1685:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1694:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1703:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1712:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1721:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1730:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1739:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1748:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1757:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1766:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1775:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1784:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1793:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1803: EX_LetBool
+1804:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_1]
+1813:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+1822:         EX_InstanceVariable [LaserEnd]
+1831:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1840:         EX_FloatConst 0.25
+1846: EX_PopExecutionFlowIfNot
+1847:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue_1]
+
+=== Block @ 900 ===
+    Successors: 
+
+900: EX_LetBool
+901:     EX_InstanceVariable [LaserEndHandled]
+910:     EX_LocalVariable [CallFunc_ProcessLaserHit_Handled]
+919: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+928:     EX_Self
+929:     EX_IntConst 20
+934:     EX_NameConst LaserEndHandled
+948: EX_LocalVirtualFunction OnRep_LaserEndHandled
+962: EX_PopExecutionFlow
+
+=== Block @ 1136 ===
+    Successors: 1370 (JumpTrue)
+
+1136: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1145:     EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+1154:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1163:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1172:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1181:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1190:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1199:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1208:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1217:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1226:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1235:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1244:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1253:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1262:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1271:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1280:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1289:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1298:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1307:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1317: EX_LetBool
+1318:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+1327:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+1336:         EX_InstanceVariable [LaserEnd]
+1345:         EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1354:         EX_FloatConst 0.25
+1360: EX_PopExecutionFlowIfNot
+1361:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 1007 ===
+    Successors: 1124 (JumpFalse), 1086 (JumpTrue)
+
+1007: EX_Let
+1016:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+1025:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+1034:         EX_InstanceVariable [LastActorProcessed]
+1043: EX_Let
+1052:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1061:     EX_PrimitiveCast 2
+1063:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+1072: EX_JumpIfNot 1124
+1077:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1124 ===
+    Successors: 
+
+1124: EX_LetObj
+1125:     EX_InstanceVariable [LastActorProcessed]
+1134:     EX_NoObject
+1135: EX_PopExecutionFlow
+
+=== Block @ 1086 ===
+    Successors: 1124
+
+1086: EX_Context
+1087:     EX_InterfaceContext
+1088:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+1109:     EX_LocalVirtualFunction StopLaserHitUpdate
+1122:         EX_Self
+
+=== Block @ 1370 ===
+    Successors: 
+
+1370: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1379:     EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+1388:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1397:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1406:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1415:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1424:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1433:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1442:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1451:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1460:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1469:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1478:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1487:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1496:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1505:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1514:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1523:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1532:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1541:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1551: EX_Let
+1560:     EX_InstanceVariable [LaserEnd]
+1569:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1578: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1587:     EX_Self
+1588:     EX_IntConst 17
+1593:     EX_NameConst LaserEnd
+1607: EX_LocalVirtualFunction OnRep_LaserEnd
+1621: EX_PopExecutionFlow
+
+=== Block @ 1856 ===
+    Successors: 
+
+1856: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1865:     EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+1874:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1883:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1892:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1901:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1910:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1919:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1928:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1937:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1946:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1955:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1964:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1973:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1982:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1991:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+2000:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+2009:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+2018:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+2027:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+2037: EX_Let
+2046:     EX_InstanceVariable [LaserEnd]
+2055:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+2064: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2073:     EX_Self
+2074:     EX_IntConst 17
+2079:     EX_NameConst LaserEnd
+2093: EX_LocalVirtualFunction OnRep_LaserEnd
+2107: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 82 (JumpTrue)
+
+5: EX_Let
+14:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+23:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+32:         EX_Self
+34: EX_LetBool
+35:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+44:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_DoubleDouble
+53:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+62:         EX_InstanceVariable [LaserTimestamp]
+72: EX_PopExecutionFlowIfNot
+73:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 968 ===
+    Successors: 1007 (JumpTrue)
+
+968: EX_LetBool
+969:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+978:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+987:         EX_InstanceVariable [LastActorProcessed]
+997: EX_PopExecutionFlowIfNot
+998:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 852 ===
+    Successors: 900 (JumpTrue)
+
+852: EX_LetBool
+853:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+862:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+871:         EX_LocalVariable [CallFunc_ProcessLaserHit_Handled]
+880:         EX_InstanceVariable [LaserEndHandled]
+890: EX_PopExecutionFlowIfNot
+891:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+FunctionExport Local_ChangeLaserColor
+=== Block @ 0 ===
+    Successors: 808 (Push), 5
+
+0: EX_PushExecutionFlow 808
+
+=== Block @ 808 ===
+    Successors: 
+
+808: EX_Return
+809:     EX_Nothing
+
+=== Block @ 710 ===
+    Successors: 749 (JumpTrue)
+
+710: EX_LetBool
+711:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+720:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+729:         EX_InstanceVariable [LaserEndComponent]
+739: EX_PopExecutionFlowIfNot
+740:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 49 ===
+    Successors: 
+
+49: EX_Let
+58:     EX_InstanceVariable [LaserColor]
+67:     EX_LocalVariable [NewColor]
+76: EX_LetObj
+77:     EX_LocalVariable [Temp_object_Variable]
+86:     EX_ObjectConst import /Game/Particles/Materials/M_LaserBeam_Glitched->M_LaserBeam_Glitched
+95: EX_LetObj
+96:     EX_LocalVariable [Temp_object_Variable_1]
+105:     EX_ObjectConst import /Game/Particles/Materials/M_LaserBeam->M_LaserBeam
+114: EX_LetObj
+115:     EX_LocalVariable [Temp_object_Variable_2]
+124:     EX_ObjectConst import /Game/Particles/Materials/M_LaserBeam_Black->M_LaserBeam_Black
+133: EX_LetBool
+134:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+143:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+152:         EX_InstanceVariable [LaserColor]
+161:         EX_ByteConst 13
+164: EX_LetBool
+165:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue_1]
+174:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+183:         EX_InstanceVariable [LaserColor]
+192:         EX_ByteConst 7
+195: EX_LetBool
+196:     EX_LocalVariable [Temp_bool_Variable]
+205:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue_1]
+214: EX_LetBool
+215:     EX_LocalVariable [Temp_bool_Variable_1]
+224:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+233: EX_Context
+234:     EX_LocalVariable [ParticleBeam]
+255:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetVariableMaterial
+264:         EX_NameConst LaserMaterial
+277:         EX_SwitchValue
+284:             EX_LocalVariable [Temp_bool_Variable]
+277:             case 0:
+293:                 EX_False
+298:                 EX_SwitchValue
+305:                     EX_LocalVariable [Temp_bool_Variable_1]
+298:                     case 0:
+314:                         EX_False
+319:                         EX_LocalVariable [Temp_object_Variable_1]
+298:                     case 1:
+328:                         EX_True
+333:                         EX_LocalVariable [Temp_object_Variable]
+298:                     default:
+342:                         EX_LocalVariable [K2Node_Select_Default]
+277:             case 1:
+351:                 EX_True
+356:                 EX_LocalVariable [Temp_object_Variable_2]
+277:             default:
+365:                 EX_LocalVariable [K2Node_Select_Default_1]
+375: EX_Let
+384:     EX_LocalVariable [Temp_byte_Variable]
+393:     EX_InstanceVariable [LaserColor]
+402: EX_Let
+411:     EX_InstanceVariable [CurrentLaserColor]
+420:     EX_SwitchValue
+427:         EX_LocalVariable [Temp_byte_Variable]
+420:         case 0:
+436:             EX_ByteConst 0
+442:             EX_InstanceVariable [LaserColor_White]
+420:         case 1:
+451:             EX_ByteConst 1
+457:             EX_InstanceVariable [LaserColor_Blue]
+420:         case 2:
+466:             EX_ByteConst 2
+472:             EX_InstanceVariable [LaserColor_Red]
+420:         case 3:
+481:             EX_ByteConst 3
+487:             EX_InstanceVariable [LaserColor_Green]
+420:         case 4:
+496:             EX_ByteConst 4
+502:             EX_InstanceVariable [LaserColor_Orange]
+420:         case 5:
+511:             EX_ByteConst 5
+517:             EX_InstanceVariable [LaserColor_Purple]
+420:         case 6:
+526:             EX_ByteConst 6
+532:             EX_InstanceVariable [LaserColor_Yellow]
+420:         case 7:
+541:             EX_ByteConst 7
+547:             EX_InstanceVariable [LaserColor_Black]
+420:         case 8:
+556:             EX_ByteConst 8
+562:             EX_InstanceVariable [LaserColor_Cyan]
+420:         case 9:
+571:             EX_ByteConst 9
+577:             EX_InstanceVariable [LaserColor_Lime]
+420:         case 10:
+586:             EX_ByteConst 10
+592:             EX_InstanceVariable [LaserColor_Pink]
+420:         case 11:
+601:             EX_ByteConst 11
+607:             EX_InstanceVariable [LaserColor_Brown]
+420:         case 12:
+616:             EX_ByteConst 12
+622:             EX_InstanceVariable [LaserColor_Red]
+420:         case 13:
+631:             EX_ByteConst 13
+637:             EX_InstanceVariable [LaserColor_Glitch]
+420:         default:
+646:             EX_LocalVariable [K2Node_Select_Default_2]
+655: EX_Context
+656:     EX_LocalVariable [ParticleBeam]
+677:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetVariableLinearColor
+686:         EX_NameConst BeamColor
+699:         EX_InstanceVariable [CurrentLaserColor]
+709: EX_PopExecutionFlow
+
+=== Block @ 749 ===
+    Successors: 
+
+749: EX_Context
+750:     EX_InstanceVariable [LaserEndComponent]
+771:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+780:         EX_Self
+782: EX_LetObj
+783:     EX_InstanceVariable [LaserEndComponent]
+792:     EX_NoObject
+793: EX_LocalVirtualFunction UpdateLaserVisuals
+807: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 710 (Push), 10
+
+5: EX_PushExecutionFlow 710
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_LocalVariable [ParticleBeam]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport OnDestroyed_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LaserComponent:1151 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DestroyedActor]
+9:     EX_LocalVariable [DestroyedActor]
+18: EX_LocalFinalFunction ExecuteUbergraph_LaserComponent
+27:     EX_IntConst 1151
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnLaserDealDamage__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport OnRep_CurrentBounceCount
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateLaserVisuals
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport OnRep_LaserActive
+=== Block @ 0 ===
+    Successors: 792 (Push), 5
+
+0: EX_PushExecutionFlow 792
+
+=== Block @ 792 ===
+    Successors: 
+
+792: EX_Return
+793:     EX_Nothing
+
+=== Block @ 329 ===
+    Successors: 365 (JumpFalse), 364 (JumpTrue)
+
+329: EX_LetBool
+330:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+339:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+348:         EX_Self
+350: EX_JumpIfNot 365
+355:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 41 ===
+    Successors: 449 (JumpFalse), 69 (JumpTrue)
+
+41: EX_LocalVirtualFunction UpdateDangerNavArea
+55: EX_JumpIfNot 449
+60:     EX_InstanceVariable [LaserActive]
+
+=== Block @ 449 ===
+    Successors: 518 (JumpTrue)
+
+449: EX_LetBool
+450:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+459:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+468:         EX_InstanceVariable [LaserEnd]
+477:         EX_VectorConst 0,0,0
+502:         EX_FloatConst 0
+508: EX_PopExecutionFlowIfNot
+509:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+78:     EX_Self
+79:     EX_InstanceVariable [LaserTraceTimer]
+89: EX_BindDelegate TickLaserTrace
+102:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+111:     EX_Self
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+130:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+139:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+148:         EX_InstanceVariable [TraceInterval]
+157:         EX_True
+158:         EX_False
+159:         EX_FloatConst 0
+164:         EX_FloatConst 0
+170: EX_Let
+179:     EX_InstanceVariable [LaserTraceTimer]
+188:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+197: EX_Let
+206:     EX_InstanceVariable [CurrentBounceCount]
+215:     EX_IntConst 0
+220: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+229:     EX_Self
+230:     EX_IntConst 19
+235:     EX_NameConst CurrentBounceCount
+249: EX_LocalVirtualFunction OnRep_CurrentBounceCount
+263: EX_LocalVirtualFunction LaserTrace
+276:     EX_False
+277:     EX_VectorConst 0,0,0
+302:     EX_VectorConst 0,0,0
+328: EX_PopExecutionFlow
+
+=== Block @ 365 ===
+    Successors: 414 (JumpFalse), 379 (JumpTrue)
+
+365: EX_JumpIfNot 414
+370:     EX_InstanceVariable [LaserActive]
+
+=== Block @ 364 ===
+    Successors: 
+
+364: EX_PopExecutionFlow
+
+=== Block @ 414 ===
+    Successors: 
+
+414: EX_LocalVirtualFunction ToggleSounds
+427:     EX_False
+429: EX_CallMulticastDelegate LaserFX_End__DelegateSignature
+438:     EX_InstanceVariable [LaserFX_End]
+448: EX_PopExecutionFlow
+
+=== Block @ 379 ===
+    Successors: 
+
+379: EX_LocalVirtualFunction ToggleSounds
+392:     EX_True
+394: EX_CallMulticastDelegate LaserFX_Start__DelegateSignature
+403:     EX_InstanceVariable [LaserFX_Start]
+413: EX_PopExecutionFlow
+
+=== Block @ 518 ===
+    Successors: 663 (JumpTrue)
+
+518: EX_Let
+527:     EX_InstanceVariable [LaserEnd]
+536:     EX_VectorConst 0,0,0
+561: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+570:     EX_Self
+571:     EX_IntConst 17
+576:     EX_NameConst LaserEnd
+590: EX_LocalVirtualFunction OnRep_LaserEnd
+604: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+613:     EX_Self
+614:     EX_InstanceVariable [LaserTraceTimer]
+624: EX_LetBool
+625:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+634:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+643:         EX_InstanceVariable [LastActorProcessed]
+653: EX_PopExecutionFlowIfNot
+654:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 663 ===
+    Successors: 780 (JumpFalse), 742 (JumpTrue)
+
+663: EX_Let
+672:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+681:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+690:         EX_InstanceVariable [LastActorProcessed]
+699: EX_Let
+708:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+717:     EX_PrimitiveCast 2
+719:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+728: EX_JumpIfNot 780
+733:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 780 ===
+    Successors: 
+
+780: EX_LetObj
+781:     EX_InstanceVariable [LastActorProcessed]
+790:     EX_NoObject
+791: EX_PopExecutionFlow
+
+=== Block @ 742 ===
+    Successors: 780
+
+742: EX_Context
+743:     EX_InterfaceContext
+744:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+765:     EX_LocalVirtualFunction StopLaserHitUpdate
+778:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 329 (Push), 10
+
+5: EX_PushExecutionFlow 329
+
+=== Block @ 10 ===
+    Successors: 41 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+29:         EX_Self
+31: EX_PopExecutionFlowIfNot
+32:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport OnRep_LaserEnd
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateLaserVisuals
+14: EX_LocalVirtualFunction UpdateDangerNavArea
+28: EX_Return
+29:     EX_Nothing
+
+FunctionExport OnRep_LaserEndHandled
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateLaserVisuals
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ProcessLaserHit
+=== Block @ 0 ===
+    Successors: 2763 (Push), 5
+
+0: EX_PushExecutionFlow 2763
+
+=== Block @ 2763 ===
+    Successors: 
+
+2763: EX_Return
+2764:     EX_Nothing
+
+=== Block @ 230 ===
+    Successors: 2763
+
+230: EX_LetBool
+231:     EX_LocalOutVariable [Handled]
+240:     EX_False
+241: EX_Jump 2763
+
+=== Block @ 246 ===
+    Successors: 2273 (JumpFalse), 525 (JumpTrue)
+
+246: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+255:     EX_LocalOutVariable [HitResult]
+264:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+273:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+282:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+291:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+300:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+309:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+318:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+327:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+336:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+345:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+354:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+363:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+372:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+381:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+390:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+399:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+408:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+417:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+427: EX_LetObj
+428:     EX_LocalVariable [HitActor]
+437:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+446: EX_Let
+455:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_3]
+464:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+473:         EX_LocalVariable [HitActor]
+482: EX_Let
+491:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_6]
+500:     EX_PrimitiveCast 2
+502:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_3]
+511: EX_JumpIfNot 2273
+516:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_6]
+
+=== Block @ 62 ===
+    Successors: 101 (JumpTrue)
+
+62: EX_LetBool
+63:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+72:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+81:         EX_InstanceVariable [LastActorProcessed]
+91: EX_PopExecutionFlowIfNot
+92:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 101 ===
+    Successors: 218 (JumpFalse), 180 (JumpTrue)
+
+101: EX_Let
+110:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_2]
+119:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+128:         EX_InstanceVariable [LastActorProcessed]
+137: EX_Let
+146:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_5]
+155:     EX_PrimitiveCast 2
+157:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_2]
+166: EX_JumpIfNot 218
+171:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_5]
+
+=== Block @ 218 ===
+    Successors: 
+
+218: EX_LetObj
+219:     EX_InstanceVariable [LastActorProcessed]
+228:     EX_NoObject
+229: EX_PopExecutionFlow
+
+=== Block @ 180 ===
+    Successors: 218
+
+180: EX_Context
+181:     EX_InterfaceContext
+182:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_2]
+203:     EX_LocalVirtualFunction StopLaserHitUpdate
+216:         EX_Self
+
+=== Block @ 2273 ===
+    Successors: 815 (JumpFalse), 604 (JumpTrue)
+
+2273: EX_LetBool
+2274:     EX_LocalVariable [CallFunc_ReceiveLaserHit_Handled]
+2283:     EX_False
+2284: EX_Jump 590
+590: EX_JumpIfNot 815
+595:     EX_LocalVariable [CallFunc_ReceiveLaserHit_Handled]
+
+=== Block @ 525 ===
+    Successors: 590
+
+525: EX_Context
+526:     EX_InterfaceContext
+527:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_3]
+548:     EX_LocalVirtualFunction ReceiveLaserHit
+561:         EX_Self
+562:         EX_InstanceVariable [CurrentBounceCount]
+571:         EX_LocalOutVariable [HitResult]
+580:         EX_LocalVariable [CallFunc_ReceiveLaserHit_Handled]
+
+=== Block @ 815 ===
+    Successors: 849 (Push), 820
+
+815: EX_PushExecutionFlow 849
+
+=== Block @ 604 ===
+    Successors: 2309 (Push), 609
+
+604: EX_PushExecutionFlow 2309
+
+=== Block @ 2309 ===
+    Successors: 2763
+
+2309: EX_LetBool
+2310:     EX_LocalOutVariable [Handled]
+2319:     EX_True
+2320: EX_Jump 2763
+
+=== Block @ 2289 ===
+    Successors: 
+
+2289: EX_LetObj
+2290:     EX_InstanceVariable [LastActorProcessed]
+2299:     EX_LocalVariable [HitActor]
+2308: EX_PopExecutionFlow
+
+=== Block @ 662 ===
+    Successors: 701 (JumpTrue)
+
+662: EX_LetBool
+663:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+672:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+681:         EX_InstanceVariable [LastActorProcessed]
+691: EX_PopExecutionFlowIfNot
+692:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 701 ===
+    Successors: 776 (JumpTrue)
+
+701: EX_Let
+710:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+719:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+728:         EX_InstanceVariable [LastActorProcessed]
+737: EX_Let
+746:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+755:     EX_PrimitiveCast 2
+757:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+766: EX_PopExecutionFlowIfNot
+767:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+
+=== Block @ 776 ===
+    Successors: 
+
+776: EX_Context
+777:     EX_InterfaceContext
+778:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser]
+799:     EX_LocalVirtualFunction StopLaserHitUpdate
+812:         EX_Self
+814: EX_PopExecutionFlow
+
+=== Block @ 849 ===
+    Successors: 908 (JumpTrue)
+
+849: EX_LetObj
+850:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+859:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+869: EX_LetBool
+870:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+879:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+888:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+898: EX_PopExecutionFlowIfNot
+899:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+
+=== Block @ 2325 ===
+    Successors: 2420 (JumpTrue)
+
+2325: EX_LetObj
+2326:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+2335:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+2345: EX_Let
+2354:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+2363:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+2372:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+2381: EX_Let
+2390:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2399:     EX_PrimitiveCast 1
+2401:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+2410: EX_PopExecutionFlowIfNot
+2411:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 834 ===
+    Successors: 2584 (JumpFalse), 848 (JumpTrue)
+
+834: EX_JumpIfNot 2584
+839:     EX_InstanceVariable [DamageFollowers]
+
+=== Block @ 2584 ===
+    Successors: 2659 (JumpTrue)
+
+2584: EX_Let
+2593:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+2602:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+2611:         EX_LocalVariable [HitActor]
+2620: EX_Let
+2629:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+2638:     EX_PrimitiveCast 1
+2640:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+2649: EX_PopExecutionFlowIfNot
+2650:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 848 ===
+    Successors: 
+
+848: EX_PopExecutionFlow
+
+=== Block @ 908 ===
+    Successors: 1790 (JumpFalse), 993 (JumpTrue)
+
+908: EX_LetObj
+909:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+918:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+928: EX_LetBool
+929:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+938:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+947:         EX_Context
+948:             EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+969:             EX_InstanceVariable [Instigator]
+979: EX_JumpIfNot 1790
+984:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 1790 ===
+    Successors: 1661 (JumpTrue)
+
+1790: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1799:     EX_LocalOutVariable [HitResult]
+1808:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1817:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1826:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1835:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1844:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1853:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1862:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1871:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1880:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1889:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1898:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1907:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1916:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1925:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1934:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1943:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1952:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1961:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1971: EX_Let
+1980:     EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+1989:     EX_LocalVirtualFunction GetLaserDamage
+2003: EX_LetObj
+2004:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+2013:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+2023: EX_Let
+2032:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+2041:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+2051: EX_Let
+2060:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+2069:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+2078:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+2087:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+2097: EX_Let
+2106:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+2115:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+2124:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+2134: EX_Let
+2143:     EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast_1]
+2152:     EX_PrimitiveCast 3
+2154:         EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+2163: EX_Let
+2172:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+2181:     EX_Context
+2182:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+2203:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+2212:             EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+2221:             EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast_1]
+2230:             EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+2239:             EX_LocalOutVariable [HitResult]
+2248:             EX_NoObject
+2249:             EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+2258:             EX_InstanceVariable [DamageType]
+2268: EX_Jump 1543
+1543: EX_Let
+1552:     EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+1561:     EX_LocalVirtualFunction GetLaserDamage
+1575: EX_CallMulticastDelegate OnLaserDealDamage__DelegateSignature
+1584:     EX_InstanceVariable [OnLaserDealDamage]
+1593:     EX_Self
+1594:     EX_LocalOutVariable [HitResult]
+1603:     EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+1612:     EX_InstanceVariable [DamageType]
+1622: EX_LetBool
+1623:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+1632:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1641:         EX_InstanceVariable [LastActorProcessed]
+1651: EX_PopExecutionFlowIfNot
+1652:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 993 ===
+    Successors: 1543
+
+993: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+1002:     EX_LocalOutVariable [HitResult]
+1011:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+1020:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+1029:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+1038:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+1047:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+1056:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1065:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+1074:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+1083:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+1092:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1101:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+1110:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+1119:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+1128:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+1137:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+1146:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+1155:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+1164:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+1174: EX_Let
+1183:     EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+1192:     EX_LocalVirtualFunction GetLaserDamage
+1206: EX_LetObj
+1207:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+1216:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+1226: EX_Let
+1235:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1244:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1254: EX_Let
+1263:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+1272:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+1281:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1290:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+1300: EX_Let
+1309:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+1318:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+1327:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+1337: EX_LetObj
+1338:     EX_LocalVariable [CallFunc_GetController_ReturnValue]
+1347:     EX_Context
+1348:         EX_Context
+1349:             EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+1370:             EX_InstanceVariable [Instigator]
+1391:         EX_FinalFunction import /Script/Engine->Pawn->GetController
+1401: EX_Let
+1410:     EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast]
+1419:     EX_PrimitiveCast 3
+1421:         EX_LocalVariable [CallFunc_GetLaserDamage_ReturnValue]
+1430: EX_Let
+1439:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue_1]
+1448:     EX_Context
+1449:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1470:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+1479:             EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+1488:             EX_LocalVariable [CallFunc_ApplyPointDamage_BaseDamage_ImplicitCast]
+1497:             EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+1506:             EX_LocalOutVariable [HitResult]
+1515:             EX_LocalVariable [CallFunc_GetController_ReturnValue]
+1524:             EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+1533:             EX_InstanceVariable [DamageType]
+
+=== Block @ 1661 ===
+    Successors: 1778 (JumpFalse), 1740 (JumpTrue)
+
+1661: EX_Let
+1670:     EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+1679:     EX_ObjToInterfaceCast import /Game/Blueprints/Lasers/I_Laser->I_Laser_C
+1688:         EX_InstanceVariable [LastActorProcessed]
+1697: EX_Let
+1706:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_4]
+1715:     EX_PrimitiveCast 2
+1717:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+1726: EX_JumpIfNot 1778
+1731:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_4]
+
+=== Block @ 1778 ===
+    Successors: 
+
+1778: EX_LetObj
+1779:     EX_InstanceVariable [LastActorProcessed]
+1788:     EX_NoObject
+1789: EX_PopExecutionFlow
+
+=== Block @ 1740 ===
+    Successors: 1778
+
+1740: EX_Context
+1741:     EX_InterfaceContext
+1742:         EX_LocalVariable [K2Node_DynamicCast_AsI_Laser_1]
+1763:     EX_LocalVirtualFunction StopLaserHitUpdate
+1776:         EX_Self
+
+=== Block @ 2420 ===
+    Successors: 2495 (JumpTrue)
+
+2420: EX_Let
+2429:     EX_LocalVariable [K2Node_DynamicCast_AsPawn]
+2438:     EX_DynamicCast import /Script/Engine->Pawn
+2447:         EX_LocalVariable [HitActor]
+2456: EX_Let
+2465:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+2474:     EX_PrimitiveCast 1
+2476:         EX_LocalVariable [K2Node_DynamicCast_AsPawn]
+2485: EX_PopExecutionFlowIfNot
+2486:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 2495 ===
+    Successors: 2568 (JumpTrue)
+
+2495: EX_Context
+2496:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+2517:     EX_LocalVirtualFunction CheckFriendlyAllyOrHostile
+2530:         EX_LocalVariable [K2Node_DynamicCast_AsPawn]
+2539:         EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_Friend]
+2548:         EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_DamageMultiplier]
+2558: EX_PopExecutionFlowIfNot
+2559:     EX_LocalVariable [CallFunc_CheckFriendlyAllyOrHostile_Friend]
+
+=== Block @ 2568 ===
+    Successors: 2763
+
+2568: EX_LetBool
+2569:     EX_LocalOutVariable [Handled]
+2578:     EX_False
+2579: EX_Jump 2763
+
+=== Block @ 2659 ===
+    Successors: 2715 (JumpTrue)
+
+2659: EX_LetBool
+2660:     EX_LocalVariable [CallFunc_IsFollower_ReturnValue]
+2669:     EX_Context
+2670:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+2691:         EX_LocalVirtualFunction IsFollower
+2705: EX_PopExecutionFlowIfNot
+2706:     EX_LocalVariable [CallFunc_IsFollower_ReturnValue]
+
+=== Block @ 2715 ===
+    Successors: 2752 (JumpFalse), 2729 (JumpTrue)
+
+2715: EX_JumpIfNot 2752
+2720:     EX_InstanceVariable [CreateDangerNavArea]
+
+=== Block @ 2752 ===
+    Successors: 2763
+
+2752: EX_LetBool
+2753:     EX_LocalOutVariable [Handled]
+2762:     EX_False
+
+=== Block @ 2729 ===
+    Successors: 2752
+
+2729: EX_LocalVirtualFunction TryTriggerPetMovement
+2742:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+
+=== Block @ 5 ===
+    Successors: 230 (Push), 10
+
+5: EX_PushExecutionFlow 230
+
+=== Block @ 820 ===
+    Successors: 2325 (JumpFalse), 834 (JumpTrue)
+
+820: EX_JumpIfNot 2325
+825:     EX_InstanceVariable [FriendlyFireEnabled]
+
+=== Block @ 609 ===
+    Successors: 2289 (Push), 614
+
+609: EX_PushExecutionFlow 2289
+
+=== Block @ 10 ===
+    Successors: 246 (JumpFalse), 62 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+29:         EX_InstanceVariable [CurrentBounceCount]
+38:         EX_InstanceVariable [MaxLaserBounces]
+48: EX_JumpIfNot 246
+53:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 614 ===
+    Successors: 662 (JumpTrue)
+
+614: EX_LetBool
+615:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+624:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+633:         EX_LocalVariable [HitActor]
+642:         EX_InstanceVariable [LastActorProcessed]
+652: EX_PopExecutionFlowIfNot
+653:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LaserComponent:1245 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_LaserComponent
+9:     EX_IntConst 1245
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LaserComponent:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_EndPlayReason]
+9:     EX_LocalVariable [EndPlayReason]
+18: EX_LocalFinalFunction ExecuteUbergraph_LaserComponent
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LaserComponent:558 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_LaserComponent
+27:     EX_IntConst 558
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReflectLaser
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [Index]
+18:     EX_IntConst 0
+23: EX_Return
+24:     EX_Nothing
+
+FunctionExport TickLaserTrace
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction LaserTrace
+13:     EX_False
+14:     EX_VectorConst 0,0,0
+39:     EX_VectorConst 0,0,0
+65: EX_Return
+66:     EX_Nothing
+
+FunctionExport ToggleSounds
+=== Block @ 0 ===
+    Successors: 1230 (Push), 5
+
+0: EX_PushExecutionFlow 1230
+
+=== Block @ 1230 ===
+    Successors: 
+
+1230: EX_Return
+1231:     EX_Nothing
+
+=== Block @ 39 ===
+    Successors: 128 (Push), 44
+
+39: EX_PushExecutionFlow 128
+
+=== Block @ 19 ===
+    Successors: 212 (Push), 24
+
+19: EX_PushExecutionFlow 212
+
+=== Block @ 212 ===
+    Successors: 297 (JumpFalse), 255 (JumpTrue)
+
+212: EX_LetBool
+213:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+222:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+231:         EX_InstanceVariable [LaserHitAudio]
+241: EX_JumpIfNot 297
+246:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 443 ===
+    Successors: 551 (JumpFalse), 486 (JumpTrue)
+
+443: EX_LetBool
+444:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+453:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+462:         EX_InstanceVariable [EmitterAudio]
+472: EX_JumpIfNot 551
+477:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 38 ===
+    Successors: 
+
+38: EX_PopExecutionFlow
+
+=== Block @ 128 ===
+    Successors: 167 (JumpTrue)
+
+128: EX_LetBool
+129:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+138:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+147:         EX_InstanceVariable [LaserHitAudio]
+157: EX_PopExecutionFlowIfNot
+158:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 83 ===
+    Successors: 
+
+83: EX_Context
+84:     EX_InstanceVariable [EmitterAudio]
+105:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+114:         EX_Self
+116: EX_LetObj
+117:     EX_InstanceVariable [EmitterAudio]
+126:     EX_NoObject
+127: EX_PopExecutionFlow
+
+=== Block @ 167 ===
+    Successors: 
+
+167: EX_Context
+168:     EX_InstanceVariable [LaserHitAudio]
+189:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+198:         EX_Self
+200: EX_LetObj
+201:     EX_InstanceVariable [LaserHitAudio]
+210:     EX_NoObject
+211: EX_PopExecutionFlow
+
+=== Block @ 297 ===
+    Successors: 255
+
+297: EX_LetObj
+298:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+307:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+316:         EX_InstanceVariable [HitSound]
+325:         EX_InstanceVariable [NiagaraComponent]
+334:         EX_NameConst None
+347:         EX_VectorConst 0,0,0
+372:         EX_RotationConst 0,0,0
+397:         EX_ByteConst 2
+399:         EX_True
+400:         EX_FloatConst 1
+405:         EX_FloatConst 1
+410:         EX_FloatConst 0
+415:         EX_NoObject
+416:         EX_NoObject
+417:         EX_True
+419: EX_LetObj
+420:     EX_InstanceVariable [LaserHitAudio]
+429:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+438: EX_Jump 255
+
+=== Block @ 255 ===
+    Successors: 
+
+255: EX_Context
+256:     EX_InstanceVariable [LaserHitAudio]
+277:     EX_VirtualFunction Play
+290:         EX_FloatConst 0
+296: EX_PopExecutionFlow
+
+=== Block @ 551 ===
+    Successors: 813 (JumpTrue)
+
+551: EX_LetBool
+552:     EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+561:     EX_False
+562: EX_Let
+571:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+580:     EX_IntConst 0
+585: EX_Let
+594:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+603:     EX_IntConst 0
+608: EX_LetBool
+609:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+618:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+627:         EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+637: EX_SetArray
+638:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+648: EX_FinalFunction import /Script/Engine->SceneComponent->GetChildrenComponents
+657:     EX_False
+658:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+668: EX_Let
+677:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+686:     EX_Context
+687:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+708:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+717:             EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+727: EX_LetBool
+728:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+737:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+746:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+755:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+765: EX_LetBool
+766:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+775:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+784:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+793:         EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+803: EX_PopExecutionFlowIfNot
+804:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 486 ===
+    Successors: 
+
+486: EX_Context
+487:     EX_InstanceVariable [EmitterAudio]
+508:     EX_VirtualFunction FadeIn
+521:         EX_FloatConst 0.5
+526:         EX_FloatConst 1
+531:         EX_FloatConst 0
+536:         EX_ByteConst 0
+539: EX_LetBool
+540:     EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+549:     EX_True
+550: EX_PopExecutionFlow
+
+=== Block @ 813 ===
+    Successors: 1156 (Push), 845
+
+813: EX_Let
+822:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+831:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+840: EX_PushExecutionFlow 1156
+
+=== Block @ 1156 ===
+    Successors: 608
+
+1156: EX_Let
+1165:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1174:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1183:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1192:         EX_IntConst 1
+1198: EX_Let
+1207:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1216:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1225: EX_Jump 608
+
+=== Block @ 1010 ===
+    Successors: 486
+
+1010: EX_LetObj
+1011:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue_1]
+1020:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+1029:         EX_InstanceVariable [EmitterSound]
+1038:         EX_LocalVariable [K2Node_DynamicCast_AsArrow_Component]
+1047:         EX_NameConst None
+1060:         EX_VectorConst 0,0,0
+1085:         EX_RotationConst 0,0,0
+1110:         EX_ByteConst 2
+1112:         EX_True
+1113:         EX_FloatConst 1
+1118:         EX_FloatConst 1
+1123:         EX_FloatConst 0
+1128:         EX_NoObject
+1129:         EX_NoObject
+1130:         EX_True
+1132: EX_LetObj
+1133:     EX_InstanceVariable [EmitterAudio]
+1142:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue_1]
+1151: EX_Jump 486
+
+=== Block @ 5 ===
+    Successors: 39 (JumpFalse), 19 (JumpTrue)
+
+5: EX_JumpIfNot 39
+10:     EX_LocalVariable [On]
+
+=== Block @ 44 ===
+    Successors: 83 (JumpTrue)
+
+44: EX_LetBool
+45:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+54:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+63:         EX_InstanceVariable [EmitterAudio]
+73: EX_PopExecutionFlowIfNot
+74:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 24 ===
+    Successors: 443 (JumpFalse), 38 (JumpTrue)
+
+24: EX_JumpIfNot 443
+29:     EX_InstanceVariable [NoEmitterSound]
+
+=== Block @ 845 ===
+    Successors: 1010 (JumpTrue)
+
+845: EX_SetArray
+846:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+856: EX_FinalFunction import /Script/Engine->SceneComponent->GetChildrenComponents
+865:     EX_False
+866:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+876: EX_Context
+877:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+898:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+907:         EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+916:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+925:         EX_LocalVariable [CallFunc_Array_Get_Item]
+935: EX_Let
+944:     EX_LocalVariable [K2Node_DynamicCast_AsArrow_Component]
+953:     EX_DynamicCast import /Script/Engine->ArrowComponent
+962:         EX_LocalVariable [CallFunc_Array_Get_Item]
+971: EX_Let
+980:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+989:     EX_PrimitiveCast 1
+991:         EX_LocalVariable [K2Node_DynamicCast_AsArrow_Component]
+1000: EX_PopExecutionFlowIfNot
+1001:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport TryTriggerPetMovement
+=== Block @ 0 ===
+    Successors: 360 (JumpFalse), 149 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsFollower_ReturnValue]
+10:     EX_Context
+11:         EX_LocalVariable [NPC]
+32:         EX_LocalVirtualFunction IsFollower
+46: EX_LetBool
+47:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+56:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+65:         EX_Context
+66:             EX_LocalVariable [NPC]
+87:             EX_InstanceVariable [CombatState]
+97: EX_LetBool
+98:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+107:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+116:         EX_LocalVariable [CallFunc_IsFollower_ReturnValue]
+125:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+135: EX_JumpIfNot 360
+140:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 360 ===
+    Successors: 
+
+360: EX_Return
+361:     EX_Nothing
+
+=== Block @ 149 ===
+    Successors: 360 (JumpFalse), 273 (JumpTrue)
+
+149: EX_LetObj
+150:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+159:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+168:         EX_LocalVariable [NPC]
+178: EX_Let
+187:     EX_LocalVariable [CallFunc_GetMoveStatus_ReturnValue]
+196:     EX_Context
+197:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+218:         EX_FinalFunction import /Script/AIModule->AIController->GetMoveStatus
+228: EX_LetBool
+229:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+238:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+247:         EX_LocalVariable [CallFunc_GetMoveStatus_ReturnValue]
+256:         EX_ByteConst 3
+259: EX_JumpIfNot 360
+264:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+
+=== Block @ 273 ===
+    Successors: 360
+
+273: EX_LetObj
+274:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+283:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+292:         EX_LocalVariable [NPC]
+302: EX_Context
+303:     EX_Context
+304:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+325:         EX_InstanceVariable [BrainComponent]
+346:     EX_VirtualFunction RestartLogic
+
+FunctionExport UpdateDangerNavArea
+=== Block @ 0 ===
+    Successors: 1343 (Push), 5
+
+0: EX_PushExecutionFlow 1343
+
+=== Block @ 1343 ===
+    Successors: 
+
+1343: EX_Return
+1344:     EX_Nothing
+
+=== Block @ 74 ===
+    Successors: 276 (JumpFalse), 185 (JumpTrue)
+
+74: EX_LetBool
+75:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+84:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+93:         EX_InstanceVariable [LaserEnd]
+102:         EX_VectorConst 0,0,0
+127:         EX_FloatConst 0
+133: EX_LetBool
+134:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+143:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+152:         EX_InstanceVariable [LaserActive]
+161:         EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+171: EX_JumpIfNot 276
+176:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 276 ===
+    Successors: 315 (JumpTrue)
+
+276: EX_LetBool
+277:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+286:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+295:         EX_InstanceVariable [NavDangerComponent]
+305: EX_PopExecutionFlowIfNot
+306:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 185 ===
+    Successors: 447 (Push), 190
+
+185: EX_PushExecutionFlow 447
+
+=== Block @ 447 ===
+    Successors: 794 (JumpTrue)
+
+447: EX_Let
+456:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+465:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+475: EX_Let
+484:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+493:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+502:         EX_InstanceVariable [LaserEnd]
+511:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+521: EX_Let
+530:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+539:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+548:         EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+557:         EX_DoubleConst 2
+567: EX_Let
+576:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+585:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+594:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+603:         EX_DoubleConst 50
+613: EX_Let
+622:     EX_LocalVariable [Extents]
+631:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+640: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+649:     EX_Context
+650:         EX_InstanceVariable [NavDangerComponent]
+671:         EX_InstanceVariable [BoxExtent]
+680:     EX_LocalVariable [CallFunc_BreakVector_X]
+689:     EX_LocalVariable [CallFunc_BreakVector_Y]
+698:     EX_LocalVariable [CallFunc_BreakVector_Z]
+708: EX_LetBool
+709:     EX_LocalVariable [CallFunc_NearlyEqual_FloatFloat_ReturnValue]
+718:     EX_CallMath import /Script/Engine->KismetMathLibrary->NearlyEqual_FloatFloat
+727:         EX_LocalVariable [Extents]
+736:         EX_LocalVariable [CallFunc_BreakVector_X]
+745:         EX_DoubleConst 0.01
+755: EX_LetBool
+756:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+765:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+774:         EX_LocalVariable [CallFunc_NearlyEqual_FloatFloat_ReturnValue]
+784: EX_PopExecutionFlowIfNot
+785:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 1064 ===
+    Successors: 
+
+1064: EX_LetObj
+1065:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1074:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+1084: EX_LetObj
+1085:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+1094:     EX_Context
+1095:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1116:         EX_FinalFunction import /Script/Engine->Actor->AddComponentByClass
+1125:             EX_ObjectConst import /Script/AbioticFactor->BoxNavAreaComponent
+1134:             EX_True
+1135:             EX_TransformConst [Rot=0,0,0,1] [Pos=0,0,0] [Scale=1,1,1]
+1216:             EX_False
+1218: EX_LetObj
+1219:     EX_InstanceVariable [NavDangerComponent]
+1228:     EX_LocalVariable [CallFunc_AddComponentByClass_ReturnValue]
+1237: EX_Context
+1238:     EX_InstanceVariable [NavDangerComponent]
+1259:     EX_FinalFunction import /Script/AbioticFactor->BoxNavAreaComponent->K2_SetAreaClassOverride
+1268:         EX_ObjectConst import /Game/Blueprints/AI/NavArea/NavArea_Danger->NavArea_Danger_C
+1277:         EX_False
+1279: EX_LetBool
+1280:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue]
+1289:     EX_Context
+1290:         EX_InstanceVariable [NavDangerComponent]
+1311:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_AttachToComponent
+1320:             EX_Self
+1321:             EX_NameConst None
+1334:             EX_ByteConst 2
+1336:             EX_ByteConst 2
+1338:             EX_ByteConst 1
+1340:             EX_True
+1342: EX_PopExecutionFlow
+
+=== Block @ 233 ===
+    Successors: 
+
+233: EX_Context
+234:     EX_InstanceVariable [NavDangerComponent]
+255:     EX_FinalFunction import /Script/AbioticFactor->BoxNavAreaComponent->K2_SetAreaClassOverride
+264:         EX_ObjectConst import /Game/Blueprints/AI/NavArea/NavArea_Danger->NavArea_Danger_C
+273:         EX_False
+275: EX_PopExecutionFlow
+
+=== Block @ 315 ===
+    Successors: 
+
+315: EX_Let
+324:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue_2]
+333:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+342:         EX_DoubleConst 0
+351:         EX_DoubleConst 50
+360:         EX_DoubleConst 50
+370: EX_Context
+371:     EX_InstanceVariable [NavDangerComponent]
+392:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+401:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue_2]
+410:         EX_False
+412: EX_Context
+413:     EX_InstanceVariable [NavDangerComponent]
+434:     EX_FinalFunction import /Script/AbioticFactor->BoxNavAreaComponent->K2_SetAreaClassOverride
+443:         EX_NoObject
+444:         EX_True
+446: EX_PopExecutionFlow
+
+=== Block @ 794 ===
+    Successors: 
+
+794: EX_Let
+803:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+812:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+821:         EX_LocalVariable [Extents]
+830:         EX_DoubleConst 50
+839:         EX_DoubleConst 50
+849: EX_Context
+850:     EX_InstanceVariable [NavDangerComponent]
+871:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+880:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+889:         EX_True
+891: EX_Let
+900:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+909:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+918:         EX_LocalVariable [Extents]
+927:         EX_DoubleConst 0
+936:         EX_DoubleConst 0
+946: EX_Context
+947:     EX_InstanceVariable [NavDangerComponent]
+968:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+977:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+986:         EX_False
+987:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+996:         EX_True
+998: EX_Context
+999:     EX_InstanceVariable [NavDangerComponent]
+1020:     EX_FinalFunction import /Script/AbioticFactor->BoxNavAreaComponent->K2_SetCanEverAffectNavigation
+1029:         EX_True
+1031: EX_Context
+1032:     EX_InstanceVariable [NavDangerComponent]
+1053:     EX_FinalFunction import /Script/AbioticFactor->BoxNavAreaComponent->ForceRebuildNavigation
+1063: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 74 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+24:         EX_Self
+26: EX_LetBool
+27:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+36:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+45:         EX_InstanceVariable [CreateDangerNavArea]
+54:         EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+64: EX_PopExecutionFlowIfNot
+65:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 190 ===
+    Successors: 1064 (JumpFalse), 233 (JumpTrue)
+
+190: EX_LetBool
+191:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+200:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+209:         EX_InstanceVariable [NavDangerComponent]
+219: EX_JumpIfNot 1064
+224:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport UpdateLaserVisuals
+=== Block @ 0 ===
+    Successors: 1765 (Push), 5
+
+0: EX_PushExecutionFlow 1765
+
+=== Block @ 1765 ===
+    Successors: 
+
+1765: EX_Return
+1766:     EX_Nothing
+
+=== Block @ 285 ===
+    Successors: 1057 (JumpFalse), 328 (JumpTrue)
+
+285: EX_LetBool
+286:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_5]
+295:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+304:         EX_InstanceVariable [NiagaraComponent]
+314: EX_JumpIfNot 1057
+319:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_5]
+
+=== Block @ 49 ===
+    Successors: 240 (JumpTrue)
+
+49: EX_LetObj
+50:     EX_LocalVariable [Temp_object_Variable]
+59:     EX_ObjectConst import /Game/Particles/Niagara_Laser_ReceivingParticle->Niagara_Laser_ReceivingParticle
+68: EX_LetObj
+69:     EX_LocalVariable [Temp_object_Variable_1]
+78:     EX_ObjectConst import /Game/Particles/Niagara_LaserEndImpact->Niagara_LaserEndImpact
+87: EX_LetObj
+88:     EX_LocalVariable [CallFunc_GetAsset_ReturnValue]
+97:     EX_Context
+98:         EX_InstanceVariable [LaserEndComponent]
+119:         EX_FinalFunction import /Script/Niagara->NiagaraComponent->GetAsset
+129: EX_LetBool
+130:     EX_LocalVariable [Temp_bool_Variable]
+139:     EX_InstanceVariable [LaserEndHandled]
+148: EX_LetBool
+149:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+158:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+167:         EX_LocalVariable [CallFunc_GetAsset_ReturnValue]
+176:         EX_SwitchValue
+183:             EX_LocalVariable [Temp_bool_Variable]
+176:             case 0:
+192:                 EX_False
+197:                 EX_LocalVariable [Temp_object_Variable_1]
+176:             case 1:
+206:                 EX_True
+211:                 EX_LocalVariable [Temp_object_Variable]
+176:             default:
+220:                 EX_LocalVariable [K2Node_Select_Default]
+230: EX_PopExecutionFlowIfNot
+231:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 240 ===
+    Successors: 
+
+240: EX_Context
+241:     EX_InstanceVariable [LaserEndComponent]
+262:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+271:         EX_Self
+273: EX_LetObj
+274:     EX_InstanceVariable [LaserEndComponent]
+283:     EX_NoObject
+284: EX_PopExecutionFlow
+
+=== Block @ 1057 ===
+    Successors: 328
+
+1057: EX_LocalVirtualFunction InitParticleComponent
+1071: EX_Jump 328
+
+=== Block @ 328 ===
+    Successors: 1076 (JumpFalse), 505 (JumpTrue)
+
+328: EX_Let
+337:     EX_LocalVariable [CallFunc_GetLaserIntensity_ReturnValue]
+346:     EX_LocalVirtualFunction GetLaserIntensity
+360: EX_LetBool
+361:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+370:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+379:         EX_LocalVariable [CallFunc_GetLaserIntensity_ReturnValue]
+388:         EX_IntConst 0
+394: EX_LetBool
+395:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+404:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+413:         EX_InstanceVariable [LaserEnd]
+422:         EX_VectorConst 0,0,0
+447:         EX_FloatConst 0
+453: EX_LetBool
+454:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+463:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+472:         EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+481:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+491: EX_JumpIfNot 1076
+496:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1076 ===
+    Successors: 1132 (JumpTrue)
+
+1076: EX_LetBool
+1077:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+1086:     EX_Context
+1087:         EX_InstanceVariable [NiagaraComponent]
+1108:         EX_VirtualFunction IsVisible
+1122: EX_PopExecutionFlowIfNot
+1123:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+
+=== Block @ 505 ===
+    Successors: 1250 (JumpFalse), 565 (JumpTrue)
+
+505: EX_LetBool
+506:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+515:     EX_Context
+516:         EX_InstanceVariable [NiagaraComponent]
+537:         EX_VirtualFunction IsVisible
+551: EX_JumpIfNot 1250
+556:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+
+=== Block @ 1250 ===
+    Successors: 565
+
+1250: EX_Context
+1251:     EX_InstanceVariable [NiagaraComponent]
+1272:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1281:         EX_True
+1282:         EX_False
+1284: EX_Jump 565
+
+=== Block @ 565 ===
+    Successors: 1289 (Push), 951
+
+565: EX_Context
+566:     EX_InstanceVariable [NiagaraComponent]
+587:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetVariableVec3
+596:         EX_NameConst Beam End
+609:         EX_InstanceVariable [LaserEnd]
+619: EX_Let
+628:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+637:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+646:         EX_InstanceVariable [MaxLaserBounces]
+656: EX_Let
+665:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+674:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+683:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+692:         EX_DoubleConst 1
+702: EX_Let
+711:     EX_LocalVariable [CallFunc_GetLaserIntensity_ReturnValue_1]
+720:     EX_LocalVirtualFunction GetLaserIntensity
+734: EX_Let
+743:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+752:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+761:         EX_LocalVariable [CallFunc_GetLaserIntensity_ReturnValue_1]
+771: EX_Let
+780:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+789:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+798:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+807:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+817: EX_Let
+826:     EX_LocalVariable [CallFunc_FMax_ReturnValue]
+835:     EX_CallMath import /Script/Engine->KismetMathLibrary->FMax
+844:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+853:         EX_DoubleConst 0.01
+863: EX_Let
+872:     EX_LocalVariable [CallFunc_SetVariableFloat_InValue_ImplicitCast]
+881:     EX_PrimitiveCast 3
+883:         EX_LocalVariable [CallFunc_FMax_ReturnValue]
+892: EX_Context
+893:     EX_InstanceVariable [NiagaraComponent]
+914:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetVariableFloat
+923:         EX_NameConst Intensity
+936:         EX_LocalVariable [CallFunc_SetVariableFloat_InValue_ImplicitCast]
+946: EX_PushExecutionFlow 1289
+
+=== Block @ 1289 ===
+    Successors: 1328 (JumpTrue)
+
+1289: EX_LetBool
+1290:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+1299:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1308:         EX_InstanceVariable [LaserHitAudio]
+1318: EX_PopExecutionFlowIfNot
+1319:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+
+=== Block @ 961 ===
+    Successors: 1457 (JumpFalse), 1004 (JumpTrue)
+
+961: EX_LetBool
+962:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+971:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+980:         EX_InstanceVariable [LaserEndComponent]
+990: EX_JumpIfNot 1457
+995:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 1457 ===
+    Successors: 1710 (JumpTrue)
+
+1457: EX_LetObj
+1458:     EX_LocalVariable [Temp_object_Variable_2]
+1467:     EX_ObjectConst import /Game/Particles/Niagara_LaserEndImpact->Niagara_LaserEndImpact
+1476: EX_LetObj
+1477:     EX_LocalVariable [Temp_object_Variable_3]
+1486:     EX_ObjectConst import /Game/Particles/Niagara_Laser_ReceivingParticle->Niagara_Laser_ReceivingParticle
+1495: EX_LetBool
+1496:     EX_LocalVariable [Temp_bool_Variable_1]
+1505:     EX_InstanceVariable [LaserEndHandled]
+1514: EX_LetObj
+1515:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+1524:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+1533:         EX_Self
+1534:         EX_SwitchValue
+1541:             EX_LocalVariable [Temp_bool_Variable_1]
+1534:             case 0:
+1550:                 EX_False
+1555:                 EX_LocalVariable [Temp_object_Variable_2]
+1534:             case 1:
+1564:                 EX_True
+1569:                 EX_LocalVariable [Temp_object_Variable_3]
+1534:             default:
+1578:                 EX_LocalVariable [K2Node_Select_Default_1]
+1587:         EX_InstanceVariable [LaserEnd]
+1596:         EX_RotationConst 0,0,0
+1621:         EX_VectorConst 1,1,1
+1646:         EX_False
+1647:         EX_True
+1648:         EX_ByteConst 0
+1650:         EX_True
+1652: EX_LetObj
+1653:     EX_InstanceVariable [LaserEndComponent]
+1662:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+1671: EX_LetBool
+1672:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+1681:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1690:         EX_InstanceVariable [LaserEndComponent]
+1700: EX_PopExecutionFlowIfNot
+1701:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 1004 ===
+    Successors: 
+
+1004: EX_Context
+1005:     EX_InstanceVariable [LaserEndComponent]
+1026:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetWorldLocation
+1035:         EX_InstanceVariable [LaserEnd]
+1044:         EX_False
+1045:         EX_LocalVariable [CallFunc_K2_SetWorldLocation_SweepHitResult]
+1054:         EX_False
+1056: EX_PopExecutionFlow
+
+=== Block @ 1132 ===
+    Successors: 1205 (JumpTrue)
+
+1132: EX_Context
+1133:     EX_InstanceVariable [NiagaraComponent]
+1154:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1163:         EX_False
+1164:         EX_False
+1166: EX_LetBool
+1167:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+1176:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1185:         EX_InstanceVariable [LaserEndComponent]
+1195: EX_PopExecutionFlowIfNot
+1196:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 1205 ===
+    Successors: 
+
+1205: EX_Context
+1206:     EX_InstanceVariable [LaserEndComponent]
+1227:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+1236:         EX_Self
+1238: EX_LetObj
+1239:     EX_InstanceVariable [LaserEndComponent]
+1248:     EX_NoObject
+1249: EX_PopExecutionFlow
+
+=== Block @ 1328 ===
+    Successors: 1419 (JumpTrue)
+
+1328: EX_Context
+1329:     EX_InstanceVariable [LaserHitAudio]
+1350:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetWorldLocation
+1359:         EX_InstanceVariable [LaserEnd]
+1368:         EX_False
+1369:         EX_LocalVariable [CallFunc_K2_SetWorldLocation_SweepHitResult_1]
+1378:         EX_False
+1380: EX_LetBool
+1381:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_6]
+1390:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1399:         EX_InstanceVariable [LaserEndComponent]
+1409: EX_PopExecutionFlowIfNot
+1410:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_6]
+
+=== Block @ 1419 ===
+    Successors: 
+
+1419: EX_Context
+1420:     EX_InstanceVariable [LaserEndComponent]
+1441:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetCullDistance
+1450:         EX_FloatConst 1500
+1456: EX_PopExecutionFlow
+
+=== Block @ 1710 ===
+    Successors: 
+
+1710: EX_Context
+1711:     EX_InstanceVariable [LaserEndComponent]
+1732:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetVariableLinearColor
+1741:         EX_NameConst BeamColor
+1754:         EX_InstanceVariable [CurrentLaserColor]
+1764: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 285 (Push), 10
+
+5: EX_PushExecutionFlow 285
+
+=== Block @ 951 ===
+    Successors: 961 (JumpTrue)
+
+951: EX_PopExecutionFlowIfNot
+952:     EX_InstanceVariable [LaserEndsEnabled]
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [LaserEndComponent]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+

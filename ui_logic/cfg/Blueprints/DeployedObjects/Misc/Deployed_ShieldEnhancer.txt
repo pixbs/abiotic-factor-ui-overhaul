@@ -1,0 +1,181 @@
+FunctionExport ExecuteUbergraph_Deployed_ShieldEnhancer
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 811 ===
+    Successors: 
+
+811: EX_Return
+812:     EX_Nothing
+
+=== Block @ 378 ===
+    Successors: 630 (JumpFalse), 477 (JumpTrue)
+
+378: EX_LetObj
+379:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+388:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+398: EX_Let
+407:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+416:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+425:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+434: EX_Let
+443:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+452:     EX_PrimitiveCast 1
+454:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+463: EX_JumpIfNot 630
+468:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 630 ===
+    Successors: 811
+
+630: EX_VirtualFunction K2_DestroyActor
+644: EX_Jump 811
+
+=== Block @ 477 ===
+    Successors: 811
+
+477: EX_BindDelegate OnOwnerEndPlay
+490:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+499:     EX_Self
+500: EX_LetObj
+501:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+510:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+520: EX_AddMulticastDelegate
+521:     EX_Context
+522:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+543:         EX_InstanceVariable [OnEndPlay]
+552:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+561: EX_BindDelegate OwnerDeathCheck
+574:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+583:     EX_Self
+584: EX_AddMulticastDelegate
+585:     EX_Context
+586:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+607:         EX_InstanceVariable [DeadAlive_Changed]
+616:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+625: EX_Jump 291
+291: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+301: EX_Let
+310:     EX_InstanceVariable [CurrentDurability]
+319:     EX_InstanceVariable [StartingDurability]
+328: EX_Jump 257
+257: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+266:     EX_Self
+267:     EX_IntConst 11
+272:     EX_NameConst CurrentDurability
+286: EX_Jump 238
+238: EX_LocalVirtualFunction OnRep_CurrentDurability
+252: EX_Jump 196
+196: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+206: EX_Let
+215:     EX_InstanceVariable [MaxDurability]
+224:     EX_InstanceVariable [StartingDurability]
+233: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_Self
+20:     EX_IntConst 12
+25:     EX_NameConst MaxDurability
+39: EX_LocalVirtualFunction OnRep_MaxDurability
+53: EX_Let
+62:     EX_StructMemberContext [CurrentItemDurability]
+71:         EX_InstanceVariable [ChangeableData]
+80:     EX_InstanceVariable [CurrentDurability]
+89: EX_Let
+98:     EX_StructMemberContext [MaxItemDurability]
+107:         EX_InstanceVariable [ChangeableData]
+116:     EX_InstanceVariable [MaxDurability]
+125: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+135: EX_Let
+144:     EX_InstanceVariable [ChangeableData]
+153:     EX_InstanceVariable [ChangeableData]
+162: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+171:     EX_Self
+172:     EX_IntConst 10
+177:     EX_NameConst ChangeableData
+191: EX_Jump 811
+
+=== Block @ 765 ===
+    Successors: 811
+
+765: EX_LocalVirtualFunction DestroyDeployable
+778:     EX_False
+779:     EX_IntConst 0
+784:     EX_False
+785:     EX_VectorConst 0,0,0
+
+=== Block @ 649 ===
+    Successors: 811
+
+649: EX_LocalVirtualFunction DestroyDeployable
+662:     EX_False
+663:     EX_IntConst 0
+668:     EX_False
+669:     EX_VectorConst 0,0,0
+695: EX_Jump 811
+
+=== Block @ 705 ===
+    Successors: 811 (JumpFalse), 765 (JumpTrue)
+
+705: EX_Context
+706:     EX_LocalVariable [K2Node_CustomEvent_Character]
+727:     EX_LocalVirtualFunction IsDeadOrDBNO?
+740:         EX_True
+741:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+751: EX_JumpIfNot 811
+756:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 700 ===
+    Successors: 811 (JumpFalse), 378 (JumpTrue)
+
+700: EX_Jump 333
+333: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->ReceiveBeginPlay
+343: EX_LetBool
+344:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+353:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+362:         EX_Self
+364: EX_JumpIfNot 811
+369:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport OnOwnerEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ShieldEnhancer:649 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Actor]
+9:     EX_LocalVariable [Actor]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_EndPlayReason]
+27:     EX_LocalVariable [EndPlayReason]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ShieldEnhancer
+45:     EX_IntConst 649
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport OwnerDeathCheck
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ShieldEnhancer:705 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ShieldEnhancer
+27:     EX_IntConst 705
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ShieldEnhancer:700 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ShieldEnhancer
+9:     EX_IntConst 700
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SaveDeployable
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+

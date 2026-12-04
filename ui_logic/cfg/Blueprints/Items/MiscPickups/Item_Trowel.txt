@@ -1,0 +1,745 @@
+FunctionExport CancelDigging
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+9:     EX_Self
+10:     EX_InstanceVariable [DigUpTimer]
+20: EX_LetObj
+21:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+30:     EX_Context
+31:         EX_Context
+32:             EX_InstanceVariable [CurrentOwner]
+53:             EX_InstanceVariable [FPArms]
+74:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+84: EX_Context
+85:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+106:     EX_FinalFunction import /Script/Engine->AnimInstance->Montage_Stop
+115:         EX_FloatConst 0
+120:         EX_NoObject
+122: EX_Context
+123:     EX_InstanceVariable [CurrentOwner]
+144:     EX_VirtualFunction Broadcast_MontageStop
+157:         EX_SoftObjectConst
+158:             EX_StringConst 
+160:         EX_DoubleConst 0
+170: EX_Return
+171:     EX_Nothing
+
+FunctionExport CanLoseDurabilityOnUse
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [CanLose]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanUse
+=== Block @ 0 ===
+    Successors: 332 (JumpFalse), 105 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+19:         EX_Self
+20:         EX_IntConst 0
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+53:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+91: EX_JumpIfNot 332
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 332 ===
+    Successors: 
+
+332: EX_Return
+333:     EX_Nothing
+
+=== Block @ 105 ===
+    Successors: 262 (JumpFalse), 257 (JumpTrue)
+
+105: EX_LetBool
+106:     EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue]
+115:     EX_LocalVirtualFunction GetFarmingActors
+128:         EX_Context
+129:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+150:             EX_InstanceVariable [BestInteractable_InteractA]
+159:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+168:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+178: EX_Let
+187:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_Digital]
+196:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_Digital->FarmingPlot_Digital_C
+205:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+214: EX_Let
+223:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+232:     EX_PrimitiveCast 1
+234:         EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_Digital]
+243: EX_JumpIfNot 262
+248:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 262 ===
+    Successors: 332
+
+262: EX_LetBool
+263:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+272:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+281:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+291: EX_LetBool
+292:     EX_LocalOutVariable [CanUse]
+301:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+310: EX_LetObj
+311:     EX_LocalOutVariable [TargetActor]
+320:     EX_NoObject
+321: EX_LetBool
+322:     EX_LocalOutVariable [OverrideLogic]
+331:     EX_False
+
+=== Block @ 257 ===
+    Successors: 332
+
+257: EX_Jump 332
+
+FunctionExport DigUpCurrentTarget
+=== Block @ 0 ===
+    Successors: 324 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [CurrentDigFarmPlot]
+29: EX_JumpIfNot 324
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 324 ===
+    Successors: 
+
+324: EX_Return
+325:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 324 (JumpFalse), 86 (JumpTrue)
+
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+53:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+62:         EX_InstanceVariable [CurrentOwner]
+72: EX_JumpIfNot 324
+77:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 86 ===
+    Successors: 324 (JumpFalse), 278 (JumpTrue)
+
+86: EX_LetBool
+87:     EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue]
+96:     EX_LocalVirtualFunction GetFarmingActors
+109:         EX_Context
+110:             EX_InstanceVariable [CurrentOwner]
+131:             EX_InstanceVariable [BestInteractable_InteractA]
+140:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+149:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+159: EX_LetBool
+160:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+169:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+178:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+188: EX_LetBool
+189:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+198:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+207:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+216:         EX_InstanceVariable [CurrentDigFarmPlot]
+226: EX_LetBool
+227:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+236:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+245:         EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+254:         EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+264: EX_JumpIfNot 324
+269:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 278 ===
+    Successors: 324
+
+278: EX_Context
+279:     EX_InstanceVariable [CurrentOwner]
+300:     EX_VirtualFunction Request_UseItemOnTargetActor
+313:         EX_Self
+314:         EX_InstanceVariable [CurrentDigFarmPlot]
+
+FunctionExport DigUpPlant
+=== Block @ 0 ===
+    Successors: 414 (JumpFalse), 132 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue]
+10:     EX_LocalVirtualFunction GetFarmingActors
+23:         EX_LocalVariable [TargetPlant]
+32:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+41:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+51: EX_LetBool
+52:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+61:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+70:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+80: EX_LetBool
+81:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+90:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+99:         EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue]
+108:         EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+118: EX_JumpIfNot 414
+123:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 414 ===
+    Successors: 
+
+414: EX_LetBool
+415:     EX_LocalOutVariable [ReturnValue]
+424:     EX_False
+425: EX_Jump 441
+441: EX_Return
+442:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 132 ===
+    Successors: 293 (JumpFalse), 211 (JumpTrue)
+
+132: EX_LetObj
+133:     EX_LocalVariable [FarmingPlot]
+142:     EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+151: EX_LetBool
+152:     EX_LocalVariable [CallFunc_IsPlantHarvestable_ReturnValue]
+161:     EX_Context
+162:         EX_LocalVariable [FarmingPlot]
+183:         EX_LocalVirtualFunction IsPlantHarvestable
+197: EX_JumpIfNot 293
+202:     EX_LocalVariable [CallFunc_IsPlantHarvestable_ReturnValue]
+
+=== Block @ 293 ===
+    Successors: 430 (JumpFalse), 362 (JumpTrue)
+
+293: EX_LetBool
+294:     EX_LocalVariable [CallFunc_PickUpOrDropPlantSeed_ReturnValue]
+303:     EX_Context
+304:         EX_LocalVariable [FarmingPlot]
+325:         EX_LocalVirtualFunction PickUpOrDropPlantSeed
+338:             EX_LocalVariable [PlayerCharacter]
+348: EX_JumpIfNot 430
+353:     EX_LocalVariable [CallFunc_PickUpOrDropPlantSeed_ReturnValue]
+
+=== Block @ 211 ===
+    Successors: 293
+
+211: EX_Context
+212:     EX_LocalVariable [FarmingPlot]
+233:     EX_LocalVirtualFunction HarvestPlant
+246:         EX_LocalVariable [PlayerCharacter]
+255:         EX_False
+257: EX_Context
+258:     EX_LocalVariable [FarmingPlot]
+279:     EX_LocalVirtualFunction GrowthTick
+
+=== Block @ 430 ===
+    Successors: 441
+
+430: EX_LetBool
+431:     EX_LocalOutVariable [ReturnValue]
+440:     EX_False
+
+=== Block @ 362 ===
+    Successors: 441
+
+362: EX_Context
+363:     EX_LocalVariable [FarmingPlot]
+384:     EX_LocalVirtualFunction ClearPlant
+398: EX_LetBool
+399:     EX_LocalOutVariable [ReturnValue]
+408:     EX_True
+409: EX_Jump 441
+
+FunctionExport ExecuteUbergraph_Item_Trowel
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 86 ===
+    Successors: 1125 (JumpFalse), 191 (JumpTrue)
+
+86: EX_LetObj
+87:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+96:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+105:         EX_Self
+106:         EX_IntConst 0
+112: EX_Let
+121:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+130:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+139:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+148: EX_Let
+157:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+166:     EX_PrimitiveCast 1
+168:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+177: EX_JumpIfNot 1125
+182:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 67 ===
+    Successors: 1125
+
+67: EX_LocalVirtualFunction CancelDigging
+81: EX_Jump 1125
+
+=== Block @ 1125 ===
+    Successors: 
+
+1125: EX_Return
+1126:     EX_Nothing
+
+=== Block @ 191 ===
+    Successors: 367 (JumpFalse), 362 (JumpTrue)
+
+191: EX_LetBool
+192:     EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue]
+201:     EX_LocalVirtualFunction GetFarmingActors
+214:         EX_Context
+215:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+236:             EX_InstanceVariable [BestInteractable_InteractA]
+245:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+254:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy]
+264: EX_LetObj
+265:     EX_InstanceVariable [CurrentDigFarmPlot]
+274:     EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot]
+283: EX_Let
+292:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_Digital]
+301:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_Digital->FarmingPlot_Digital_C
+310:         EX_InstanceVariable [CurrentDigFarmPlot]
+319: EX_Let
+328:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+337:     EX_PrimitiveCast 1
+339:         EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_Digital]
+348: EX_JumpIfNot 367
+353:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 367 ===
+    Successors: 1125 (JumpFalse), 452 (JumpTrue)
+
+367: EX_Context
+368:     EX_InstanceVariable [CurrentOwner]
+389:     EX_VirtualFunction Request_PlayThirdPersonMontage
+402:         EX_False
+403:         EX_InstanceVariable [DiggingTPMontageToPlay]
+412:         EX_False
+414: EX_LetBool
+415:     EX_LocalVariable [CallFunc_HasEnoughDurability_ReturnValue]
+424:     EX_LocalVirtualFunction HasEnoughDurability
+438: EX_JumpIfNot 1125
+443:     EX_LocalVariable [CallFunc_HasEnoughDurability_ReturnValue]
+
+=== Block @ 362 ===
+    Successors: 1125
+
+362: EX_Jump 1125
+
+=== Block @ 452 ===
+    Successors: 1125
+
+452: EX_BindDelegate DigUpCurrentTarget
+465:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+474:     EX_Self
+475: EX_Let
+484:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+493:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+502:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+511:         EX_InstanceVariable [DiggingDuration]
+520:         EX_False
+521:         EX_False
+522:         EX_FloatConst 0
+527:         EX_FloatConst 0
+533: EX_Let
+542:     EX_InstanceVariable [DigUpTimer]
+551:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+560: EX_Jump 1125
+
+=== Block @ 674 ===
+    Successors: 1125
+
+674: EX_LetObj
+675:     EX_InstanceVariable [CurrentOwner]
+684:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+693: EX_Jump 1125
+
+=== Block @ 754 ===
+    Successors: 1125
+
+754: EX_LetBool
+755:     EX_LocalVariable [CallFunc_Server_TryReduceItemDurability_ReturnValue]
+764:     EX_Context
+765:         EX_InstanceVariable [CurrentOwner]
+786:         EX_LocalVirtualFunction Server_TryReduceItemDurability
+799:             EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+808:                 EX_Context
+809:                     EX_InstanceVariable [CurrentOwner]
+830:                     EX_InstanceVariable [CurrentHotbarSlotSelected]
+839:             EX_StructMemberContext [Index_5_6BDC7B3944A5DE0B319F9FA20720872F]
+848:                 EX_Context
+849:                     EX_InstanceVariable [CurrentOwner]
+870:                     EX_InstanceVariable [CurrentHotbarSlotSelected]
+879:             EX_DoubleConst 1
+888:             EX_False
+890: EX_Jump 1125
+
+=== Block @ 952 ===
+    Successors: 1125 (JumpFalse), 995 (JumpTrue)
+
+952: EX_LetBool
+953:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+962:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+971:         EX_InstanceVariable [CurrentDigFarmPlot]
+981: EX_JumpIfNot 1125
+986:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 995 ===
+    Successors: 1125 (JumpFalse), 1120 (JumpTrue)
+
+995: EX_LetBool
+996:     EX_LocalVariable [CallFunc_GetFarmingActors_ReturnValue_1]
+1005:     EX_LocalVirtualFunction GetFarmingActors
+1018:         EX_Context
+1019:             EX_InstanceVariable [CurrentOwner]
+1040:             EX_InstanceVariable [BestInteractable_InteractA]
+1049:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot_1]
+1058:         EX_LocalVariable [CallFunc_GetFarmingActors_PlantProxy_1]
+1068: EX_LetBool
+1069:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+1078:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+1087:         EX_LocalVariable [CallFunc_GetFarmingActors_FarmingPlot_1]
+1096:         EX_InstanceVariable [CurrentDigFarmPlot]
+1106: EX_JumpIfNot 1125
+1111:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 1120 ===
+    Successors: 1125
+
+1120: EX_Jump 10
+10: EX_LocalVirtualFunction CancelDigging
+24: EX_Jump 1125
+
+=== Block @ 565 ===
+    Successors: 1125 (JumpFalse), 674 (JumpTrue)
+
+565: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_Held->Abiotic_Item_Held_C->ReceiveBeginPlay
+575: EX_LetObj
+576:     EX_LocalVariable [CallFunc_GetInstigator_ReturnValue]
+585:     EX_FinalFunction import /Script/Engine->Actor->GetInstigator
+595: EX_Let
+604:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+613:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+622:         EX_LocalVariable [CallFunc_GetInstigator_ReturnValue]
+631: EX_Let
+640:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+649:     EX_PrimitiveCast 1
+651:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+660: EX_JumpIfNot 1125
+665:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 895 ===
+    Successors: 1125 (JumpFalse), 952 (JumpTrue)
+
+895: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->ReceiveTick
+904:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+914: EX_LetBool
+915:     EX_LocalVariable [CallFunc_IsDigging_ReturnValue_1]
+924:     EX_LocalVirtualFunction IsDigging
+938: EX_JumpIfNot 1125
+943:     EX_LocalVariable [CallFunc_IsDigging_ReturnValue_1]
+
+=== Block @ 29 ===
+    Successors: 86 (JumpFalse), 67 (JumpTrue)
+
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_IsDigging_ReturnValue]
+39:     EX_LocalVirtualFunction IsDigging
+53: EX_JumpIfNot 86
+58:     EX_LocalVariable [CallFunc_IsDigging_ReturnValue]
+
+=== Block @ 698 ===
+    Successors: 1125 (JumpFalse), 754 (JumpTrue)
+
+698: EX_LetBool
+699:     EX_LocalVariable [CallFunc_DigUpPlant_ReturnValue]
+708:     EX_LocalVirtualFunction DigUpPlant
+721:         EX_LocalVariable [K2Node_Event_TargetActor]
+730:         EX_InstanceVariable [CurrentOwner]
+740: EX_JumpIfNot 1125
+745:     EX_LocalVariable [CallFunc_DigUpPlant_ReturnValue]
+
+FunctionExport GetFarmingActors
+=== Block @ 0 ===
+    Successors: 801 (Push), 5
+
+0: EX_PushExecutionFlow 801
+
+=== Block @ 801 ===
+    Successors: 
+
+801: EX_Return
+802:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 165 ===
+    Successors: 801
+
+165: EX_LetBool
+166:     EX_LocalOutVariable [ReturnValue]
+175:     EX_False
+176: EX_LetObj
+177:     EX_LocalOutVariable [FarmingPlot]
+186:     EX_NoObject
+187: EX_LetObj
+188:     EX_LocalOutVariable [PlantProxy]
+197:     EX_NoObject
+198: EX_Jump 801
+
+=== Block @ 203 ===
+    Successors: 453 (JumpFalse), 282 (JumpTrue)
+
+203: EX_Let
+212:     EX_LocalVariable [K2Node_DynamicCast_AsPlant_Proxy_Parent_BP]
+221:     EX_DynamicCast import /Game/Blueprints/Items/FakeItems/PlantProxy_ParentBP->PlantProxy_ParentBP_C
+230:         EX_LocalVariable [TargetActor]
+239: EX_Let
+248:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+257:     EX_PrimitiveCast 1
+259:         EX_LocalVariable [K2Node_DynamicCast_AsPlant_Proxy_Parent_BP]
+268: EX_JumpIfNot 453
+273:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 89 ===
+    Successors: 801
+
+89: EX_LetBool
+90:     EX_LocalOutVariable [ReturnValue]
+99:     EX_True
+100: EX_LetObj
+101:     EX_LocalOutVariable [FarmingPlot]
+110:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP_1]
+119: EX_LetObj
+120:     EX_LocalOutVariable [PlantProxy]
+129:     EX_Context
+130:         EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP_1]
+151:         EX_InstanceVariable [PlantProxy]
+160: EX_Jump 801
+
+=== Block @ 453 ===
+    Successors: 528 (JumpTrue)
+
+453: EX_Let
+462:     EX_LocalVariable [K2Node_DynamicCast_AsGarden_Plot_Parent_BP]
+471:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Farming/GardenPlot_ParentBP->GardenPlot_ParentBP_C
+480:         EX_LocalVariable [TargetActor]
+489: EX_Let
+498:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+507:     EX_PrimitiveCast 1
+509:         EX_LocalVariable [K2Node_DynamicCast_AsGarden_Plot_Parent_BP]
+518: EX_PopExecutionFlowIfNot
+519:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 282 ===
+    Successors: 399 (JumpTrue)
+
+282: EX_LetObj
+283:     EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+292:     EX_Context
+293:         EX_LocalVariable [K2Node_DynamicCast_AsPlant_Proxy_Parent_BP]
+314:         EX_FinalFunction import /Script/Engine->Actor->GetAttachParentActor
+324: EX_Let
+333:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP]
+342:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C
+351:         EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+360: EX_Let
+369:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+378:     EX_PrimitiveCast 1
+380:         EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP]
+389: EX_PopExecutionFlowIfNot
+390:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 399 ===
+    Successors: 801
+
+399: EX_LetBool
+400:     EX_LocalOutVariable [ReturnValue]
+409:     EX_True
+410: EX_LetObj
+411:     EX_LocalOutVariable [FarmingPlot]
+420:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP]
+429: EX_LetObj
+430:     EX_LocalOutVariable [PlantProxy]
+439:     EX_LocalVariable [K2Node_DynamicCast_AsPlant_Proxy_Parent_BP]
+448: EX_Jump 801
+
+=== Block @ 528 ===
+    Successors: 653 (JumpTrue)
+
+528: EX_Let
+537:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+546:     EX_Context
+547:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+568:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+577:             EX_Context
+578:                 EX_LocalVariable [K2Node_DynamicCast_AsGarden_Plot_Parent_BP]
+599:                 EX_InstanceVariable [FarmingPlots]
+609: EX_LetBool
+610:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+619:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+628:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+637:         EX_IntConst 1
+643: EX_PopExecutionFlowIfNot
+644:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+
+=== Block @ 653 ===
+    Successors: 801
+
+653: EX_Context
+654:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+675:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+684:         EX_Context
+685:             EX_LocalVariable [K2Node_DynamicCast_AsGarden_Plot_Parent_BP]
+706:             EX_InstanceVariable [FarmingPlots]
+715:         EX_IntConst 0
+720:         EX_LocalVariable [CallFunc_Array_Get_Item]
+730: EX_LetBool
+731:     EX_LocalOutVariable [ReturnValue]
+740:     EX_True
+741: EX_LetObj
+742:     EX_LocalOutVariable [FarmingPlot]
+751:     EX_LocalVariable [CallFunc_Array_Get_Item]
+760: EX_LetObj
+761:     EX_LocalOutVariable [PlantProxy]
+770:     EX_Context
+771:         EX_LocalVariable [CallFunc_Array_Get_Item]
+792:         EX_InstanceVariable [PlantProxy]
+
+=== Block @ 5 ===
+    Successors: 165 (Push), 10
+
+5: EX_PushExecutionFlow 165
+
+=== Block @ 10 ===
+    Successors: 203 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP_1]
+28:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP->FarmingPlot_BP_C
+37:         EX_LocalVariable [TargetActor]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsFarming_Plot_BP_1]
+75: EX_JumpIfNot 203
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+
+FunctionExport GetItemUseSpeed
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Speed]
+18:     EX_DoubleConst 1
+27: EX_Return
+28:     EX_Nothing
+
+FunctionExport GetPrimaryItemActionArray
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->ItemActionRowHandle
+23:         EX_NameConst TrowelDig
+38: EX_Let
+47:     EX_LocalOutVariable [ReturnValue]
+56:     EX_LocalVariable [K2Node_MakeArray_Array]
+65: EX_Return
+66:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport HasEnoughDurability
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+19:         EX_StructMemberContext [CurrentItemDurability]
+28:             EX_InstanceVariable [ChangeableData]
+37:         EX_DoubleConst 0
+47: EX_LetBool
+48:     EX_LocalVariable [CallFunc_BooleanNAND_ReturnValue]
+57:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanNAND
+66:         EX_StructMemberContext [CanLoseDurability]
+75:             EX_InstanceVariable [ItemData]
+84:         EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+94: EX_LetBool
+95:     EX_LocalOutVariable [ReturnValue]
+104:     EX_LocalVariable [CallFunc_BooleanNAND_ReturnValue]
+113: EX_Return
+114:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport IsDigging
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_K2_IsTimerActiveHandle_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_IsTimerActiveHandle
+19:         EX_Self
+20:         EX_InstanceVariable [DigUpTimer]
+30: EX_LetBool
+31:     EX_LocalOutVariable [ReturnValue]
+40:     EX_LocalVariable [CallFunc_K2_IsTimerActiveHandle_ReturnValue]
+49: EX_Return
+50:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Trowel:565 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_Trowel
+9:     EX_IntConst 565
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Trowel:895 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Trowel
+27:     EX_IntConst 895
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UseItem_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Trowel:29 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor_1]
+27:     EX_LocalVariable [TargetActor]
+36: EX_LocalFinalFunction ExecuteUbergraph_Item_Trowel
+45:     EX_IntConst 29
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport UseItem_OnTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Trowel:698 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor]
+9:     EX_LocalVariable [TargetActor]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Trowel
+27:     EX_IntConst 698
+33: EX_Return
+34:     EX_Nothing
+

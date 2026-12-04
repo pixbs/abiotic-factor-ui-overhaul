@@ -1,0 +1,199 @@
+FunctionExport ExecuteUbergraph_W_HUD_PlayerConditionBar
+=== Block @ 0 ===
+    Successors: 420 (Push), 5
+
+0: EX_PushExecutionFlow 420
+
+=== Block @ 420 ===
+    Successors: 
+
+420: EX_Return
+421:     EX_Nothing
+
+=== Block @ 351 ===
+    Successors: 
+
+351: EX_VirtualFunction SetVisibility
+364:     EX_ByteConst 1
+367: EX_PopExecutionFlow
+
+=== Block @ 368 ===
+    Successors: 
+
+368: EX_Context
+369:     EX_InstanceVariable [ConditionIcon]
+390:     EX_VirtualFunction SetBrushFromTexture
+403:         EX_InstanceVariable [ConditionImage]
+412:         EX_False
+414: EX_PopExecutionFlow
+
+=== Block @ 415 ===
+    Successors: ExecuteUbergraph_W_HUD_PlayerConditionBar:351 (Latent), 350
+
+415: EX_Jump 15
+15: EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+24:     EX_FloatConst 1
+30: EX_Let
+39:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+48:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizeToRange
+57:         EX_LocalVariable [K2Node_CustomEvent_CurrentValue]
+66:         EX_DoubleConst 0
+75:         EX_LocalVariable [K2Node_CustomEvent_MaxValue]
+85: EX_Let
+94:     EX_LocalVariable [CallFunc_SetPercent_InPercent_ImplicitCast]
+103:     EX_PrimitiveCast 3
+105:         EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+114: EX_Context
+115:     EX_InstanceVariable [ConditionBar]
+136:     EX_FinalFunction import /Script/UMG->ProgressBar->SetPercent
+145:         EX_LocalVariable [CallFunc_SetPercent_InPercent_ImplicitCast]
+155: EX_Let
+164:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+173:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizeToRange
+182:         EX_LocalVariable [K2Node_CustomEvent_CurrentValue]
+191:         EX_DoubleConst 0
+200:         EX_LocalVariable [K2Node_CustomEvent_MaxValue]
+210: EX_LocalVirtualFunction SetColorBasedOnStatus
+223:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+233: EX_VirtualFunction SetVisibility
+246:     EX_ByteConst 3
+249: EX_LetObj
+250:     EX_LocalVariable [CallFunc_PlayAnimation_ReturnValue]
+259:     EX_FinalFunction import /Script/UMG->UserWidget->PlayAnimation
+268:         EX_InstanceVariable [FadeOut]
+277:         EX_FloatConst 0
+282:         EX_IntConst 1
+287:         EX_ByteConst 0
+289:         EX_FloatConst 1
+294:         EX_True
+296: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+305:     EX_Self
+306:     EX_FloatConst 5
+311:     EX_StructConst import /Script/Engine->LatentActionInfo
+324:         EX_SkipOffsetConst 351
+329:         EX_IntConst 648129973
+334:         EX_NameConst ExecuteUbergraph_W_HUD_PlayerConditionBar
+347:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 350 ===
+    Successors: 
+
+350: EX_PopExecutionFlow
+
+FunctionExport PreConstruct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_HUD_PlayerConditionBar:368 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_IsDesignTime]
+9:     EX_LocalVariable [IsDesignTime]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_HUD_PlayerConditionBar
+27:     EX_IntConst 368
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetColorBasedOnStatus
+=== Block @ 0 ===
+    Successors: 189 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+19:         EX_LocalVariable [Percent]
+28:         EX_DoubleConst 0.5
+38: EX_JumpIfNot 189
+43:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+
+=== Block @ 189 ===
+    Successors: 378 (JumpFalse), 241 (JumpTrue)
+
+189: EX_LetBool
+190:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+199:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+208:         EX_LocalVariable [Percent]
+217:         EX_DoubleConst 0.3
+227: EX_JumpIfNot 378
+232:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 52 ===
+    Successors: 
+
+52: EX_Context
+53:     EX_InstanceVariable [ConditionBar]
+74:     EX_FinalFunction import /Script/UMG->ProgressBar->SetFillColorAndOpacity
+83:         EX_StructConst import /Script/CoreUObject->LinearColor
+96:             EX_FloatConst 0.445201
+101:             EX_FloatConst 0.947307
+106:             EX_FloatConst 1
+111:             EX_FloatConst 1
+118: EX_Context
+119:     EX_InstanceVariable [ConditionIcon]
+140:     EX_FinalFunction import /Script/UMG->Image->SetColorAndOpacity
+149:         EX_StructConst import /Script/CoreUObject->LinearColor
+162:             EX_FloatConst 0.445201
+167:             EX_FloatConst 0.947307
+172:             EX_FloatConst 1
+177:             EX_FloatConst 1
+184: EX_Jump 510
+510: EX_Return
+511:     EX_Nothing
+
+=== Block @ 378 ===
+    Successors: 510
+
+378: EX_Context
+379:     EX_InstanceVariable [ConditionBar]
+400:     EX_FinalFunction import /Script/UMG->ProgressBar->SetFillColorAndOpacity
+409:         EX_StructConst import /Script/CoreUObject->LinearColor
+422:             EX_FloatConst 0.976
+427:             EX_FloatConst 0.161458
+432:             EX_FloatConst 0.161458
+437:             EX_FloatConst 1
+444: EX_Context
+445:     EX_InstanceVariable [ConditionIcon]
+466:     EX_FinalFunction import /Script/UMG->Image->SetColorAndOpacity
+475:         EX_StructConst import /Script/CoreUObject->LinearColor
+488:             EX_FloatConst 0.976
+493:             EX_FloatConst 0.161458
+498:             EX_FloatConst 0.161458
+503:             EX_FloatConst 1
+
+=== Block @ 241 ===
+    Successors: 510
+
+241: EX_Context
+242:     EX_InstanceVariable [ConditionBar]
+263:     EX_FinalFunction import /Script/UMG->ProgressBar->SetFillColorAndOpacity
+272:         EX_StructConst import /Script/CoreUObject->LinearColor
+285:             EX_FloatConst 0.979167
+290:             EX_FloatConst 0.947995
+295:             EX_FloatConst 0.234592
+300:             EX_FloatConst 1
+307: EX_Context
+308:     EX_InstanceVariable [ConditionIcon]
+329:     EX_FinalFunction import /Script/UMG->Image->SetColorAndOpacity
+338:         EX_StructConst import /Script/CoreUObject->LinearColor
+351:             EX_FloatConst 0.974565
+356:             EX_FloatConst 1
+361:             EX_FloatConst 0.15625
+366:             EX_FloatConst 1
+373: EX_Jump 510
+
+FunctionExport ShowConditionBar
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_HUD_PlayerConditionBar:415 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_CurrentValue]
+9:     EX_LocalVariable [CurrentValue]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_MaxValue]
+27:     EX_LocalVariable [MaxValue]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_HUD_PlayerConditionBar
+45:     EX_IntConst 415
+51: EX_Return
+52:     EX_Nothing
+

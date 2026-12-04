@@ -1,0 +1,161 @@
+FunctionExport ExecuteUbergraph_DecalActor_ParentBP
+=== Block @ 0 ===
+    Successors: 695 (Push), 5
+
+0: EX_PushExecutionFlow 695
+
+=== Block @ 695 ===
+    Successors: 
+
+695: EX_Return
+696:     EX_Nothing
+
+=== Block @ 85 ===
+    Successors: 257 (JumpFalse), 222 (JumpTrue)
+
+85: EX_LetBool
+86:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+95:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+104:         EX_InstanceVariable [DecalMaterial]
+113:         EX_ObjectConst import /Game/Textures/Decals/M_Decal_Vomit->M_Decal_Vomit
+123: EX_LetBool
+124:     EX_LocalVariable [CallFunc_GetAccessibilitySetting_Bool_ReturnValue]
+133:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAccessibilitySetting_Bool
+142:         EX_StructConst import /Script/AbioticFactor->AccessibilitySettingRowHandle
+155:             EX_NameConst NoVomit
+170: EX_LetBool
+171:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+180:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+189:         EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+198:         EX_LocalVariable [CallFunc_GetAccessibilitySetting_Bool_ReturnValue]
+208: EX_JumpIfNot 257
+213:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 61 ===
+    Successors: 
+
+61: EX_VirtualFunction SetLifeSpan
+74:     EX_InstanceVariable [DecalLifespan]
+84: EX_PopExecutionFlow
+
+=== Block @ 257 ===
+    Successors: 510 (Push), 344
+
+257: EX_Context
+258:     EX_InstanceVariable [Decal]
+279:     EX_FinalFunction import /Script/Engine->SceneComponent->SetWorldScale3D
+288:         EX_InstanceVariable [DecalSize]
+298: EX_Context
+299:     EX_InstanceVariable [Decal]
+320:     EX_FinalFunction import /Script/Engine->DecalComponent->SetDecalMaterial
+329:         EX_InstanceVariable [DecalMaterial]
+339: EX_PushExecutionFlow 510
+
+=== Block @ 222 ===
+    Successors: 
+
+222: EX_Context
+223:     EX_InstanceVariable [Decal]
+244:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+253:         EX_False
+254:         EX_False
+256: EX_PopExecutionFlow
+
+=== Block @ 510 ===
+    Successors: 520 (JumpTrue)
+
+510: EX_PopExecutionFlowIfNot
+511:     EX_InstanceVariable [RandomYawRotation]
+
+=== Block @ 354 ===
+    Successors: 
+
+354: EX_LetObj
+355:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+364:     EX_Context
+365:         EX_InstanceVariable [Decal]
+386:         EX_VirtualFunction CreateDynamicMaterialInstance
+400: EX_Context
+401:     EX_ObjectConst import /Game/Blueprints/Libraries/EffectsFunctionLibrary->Default__EffectsFunctionLibrary_C
+422:     EX_LocalVirtualFunction GetBloodColor
+435:         EX_InstanceVariable [BloodColor]
+444:         EX_Self
+445:         EX_LocalVariable [CallFunc_GetBloodColor_Color]
+455: EX_Context
+456:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+477:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+486:         EX_NameConst Color
+499:         EX_LocalVariable [CallFunc_GetBloodColor_Color]
+509: EX_PopExecutionFlow
+
+=== Block @ 520 ===
+    Successors: 
+
+520: EX_Let
+529:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+538:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+547:         EX_DoubleConst -180
+556:         EX_DoubleConst 180
+566: EX_Let
+575:     EX_LocalVariable [CallFunc_MakeRotator_Roll_ImplicitCast]
+584:     EX_PrimitiveCast 3
+586:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+595: EX_Let
+604:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+613:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+622:         EX_LocalVariable [CallFunc_MakeRotator_Roll_ImplicitCast]
+631:         EX_FloatConst 0
+636:         EX_FloatConst 0
+642: EX_Context
+643:     EX_InstanceVariable [Decal]
+664:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddLocalRotation
+673:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+682:         EX_False
+683:         EX_LocalVariable [CallFunc_K2_AddLocalRotation_SweepHitResult]
+692:         EX_False
+694: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 85 (Push), 30
+
+15: EX_LocalFinalFunction import /Game/Blueprints/Meta/AbioticActor->AbioticActor_C->ReceiveBeginPlay
+25: EX_PushExecutionFlow 85
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 344 ===
+    Successors: 354 (JumpTrue)
+
+344: EX_PopExecutionFlowIfNot
+345:     EX_InstanceVariable [IsBlood]
+
+=== Block @ 30 ===
+    Successors: 61 (JumpTrue)
+
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+40:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+49:         EX_Self
+51: EX_PopExecutionFlowIfNot
+52:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport OnRep_IsBlood
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_DecalActor_ParentBP:15 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_DecalActor_ParentBP
+9:     EX_IntConst 15
+15: EX_Return
+16:     EX_Nothing
+

@@ -1,0 +1,231 @@
+FunctionExport ExecuteUbergraph_NarrativeNPC_Nibbles
+=== Block @ 0 ===
+    Successors: 468 (Push), 5
+
+0: EX_PushExecutionFlow 468
+
+=== Block @ 468 ===
+    Successors: 
+
+468: EX_Return
+469:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalVirtualFunction SetNewNarrativeState
+28:     EX_ByteConst 2
+31: EX_LocalVirtualFunction TrySpeakAppropriateDialog
+44:     EX_True
+46: EX_PopExecutionFlow
+
+=== Block @ 439 ===
+    Successors: 
+
+439: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->InteractWith_A
+448:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+457:     EX_LocalVariable [K2Node_Event_ComponentUsed]
+467: EX_PopExecutionFlow
+
+=== Block @ 247 ===
+    Successors: 439 (JumpFalse), 328 (JumpTrue)
+
+247: EX_LetBool
+248:     EX_LocalVariable [CallFunc_Equal_NPCConversationRowHandle_ReturnValue]
+257:     EX_CallMath import /Script/AbioticFactor->NPCConversationHandleFunctionLibrary->Equal_NPCConversationRowHandle
+266:         EX_InstanceVariable [CheeseConversationRow]
+275:         EX_InstanceVariable [NarrativeNPC_ConversationRow]
+285: EX_LetBool
+286:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+295:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+304:         EX_LocalVariable [CallFunc_Equal_NPCConversationRowHandle_ReturnValue]
+314: EX_JumpIfNot 439
+319:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 328 ===
+    Successors: 439 (JumpFalse), 384 (JumpTrue)
+
+328: EX_LetBool
+329:     EX_LocalVariable [CallFunc_IsHoldingCheese_ReturnValue]
+338:     EX_LocalVirtualFunction IsHoldingCheese
+351:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+360:         EX_LocalVariable [CallFunc_IsHoldingCheese_HeldItemRow]
+370: EX_JumpIfNot 439
+375:     EX_LocalVariable [CallFunc_IsHoldingCheese_ReturnValue]
+
+=== Block @ 384 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Nibbles:15 (Latent), 167
+
+384: EX_Context
+385:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+406:     EX_LocalVirtualFunction ConsumeItemOfSpecificCount
+419:         EX_LocalVariable [CallFunc_IsHoldingCheese_HeldItemRow]
+428:         EX_IntConst 1
+434: EX_Jump 47
+47: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+57: EX_Let
+66:     EX_InstanceVariable [NarrativeNPC_ConversationRow]
+75:     EX_InstanceVariable [CheeseConversationRow]
+84: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+93:     EX_Self
+94:     EX_IntConst 102
+99:     EX_NameConst NarrativeNPC_ConversationRow
+113: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+122:     EX_Self
+123:     EX_FloatConst 0.25
+128:     EX_StructConst import /Script/Engine->LatentActionInfo
+141:         EX_SkipOffsetConst 15
+146:         EX_IntConst 766400081
+151:         EX_NameConst ExecuteUbergraph_NarrativeNPC_Nibbles
+164:         EX_Self
+
+=== Block @ 168 ===
+    Successors: 439 (JumpFalse), 247 (JumpTrue)
+
+168: EX_Let
+177:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+186:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+195:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+204: EX_Let
+213:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+222:     EX_PrimitiveCast 1
+224:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+233: EX_JumpIfNot 439
+238:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 167 ===
+    Successors: 
+
+167: EX_PopExecutionFlow
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+19:         EX_Self
+20:         EX_IntConst 0
+26: EX_LetBool
+27:     EX_LocalVariable [CallFunc_IsHoldingCheese_ReturnValue]
+36:     EX_LocalVirtualFunction IsHoldingCheese
+49:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+58:         EX_LocalVariable [CallFunc_IsHoldingCheese_HeldItemRow]
+68: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->GetInteractText
+77:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+86:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+95:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+104:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+114: EX_Let
+123:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+132:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+141:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+            TableKey             = interaction_offer_item
+245:         EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+254:         EX_LocalVariable [CallFunc_IsHoldingCheese_ReturnValue]
+264: EX_Let
+273:     EX_LocalOutVariable [InteractText]
+282:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+291: EX_Let
+300:     EX_LocalOutVariable [LongInteractText]
+309:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+318: EX_Let
+327:     EX_LocalOutVariable [PackageText]
+336:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+345: EX_Let
+354:     EX_LocalOutVariable [LongPackageText]
+363:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+372: EX_Return
+373:     EX_Nothing
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Nibbles:168 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Nibbles
+45:     EX_IntConst 168
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport IsHoldingCheese
+=== Block @ 0 ===
+    Successors: 257 (JumpFalse), 171 (JumpTrue)
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+23:         EX_NameConst food_cheesewheel
+37:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+50:         EX_NameConst food_cheese
+65: EX_Let
+74:     EX_LocalVariable [CheeseItemRows]
+83:     EX_LocalVariable [K2Node_MakeArray_Array]
+92: EX_Let
+101:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+110:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+119:         EX_LocalVariable [Character]
+128: EX_Let
+137:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+146:     EX_PrimitiveCast 1
+148:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+157: EX_JumpIfNot 257
+162:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 257 ===
+    Successors: 
+
+257: EX_LetBool
+258:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+267:     EX_Context
+268:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+289:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+298:             EX_LocalVariable [CheeseItemRows]
+307:             EX_StructMemberContext [ItemDataTable]
+316:                 EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+326: EX_LetBool
+327:     EX_LocalOutVariable [ReturnValue]
+336:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+345: EX_Let
+354:     EX_LocalOutVariable [HeldItemRow]
+363:     EX_StructMemberContext [ItemDataTable]
+372:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+381: EX_Jump 442
+442: EX_Return
+443:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 171 ===
+    Successors: 386 (JumpFalse), 257 (JumpTrue)
+
+171: EX_Context
+172:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+193:     EX_LocalVirtualFunction GetCurrentHeldItem
+206:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+215:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+224:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemData]
+233:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Blueprint]
+243: EX_JumpIfNot 386
+248:     EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+
+=== Block @ 386 ===
+    Successors: 442
+
+386: EX_LetBool
+387:     EX_LocalOutVariable [ReturnValue]
+396:     EX_False
+397: EX_Let
+406:     EX_LocalOutVariable [HeldItemRow]
+415:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+428:         EX_NameConst None
+

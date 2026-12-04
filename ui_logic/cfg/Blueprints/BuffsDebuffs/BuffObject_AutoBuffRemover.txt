@@ -1,0 +1,182 @@
+FunctionExport ExecuteUbergraph_BuffObject_AutoBuffRemover
+=== Block @ 0 ===
+    Successors: 847 (Push), 5
+
+0: EX_PushExecutionFlow 847
+
+=== Block @ 847 ===
+    Successors: 
+
+847: EX_Return
+848:     EX_Nothing
+
+=== Block @ 168 ===
+    Successors: 513 (Push), 200
+
+168: EX_Let
+177:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+186:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+195: EX_PushExecutionFlow 513
+
+=== Block @ 513 ===
+    Successors: 168 (JumpTrue)
+
+513: EX_Let
+522:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+531:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+540:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+549:         EX_IntConst 1
+555: EX_Let
+564:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+573:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+582: EX_Jump 61
+61: EX_Let
+70:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+79:     EX_Context
+80:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+101:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+110:             EX_InstanceVariable [Buff Debuff Row Handle]
+120: EX_LetBool
+121:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+130:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+139:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+148:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+158: EX_PopExecutionFlowIfNot
+159:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 440 ===
+    Successors: 
+
+440: EX_Context
+441:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+462:     EX_VirtualFunction Broadcast_Play3DSoundEffect
+475:         EX_InstanceVariable [SoundWhenTriggered]
+484:         EX_True
+485:         EX_VectorConst 0,0,0
+510:         EX_True
+512: EX_PopExecutionFlow
+
+=== Block @ 792 ===
+    Successors: ExecuteUbergraph_BuffObject_AutoBuffRemover:15 (Latent), 846
+
+792: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+801:     EX_Self
+802:     EX_FloatConst 3
+807:     EX_StructConst import /Script/Engine->LatentActionInfo
+820:         EX_SkipOffsetConst 15
+825:         EX_IntConst 1412616630
+830:         EX_NameConst ExecuteUbergraph_BuffObject_AutoBuffRemover
+843:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 61
+
+15: EX_Let
+24:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+33:     EX_IntConst 0
+38: EX_Let
+47:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+56:     EX_IntConst 0
+
+=== Block @ 722 ===
+    Successors: 792 (JumpTrue)
+
+722: EX_LetBool
+723:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+732:     EX_Context
+733:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+754:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+763:             EX_InstanceVariable [Buff Debuff Row Handle]
+772:             EX_LocalVariable [K2Node_CustomEvent_BuffDebuffRowHandle]
+782: EX_PopExecutionFlowIfNot
+783:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+
+=== Block @ 587 ===
+    Successors: 
+
+587: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/BuffObject_SetBonus->BuffObject_SetBonus_C->Server_OnBuffApply
+596:     EX_LocalVariable [K2Node_Event_Character]
+606: EX_BindDelegate ReceivedNewBuff
+619:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+628:     EX_Self
+629: EX_LetObj
+630:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue_1]
+639:     EX_Context
+640:         EX_LocalVariable [K2Node_Event_Character]
+661:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+670:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_CharacterBuffComponent->Abiotic_CharacterBuffComponent_C
+680: EX_AddMulticastDelegate
+681:     EX_Context
+682:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue_1]
+703:         EX_InstanceVariable [ReceivedNewBuff]
+712:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+721: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 200 ===
+    Successors: 440 (JumpTrue)
+
+200: EX_LetObj
+201:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+210:     EX_Context
+211:         EX_LocalVariable [K2Node_Event_Character]
+232:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+241:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_CharacterBuffComponent->Abiotic_CharacterBuffComponent_C
+251: EX_Context
+252:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+273:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+282:         EX_InstanceVariable [Buff Debuff Row Handle]
+291:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+300:         EX_LocalVariable [CallFunc_Array_Get_Item]
+310: EX_LetBool
+311:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+320:     EX_Context
+321:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+342:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+351:             EX_LocalVariable [CallFunc_Array_Get_Item]
+360:             EX_True
+361:             EX_ByteConst 0
+363:             EX_False
+365: EX_Let
+374:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+383:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+392:         EX_LocalVariable [K2Node_Event_Character]
+401: EX_Let
+410:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+419:     EX_PrimitiveCast 1
+421:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+430: EX_PopExecutionFlowIfNot
+431:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 846 ===
+    Successors: 
+
+846: EX_PopExecutionFlow
+
+FunctionExport ReceivedNewBuff
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_AutoBuffRemover:722 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_BuffDebuffRowHandle]
+9:     EX_LocalVariable [BuffDebuffRowHandle]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_AutoBuffRemover
+27:     EX_IntConst 722
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_AutoBuffRemover:587 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_AutoBuffRemover
+27:     EX_IntConst 587
+33: EX_Return
+34:     EX_Nothing
+

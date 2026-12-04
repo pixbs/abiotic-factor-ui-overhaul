@@ -1,0 +1,193 @@
+FunctionExport ExecuteUbergraph_WBP_ModioDefaultPlatformUsername
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 38 ===
+    Successors: 
+
+38: EX_Return
+39:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 38
+
+10: EX_LocalVirtualFunction OnSetDataSource
+23:     EX_LocalVariable [K2Node_Event_InDataSource]
+33: EX_Jump 38
+
+FunctionExport GetModioUserNameTextWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Widget]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIHasTextWidget
+27:         EX_InstanceVariable [ModioUserNameTextBlock]
+36: EX_Return
+37:     EX_Nothing
+
+FunctionExport GetPlatformUserNameTextWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Widget]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIHasTextWidget
+27:         EX_InstanceVariable [PlatformUserNameTextBlock]
+36: EX_Return
+37:     EX_Nothing
+
+FunctionExport OnSetDataSource
+=== Block @ 0 ===
+    Successors: 855 (JumpFalse), 122 (JumpTrue)
+
+0: EX_FinalFunction import /Script/ModioUICore->ModioUIDataSourceWidget->SetDataSource
+9:     EX_LocalVariable [InDataSource]
+19: EX_LetObj
+20:     EX_LocalVariable [CallFunc_GetDataSource_ReturnValue]
+29:     EX_VirtualFunction GetDataSource
+43: EX_Let
+52:     EX_LocalVariable [K2Node_DynamicCast_AsModio_User_UIDetails]
+61:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUserUIDetails
+70:         EX_LocalVariable [CallFunc_GetDataSource_ReturnValue]
+79: EX_Let
+88:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+97:     EX_PrimitiveCast 2
+99:         EX_LocalVariable [K2Node_DynamicCast_AsModio_User_UIDetails]
+108: EX_JumpIfNot 855
+113:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 855 ===
+    Successors: 
+
+855: EX_Let
+864:     EX_LocalVariable [CallFunc_GetFullUser_ReturnValue]
+873:     EX_StructConst import /Script/Modio->ModioUser
+886:         EX_StructConst import /Script/Modio->ModioUserID
+900:         EX_StringConst 
+902:         EX_StructConst import /Script/CoreUObject->DateTime
+916:         EX_StringConst 
+918:         EX_StringConst 
+921: EX_Jump 177
+177: EX_Let
+186:     EX_LocalVariable [PlatformUserNameString]
+195:     EX_StructMemberContext [DisplayNamePortal]
+204:         EX_LocalVariable [CallFunc_GetFullUser_ReturnValue]
+213: EX_LocalVirtualFunction GetModioUserNameTextWidget
+226:     EX_LocalVariable [CallFunc_GetModioUserNameTextWidget_Widget]
+236: EX_Let
+245:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue_1]
+254:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+263:         EX_StructMemberContext [Username]
+272:             EX_LocalVariable [CallFunc_GetFullUser_ReturnValue]
+282: EX_Context
+283:     EX_InterfaceContext
+284:         EX_LocalVariable [CallFunc_GetModioUserNameTextWidget_Widget]
+305:     EX_VirtualFunction SetWidgetText
+318:         EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue_1]
+328: EX_LocalVirtualFunction GetPlatformUserNameTextWidget
+341:     EX_LocalVariable [CallFunc_GetPlatformUserNameTextWidget_Widget]
+351: EX_Let
+360:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+369:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+378:         EX_TextConst
+381: EX_Let
+390:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+399:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+408:         EX_LocalVariable [PlatformUserNameString]
+418: EX_Let
+427:     EX_StructMemberContext [ArgumentName]
+436:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+445:     EX_StringConst 0
+448: EX_Let
+457:     EX_StructMemberContext [ArgumentValueType]
+466:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+475:     EX_ByteConst 4
+477: EX_Let
+486:     EX_StructMemberContext [ArgumentValue]
+495:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+504:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+513: EX_Let
+522:     EX_StructMemberContext [ArgumentValueInt]
+531:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+540:     EX_Int64Const 0
+549: EX_Let
+558:     EX_StructMemberContext [ArgumentValueFloat]
+567:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+576:     EX_FloatConst 0
+581: EX_Let
+590:     EX_StructMemberContext [ArgumentValueDouble]
+599:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+608:     EX_DoubleConst 0
+617: EX_Let
+626:     EX_StructMemberContext [ArgumentValueGender]
+635:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+644:     EX_ByteConst 0
+646: EX_SetArray
+647:     EX_LocalVariable [K2Node_MakeArray_Array]
+656:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+666: EX_Let
+675:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+684:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+693:         EX_InstanceVariable [PlatformUserNameFormat]
+702:         EX_LocalVariable [K2Node_MakeArray_Array]
+712: EX_LetBool
+713:     EX_LocalVariable [CallFunc_IsEmpty_ReturnValue]
+722:     EX_CallMath import /Script/Engine->KismetStringLibrary->IsEmpty
+731:         EX_LocalVariable [PlatformUserNameString]
+741: EX_LetBool
+742:     EX_LocalVariable [Temp_bool_Variable]
+751:     EX_LocalVariable [CallFunc_IsEmpty_ReturnValue]
+760: EX_Context
+761:     EX_InterfaceContext
+762:         EX_LocalVariable [CallFunc_GetPlatformUserNameTextWidget_Widget]
+783:     EX_VirtualFunction SetWidgetText
+796:         EX_SwitchValue
+803:             EX_LocalVariable [Temp_bool_Variable]
+796:             case 0:
+812:                 EX_False
+817:                 EX_LocalVariable [CallFunc_Format_ReturnValue]
+796:             case 1:
+826:                 EX_True
+831:                 EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+796:             default:
+840:                 EX_LocalVariable [K2Node_Select_Default]
+850: EX_Jump 926
+926: EX_Return
+927:     EX_Nothing
+
+=== Block @ 122 ===
+    Successors: 177
+
+122: EX_Let
+131:     EX_LocalVariable [CallFunc_GetFullUser_ReturnValue]
+140:     EX_Context
+141:         EX_InterfaceContext
+142:             EX_LocalVariable [K2Node_DynamicCast_AsModio_User_UIDetails]
+163:         EX_VirtualFunction GetFullUser
+
+FunctionExport PreConstruct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultPlatformUsername:38 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_IsDesignTime]
+9:     EX_LocalVariable [IsDesignTime]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultPlatformUsername
+27:     EX_IntConst 38
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetDataSource
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultPlatformUsername:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InDataSource]
+9:     EX_LocalVariable [InDataSource]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultPlatformUsername
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

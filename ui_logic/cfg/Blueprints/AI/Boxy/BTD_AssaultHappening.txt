@@ -1,0 +1,150 @@
+FunctionExport ExecuteUbergraph_BTD_AssaultHappening
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Return
+11:     EX_Nothing
+
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 552 (Push), 5
+
+0: EX_PushExecutionFlow 552
+
+=== Block @ 552 ===
+    Successors: 
+
+552: EX_Return
+553:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 443 ===
+    Successors: 552
+
+443: EX_LetBool
+444:     EX_LocalOutVariable [ReturnValue]
+453:     EX_False
+454: EX_Jump 552
+
+=== Block @ 49 ===
+    Successors: 459 (JumpFalse), 92 (JumpTrue)
+
+49: EX_LetBool
+50:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+59:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+68:         EX_InstanceVariable [AIDIrector]
+78: EX_JumpIfNot 459
+83:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 459 ===
+    Successors: 547 (JumpTrue)
+
+459: EX_LetObj
+460:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+469:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+478:         EX_Self
+479:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+489: EX_LetObj
+490:     EX_InstanceVariable [AIDIrector]
+499:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+508: EX_LetBool
+509:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+518:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+527:         EX_InstanceVariable [AIDIrector]
+537: EX_PopExecutionFlowIfNot
+538:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 92 ===
+    Successors: 148 (JumpTrue)
+
+92: EX_LetBool
+93:     EX_LocalVariable [CallFunc_IsAssaultHappening_ReturnValue]
+102:     EX_Context
+103:         EX_InstanceVariable [AIDIrector]
+124:         EX_LocalVirtualFunction IsAssaultHappening
+138: EX_PopExecutionFlowIfNot
+139:     EX_LocalVariable [CallFunc_IsAssaultHappening_ReturnValue]
+
+=== Block @ 148 ===
+    Successors: 427 (JumpTrue)
+
+148: EX_Let
+157:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+166:     EX_Context
+167:         EX_LocalVariable [ControlledPawn]
+188:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+198: EX_Let
+207:     EX_LocalVariable [CallFunc_Vector_DistanceSquared_ReturnValue]
+216:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_DistanceSquared
+225:         EX_Context
+226:             EX_InstanceVariable [AIDIrector]
+247:             EX_InstanceVariable [Assault_BenchTargetLocation]
+256:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+266: EX_LetBool
+267:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+276:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+285:         EX_InstanceVariable [OptionalDistanceFromBench]
+294:         EX_DoubleConst 0
+304: EX_Let
+313:     EX_LocalVariable [CallFunc_Square_ReturnValue]
+322:     EX_CallMath import /Script/Engine->KismetMathLibrary->Square
+331:         EX_InstanceVariable [OptionalDistanceFromBench]
+341: EX_LetBool
+342:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+351:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+360:         EX_LocalVariable [CallFunc_Vector_DistanceSquared_ReturnValue]
+369:         EX_LocalVariable [CallFunc_Square_ReturnValue]
+379: EX_LetBool
+380:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+389:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+398:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+407:         EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+417: EX_PopExecutionFlowIfNot
+418:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 427 ===
+    Successors: 552
+
+427: EX_LetBool
+428:     EX_LocalOutVariable [ReturnValue]
+437:     EX_True
+438: EX_Jump 552
+
+=== Block @ 547 ===
+    Successors: 92
+
+547: EX_Jump 92
+
+=== Block @ 5 ===
+    Successors: 443 (Push), 10
+
+5: EX_PushExecutionFlow 443
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_LocalVariable [ControlledPawn]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport ReceiveExecutionStartAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTD_AssaultHappening:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTD_AssaultHappening
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

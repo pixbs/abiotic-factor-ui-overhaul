@@ -1,0 +1,104 @@
+FunctionExport ExecuteUbergraph_BuffObject_UnlockCosmetic_Parent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 368 ===
+    Successors: 584
+
+368: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+377:     EX_Self
+378:     EX_StringConst Unlock Cosmetics buff was applied without any unlock data, please check that you're using the right buff object class and that it's set up correctly!
+529:     EX_True
+530:     EX_True
+531:     EX_StructConst import /Script/CoreUObject->LinearColor
+544:         EX_FloatConst 1
+549:         EX_FloatConst 0
+554:         EX_FloatConst 0.12303
+559:         EX_FloatConst 1
+565:     EX_FloatConst 5
+570:     EX_NameConst None
+
+=== Block @ 75 ===
+    Successors: 584 (JumpFalse), 154 (JumpTrue)
+
+75: EX_Let
+84:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+93:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+102:         EX_LocalVariable [K2Node_Event_Character]
+111: EX_Let
+120:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+129:     EX_PrimitiveCast 1
+131:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+140: EX_JumpIfNot 584
+145:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 584 ===
+    Successors: 
+
+584: EX_Return
+585:     EX_Nothing
+
+=== Block @ 154 ===
+    Successors: 584 (JumpFalse), 197 (JumpTrue)
+
+154: EX_LetBool
+155:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+164:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+173:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+183: EX_JumpIfNot 584
+188:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 197 ===
+    Successors: 584 (JumpFalse), 318 (JumpTrue)
+
+197: EX_LetObj
+198:     EX_LocalVariable [CallFunc_GetController_ReturnValue]
+207:     EX_Context
+208:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+229:         EX_FinalFunction import /Script/Engine->Pawn->GetController
+239: EX_Let
+248:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+257:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+266:         EX_LocalVariable [CallFunc_GetController_ReturnValue]
+275: EX_Let
+284:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+293:     EX_PrimitiveCast 1
+295:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+304: EX_JumpIfNot 584
+309:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 318 ===
+    Successors: 584
+
+318: EX_Context
+319:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+340:     EX_VirtualFunction Client_UnlockCustomization
+353:         EX_InstanceVariable [CustomizationsToUnlock]
+363: EX_Jump 584
+
+=== Block @ 10 ===
+    Successors: 368 (JumpFalse), 75 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+20:     EX_Context
+21:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+42:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+51:             EX_InstanceVariable [CustomizationsToUnlock]
+61: EX_JumpIfNot 368
+66:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_UnlockCosmetic_Parent:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_UnlockCosmetic_Parent
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

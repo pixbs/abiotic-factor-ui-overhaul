@@ -1,0 +1,238 @@
+FunctionExport ExecuteUbergraph_Trigger_NarrativeNPCUpdate
+=== Block @ 0 ===
+    Successors: 1053 (Push), 5
+
+0: EX_PushExecutionFlow 1053
+
+=== Block @ 1053 ===
+    Successors: 
+
+1053: EX_Return
+1054:     EX_Nothing
+
+=== Block @ 233 ===
+    Successors: 
+
+233: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+242:     EX_Self
+243:     EX_StringConst ERROR: Hit Narrative NPC update trigger but no NPC was selected, so nothing will happen.
+333:     EX_True
+334:     EX_True
+335:     EX_StructConst import /Script/CoreUObject->LinearColor
+348:         EX_FloatConst 1
+353:         EX_FloatConst 0.22402
+358:         EX_FloatConst 0
+363:         EX_FloatConst 1
+369:     EX_FloatConst 33
+374:     EX_NameConst None
+388: EX_PopExecutionFlow
+
+=== Block @ 58 ===
+    Successors: 832 (Push), 63
+
+58: EX_PushExecutionFlow 832
+
+=== Block @ 832 ===
+    Successors: 918 (JumpTrue)
+
+832: EX_Context
+833:     EX_InstanceVariable [NPCToUpdate]
+854:     EX_LocalVirtualFunction SetNewNarrativeState
+867:         EX_InstanceVariable [NewNPCState]
+877: EX_LetBool
+878:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+887:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+896:         EX_InstanceVariable [NewNPCState]
+905:         EX_ByteConst 1
+908: EX_PopExecutionFlowIfNot
+909:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+
+=== Block @ 743 ===
+    Successors: 753 (JumpTrue)
+
+743: EX_PopExecutionFlowIfNot
+744:     EX_InstanceVariable [ChangeNPCBeckonInterval]
+
+=== Block @ 585 ===
+    Successors: 624 (JumpTrue)
+
+585: EX_LetBool
+586:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+595:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+604:         EX_InstanceVariable [New_NPCConversationRow]
+614: EX_PopExecutionFlowIfNot
+615:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 538 ===
+    Successors: 548 (JumpTrue)
+
+538: EX_PopExecutionFlowIfNot
+539:     EX_InstanceVariable [DeleteNPC?]
+
+=== Block @ 389 ===
+    Successors: 399 (JumpTrue)
+
+389: EX_PopExecutionFlowIfNot
+390:     EX_InstanceVariable [KillNPC?]
+
+=== Block @ 122 ===
+    Successors: 
+
+122: EX_Context
+123:     EX_InstanceVariable [NPCToUpdate]
+144:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+154: EX_LetObj
+155:     EX_Context
+156:         EX_InstanceVariable [NPCToUpdate]
+177:         EX_InstanceVariable [IdleAnimation]
+186:     EX_InstanceVariable [NewIdleAnimation]
+195: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+204:     EX_InstanceVariable [NPCToUpdate]
+213:     EX_IntConst 105
+218:     EX_NameConst IdleAnimation
+232: EX_PopExecutionFlow
+
+=== Block @ 399 ===
+    Successors: 
+
+399: EX_Context
+400:     EX_InstanceVariable [NPCToUpdate]
+421:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+431: EX_LetBool
+432:     EX_Context
+433:         EX_InstanceVariable [NPCToUpdate]
+454:         EX_InstanceVariable [IsDead]
+463:     EX_True
+464: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+473:     EX_InstanceVariable [NPCToUpdate]
+482:     EX_IntConst 39
+487:     EX_NameConst IsDead
+501: EX_Context
+502:     EX_InstanceVariable [NPCToUpdate]
+523:     EX_LocalVirtualFunction OnRep_IsDead
+537: EX_PopExecutionFlow
+
+=== Block @ 548 ===
+    Successors: 
+
+548: EX_Context
+549:     EX_InstanceVariable [NPCToUpdate]
+570:     EX_VirtualFunction K2_DestroyActor
+584: EX_PopExecutionFlow
+
+=== Block @ 624 ===
+    Successors: 
+
+624: EX_Context
+625:     EX_InstanceVariable [NPCToUpdate]
+646:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+656: EX_Let
+665:     EX_Context
+666:         EX_InstanceVariable [NPCToUpdate]
+687:         EX_InstanceVariable [NarrativeNPC_ConversationRow]
+696:     EX_InstanceVariable [New_NPCConversationRow]
+705: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+714:     EX_InstanceVariable [NPCToUpdate]
+723:     EX_IntConst 102
+728:     EX_NameConst NarrativeNPC_ConversationRow
+742: EX_PopExecutionFlow
+
+=== Block @ 753 ===
+    Successors: 
+
+753: EX_Let
+762:     EX_LocalVariable [K2Node_VariableSet_BeckonInterval_ImplicitCast]
+771:     EX_PrimitiveCast 3
+773:         EX_InstanceVariable [New_NPCBeckonInterval]
+782: EX_Let
+791:     EX_Context
+792:         EX_InstanceVariable [NPCToUpdate]
+813:         EX_InstanceVariable [BeckonInterval]
+822:     EX_LocalVariable [K2Node_VariableSet_BeckonInterval_ImplicitCast]
+831: EX_PopExecutionFlow
+
+=== Block @ 918 ===
+    Successors: 
+
+918: EX_Context
+919:     EX_InstanceVariable [NPCToUpdate]
+940:     EX_LocalVirtualFunction RestartBeckonTimer
+954: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 233 (JumpFalse), 58 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_InstanceVariable [NPCToUpdate]
+44: EX_JumpIfNot 233
+49:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 955 ===
+    Successors: ExecuteUbergraph_Trigger_NarrativeNPCUpdate:15 (Latent), 1052
+
+955: EX_LocalFinalFunction import /Game/Blueprints/Environment/Triggers/Abiotic_TriggerVolume_ParentBP->Abiotic_TriggerVolume_ParentBP_C->OnTrigger
+965: EX_Let
+974:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+983:     EX_PrimitiveCast 3
+985:         EX_InstanceVariable [UpdateDelay]
+994: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1003:     EX_Self
+1004:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1013:     EX_StructConst import /Script/Engine->LatentActionInfo
+1026:         EX_SkipOffsetConst 15
+1031:         EX_IntConst -710876542
+1036:         EX_NameConst ExecuteUbergraph_Trigger_NarrativeNPCUpdate
+1049:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 63 ===
+    Successors: 743 (Push), 68
+
+63: EX_PushExecutionFlow 743
+
+=== Block @ 1052 ===
+    Successors: 
+
+1052: EX_PopExecutionFlow
+
+=== Block @ 68 ===
+    Successors: 585 (Push), 73
+
+68: EX_PushExecutionFlow 585
+
+=== Block @ 73 ===
+    Successors: 538 (Push), 78
+
+73: EX_PushExecutionFlow 538
+
+=== Block @ 78 ===
+    Successors: 389 (Push), 83
+
+78: EX_PushExecutionFlow 389
+
+=== Block @ 83 ===
+    Successors: 122 (JumpTrue)
+
+83: EX_LetBool
+84:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+93:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+102:         EX_InstanceVariable [NewIdleAnimation]
+112: EX_PopExecutionFlowIfNot
+113:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+FunctionExport OnTrigger
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Trigger_NarrativeNPCUpdate:955 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Trigger_NarrativeNPCUpdate
+9:     EX_IntConst 955
+15: EX_Return
+16:     EX_Nothing
+

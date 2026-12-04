@@ -1,0 +1,663 @@
+FunctionExport Broadcast_DoRangedAttackFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:2629 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+9:     EX_IntConst 2629
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+=== Block @ 0 ===
+    Successors: 2973 (Push), 5
+
+0: EX_PushExecutionFlow 2973
+
+=== Block @ 2973 ===
+    Successors: 
+
+2973: EX_Return
+2974:     EX_Nothing
+
+=== Block @ 17 ===
+    Successors: 
+
+17: EX_LetBool
+18:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+27:     EX_True
+28: EX_PopExecutionFlow
+
+=== Block @ 568 ===
+    Successors: 627
+
+568: EX_Let
+577:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue]
+586:     EX_VirtualFunction PlayAnimMontage
+599:         EX_ObjectConst import /Game/Animations/Characters/GKHeavy/Anim_GKHeavy_Combat_Fire_Loop_Montage->Anim_GKHeavy_Combat_Fire_Loop_Montage
+608:         EX_FloatConst 1
+613:         EX_NameConst None
+
+=== Block @ 264 ===
+    Successors: 568
+
+264: EX_Let
+273:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+282:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+291:         EX_DoubleConst 1000
+301: EX_Let
+310:     EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+319:     EX_Context
+320:         EX_InstanceVariable [LMG]
+341:         EX_FinalFunction import /Script/Engine->SceneComponent->GetForwardVector
+351: EX_Let
+360:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+369:     EX_Context
+370:         EX_InstanceVariable [LMG]
+391:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+401: EX_Let
+410:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+419:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+428:         EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+437:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+447: EX_Let
+456:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+465:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+474:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+483:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+493: EX_Context
+494:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+515:     EX_LocalVirtualFunction CreateHitscanTracer
+528:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+537:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+546:         EX_DoubleConst 1000
+555:         EX_True
+556:         EX_False
+557:         EX_ObjectConst import /Game/Developers/Jacob/BulletTracer/BP_BulletTracer->BP_BulletTracer_C
+566:         EX_Self
+
+=== Block @ 652 ===
+    Successors: 662 (JumpTrue)
+
+652: EX_PopExecutionFlowIfNot
+653:     EX_LocalVariable [Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable]
+
+=== Block @ 936 ===
+    Successors: 951 (JumpFalse), 950 (JumpTrue)
+
+936: EX_JumpIfNot 951
+941:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 992 ===
+    Successors: 17 (JumpTrue)
+
+992: EX_LetBool
+993:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+1002:     EX_True
+1003: EX_Jump 15
+15: EX_PopExecutionFlowIfNot
+16:     EX_False
+
+=== Block @ 651 ===
+    Successors: 
+
+651: EX_PopExecutionFlow
+
+=== Block @ 662 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:29 (Latent), 935
+
+662: EX_LetBool
+663:     EX_InstanceVariable [FireLoopActive]
+672:     EX_True
+673: EX_Let
+682:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+691:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+700:         EX_Self
+702: EX_Let
+711:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+720:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+729:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+738:         EX_InstanceVariable [TimeSinceFireStarted]
+748: EX_Let
+757:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+766:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+775:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+784:         EX_DoubleConst 0
+793:         EX_DoubleConst 2.5
+802:         EX_DoubleConst 0.4
+811:         EX_DoubleConst 0.1
+821: EX_Let
+830:     EX_LocalVariable [K2Node_VariableSet_RangedAttack_Cooldown_ImplicitCast]
+839:     EX_PrimitiveCast 3
+841:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+850: EX_Let
+859:     EX_InstanceVariable [RangedAttack_Cooldown]
+868:     EX_LocalVariable [K2Node_VariableSet_RangedAttack_Cooldown_ImplicitCast]
+877: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+886:     EX_Self
+887:     EX_InstanceVariable [RangedAttack_Cooldown]
+896:     EX_StructConst import /Script/Engine->LatentActionInfo
+909:         EX_SkipOffsetConst 29
+914:         EX_IntConst -1847118494
+919:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+932:         EX_Self
+
+=== Block @ 29 ===
+    Successors: 568 (JumpFalse), 264 (JumpTrue)
+
+29: EX_Context
+30:     EX_InstanceVariable [LMG_Fire_Cue]
+51:     EX_VirtualFunction Play
+64:         EX_FloatConst 0
+70: EX_LetObj
+71:     EX_LocalVariable [CallFunc_SpawnSystemAttached_ReturnValue]
+80:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAttached
+89:         EX_InstanceVariable [MuzzleFlashFX]
+98:         EX_InstanceVariable [LMG]
+107:         EX_NameConst muzzle
+120:         EX_VectorConst 0,0,0
+145:         EX_RotationConst 0,0,0
+170:         EX_ByteConst 2
+172:         EX_True
+173:         EX_True
+174:         EX_ByteConst 1
+176:         EX_True
+178: EX_Let
+187:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+196:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+205:         EX_IntConst 0
+210:         EX_IntConst 5
+216: EX_LetBool
+217:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+226:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+235:         EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+244:         EX_IntConst 0
+250: EX_JumpIfNot 568
+255:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+
+=== Block @ 951 ===
+    Successors: 980 (JumpFalse), 968 (JumpTrue)
+
+951: EX_LetBool
+952:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+961:     EX_True
+962: EX_JumpIfNot 980
+967:     EX_True
+
+=== Block @ 950 ===
+    Successors: 
+
+950: EX_PopExecutionFlow
+
+=== Block @ 980 ===
+    Successors: 
+
+980: EX_LetBool
+981:     EX_LocalVariable [Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable]
+990:     EX_True
+991: EX_PopExecutionFlow
+
+=== Block @ 968 ===
+    Successors: 
+
+968: EX_LetBool
+969:     EX_LocalVariable [Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable]
+978:     EX_False
+979: EX_PopExecutionFlow
+
+=== Block @ 1018 ===
+    Successors: 
+
+1018: EX_LetBool
+1019:     EX_LocalVariable [Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable]
+1028:     EX_False
+1029: EX_PopExecutionFlow
+
+=== Block @ 1169 ===
+    Successors: 2227 (JumpFalse), 2203 (JumpTrue)
+
+1169: EX_Let
+1178:     EX_LocalVariable [Temp_softobject_Variable]
+1187:     EX_SoftObjectConst
+1188:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_03_Dialogue.End_Jotun_BossFightCombat_03_Dialogue
+1297: EX_Let
+1306:     EX_LocalVariable [Temp_softobject_Variable_1]
+1315:     EX_SoftObjectConst
+1316:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_02_Dialogue.End_Jotun_BossFightCombat_02_Dialogue
+1425: EX_Let
+1434:     EX_LocalVariable [Temp_softobject_Variable_2]
+1443:     EX_SoftObjectConst
+1444:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_01_Dialogue.End_Jotun_BossFightCombat_01_Dialogue
+1553: EX_Let
+1562:     EX_LocalVariable [Temp_softobject_Variable_3]
+1571:     EX_SoftObjectConst
+1572:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_04_Dialogue.End_Jotun_BossFightCombat_04_Dialogue
+1681: EX_Let
+1690:     EX_LocalVariable [Temp_softobject_Variable_4]
+1699:     EX_SoftObjectConst
+1700:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_05_Dialogue.End_Jotun_BossFightCombat_05_Dialogue
+1809: EX_Let
+1818:     EX_LocalVariable [Temp_softobject_Variable_5]
+1827:     EX_SoftObjectConst
+1828:         EX_StringConst /Game/Audio/NarrativeNPCs/JOTUN/End_Jotun_BossFightCombat_06_Dialogue.End_Jotun_BossFightCombat_06_Dialogue
+1937: EX_Let
+1946:     EX_LocalVariable [Temp_int_Variable]
+1955:     EX_InstanceVariable [LastShoutLineIndex]
+1964: EX_VirtualFunction Broadcast_DialogSpeak
+1977:     EX_SwitchValue
+1984:         EX_LocalVariable [Temp_int_Variable]
+1977:         case 0:
+1993:             EX_IntConst 0
+2002:             EX_LocalVariable [Temp_softobject_Variable_2]
+1977:         case 1:
+2011:             EX_IntConst 1
+2020:             EX_LocalVariable [Temp_softobject_Variable_1]
+1977:         case 2:
+2029:             EX_IntConst 2
+2038:             EX_LocalVariable [Temp_softobject_Variable]
+1977:         case 3:
+2047:             EX_IntConst 3
+2056:             EX_LocalVariable [Temp_softobject_Variable_3]
+1977:         case 4:
+2065:             EX_IntConst 4
+2074:             EX_LocalVariable [Temp_softobject_Variable_4]
+1977:         case 5:
+2083:             EX_IntConst 5
+2092:             EX_LocalVariable [Temp_softobject_Variable_5]
+1977:         default:
+2101:             EX_LocalVariable [K2Node_Select_Default]
+2110:     EX_ByteConst 1
+2113: EX_Let
+2122:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2131:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2140:         EX_InstanceVariable [LastShoutLineIndex]
+2149:         EX_IntConst 1
+2155: EX_LetBool
+2156:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+2165:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+2174:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2183:         EX_IntConst 5
+2189: EX_JumpIfNot 2227
+2194:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 2227 ===
+    Successors: 
+
+2227: EX_Let
+2236:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2245:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2254:         EX_InstanceVariable [LastShoutLineIndex]
+2263:         EX_IntConst 1
+2269: EX_Let
+2278:     EX_InstanceVariable [LastShoutLineIndex]
+2287:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2296: EX_PopExecutionFlow
+
+=== Block @ 2203 ===
+    Successors: 
+
+2203: EX_Let
+2212:     EX_InstanceVariable [LastShoutLineIndex]
+2221:     EX_IntConst 0
+2226: EX_PopExecutionFlow
+
+=== Block @ 2297 ===
+    Successors: 
+
+2297: EX_LetBool
+2298:     EX_LocalVariable [Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable]
+2307:     EX_True
+2308: EX_PopExecutionFlow
+
+=== Block @ 2519 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:1030 (Latent), 2573
+
+2519: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+2528:     EX_Self
+2529:     EX_FloatConst 0.7
+2534:     EX_StructConst import /Script/Engine->LatentActionInfo
+2547:         EX_SkipOffsetConst 1030
+2552:         EX_IntConst 1092284727
+2557:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+2570:         EX_Self
+
+=== Block @ 2574 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:1008 (Latent), 2628
+
+2574: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+2583:     EX_Self
+2584:     EX_FloatConst 0.25
+2589:     EX_StructConst import /Script/Engine->LatentActionInfo
+2602:         EX_SkipOffsetConst 1008
+2607:         EX_IntConst -124084323
+2612:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+2625:         EX_Self
+
+=== Block @ 627 ===
+    Successors: 652 (Push), 632
+
+627: EX_PushExecutionFlow 652
+
+=== Block @ 2459 ===
+    Successors: 2309 (Push), 2464
+
+2459: EX_PushExecutionFlow 2309
+
+=== Block @ 2402 ===
+    Successors: 
+
+2402: EX_Let
+2411:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+2420:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+2429:         EX_Self
+2431: EX_Let
+2440:     EX_InstanceVariable [TimeSinceFireStarted]
+2449:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+2458: EX_PopExecutionFlow
+
+=== Block @ 2309 ===
+    Successors: 2297 (Push), 2314
+
+2309: EX_PushExecutionFlow 2297
+
+=== Block @ 1092 ===
+    Successors: 1169 (JumpTrue)
+
+1092: EX_Let
+1101:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+1110:     EX_PrimitiveCast 4
+1112:         EX_InstanceVariable [RangedAttack_Cooldown]
+1121: EX_LetBool
+1122:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+1131:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+1140:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+1149:         EX_DoubleConst 0.5
+1159: EX_PopExecutionFlowIfNot
+1160:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 1030 ===
+    Successors: 
+
+1030: EX_Let
+1039:     EX_InstanceVariable [TimeSinceFireStarted]
+1048:     EX_DoubleConst 0
+1057: EX_Let
+1066:     EX_InstanceVariable [RangedAttack_Cooldown]
+1075:     EX_FloatConst 0.4
+1080: EX_LetBool
+1081:     EX_InstanceVariable [FireLoopActive]
+1090:     EX_False
+1091: EX_PopExecutionFlow
+
+=== Block @ 1008 ===
+    Successors: 1018 (Push), 1013
+
+1008: EX_PushExecutionFlow 1018
+
+=== Block @ 2673 ===
+    Successors: 2806 (JumpFalse), 2718 (JumpTrue)
+
+2673: EX_LetBool
+2674:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2683:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2692:         EX_LocalVariable [K2Node_CustomEvent_PlayState]
+2701:         EX_ByteConst 0
+2704: EX_JumpIfNot 2806
+2709:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2672 ===
+    Successors: 
+
+2672: EX_PopExecutionFlow
+
+=== Block @ 2806 ===
+    Successors: 
+
+2806: EX_Context
+2807:     EX_InstanceVariable [BreathingAudio]
+2828:     EX_VirtualFunction Stop
+2842: EX_PopExecutionFlow
+
+=== Block @ 2718 ===
+    Successors: 2764 (JumpFalse), 2763 (JumpTrue)
+
+2718: EX_LetBool
+2719:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+2728:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+2737:         EX_LocalVariable [K2Node_CustomEvent_PlayState]
+2746:         EX_ByteConst 1
+2749: EX_JumpIfNot 2764
+2754:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2764 ===
+    Successors: 
+
+2764: EX_Context
+2765:     EX_InstanceVariable [BreathingAudio]
+2786:     EX_VirtualFunction Play
+2799:         EX_FloatConst 0
+2805: EX_PopExecutionFlow
+
+=== Block @ 2763 ===
+    Successors: 
+
+2763: EX_PopExecutionFlow
+
+=== Block @ 2629 ===
+    Successors: 
+
+2629: EX_Jump 2319
+2319: EX_LocalVirtualFunction ToggleLMGAudio
+2333: EX_PopExecutionFlow
+
+=== Block @ 2918 ===
+    Successors: 
+
+2918: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2927:     EX_Self
+2928:     EX_FloatConst 0
+2933:     EX_StructConst import /Script/Engine->LatentActionInfo
+2946:         EX_IntConst -1
+2951:         EX_IntConst -1428869359
+2956:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+2969:         EX_Self
+2972: EX_PopExecutionFlow
+
+=== Block @ 2634 ===
+    Successors: 2673 (JumpFalse), 2672 (JumpTrue)
+
+2634: EX_LocalVirtualFunction IsDeadOrDBNO?
+2647:     EX_True
+2648:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+2658: EX_JumpIfNot 2673
+2663:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 2843 ===
+    Successors: 
+
+2843: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C->ReceiveBeginPlay
+2853: EX_BindDelegate RadioOpenClose
+2866:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2875:     EX_Self
+2876: EX_AddMulticastDelegate
+2877:     EX_Context
+2878:         EX_InstanceVariable [CharacterVoiceAudio]
+2899:         EX_InstanceVariable [OnAudioPlayStateChanged]
+2908:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2917: EX_PopExecutionFlow
+
+=== Block @ 2334 ===
+    Successors: 2519 (Push), 2339
+
+2334: EX_PushExecutionFlow 2519
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 935 ===
+    Successors: 
+
+935: EX_PopExecutionFlow
+
+=== Block @ 2573 ===
+    Successors: 
+
+2573: EX_PopExecutionFlow
+
+=== Block @ 2628 ===
+    Successors: 
+
+2628: EX_PopExecutionFlow
+
+=== Block @ 632 ===
+    Successors: 936 (Push), 637
+
+632: EX_PushExecutionFlow 936
+
+=== Block @ 2464 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:1092 (Latent), 2518
+
+2464: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2473:     EX_Self
+2474:     EX_FloatConst 12
+2479:     EX_StructConst import /Script/Engine->LatentActionInfo
+2492:         EX_SkipOffsetConst 1092
+2497:         EX_IntConst 369315678
+2502:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+2515:         EX_Self
+
+=== Block @ 2314 ===
+    Successors: 632
+
+2314: EX_Jump 632
+
+=== Block @ 1013 ===
+    Successors: 632
+
+1013: EX_Jump 632
+
+=== Block @ 2339 ===
+    Successors: 2574 (Push), 2344
+
+2339: EX_PushExecutionFlow 2574
+
+=== Block @ 637 ===
+    Successors: 992 (JumpFalse), 651 (JumpTrue)
+
+637: EX_JumpIfNot 992
+642:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+=== Block @ 2518 ===
+    Successors: 
+
+2518: EX_PopExecutionFlow
+
+=== Block @ 2344 ===
+    Successors: 627 (Push), 2349
+
+2344: EX_PushExecutionFlow 627
+
+=== Block @ 2349 ===
+    Successors: 2459 (Push), 2354
+
+2349: EX_PushExecutionFlow 2459
+
+=== Block @ 2354 ===
+    Successors: 2402 (JumpTrue)
+
+2354: EX_LetBool
+2355:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+2364:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_DoubleDouble
+2373:         EX_InstanceVariable [TimeSinceFireStarted]
+2382:         EX_DoubleConst 0
+2392: EX_PopExecutionFlowIfNot
+2393:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [Mesh]
+19:     EX_InstanceVariable [Legs]
+28:     EX_InstanceVariable [Torso]
+38: EX_Let
+47:     EX_LocalOutVariable [Components]
+56:     EX_LocalVariable [K2Node_MakeArray_Array]
+65: EX_LetBool
+66:     EX_LocalOutVariable [DontHighlightPowerCord]
+75:     EX_False
+76: EX_Return
+77:     EX_Nothing
+
+FunctionExport Local_DoHitReaction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:2918 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+9:     EX_IntConst 2918
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RadioOpenClose
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:2634 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_PlayState]
+9:     EX_LocalVariable [PlayState]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+27:     EX_IntConst 2634
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:2843 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+9:     EX_IntConst 2843
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ShouldTick
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_True
+11: EX_Return
+12:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ToggleLMGAudio
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy:2334 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Heavy
+9:     EX_IntConst 2334
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [Legs]
+22:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+31:         EX_InstanceVariable [Mesh]
+40:         EX_True
+41:         EX_False
+43: EX_Context
+44:     EX_InstanceVariable [Torso]
+65:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+74:         EX_InstanceVariable [Mesh]
+83:         EX_True
+84:         EX_False
+86: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->UserConstructionScript
+96: EX_Return
+97:     EX_Nothing
+

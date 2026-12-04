@@ -1,0 +1,213 @@
+FunctionExport ExecuteUbergraph_Weapon_Melee_ImpactHammer
+=== Block @ 0 ===
+    Successors: 323 (Push), 5
+
+0: EX_PushExecutionFlow 323
+
+=== Block @ 323 ===
+    Successors: 
+
+323: EX_Return
+324:     EX_Nothing
+
+=== Block @ 170 ===
+    Successors: 
+
+170: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Abiotic_Weapon_Melee_ParentBP->Abiotic_Weapon_Melee_ParentBP_C->Local_MeleeHitResult
+179:     EX_LocalVariable [K2Node_Event_Hit_Result]
+188:     EX_LocalVariable [K2Node_Event_InstigatedByController]
+198: EX_PopExecutionFlow
+
+=== Block @ 109 ===
+    Successors: 
+
+109: EX_Context
+110:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+131:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+140:         EX_Self
+141:         EX_ObjectConst import /Game/Audio/Weapons/ImpactHammer/s_impacthammer_proc->s_impacthammer_proc
+150:         EX_FloatConst 1
+155:         EX_FloatConst 1
+160:         EX_FloatConst 0
+165:         EX_NoObject
+166:         EX_NoObject
+167:         EX_True
+169: EX_PopExecutionFlow
+
+=== Block @ 303 ===
+    Successors: 
+
+303: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Abiotic_Weapon_Melee_ParentBP->Abiotic_Weapon_Melee_ParentBP_C->Local_OnMeleeHit
+312:     EX_LocalVariable [K2Node_Event_HitResult]
+322: EX_PopExecutionFlow
+
+=== Block @ 298 ===
+    Successors: 109
+
+298: EX_Jump 109
+
+=== Block @ 199 ===
+    Successors: 170 (Push), 20
+
+199: EX_Jump 15
+15: EX_PushExecutionFlow 170
+
+=== Block @ 204 ===
+    Successors: 303 (Push), 209
+
+204: EX_PushExecutionFlow 303
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 109 (JumpTrue)
+
+20: EX_Let
+29:     EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue_1]
+38:     EX_LocalVirtualFunction GetDamageMultiplier
+51:         EX_LocalVariable [K2Node_Event_Hit_Result]
+61: EX_LetBool
+62:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue_1]
+71:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+80:         EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue_1]
+89:         EX_DoubleConst 2
+99: EX_PopExecutionFlowIfNot
+100:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue_1]
+
+=== Block @ 209 ===
+    Successors: 298 (JumpTrue)
+
+209: EX_Let
+218:     EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+227:     EX_LocalVirtualFunction GetDamageMultiplier
+240:         EX_LocalVariable [K2Node_Event_HitResult]
+250: EX_LetBool
+251:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+260:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+269:         EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+278:         EX_DoubleConst 2
+288: EX_PopExecutionFlowIfNot
+289:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+
+FunctionExport GetDamageMultiplier
+=== Block @ 0 ===
+    Successors: 621 (JumpFalse), 80 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+18:     EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Abiotic_Weapon_ParentBP->Abiotic_Weapon_ParentBP_C->GetDamageMultiplier
+27:         EX_LocalVariable [HitResult]
+37: EX_LetBool
+38:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+47:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+56:         EX_InstanceVariable [CurrentOwner]
+66: EX_JumpIfNot 621
+71:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 621 ===
+    Successors: 
+
+621: EX_Let
+630:     EX_LocalOutVariable [ReturnValue]
+639:     EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+648: EX_Return
+649:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 80 ===
+    Successors: 621 (JumpFalse), 340 (JumpTrue)
+
+80: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+89:     EX_LocalVariable [HitResult]
+98:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+107:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+116:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+125:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+134:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+143:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+152:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+161:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+170:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+179:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+188:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+197:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+206:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+215:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+224:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+233:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+242:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+251:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+261: EX_Let
+270:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+279:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+288:         EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+297: EX_Let
+306:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+315:     EX_PrimitiveCast 1
+317:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+326: EX_JumpIfNot 621
+331:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 340 ===
+    Successors: 648
+
+340: EX_Context
+341:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+362:     EX_LocalVirtualFunction GetAndSetTotalHealth
+375:         EX_True
+376:         EX_LocalVariable [CallFunc_GetAndSetTotalHealth_TotalHealth]
+385:         EX_LocalVariable [CallFunc_GetAndSetTotalHealth_ZeroHeadHealth]
+394:         EX_LocalVariable [CallFunc_GetAndSetTotalHealth_MaxHealth]
+404: EX_Let
+413:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+422:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+431:         EX_LocalVariable [CallFunc_GetAndSetTotalHealth_MaxHealth]
+440:         EX_DoubleConst 2
+450: EX_Let
+459:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+468:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+477:         EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+486:         EX_DoubleConst 2
+496: EX_LetBool
+497:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+506:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+515:         EX_LocalVariable [CallFunc_GetAndSetTotalHealth_TotalHealth]
+524:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+534: EX_Let
+543:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+552:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+561:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+570:         EX_LocalVariable [CallFunc_GetDamageMultiplier_ReturnValue]
+579:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+589: EX_Let
+598:     EX_LocalOutVariable [ReturnValue]
+607:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+616: EX_Jump 648
+
+FunctionExport Local_MeleeHitResult
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Weapon_Melee_ImpactHammer:199 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit_Result]
+9:     EX_LocalVariable [Hit Result]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_InstigatedByController]
+27:     EX_LocalVariable [InstigatedByController]
+36: EX_LocalFinalFunction ExecuteUbergraph_Weapon_Melee_ImpactHammer
+45:     EX_IntConst 199
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Local_OnMeleeHit
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Weapon_Melee_ImpactHammer:204 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_HitResult]
+9:     EX_LocalVariable [HitResult]
+18: EX_LocalFinalFunction ExecuteUbergraph_Weapon_Melee_ImpactHammer
+27:     EX_IntConst 204
+33: EX_Return
+34:     EX_Nothing
+

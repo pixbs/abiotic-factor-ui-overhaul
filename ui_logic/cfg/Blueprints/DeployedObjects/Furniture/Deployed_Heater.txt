@@ -1,0 +1,236 @@
+FunctionExport ApplyNewTemperature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:677 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewTemperature]
+9:     EX_LocalVariable [NewTemperature]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+27:     EX_IntConst 677
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_Heater
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 747 ===
+    Successors: 
+
+747: EX_Return
+748:     EX_Nothing
+
+=== Block @ 460 ===
+    Successors: 747
+
+460: EX_LocalVirtualFunction IsPowered
+473:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+483: EX_Context
+484:     EX_InstanceVariable [ThermalEmitter]
+505:     EX_FinalFunction import /Script/AbioticFactor->ThermalEmitterComponent->SetEmitterActive
+514:         EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+524: EX_Jump 747
+
+=== Block @ 341 ===
+    Successors: 747
+
+341: EX_Context
+342:     EX_InstanceVariable [TimelineToggle]
+363:     EX_FinalFunction import /Script/Engine->TimelineComponent->Reverse
+373: EX_Jump 747
+
+=== Block @ 672 ===
+    Successors: 747
+
+672: EX_Jump 378
+378: EX_Context
+379:     EX_InstanceVariable [TimelineToggle]
+400:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+410: EX_Jump 747
+
+=== Block @ 677 ===
+    Successors: 747
+
+677: EX_Jump 747
+
+=== Block @ 534 ===
+    Successors: 341 (JumpFalse), 672 (JumpTrue)
+
+534: EX_LetObj
+535:     EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+544:     EX_Context
+545:         EX_InstanceVariable [FurnitureMesh]
+566:         EX_VirtualFunction GetMaterial
+579:             EX_IntConst 1
+585: EX_LetObj
+586:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+595:     EX_Context
+596:         EX_InstanceVariable [FurnitureMesh]
+617:         EX_VirtualFunction CreateDynamicMaterialInstance
+630:             EX_IntConst 1
+635:             EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+644:             EX_NameConst None
+658: EX_JumpIfNot 341
+663:     EX_LocalVariable [K2Node_CustomEvent_On]
+
+=== Block @ 682 ===
+    Successors: 747
+
+682: EX_Context
+683:     EX_InstanceVariable [RectLight]
+704:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+713:         EX_LocalVariable [K2Node_Event_bActive]
+722:         EX_False
+724: EX_LocalVirtualFunction HeaterSlowToggle
+737:     EX_LocalVariable [K2Node_Event_bActive]
+
+=== Block @ 10 ===
+    Successors: 747
+
+10: EX_Jump 747
+
+=== Block @ 15 ===
+    Successors: 747
+
+15: EX_Let
+24:     EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast_1]
+33:     EX_PrimitiveCast 4
+35:         EX_InstanceVariable [TimelineToggle_Coils_E19629D541759C1A9691E59274F6DBD3]
+44: EX_Let
+53:     EX_LocalVariable [CallFunc_Lerp_ReturnValue_1]
+62:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+71:         EX_DoubleConst 0
+80:         EX_DoubleConst 2
+89:         EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast_1]
+99: EX_Let
+108:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+117:     EX_PrimitiveCast 3
+119:         EX_LocalVariable [CallFunc_Lerp_ReturnValue_1]
+128: EX_Context
+129:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+150:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+159:         EX_NameConst EmissiveIntensity
+172:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+182: EX_Let
+191:     EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+200:     EX_PrimitiveCast 4
+202:         EX_InstanceVariable [TimelineToggle_Light_E19629D541759C1A9691E59274F6DBD3]
+211: EX_Let
+220:     EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+229:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+238:         EX_DoubleConst 0
+247:         EX_DoubleConst 7500
+256:         EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+266: EX_Let
+275:     EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast]
+284:     EX_PrimitiveCast 3
+286:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+295: EX_Context
+296:     EX_InstanceVariable [RectLight]
+317:     EX_FinalFunction import /Script/Engine->LightComponent->SetIntensity
+326:         EX_LocalVariable [CallFunc_SetIntensity_NewIntensity_ImplicitCast]
+336: EX_Jump 747
+
+=== Block @ 529 ===
+    Successors: 747 (JumpFalse), 460 (JumpTrue)
+
+529: EX_Jump 415
+415: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+425: EX_LetBool
+426:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+435:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+444:         EX_Self
+446: EX_JumpIfNot 747
+451:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport GetAmbientTemperature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_FloatConst 0
+23: EX_Return
+24:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetThermalOverlapPrimitives
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [HeatRadiusSphere]
+20: EX_Let
+29:     EX_LocalOutVariable [OutPrimitives]
+38:     EX_LocalVariable [K2Node_MakeArray_Array]
+47: EX_Return
+48:     EX_Nothing
+
+FunctionExport HeaterSlowToggle
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:534 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_On]
+9:     EX_LocalVariable [On]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+27:     EX_IntConst 534
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ThermalEmitterActiveUpdated
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:682 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bActive]
+9:     EX_LocalVariable [bActive]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+27:     EX_IntConst 682
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TimelineToggle__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport TimelineToggle__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:15 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+9:     EX_IntConst 15
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Heater:529 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Heater
+9:     EX_IntConst 529
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->UserConstructionScript
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_SetSphereRadius_InSphereRadius_ImplicitCast]
+28:     EX_PrimitiveCast 3
+30:         EX_InstanceVariable [HeatRadius]
+39: EX_Context
+40:     EX_InstanceVariable [HeatRadiusSphere]
+61:     EX_FinalFunction import /Script/Engine->SphereComponent->SetSphereRadius
+70:         EX_LocalVariable [CallFunc_SetSphereRadius_InSphereRadius_ImplicitCast]
+79:         EX_True
+81: EX_Return
+82:     EX_Nothing
+

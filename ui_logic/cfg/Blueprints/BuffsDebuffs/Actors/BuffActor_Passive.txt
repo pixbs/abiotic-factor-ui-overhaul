@@ -1,0 +1,598 @@
+FunctionExport CanFeed
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+27:         EX_Self
+29: EX_Let
+38:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+47:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+56:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+65:         EX_InstanceVariable [FeedingStartTime]
+75: EX_LetBool
+76:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+85:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+94:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+103:         EX_InstanceVariable [FeedingDuration]
+113: EX_LetBool
+114:     EX_LocalOutVariable [ReturnValue]
+123:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+132: EX_Return
+133:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 294 (Push), 5
+
+0: EX_PushExecutionFlow 294
+
+=== Block @ 294 ===
+    Successors: 
+
+294: EX_Return
+295:     EX_Nothing
+
+=== Block @ 110 ===
+    Successors: 294
+
+110: EX_LetBool
+111:     EX_LocalOutVariable [Success]
+120:     EX_False
+121: EX_LetObj
+122:     EX_LocalOutVariable [OptionalCrosshairIcon]
+131:     EX_NoObject
+132: EX_Let
+141:     EX_LocalOutVariable [OptionalTextLines]
+150:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+164: EX_Jump 294
+
+=== Block @ 49 ===
+    Successors: 169 (JumpFalse), 109 (JumpTrue)
+
+49: EX_Context
+50:     EX_InstanceVariable [CharacterNPC]
+71:     EX_LocalVirtualFunction IsDeadOrDBNO?
+84:         EX_True
+85:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+95: EX_JumpIfNot 169
+100:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 169 ===
+    Successors: 208 (JumpFalse), 207 (JumpTrue)
+
+169: EX_LetBool
+170:     EX_LocalVariable [CallFunc_IsInteractDisabled_ReturnValue]
+179:     EX_LocalVirtualFunction IsInteractDisabled
+193: EX_JumpIfNot 208
+198:     EX_LocalVariable [CallFunc_IsInteractDisabled_ReturnValue]
+
+=== Block @ 109 ===
+    Successors: 
+
+109: EX_PopExecutionFlow
+
+=== Block @ 208 ===
+    Successors: 294
+
+208: EX_LetBool
+209:     EX_LocalVariable [CallFunc_CanFeed_ReturnValue]
+218:     EX_LocalVirtualFunction CanFeed
+232: EX_LetBool
+233:     EX_LocalOutVariable [Success]
+242:     EX_LocalVariable [CallFunc_CanFeed_ReturnValue]
+251: EX_LetObj
+252:     EX_LocalOutVariable [OptionalCrosshairIcon]
+261:     EX_NoObject
+262: EX_Let
+271:     EX_LocalOutVariable [OptionalTextLines]
+280:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+
+=== Block @ 207 ===
+    Successors: 
+
+207: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 110 (Push), 10
+
+5: EX_PushExecutionFlow 110
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [CharacterNPC]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport CanInteractWith_B
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanLongInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanLongInteractWith_B
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport DebugInfo_Tick
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->GetDynamicProperty
+19:         EX_InstanceVariable [DynamicProperties]
+28:         EX_ByteConst 26
+30:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_GetBuffExpireTime_ReturnValue]
+50:     EX_Context
+51:         EX_Context
+52:             EX_InstanceVariable [CharacterNPC]
+73:             EX_InstanceVariable [BuffDebuffComponent]
+94:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->GetBuffExpireTime
+103:             EX_InstanceVariable [Buff]
+112:             EX_LocalVariable [CallFunc_GetBuffExpireTime_ExpireTime]
+122: EX_Let
+131:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue]
+140:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToInt64
+149:         EX_InstanceVariable [FeedingAmountToTame]
+159: EX_Let
+168:     EX_StructMemberContext [ArgumentName]
+177:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+186:     EX_StringConst tamedFoodMax
+200: EX_Let
+209:     EX_StructMemberContext [ArgumentValueType]
+218:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+227:     EX_ByteConst 0
+229: EX_Let
+238:     EX_StructMemberContext [ArgumentValue]
+247:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+256:     EX_TextConst
+258: EX_Let
+267:     EX_StructMemberContext [ArgumentValueInt]
+276:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+285:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue]
+294: EX_Let
+303:     EX_StructMemberContext [ArgumentValueFloat]
+312:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+321:     EX_FloatConst 0
+326: EX_Let
+335:     EX_StructMemberContext [ArgumentValueDouble]
+344:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+353:     EX_DoubleConst 0
+362: EX_Let
+371:     EX_StructMemberContext [ArgumentValueGender]
+380:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+389:     EX_ByteConst 0
+391: EX_Let
+400:     EX_LocalVariable [CallFunc_Conv_DoubleToText_Value_ImplicitCast]
+409:     EX_PrimitiveCast 4
+411:         EX_LocalVariable [CallFunc_GetBuffExpireTime_ExpireTime]
+420: EX_Let
+429:     EX_LocalVariable [CallFunc_Conv_DoubleToText_ReturnValue]
+438:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_DoubleToText
+447:         EX_LocalVariable [CallFunc_Conv_DoubleToText_Value_ImplicitCast]
+456:         EX_ByteConst 0
+458:         EX_False
+459:         EX_True
+460:         EX_IntConst 1
+465:         EX_IntConst 324
+470:         EX_IntConst 0
+475:         EX_IntConst 3
+481: EX_Let
+490:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+499:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+508:         EX_TextConst
+            SourceString             = never
+            LocalizedKey             = F5CD349C421082F935D98E8E715A8999
+            LocalizedNamespace             = 
+553:         EX_LocalVariable [CallFunc_Conv_DoubleToText_ReturnValue]
+562:         EX_LocalVariable [CallFunc_GetBuffExpireTime_ReturnValue]
+572: EX_Let
+581:     EX_LocalVariable [CallFunc_BreakBuffDebuffRowHandle_ReturnValue]
+590:     EX_CallMath import /Script/AbioticFactor->BuffDebuffHandleFunctionLibrary->BreakBuffDebuffRowHandle
+599:         EX_InstanceVariable [Buff]
+609: EX_Let
+618:     EX_StructMemberContext [ArgumentName]
+627:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+636:     EX_StringConst expireTime
+648: EX_Let
+657:     EX_StructMemberContext [ArgumentValueType]
+666:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+675:     EX_ByteConst 4
+677: EX_Let
+686:     EX_StructMemberContext [ArgumentValue]
+695:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+704:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+713: EX_Let
+722:     EX_StructMemberContext [ArgumentValueInt]
+731:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+740:     EX_Int64Const 0
+749: EX_Let
+758:     EX_StructMemberContext [ArgumentValueFloat]
+767:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+776:     EX_FloatConst 0
+781: EX_Let
+790:     EX_StructMemberContext [ArgumentValueDouble]
+799:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+808:     EX_DoubleConst 0
+817: EX_Let
+826:     EX_StructMemberContext [ArgumentValueGender]
+835:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+844:     EX_ByteConst 0
+846: EX_Let
+855:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue]
+864:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_NameToText
+873:         EX_LocalVariable [CallFunc_BreakBuffDebuffRowHandle_ReturnValue]
+883: EX_Let
+892:     EX_StructMemberContext [ArgumentName]
+901:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+910:     EX_StringConst Buff
+916: EX_Let
+925:     EX_StructMemberContext [ArgumentValueType]
+934:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+943:     EX_ByteConst 4
+945: EX_Let
+954:     EX_StructMemberContext [ArgumentValue]
+963:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+972:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue]
+981: EX_Let
+990:     EX_StructMemberContext [ArgumentValueInt]
+999:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1008:     EX_Int64Const 0
+1017: EX_Let
+1026:     EX_StructMemberContext [ArgumentValueFloat]
+1035:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1044:     EX_FloatConst 0
+1049: EX_Let
+1058:     EX_StructMemberContext [ArgumentValueDouble]
+1067:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1076:     EX_DoubleConst 0
+1085: EX_Let
+1094:     EX_StructMemberContext [ArgumentValueGender]
+1103:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1112:     EX_ByteConst 0
+1114: EX_Let
+1123:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue_1]
+1132:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToInt64
+1141:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+1151: EX_Let
+1160:     EX_StructMemberContext [ArgumentName]
+1169:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1178:     EX_StringConst food
+1184: EX_Let
+1193:     EX_StructMemberContext [ArgumentValueType]
+1202:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1211:     EX_ByteConst 0
+1213: EX_Let
+1222:     EX_StructMemberContext [ArgumentValue]
+1231:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1240:     EX_TextConst
+1242: EX_Let
+1251:     EX_StructMemberContext [ArgumentValueInt]
+1260:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1269:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue_1]
+1278: EX_Let
+1287:     EX_StructMemberContext [ArgumentValueFloat]
+1296:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1305:     EX_FloatConst 0
+1310: EX_Let
+1319:     EX_StructMemberContext [ArgumentValueDouble]
+1328:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1337:     EX_DoubleConst 0
+1346: EX_Let
+1355:     EX_StructMemberContext [ArgumentValueGender]
+1364:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1373:     EX_ByteConst 0
+1375: EX_SetArray
+1376:     EX_LocalVariable [K2Node_MakeArray_Array]
+1385:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1394:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_3]
+1403:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1412:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1422: EX_Let
+1431:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+1440:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+1449:         EX_TextConst
+            SourceString             = {Buff}
+Fed: {food}/{tamedFoodMax}
+Expires in: {expireTime}
+1513:         EX_LocalVariable [K2Node_MakeArray_Array]
+1523: EX_Let
+1532:     EX_LocalVariable [CallFunc_Conv_TextToString_ReturnValue]
+1541:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_TextToString
+1550:         EX_LocalVariable [CallFunc_Format_ReturnValue]
+1560: EX_LetBool
+1561:     EX_LocalOutVariable [Success]
+1570:     EX_True
+1571: EX_Let
+1580:     EX_LocalOutVariable [DebugString]
+1589:     EX_LocalVariable [CallFunc_Conv_TextToString_ReturnValue]
+1598: EX_LetBool
+1599:     EX_LocalOutVariable [UseBoundsAsOffset]
+1608:     EX_False
+1609: EX_Let
+1618:     EX_LocalOutVariable [Offset]
+1627:     EX_VectorConst 0,0,50
+1652: EX_Let
+1661:     EX_LocalOutVariable [Color]
+1670:     EX_StructConst import /Script/CoreUObject->LinearColor
+1683:         EX_FloatConst 0.176293
+1688:         EX_FloatConst 1
+1693:         EX_FloatConst 0.204878
+1698:         EX_FloatConst 1
+1704: EX_Return
+1705:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BuffActor_Passive
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_LocalVirtualFunction Server_Feed
+23:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [InteractText]
+18:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+        TableKey         = interact_feed
+113: EX_Let
+122:     EX_LocalOutVariable [LongInteractText]
+131:     EX_TextConst
+133: EX_Let
+142:     EX_LocalOutVariable [PackageText]
+151:     EX_TextConst
+153: EX_Let
+162:     EX_LocalOutVariable [LongPackageText]
+171:     EX_TextConst
+173: EX_Return
+174:     EX_Nothing
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffActor_Passive:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffActor_Passive
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport IsFoodValid
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsFoodValid_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/Actors/BuffActor_Follower->BuffActor_Follower_C->IsFoodValid
+19:         EX_LocalVariable [FoodItem]
+28:         EX_LocalVariable [CallFunc_IsFoodValid_MutationRow]
+37:         EX_LocalVariable [CallFunc_IsFoodValid_MutationIndex]
+46:         EX_LocalVariable [CallFunc_IsFoodValid_CanTame]
+56: EX_LetBool
+57:     EX_LocalOutVariable [ReturnValue]
+66:     EX_LocalVariable [CallFunc_IsFoodValid_CanTame]
+75: EX_Let
+84:     EX_LocalOutVariable [MutationRow]
+93:     EX_LocalVariable [CallFunc_IsFoodValid_MutationRow]
+102: EX_Let
+111:     EX_LocalOutVariable [MutationIndex]
+120:     EX_LocalVariable [CallFunc_IsFoodValid_MutationIndex]
+129: EX_LetBool
+130:     EX_LocalOutVariable [CanTame]
+139:     EX_LocalVariable [CallFunc_IsFoodValid_CanTame]
+148: EX_Return
+149:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport Server_FedSuccessfully
+=== Block @ 0 ===
+    Successors: 1063 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 1063
+5:     EX_LocalVariable [LastFoodCanTame]
+
+=== Block @ 1063 ===
+    Successors: 
+
+1063: EX_Return
+1064:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 1063 (JumpFalse), 435 (JumpTrue)
+
+14: EX_BindDelegate TryPlayHungrySfx
+27:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+36:     EX_Self
+37: EX_Let
+46:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+64:         EX_InstanceVariable [FeedingDuration]
+73:         EX_DoubleConst 0.1
+83: EX_Let
+92:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+101:     EX_PrimitiveCast 3
+103:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+130:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+139:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+148:         EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+157:         EX_False
+158:         EX_False
+159:         EX_FloatConst 0
+164:         EX_FloatConst 0
+170: EX_LetBool
+171:     EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+180:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->GetDynamicProperty
+189:         EX_InstanceVariable [DynamicProperties]
+198:         EX_ByteConst 26
+200:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+210: EX_Let
+219:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+228:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+237:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+246:         EX_IntConst 1
+252: EX_Let
+261:     EX_LocalVariable [Temp_int_Variable]
+270:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+279: EX_Let
+288:     EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+297:     EX_LocalVariable [Temp_int_Variable]
+306: EX_Let
+315:     EX_LocalVariable [CallFunc_SetDynamicProperty_ReturnValue]
+324:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->SetDynamicProperty
+333:         EX_InstanceVariable [DynamicProperties]
+342:         EX_ByteConst 26
+344:         EX_LocalVariable [Temp_int_Variable]
+354: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+363:     EX_Self
+364:     EX_IntConst 13
+369:     EX_NameConst DynamicProperties
+383: EX_LetBool
+384:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+393:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+402:         EX_LocalVariable [Temp_int_Variable]
+411:         EX_InstanceVariable [FeedingAmountToTame]
+421: EX_JumpIfNot 1063
+426:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+
+=== Block @ 435 ===
+    Successors: 1039 (JumpFalse), 487 (JumpTrue)
+
+435: EX_LetBool
+436:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+445:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+454:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+463:             EX_InstanceVariable [CompanionInventoryTarget]
+473: EX_JumpIfNot 1039
+478:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1039 ===
+    Successors: 1063 (JumpFalse), 680 (JumpTrue)
+
+1039: EX_LetObj
+1040:     EX_LocalVariable [LinkedActor]
+1049:     EX_LocalVariable [FeedingPlayer]
+1058: EX_Jump 557
+557: EX_LetBool
+558:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+567:     EX_Context
+568:         EX_Context
+569:             EX_InstanceVariable [CharacterNPC]
+590:             EX_InstanceVariable [BuffDebuffComponent]
+611:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+620:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+633:                 EX_NameConst Buff_Tamed
+647:             EX_False
+648:             EX_FloatConst 10
+653:             EX_ByteConst 0
+655:             EX_LocalVariable [LinkedActor]
+664:             EX_False
+666: EX_JumpIfNot 1063
+671:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+
+=== Block @ 487 ===
+    Successors: 557
+
+487: EX_LetObj
+488:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+497:     EX_Context
+498:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+507:             EX_InstanceVariable [CompanionInventoryTarget]
+528:         EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+538: EX_LetObj
+539:     EX_LocalVariable [LinkedActor]
+548:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+
+=== Block @ 680 ===
+    Successors: 1063 (JumpFalse), 772 (JumpTrue)
+
+680: EX_LocalVirtualFunction SpawnAttachedFX
+693:     EX_ObjectConst import /Game/Particles/Niagara_Hearts->Niagara_Hearts
+703: EX_LetBool
+704:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+713:     EX_Context
+714:         EX_InstanceVariable [CharacterNPC]
+735:         EX_LocalVirtualFunction GetFollowerBuff
+748:             EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+758: EX_JumpIfNot 1063
+763:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+
+=== Block @ 772 ===
+    Successors: 1063
+
+772: EX_LetBool
+773:     EX_LocalVariable [CallFunc_GetPetData_ReturnValue]
+782:     EX_LocalVirtualFunction GetPetData
+795:         EX_LocalVariable [CallFunc_GetPetData_OutPetData]
+805: EX_Let
+814:     EX_LocalVariable [CallFunc_CalculateXpForLevel_ReturnValue]
+823:     EX_LocalVirtualFunction CalculateXpForLevel
+836:         EX_StructMemberContext [DefaultLevel]
+845:             EX_LocalVariable [CallFunc_GetPetData_OutPetData]
+855: EX_Let
+864:     EX_LocalVariable [CallFunc_SetDynamicProperty_ReturnValue_1]
+873:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->SetDynamicProperty
+882:         EX_InstanceVariable [DynamicProperties]
+891:         EX_ByteConst 24
+893:         EX_LocalVariable [CallFunc_CalculateXpForLevel_ReturnValue]
+903: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+912:     EX_Self
+913:     EX_IntConst 13
+918:     EX_NameConst DynamicProperties
+932: EX_Let
+941:     EX_LocalVariable [CallFunc_ClearDynamicProperty_ReturnValue]
+950:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->ClearDynamicProperty
+959:         EX_LocalVariable [CallFunc_SetDynamicProperty_ReturnValue_1]
+968:         EX_ByteConst 26
+971: EX_Context
+972:     EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+993:     EX_LocalVirtualFunction InitializeRequiredData
+1006:         EX_InstanceVariable [Guid]
+1015:         EX_InstanceVariable [FollowerName]
+1024:         EX_LocalVariable [CallFunc_ClearDynamicProperty_ReturnValue]
+1034: EX_Jump 1063
+

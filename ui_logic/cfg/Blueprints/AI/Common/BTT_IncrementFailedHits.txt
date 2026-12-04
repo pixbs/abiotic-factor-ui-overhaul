@@ -1,0 +1,50 @@
+FunctionExport ExecuteUbergraph_BTT_IncrementFailedHits
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 26 ===
+    Successors: 
+
+26: EX_LetObj
+27:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+36:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+45:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+55: EX_Let
+64:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+73:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+82:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+91:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+104:             EX_NameConst FailedHits
+119: EX_Let
+128:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+137:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+146:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+155:         EX_IntConst 1
+161: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsInt
+170:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+179:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+192:         EX_NameConst FailedHits
+206:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+216: EX_Jump 10
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 221
+221: EX_Return
+222:     EX_Nothing
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_IncrementFailedHits:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_IncrementFailedHits
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

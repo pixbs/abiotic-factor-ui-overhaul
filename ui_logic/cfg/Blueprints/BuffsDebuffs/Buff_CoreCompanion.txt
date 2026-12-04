@@ -1,0 +1,400 @@
+FunctionExport ExecuteUbergraph_Buff_CoreCompanion
+=== Block @ 0 ===
+    Successors: 432 (Push), 5
+
+0: EX_PushExecutionFlow 432
+
+=== Block @ 432 ===
+    Successors: 
+
+432: EX_Return
+433:     EX_Nothing
+
+=== Block @ 118 ===
+    Successors: 294 (JumpTrue)
+
+118: EX_Let
+127:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+136:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+145:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+154:         EX_IntConst 1
+160: EX_Let
+169:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+178:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+187: EX_Let
+196:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+205:     EX_Context
+206:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+227:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+236:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+246: EX_LetBool
+247:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+256:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+265:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+274:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+284: EX_PopExecutionFlowIfNot
+285:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 294 ===
+    Successors: 118 (Push), 35
+
+294: EX_Let
+303:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+312:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+321: EX_Jump 30
+30: EX_PushExecutionFlow 118
+
+=== Block @ 422 ===
+    Successors: 187
+
+422: EX_Jump 354
+354: EX_SetArray
+355:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+365: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+374:     EX_Self
+375:     EX_ObjectConst import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+384:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+394: EX_Let
+403:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+412:     EX_IntConst 0
+417: EX_Jump 326
+326: EX_Let
+335:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+344:     EX_IntConst 0
+349: EX_Jump 187
+
+=== Block @ 427 ===
+    Successors: 
+
+427: EX_Jump 15
+15: EX_LocalVirtualFunction TryRemoveBuffFromAllPets
+29: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 35 ===
+    Successors: 
+
+35: EX_Context
+36:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+57:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+66:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+75:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+84:         EX_LocalVariable [CallFunc_Array_Get_Item]
+94: EX_LocalVirtualFunction TryAddPetBuff
+107:     EX_LocalVariable [CallFunc_Array_Get_Item]
+117: EX_PopExecutionFlow
+
+FunctionExport IsValidPetForBuff
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+10:     EX_Context
+11:         EX_Context
+12:             EX_LocalVariable [Pet]
+33:             EX_InstanceVariable [BuffDebuffComponent]
+54:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+63:             EX_StructConst import /Script/GameplayTags->GameplayTag
+76:                 EX_NameConst Buff.Follower.Tamed
+91: EX_LetBool
+92:     EX_LocalOutVariable [ReturnValue]
+101:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+110: EX_Return
+111:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport RemovePetBuff
+=== Block @ 0 ===
+    Successors: 138 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_LocalVariable [Pet]
+29: EX_JumpIfNot 138
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 138 ===
+    Successors: 
+
+138: EX_Return
+139:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 138
+
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+53:     EX_Context
+54:         EX_Context
+55:             EX_LocalVariable [Pet]
+76:             EX_InstanceVariable [BuffDebuffComponent]
+97:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+106:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+119:                 EX_NameConst Buff_CoreCompanionPet
+133:             EX_True
+134:             EX_ByteConst 0
+136:             EX_False
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_CoreCompanion:422 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_CoreCompanion
+27:     EX_IntConst 422
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_CoreCompanion:427 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_CoreCompanion
+45:     EX_IntConst 427
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport TryAddPetBuff
+=== Block @ 0 ===
+    Successors: 278 (JumpFalse), 47 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValidPetForBuff_ReturnValue]
+10:     EX_LocalVirtualFunction IsValidPetForBuff
+23:         EX_LocalVariable [PotentialPet]
+33: EX_JumpIfNot 278
+38:     EX_LocalVariable [CallFunc_IsValidPetForBuff_ReturnValue]
+
+=== Block @ 278 ===
+    Successors: 
+
+278: EX_Return
+279:     EX_Nothing
+
+=== Block @ 47 ===
+    Successors: 177 (JumpFalse), 172 (JumpTrue)
+
+47: EX_Context
+48:     EX_Context
+49:         EX_LocalVariable [PotentialPet]
+70:         EX_InstanceVariable [BuffDebuffComponent]
+91:     EX_LocalVirtualFunction HasBuff?
+104:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+117:             EX_NameConst Buff_CoreCompanionPet
+131:         EX_False
+132:         EX_ByteConst 0
+134:         EX_IntConst 1
+139:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+148:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+158: EX_JumpIfNot 177
+163:     EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+
+=== Block @ 177 ===
+    Successors: 278
+
+177: EX_LetBool
+178:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+187:     EX_Context
+188:         EX_Context
+189:             EX_LocalVariable [PotentialPet]
+210:             EX_InstanceVariable [BuffDebuffComponent]
+231:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+240:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+253:                 EX_NameConst Buff_CoreCompanionPet
+267:             EX_False
+268:             EX_FloatConst 10
+273:             EX_ByteConst 0
+275:             EX_NoObject
+276:             EX_False
+
+=== Block @ 172 ===
+    Successors: 278
+
+172: EX_Jump 278
+
+FunctionExport TryRemoveBuffFromAllPets
+=== Block @ 0 ===
+    Successors: 1064 (Push), 5
+
+0: EX_PushExecutionFlow 1064
+
+=== Block @ 1064 ===
+    Successors: 
+
+1064: EX_Return
+1065:     EX_Nothing
+
+=== Block @ 419 ===
+    Successors: 801 (JumpTrue)
+
+419: EX_SetArray
+420:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+430: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+439:     EX_Self
+440:     EX_ObjectConst import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+449:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+459: EX_Let
+468:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+477:     EX_Context
+478:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+499:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+508:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+518: EX_Let
+527:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+536:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+545:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+554:         EX_IntConst 1
+560: EX_Let
+569:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+578:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+587: EX_Let
+596:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+605:     EX_Context
+606:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+627:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+636:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+646: EX_Let
+655:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+664:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+673:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+682:         EX_IntConst 1
+688: EX_Let
+697:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+706:     EX_CallMath import /Script/Engine->KismetMathLibrary->Max
+715:         EX_IntConst 0
+720:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+730: EX_Let
+739:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+748:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+757: EX_LetBool
+758:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+767:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+776:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+785:         EX_IntConst 0
+791: EX_PopExecutionFlowIfNot
+792:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+
+=== Block @ 202 ===
+    Successors: 990 (Push), 234
+
+202: EX_Let
+211:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+220:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+229: EX_PushExecutionFlow 990
+
+=== Block @ 990 ===
+    Successors: 419 (JumpFalse), 202 (JumpTrue)
+
+990: EX_Let
+999:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1008:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1017:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+1026:         EX_IntConst 1
+1032: EX_Let
+1041:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+1050:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1059: EX_Jump 91
+91: EX_Let
+100:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+109:     EX_Context
+110:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+131:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+140:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors_1]
+150: EX_LetBool
+151:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+160:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+169:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+178:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+188: EX_JumpIfNot 419
+193:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 414 ===
+    Successors: 1064
+
+414: EX_Jump 1064
+
+=== Block @ 801 ===
+    Successors: 916 (Push), 833
+
+801: EX_Let
+810:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+819:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+828: EX_PushExecutionFlow 916
+
+=== Block @ 916 ===
+    Successors: 757
+
+916: EX_Let
+925:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+934:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+943:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+952:         EX_IntConst 1
+958: EX_Let
+967:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+976:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+985: EX_Jump 757
+
+=== Block @ 5 ===
+    Successors: 91
+
+5: EX_SetArray
+6:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors_1]
+16: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+25:     EX_Self
+26:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+35:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors_1]
+45: EX_Let
+54:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+63:     EX_IntConst 0
+68: EX_Let
+77:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+86:     EX_IntConst 0
+
+=== Block @ 234 ===
+    Successors: 414 (JumpTrue)
+
+234: EX_Context
+235:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+256:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+265:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors_1]
+274:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+283:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+293: EX_Context
+294:     EX_Context
+295:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+316:         EX_InstanceVariable [BuffDebuffComponent]
+337:     EX_LocalVirtualFunction HasBuff?
+350:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+363:             EX_NameConst Buff_Trinket_Core
+377:         EX_False
+378:         EX_ByteConst 0
+380:         EX_IntConst 1
+385:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+394:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+404: EX_PopExecutionFlowIfNot
+405:     EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+
+=== Block @ 833 ===
+    Successors: 
+
+833: EX_Context
+834:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+855:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+864:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+873:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+882:         EX_LocalVariable [CallFunc_Array_Get_Item]
+892: EX_LocalVirtualFunction RemovePetBuff
+905:     EX_LocalVariable [CallFunc_Array_Get_Item]
+915: EX_PopExecutionFlow
+

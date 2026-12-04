@@ -1,0 +1,155 @@
+FunctionExport ExecuteUbergraph_BuffObject_StunningSlam
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 700 ===
+    Successors: 
+
+700: EX_Return
+701:     EX_Nothing
+
+=== Block @ 24 ===
+    Successors: 700 (JumpFalse), 103 (JumpTrue)
+
+24: EX_Let
+33:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+42:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+51:         EX_LocalVariable [K2Node_CustomEvent_DamagedActor]
+60: EX_Let
+69:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+78:     EX_PrimitiveCast 1
+80:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+89: EX_JumpIfNot 700
+94:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 103 ===
+    Successors: 700 (JumpFalse), 196 (JumpTrue)
+
+103: EX_LetBool
+104:     EX_LocalVariable [CallFunc_HasTag_ReturnValue]
+113:     EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->HasTag
+122:         EX_ClassContext
+123:             EX_LocalVariable [K2Node_CustomEvent_DamageType]
+144:             EX_DefaultVariable [GameplayTags]
+153:         EX_StructConst import /Script/GameplayTags->GameplayTag
+166:             EX_NameConst DamageType.Blunt
+180:         EX_False
+182: EX_JumpIfNot 700
+187:     EX_LocalVariable [CallFunc_HasTag_ReturnValue]
+
+=== Block @ 196 ===
+    Successors: 700 (JumpFalse), 285 (JumpTrue)
+
+196: EX_Context
+197:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+218:     EX_LocalVirtualFunction IsDeadOrDBNO?
+231:         EX_False
+232:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+242: EX_LetBool
+243:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+252:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+261:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+271: EX_JumpIfNot 700
+276:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 285 ===
+    Successors: 700
+
+285: EX_Let
+294:     EX_LocalVariable [CallFunc_GetStaggerDamage_ReturnValue]
+303:     EX_Context
+304:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+325:         EX_LocalVirtualFunction GetStaggerDamage
+339: EX_Let
+348:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+357:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+366:         EX_LocalVariable [CallFunc_GetStaggerDamage_ReturnValue]
+375:         EX_InstanceVariable [StaminaDamageMultiplier]
+385: EX_Let
+394:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+403:     EX_PrimitiveCast 4
+405:         EX_Context
+406:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+427:             EX_InstanceVariable [CurrentStamina]
+436: EX_Let
+445:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+454:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+463:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+472:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+482: EX_Let
+491:     EX_LocalVariable [CallFunc_SetCurrentStamina_NewCurrentStamina_ImplicitCast]
+500:     EX_PrimitiveCast 3
+502:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+511: EX_Context
+512:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+533:     EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->SetCurrentStamina
+542:         EX_LocalVariable [CallFunc_SetCurrentStamina_NewCurrentStamina_ImplicitCast]
+552: EX_Jump 700
+
+=== Block @ 636 ===
+    Successors: 700
+
+636: EX_BindDelegate OnDamageApplied_Event
+649:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+658:     EX_Self
+659: EX_AddMulticastDelegate
+660:     EX_Context
+661:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+682:         EX_InstanceVariable [OnDamageApplied]
+691:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+
+=== Block @ 10 ===
+    Successors: 700 (JumpFalse), 24 (JumpTrue)
+
+10: EX_JumpIfNot 700
+15:     EX_LocalVariable [K2Node_CustomEvent_IsMelee]
+
+=== Block @ 557 ===
+    Successors: 700 (JumpFalse), 636 (JumpTrue)
+
+557: EX_Let
+566:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+575:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+584:         EX_LocalVariable [K2Node_Event_Character]
+593: EX_Let
+602:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+611:     EX_PrimitiveCast 1
+613:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+622: EX_JumpIfNot 700
+627:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport OnDamageApplied_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_StunningSlam:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamagedActor]
+9:     EX_LocalVariable [DamagedActor]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_RawDamage]
+27:     EX_LocalVariable [RawDamage]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamageType]
+45:     EX_LocalVariable [DamageType]
+54: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_HitResult]
+63:     EX_LocalVariable [HitResult]
+72: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_IsMelee]
+81:     EX_LocalVariable [IsMelee]
+90: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamageCauser]
+99:     EX_LocalVariable [DamageCauser]
+108: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_StunningSlam
+117:     EX_IntConst 10
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_StunningSlam:557 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_StunningSlam
+27:     EX_IntConst 557
+33: EX_Return
+34:     EX_Nothing
+

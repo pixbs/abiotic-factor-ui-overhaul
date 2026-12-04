@@ -1,0 +1,174 @@
+FunctionExport ExecuteUbergraph_ABF_Vehicle_SecurityCart
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 60 ===
+    Successors: 
+
+60: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_PauseTimerHandle
+69:     EX_Self
+70:     EX_InstanceVariable [KlaxonSpinnerTimer]
+80: EX_Jump 654
+654: EX_Return
+655:     EX_Nothing
+
+=== Block @ 203 ===
+    Successors: 654
+
+203: EX_Jump 654
+
+=== Block @ 267 ===
+    Successors: 35 (JumpFalse), 500 (JumpTrue)
+
+267: EX_Context
+268:     EX_InstanceVariable [KlaxonSpinnerLight]
+289:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+298:         EX_LocalVariable [K2Node_Event_On]
+307:         EX_False
+309: EX_LetBool
+310:     EX_LocalVariable [Temp_bool_Variable]
+319:     EX_LocalVariable [K2Node_Event_On]
+328: EX_Let
+337:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+346:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+355:         EX_NameConst Klaxon
+369: EX_Context
+370:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+391:     EX_LocalVirtualFunction Try Set Material by Name
+404:         EX_InstanceVariable [Mesh]
+413:         EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+422:         EX_SwitchValue
+429:             EX_LocalVariable [Temp_bool_Variable]
+422:             case 0:
+438:                 EX_False
+443:                 EX_InstanceVariable [Klaxon_OffMaterial]
+422:             case 1:
+452:                 EX_True
+457:                 EX_InstanceVariable [Klaxon_OnMaterial]
+422:             default:
+466:                 EX_LocalVariable [K2Node_Select_Default]
+475:         EX_Self
+476:         EX_LocalVariable [CallFunc_Try_Set_Material_by_Name_Found]
+486: EX_JumpIfNot 35
+491:     EX_LocalVariable [K2Node_Event_On]
+
+=== Block @ 262 ===
+    Successors: 654
+
+262: EX_Jump 654
+
+=== Block @ 35 ===
+    Successors: 654
+
+35: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_PauseTimerHandle
+44:     EX_Self
+45:     EX_InstanceVariable [KlaxonSpinnerTimer]
+55: EX_Jump 654
+
+=== Block @ 500 ===
+    Successors: 654
+
+500: EX_Jump 10
+10: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_UnPauseTimerHandle
+19:     EX_Self
+20:     EX_InstanceVariable [KlaxonSpinnerTimer]
+30: EX_Jump 654
+
+=== Block @ 85 ===
+    Successors: 60 (JumpFalse), 203 (JumpTrue)
+
+85: EX_BindDelegate SpinKlaxon
+98:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+107:     EX_Self
+108: EX_Let
+117:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+126:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+135:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+144:         EX_FloatConst 0.05
+149:         EX_True
+150:         EX_False
+151:         EX_FloatConst 0
+156:         EX_FloatConst 0
+162: EX_Let
+171:     EX_InstanceVariable [KlaxonSpinnerTimer]
+180:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+189: EX_JumpIfNot 60
+194:     EX_InstanceVariable [VehicleLightsOn]
+
+=== Block @ 550 ===
+    Successors: 654
+
+550: EX_Jump 654
+
+=== Block @ 505 ===
+    Successors: 85 (JumpFalse), 550 (JumpTrue)
+
+505: EX_LocalFinalFunction import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C->ReceiveBeginPlay
+515: EX_LetBool
+516:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+525:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+534:         EX_Self
+536: EX_JumpIfNot 85
+541:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+
+=== Block @ 555 ===
+    Successors: 654
+
+555: EX_Let
+564:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+573:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+582:         EX_FloatConst 0
+587:         EX_FloatConst 0
+592:         EX_InstanceVariable [KlaxonSpinSpeed]
+602: EX_Context
+603:     EX_InstanceVariable [KlaxonSpinnerLight]
+624:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+633:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+642:         EX_False
+643:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+652:         EX_False
+
+=== Block @ 208 ===
+    Successors: 267 (JumpFalse), 262 (JumpTrue)
+
+208: EX_LocalFinalFunction import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C->ToggleHeadlightsFX
+217:     EX_LocalVariable [K2Node_Event_On]
+227: EX_LetBool
+228:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+237:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+246:         EX_Self
+248: EX_JumpIfNot 267
+253:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ABF_Vehicle_SecurityCart:505 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_ABF_Vehicle_SecurityCart
+9:     EX_IntConst 505
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SpinKlaxon
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ABF_Vehicle_SecurityCart:555 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_ABF_Vehicle_SecurityCart
+9:     EX_IntConst 555
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ToggleHeadlightsFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ABF_Vehicle_SecurityCart:208 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_On]
+9:     EX_LocalVariable [On]
+18: EX_LocalFinalFunction ExecuteUbergraph_ABF_Vehicle_SecurityCart
+27:     EX_IntConst 208
+33: EX_Return
+34:     EX_Nothing
+

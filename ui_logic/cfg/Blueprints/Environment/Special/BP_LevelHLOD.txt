@@ -1,0 +1,214 @@
+FunctionExport ExecuteUbergraph_BP_LevelHLOD
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 330 ===
+    Successors: 
+
+330: EX_Jump 10
+10: EX_LocalVirtualFunction UpdateVisibilityState
+24: EX_Jump 345
+345: EX_Return
+346:     EX_Nothing
+
+=== Block @ 335 ===
+    Successors: 10
+
+335: EX_Jump 10
+
+=== Block @ 340 ===
+    Successors: 10
+
+340: EX_Jump 10
+
+=== Block @ 29 ===
+    Successors: 345
+
+29: EX_BindDelegate OnLevelLoaded_Event
+42:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+51:     EX_Self
+52: EX_LetObj
+53:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+62:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+71:         EX_Self
+72:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+82: EX_AddMulticastDelegate
+83:     EX_Context
+84:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+105:         EX_InstanceVariable [OnLevelLoaded]
+114:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+123: EX_BindDelegate OnLevelUnloaded_Event
+136:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+145:     EX_Self
+146: EX_LetObj
+147:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+156:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+165:         EX_Self
+166:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+176: EX_AddMulticastDelegate
+177:     EX_Context
+178:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+199:         EX_InstanceVariable [OnLevelUnloaded]
+208:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+217: EX_BindDelegate OnLevelVisibilityUpdated_Event
+230:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+239:     EX_Self
+240: EX_LetObj
+241:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+250:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+259:         EX_Self
+260:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+270: EX_AddMulticastDelegate
+271:     EX_Context
+272:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+293:         EX_InstanceVariable [OnLevelVisibilityUpdated]
+302:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+311: EX_LocalVirtualFunction UpdateVisibilityState
+325: EX_Jump 345
+
+FunctionExport IsLevelLoaded
+=== Block @ 0 ===
+    Successors: 148 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValidSoftObjectReference_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValidSoftObjectReference
+19:         EX_InstanceVariable [LinkedLevel]
+29: EX_JumpIfNot 148
+34:     EX_LocalVariable [CallFunc_IsValidSoftObjectReference_ReturnValue]
+
+=== Block @ 148 ===
+    Successors: 
+
+148: EX_LetBool
+149:     EX_LocalOutVariable [Loaded]
+158:     EX_False
+159: EX_Return
+160:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 159
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+53:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+62:         EX_Self
+63:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+73: EX_LetBool
+74:     EX_LocalVariable [CallFunc_IsLevelVisible_ReturnValue]
+83:     EX_Context
+84:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+105:         EX_FinalFunction import /Script/AbioticFactor->LevelManagerSubsystem->IsLevelVisible
+114:             EX_InstanceVariable [LinkedLevel]
+124: EX_LetBool
+125:     EX_LocalOutVariable [Loaded]
+134:     EX_LocalVariable [CallFunc_IsLevelVisible_ReturnValue]
+143: EX_Jump 159
+
+FunctionExport OnLevelLoaded_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_LevelHLOD:330 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Level_2]
+9:     EX_LocalVariable [Level]
+18: EX_LocalFinalFunction ExecuteUbergraph_BP_LevelHLOD
+27:     EX_IntConst 330
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnLevelUnloaded_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_LevelHLOD:335 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Level_1]
+9:     EX_LocalVariable [Level]
+18: EX_LocalFinalFunction ExecuteUbergraph_BP_LevelHLOD
+27:     EX_IntConst 335
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnLevelVisibilityUpdated_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_LevelHLOD:340 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Level]
+9:     EX_LocalVariable [Level]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bVisible]
+27:     EX_LocalVariable [bVisible]
+36: EX_LocalFinalFunction ExecuteUbergraph_BP_LevelHLOD
+45:     EX_IntConst 340
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_LevelHLOD:29 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BP_LevelHLOD
+9:     EX_IntConst 29
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdateVisibilityState
+=== Block @ 0 ===
+    Successors: 267 (JumpFalse), 150 (JumpTrue)
+
+0: EX_LocalVirtualFunction IsLevelLoaded
+13:     EX_LocalVariable [CallFunc_IsLevelLoaded_Loaded]
+23: EX_LetBool
+24:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue_1]
+33:     EX_Context
+34:         EX_InstanceVariable [Mesh]
+55:         EX_VirtualFunction IsVisible
+69: EX_LetBool
+70:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+79:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+88:         EX_LocalVariable [CallFunc_IsVisible_ReturnValue_1]
+98: EX_LetBool
+99:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+108:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+117:         EX_LocalVariable [CallFunc_IsLevelLoaded_Loaded]
+126:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+136: EX_JumpIfNot 267
+141:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 267 ===
+    Successors: 
+
+267: EX_Return
+268:     EX_Nothing
+
+=== Block @ 150 ===
+    Successors: 267
+
+150: EX_LetBool
+151:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+160:     EX_Context
+161:         EX_InstanceVariable [Mesh]
+182:         EX_VirtualFunction IsVisible
+196: EX_LetBool
+197:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+206:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+215:         EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+225: EX_Context
+226:     EX_InstanceVariable [Mesh]
+247:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+256:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+265:         EX_False
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+10:     EX_Context
+11:         EX_InstanceVariable [Mesh]
+32:         EX_VirtualFunction SetStaticMesh
+45:             EX_InstanceVariable [HLODMesh]
+55: EX_Return
+56:     EX_Nothing
+

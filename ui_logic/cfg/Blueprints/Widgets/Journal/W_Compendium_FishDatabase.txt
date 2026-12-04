@@ -1,0 +1,419 @@
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_FishDatabase:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_FishDatabase
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_Compendium_FishDatabase
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Return
+11:     EX_Nothing
+
+FunctionExport GetFishRowsToIgnore
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->FishRowHandle
+23:         EX_NameConst MoonFish_AllDay
+37:     EX_StructConst import /Script/AbioticFactor->FishRowHandle
+50:         EX_NameConst MoonFish_rare1_AllDay
+65: EX_Let
+74:     EX_LocalVariable [RowsToIgnore]
+83:     EX_LocalVariable [K2Node_MakeArray_Array]
+92: EX_LetBool
+93:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+102:     EX_Context
+103:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+124:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+133:             EX_LocalVariable [RowsToIgnore]
+142:             EX_LocalVariable [Row]
+152: EX_LetBool
+153:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+162:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+171:         EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+181: EX_LetBool
+182:     EX_LocalOutVariable [Allowed]
+191:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+200: EX_Return
+201:     EX_Nothing
+
+FunctionExport RefreshFishList
+=== Block @ 0 ===
+    Successors: 2386 (Push), 5
+
+0: EX_PushExecutionFlow 2386
+
+=== Block @ 2386 ===
+    Successors: 
+
+2386: EX_Return
+2387:     EX_Nothing
+
+=== Block @ 188 ===
+    Successors: 371 (JumpTrue)
+
+188: EX_SetArray
+189:     EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+199: EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->GetAllFishRowHandles
+208:     EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+218: EX_Let
+227:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+236:     EX_IntConst 0
+241: EX_Let
+250:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+259:     EX_IntConst 0
+264: EX_Let
+273:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+282:     EX_Context
+283:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+304:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+313:             EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+323: EX_LetBool
+324:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+333:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+342:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+351:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+361: EX_PopExecutionFlowIfNot
+362:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 371 ===
+    Successors: 646 (Push), 403
+
+371: EX_Let
+380:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+389:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+398: EX_PushExecutionFlow 646
+
+=== Block @ 646 ===
+    Successors: 264
+
+646: EX_Let
+655:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+664:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+673:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+682:         EX_IntConst 1
+688: EX_Let
+697:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+706:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+715: EX_Jump 264
+
+=== Block @ 504 ===
+    Successors: 720 (JumpFalse), 645 (JumpTrue)
+
+504: EX_Context
+505:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+526:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+535:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+544:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+553:         EX_LocalVariable [CallFunc_Array_Get_Item]
+563: EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->GetFishRow
+572:     EX_LocalVariable [CallFunc_Array_Get_Item]
+581:     EX_LocalVariable [CallFunc_GetFishRow_Data]
+590:     EX_LocalVariable [CallFunc_GetFishRow_ReturnPath]
+600: EX_LetBool
+601:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+610:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+619:         EX_LocalVariable [CallFunc_GetFishRow_ReturnPath]
+628:         EX_ByteConst 0
+631: EX_JumpIfNot 720
+636:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 720 ===
+    Successors: 2052 (JumpFalse), 772 (JumpTrue)
+
+720: EX_LetBool
+721:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+730:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+739:         EX_StructMemberContext [RequiredDLC]
+748:             EX_LocalVariable [CallFunc_GetFishRow_Data]
+758: EX_JumpIfNot 2052
+763:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+
+=== Block @ 645 ===
+    Successors: 
+
+645: EX_PopExecutionFlow
+
+=== Block @ 2052 ===
+    Successors: 1478 (JumpFalse), 2114 (JumpTrue)
+
+2052: EX_LetBool
+2053:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue]
+2062:     EX_CallMath import /Script/AbioticFactor->SandboxOptionSubsystem->GetSandboxOption_Bool
+2071:         EX_Self
+2072:         EX_StructConst import /Script/AbioticFactor->SandboxOptionRowHandle
+2085:             EX_NameConst HomeWorlds
+2100: EX_JumpIfNot 1478
+2105:     EX_LocalVariable [CallFunc_GetSandboxOption_Bool_ReturnValue]
+
+=== Block @ 772 ===
+    Successors: 1478 (Push), 1306
+
+772: EX_LetObj
+773:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+782:     EX_Context
+783:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+804:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+813:             EX_Self
+814:             EX_ObjectConst import /Game/Blueprints/Widgets/Journal/W_Compendium_FishEntry->W_Compendium_FishEntry_C
+823:             EX_NoObject
+825: EX_Context
+826:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+847:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+856:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+865:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+874:         EX_LocalVariable [CallFunc_Array_Get_Item]
+884: EX_Let
+893:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+902:     EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->Conv_FishToName
+911:         EX_LocalVariable [CallFunc_Array_Get_Item]
+921: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetNamePropertyByName
+930:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+939:     EX_NameConst FishRow
+952:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+962: EX_Context
+963:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+984:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+993:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+1002:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1011:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1021: EX_Let
+1030:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1039:     EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->Conv_FishToName
+1048:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1058: EX_LetBool
+1059:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+1068:     EX_Context
+1069:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1090:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+1099:             EX_Context
+1100:                 EX_Context
+1101:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1122:                     EX_InstanceVariable [CharacterProgressionComponent]
+1143:                 EX_InstanceVariable [FishCaughtArray]
+1152:             EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1162: EX_LetBool
+1163:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1172:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1181:         EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+1191: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetBoolPropertyByName
+1200:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+1209:     EX_NameConst Undiscovered
+1222:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1232: EX_LetObj
+1233:     EX_LocalVariable [CallFunc_AddChildToUniformGrid_ReturnValue]
+1242:     EX_Context
+1243:         EX_InstanceVariable [FishListGridPanel]
+1264:         EX_FinalFunction import /Script/UMG->UniformGridPanel->AddChildToUniformGrid
+1273:             EX_LocalVariable [CallFunc_Create_ReturnValue]
+1282:             EX_InstanceVariable [CurrentRow]
+1291:             EX_InstanceVariable [CurrentColumn]
+1301: EX_PushExecutionFlow 1478
+
+=== Block @ 1478 ===
+    Successors: 1688 (JumpTrue)
+
+1478: EX_Context
+1479:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1500:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1509:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+1518:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1527:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1537: EX_Let
+1546:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1555:     EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->Conv_FishToName
+1564:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1574: EX_LetBool
+1575:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue_1]
+1584:     EX_Context
+1585:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1606:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+1615:             EX_Context
+1616:                 EX_Context
+1617:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1638:                     EX_InstanceVariable [CharacterProgressionComponent]
+1659:                 EX_InstanceVariable [UnreadFishEntries]
+1668:             EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1678: EX_PopExecutionFlowIfNot
+1679:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue_1]
+
+=== Block @ 2289 ===
+    Successors: 
+
+2289: EX_Let
+2298:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+2307:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2316:         EX_InstanceVariable [CurrentColumn]
+2325:         EX_IntConst 1
+2331: EX_Let
+2340:     EX_LocalVariable [Temp_int_Variable_1]
+2349:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+2358: EX_Let
+2367:     EX_InstanceVariable [CurrentColumn]
+2376:     EX_LocalVariable [Temp_int_Variable_1]
+2385: EX_PopExecutionFlow
+
+=== Block @ 1358 ===
+    Successors: 
+
+1358: EX_Let
+1367:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_2]
+1376:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1385:         EX_InstanceVariable [CurrentRow]
+1394:         EX_IntConst 1
+1400: EX_Let
+1409:     EX_LocalVariable [Temp_int_Variable]
+1418:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_2]
+1427: EX_Let
+1436:     EX_InstanceVariable [CurrentRow]
+1445:     EX_LocalVariable [Temp_int_Variable]
+1454: EX_Let
+1463:     EX_InstanceVariable [CurrentColumn]
+1472:     EX_IntConst 0
+1477: EX_PopExecutionFlow
+
+=== Block @ 1688 ===
+    Successors: 
+
+1688: EX_Context
+1689:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1710:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1719:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+1728:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1737:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1747: EX_Let
+1756:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1765:     EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->Conv_FishToName
+1774:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1784: EX_LetBool
+1785:     EX_LocalVariable [CallFunc_Array_RemoveItem_ReturnValue]
+1794:     EX_Context
+1795:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1816:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_RemoveItem
+1825:             EX_Context
+1826:                 EX_Context
+1827:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1848:                     EX_InstanceVariable [CharacterProgressionComponent]
+1869:                 EX_InstanceVariable [UnreadFishEntries]
+1878:             EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1888: EX_Context
+1889:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1910:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1919:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+1928:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1937:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1947: EX_Let
+1956:     EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+1965:     EX_CallMath import /Script/AbioticFactor->FishHandleFunctionLibrary->Conv_FishToName
+1974:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1984: EX_Context
+1985:     EX_Context
+1986:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+2007:         EX_InstanceVariable [CharacterProgressionComponent]
+2028:     EX_VirtualFunction Request_ReadFishEntry
+2041:         EX_LocalVariable [CallFunc_Conv_FishToName_ReturnValue]
+2051: EX_PopExecutionFlow
+
+=== Block @ 2114 ===
+    Successors: 2210 (JumpTrue)
+
+2114: EX_LetObj
+2115:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+2124:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+2133:         EX_Self
+2135: EX_Let
+2144:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Game_State]
+2153:     EX_DynamicCast import /Script/AbioticFactor->AbioticGameState
+2162:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+2171: EX_Let
+2180:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2189:     EX_PrimitiveCast 1
+2191:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Game_State]
+2200: EX_PopExecutionFlowIfNot
+2201:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2210 ===
+    Successors: 1478 (JumpFalse), 2284 (JumpTrue)
+
+2210: EX_LetBool
+2211:     EX_LocalVariable [CallFunc_HasServerGameEntitlement_ReturnValue]
+2220:     EX_Context
+2221:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Game_State]
+2242:         EX_FinalFunction import /Script/AbioticFactor->AbioticGameState->HasServerGameEntitlement
+2251:             EX_StructMemberContext [RequiredDLC]
+2260:                 EX_LocalVariable [CallFunc_GetFishRow_Data]
+2270: EX_JumpIfNot 1478
+2275:     EX_LocalVariable [CallFunc_HasServerGameEntitlement_ReturnValue]
+
+=== Block @ 2284 ===
+    Successors: 772
+
+2284: EX_Jump 772
+
+=== Block @ 5 ===
+    Successors: 188 (JumpTrue)
+
+5: EX_Context
+6:     EX_InstanceVariable [FishListGridPanel]
+27:     EX_VirtualFunction ClearChildren
+41: EX_Let
+50:     EX_InstanceVariable [CurrentRow]
+59:     EX_IntConst 0
+64: EX_Let
+73:     EX_InstanceVariable [CurrentColumn]
+82:     EX_IntConst 0
+87: EX_LetObj
+88:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+97:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+106:         EX_Self
+107:         EX_IntConst 0
+113: EX_Let
+122:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+131:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+140:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+149: EX_Let
+158:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+167:     EX_PrimitiveCast 1
+169:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+178: EX_PopExecutionFlowIfNot
+179:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 403 ===
+    Successors: 504 (JumpTrue)
+
+403: EX_Context
+404:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+425:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+434:         EX_LocalVariable [CallFunc_GetAllFishRowHandles_OutRowHandles]
+443:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+452:         EX_LocalVariable [CallFunc_Array_Get_Item]
+462: EX_LocalVirtualFunction GetFishRowsToIgnore
+475:     EX_LocalVariable [CallFunc_Array_Get_Item]
+484:     EX_LocalVariable [CallFunc_GetFishRowsToIgnore_Allowed]
+494: EX_PopExecutionFlowIfNot
+495:     EX_LocalVariable [CallFunc_GetFishRowsToIgnore_Allowed]
+
+=== Block @ 1306 ===
+    Successors: 2289 (JumpFalse), 1358 (JumpTrue)
+
+1306: EX_LetBool
+1307:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+1316:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+1325:         EX_InstanceVariable [CurrentColumn]
+1334:         EX_InstanceVariable [MaxColumn]
+1344: EX_JumpIfNot 2289
+1349:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+

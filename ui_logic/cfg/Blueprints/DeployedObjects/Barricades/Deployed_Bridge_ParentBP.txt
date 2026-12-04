@@ -1,0 +1,540 @@
+FunctionExport Get Support Socket Location
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_NameName
+19:         EX_LocalVariable [OptionalSocketName]
+28:         EX_NameConst None
+42: EX_LetBool
+43:     EX_LocalVariable [Temp_bool_Variable]
+52:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+61: EX_Let
+70:     EX_LocalVariable [Temp_int_Variable]
+79:     EX_LocalVariable [Index]
+88: EX_Let
+97:     EX_LocalVariable [Temp_name_Variable]
+106:     EX_NameConst SnapLocation
+119: EX_Let
+128:     EX_LocalVariable [Temp_name_Variable_1]
+137:     EX_NameConst Support_BR
+150: EX_Let
+159:     EX_LocalVariable [Temp_name_Variable_2]
+168:     EX_NameConst Support_BL
+181: EX_Let
+190:     EX_LocalVariable [Temp_name_Variable_3]
+199:     EX_NameConst Support_FR
+212: EX_Let
+221:     EX_LocalVariable [Temp_name_Variable_4]
+230:     EX_NameConst Support_FL
+243: EX_Let
+252:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+261:     EX_Context
+262:         EX_InstanceVariable [FurnitureMesh]
+283:         EX_VirtualFunction GetSocketTransform
+296:             EX_SwitchValue
+303:                 EX_LocalVariable [Temp_bool_Variable]
+296:                 case 0:
+312:                     EX_False
+317:                     EX_LocalVariable [OptionalSocketName]
+296:                 case 1:
+326:                     EX_True
+331:                     EX_SwitchValue
+338:                         EX_LocalVariable [Temp_int_Variable]
+331:                         case 0:
+347:                             EX_IntConst 0
+356:                             EX_LocalVariable [Temp_name_Variable_4]
+331:                         case 1:
+365:                             EX_IntConst 1
+374:                             EX_LocalVariable [Temp_name_Variable_3]
+331:                         case 2:
+383:                             EX_IntConst 2
+392:                             EX_LocalVariable [Temp_name_Variable_2]
+331:                         case 3:
+401:                             EX_IntConst 3
+410:                             EX_LocalVariable [Temp_name_Variable_1]
+331:                         case 4:
+419:                             EX_IntConst 4
+428:                             EX_LocalVariable [Temp_name_Variable]
+331:                         default:
+437:                             EX_LocalVariable [K2Node_Select_Default]
+296:                 default:
+446:                     EX_LocalVariable [K2Node_Select_Default_1]
+455:             EX_LocalVariable [TransformSpace]
+465: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+474:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+483:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+492:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+501:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+511: EX_Let
+520:     EX_LocalOutVariable [Return]
+529:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+538: EX_Return
+539:     EX_Nothing
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+18:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+27:         EX_ObjectConst import /Script/Engine->MeshComponent
+37: EX_Let
+46:     EX_LocalOutVariable [Components]
+55:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+64: EX_LetBool
+65:     EX_LocalOutVariable [DontHighlightPowerCord]
+74:     EX_False
+75: EX_Return
+76:     EX_Nothing
+
+FunctionExport Try_ApplyTextureOverrides
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->Try_ApplyTextureOverrides
+9:     EX_LocalOutVariable [Texture Variants]
+18:     EX_False
+19:     EX_LocalVariable [CallFunc_Try_ApplyTextureOverrides_Applied]
+29: EX_LetBool
+30:     EX_LocalOutVariable [Applied]
+39:     EX_LocalVariable [CallFunc_Try_ApplyTextureOverrides_Applied]
+48: EX_Return
+49:     EX_Nothing
+
+FunctionExport UpdateGroundPosition
+=== Block @ 0 ===
+    Successors: 182 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 182
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 182 ===
+    Successors: 
+
+182: EX_Return
+183:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 182 (JumpFalse), 120 (JumpTrue)
+
+35: EX_Let
+44:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+53:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+63: EX_LetBool
+64:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+73:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+82:         EX_InstanceVariable [RepGroundPosition]
+91:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+100:         EX_FloatConst 10
+106: EX_JumpIfNot 182
+111:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 120 ===
+    Successors: 182
+
+120: EX_LocalVirtualFunction DropPackagedItem
+133:     EX_False
+134:     EX_False
+136: EX_LocalVirtualFunction DestroyDeployable
+149:     EX_True
+150:     EX_IntConst 0
+155:     EX_False
+156:     EX_VectorConst 0,0,0
+
+FunctionExport UpdateSupports
+=== Block @ 0 ===
+    Successors: 2774 (Push), 5
+
+0: EX_PushExecutionFlow 2774
+
+=== Block @ 2774 ===
+    Successors: 
+
+2774: EX_Return
+2775:     EX_Nothing
+
+=== Block @ 874 ===
+    Successors: 
+
+874: EX_LocalVirtualFunction Get Support Socket Location
+887:     EX_IntConst 0
+892:     EX_ByteConst 2
+894:     EX_NameConst SnapLocation
+907:     EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return]
+917: EX_Context
+918:     EX_InstanceVariable [SnapLocation]
+939:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+948:         EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return]
+957:         EX_False
+958:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+967:         EX_False
+969: EX_PopExecutionFlow
+
+=== Block @ 319 ===
+    Successors: 970 (Push), 351
+
+319: EX_Let
+328:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+337:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+346: EX_PushExecutionFlow 970
+
+=== Block @ 970 ===
+    Successors: 874 (JumpFalse), 319 (JumpTrue)
+
+970: EX_Let
+979:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+988:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+997:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+1006:         EX_IntConst 1
+1012: EX_Let
+1021:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+1030:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1039: EX_Jump 208
+208: EX_Let
+217:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+226:     EX_Context
+227:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+248:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+257:             EX_InstanceVariable [Supports]
+267: EX_LetBool
+268:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+277:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+286:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+295:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+305: EX_JumpIfNot 874
+310:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+
+=== Block @ 1044 ===
+    Successors: 1172 (JumpTrue)
+
+1044: EX_Context
+1045:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1066:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1075:         EX_InstanceVariable [Supports]
+1084:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+1093:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1103: EX_LetBool
+1104:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+1113:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+1122:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1131:         EX_VectorConst 0,0,0
+1156:         EX_FloatConst 0
+1162: EX_PopExecutionFlowIfNot
+1163:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 749 ===
+    Successors: 2700 (Push), 781
+
+749: EX_Let
+758:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+767:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+776: EX_PushExecutionFlow 2700
+
+=== Block @ 2700 ===
+    Successors: 1044 (JumpFalse), 749 (JumpTrue)
+
+2700: EX_Let
+2709:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2718:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2727:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2736:         EX_IntConst 1
+2742: EX_Let
+2751:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+2760:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2769: EX_Jump 638
+638: EX_Let
+647:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+656:     EX_Context
+657:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+678:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+687:             EX_LocalVariable [OldMeshes]
+697: EX_LetBool
+698:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+707:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+716:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+725:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+735: EX_JumpIfNot 1044
+740:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 1172 ===
+    Successors: 2065 (JumpTrue)
+
+1172: EX_LocalVirtualFunction Get Support Socket Location
+1185:     EX_LocalVariable [CurrentSupportIndex]
+1194:     EX_ByteConst 0
+1196:     EX_NameConst None
+1209:     EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_1]
+1219: EX_Context
+1220:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1241:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1250:         EX_InstanceVariable [Supports]
+1259:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+1268:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1278: EX_Let
+1287:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+1296:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+1305:         EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_1]
+1314:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1324: EX_Let
+1333:     EX_LocalVariable [SupportDistance]
+1342:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+1351: EX_Let
+1360:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1369:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1378:         EX_InstanceVariable [SupportMeshLength]
+1387:         EX_InstanceVariable [SupportMeshStretchMultiplier]
+1397: EX_Let
+1406:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+1415:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+1424:         EX_LocalVariable [SupportDistance]
+1433:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1443: EX_Let
+1452:     EX_LocalVariable [CallFunc_Round_ReturnValue]
+1461:     EX_CallMath import /Script/Engine->KismetMathLibrary->Round
+1470:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+1480: EX_Let
+1489:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+1498:     EX_CallMath import /Script/Engine->KismetMathLibrary->Max
+1507:         EX_LocalVariable [CallFunc_Round_ReturnValue]
+1516:         EX_IntConst 1
+1522: EX_Let
+1531:     EX_LocalVariable [Count]
+1540:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+1549: EX_Let
+1558:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+1567:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+1576:         EX_LocalVariable [Count]
+1586: EX_Let
+1595:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue_1]
+1604:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+1613:         EX_LocalVariable [SupportDistance]
+1622:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+1632: EX_Let
+1641:     EX_LocalVariable [MeshDistance]
+1650:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue_1]
+1659: EX_Let
+1668:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+1677:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizeToRange
+1686:         EX_LocalVariable [MeshDistance]
+1695:         EX_DoubleConst 0
+1704:         EX_InstanceVariable [SupportMeshLength]
+1714: EX_Let
+1723:     EX_LocalVariable [MeshXScale]
+1732:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+1741: EX_LocalVirtualFunction Get Support Socket Location
+1754:     EX_LocalVariable [CurrentSupportIndex]
+1763:     EX_ByteConst 2
+1765:     EX_NameConst None
+1778:     EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_2]
+1788: EX_Let
+1797:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+1806:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+1816: EX_Context
+1817:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1838:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1847:         EX_InstanceVariable [Supports]
+1856:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+1865:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1875: EX_Let
+1884:     EX_LocalVariable [CallFunc_InverseTransformLocation_ReturnValue]
+1893:     EX_CallMath import /Script/Engine->KismetMathLibrary->InverseTransformLocation
+1902:         EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+1911:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1921: EX_Let
+1930:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+1939:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+1948:         EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_2]
+1957:         EX_LocalVariable [CallFunc_InverseTransformLocation_ReturnValue]
+1967: EX_Let
+1976:     EX_LocalVariable [MeshRotation]
+1985:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+1994: EX_Let
+2003:     EX_LocalVariable [Temp_int_Variable_1]
+2012:     EX_IntConst 1
+2017: EX_LetBool
+2018:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+2027:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_IntInt
+2036:         EX_LocalVariable [Temp_int_Variable_1]
+2045:         EX_LocalVariable [Count]
+2055: EX_PopExecutionFlowIfNot
+2056:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+
+=== Block @ 2065 ===
+    Successors: 2626 (Push), 2070
+
+2065: EX_PushExecutionFlow 2626
+
+=== Block @ 2626 ===
+    Successors: 2017
+
+2626: EX_Let
+2635:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_2]
+2644:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+2653:         EX_LocalVariable [Temp_int_Variable_1]
+2662:         EX_IntConst 1
+2668: EX_Let
+2677:     EX_LocalVariable [Temp_int_Variable_1]
+2686:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_2]
+2695: EX_Jump 2017
+
+=== Block @ 5 ===
+    Successors: 208
+
+5: EX_Let
+14:     EX_LocalVariable [SupportDistance]
+23:     EX_DoubleConst 0
+32: EX_Let
+41:     EX_LocalVariable [LeftoverDistance]
+50:     EX_DoubleConst 0
+59: EX_Let
+68:     EX_LocalVariable [Count]
+77:     EX_IntConst 0
+82: EX_Let
+91:     EX_LocalVariable [MeshXScale]
+100:     EX_DoubleConst 0
+109: EX_Let
+118:     EX_LocalVariable [MeshRotation]
+127:     EX_RotationConst 0,0,0
+152: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->UpdateSupports
+162: EX_Let
+171:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+180:     EX_IntConst 0
+185: EX_Let
+194:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+203:     EX_IntConst 0
+
+=== Block @ 351 ===
+    Successors: 638
+
+351: EX_Let
+360:     EX_LocalVariable [Temp_int_Variable]
+369:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+378: EX_LetObj
+379:     EX_LocalVariable [SupportComponent]
+388:     EX_SwitchValue
+395:         EX_LocalVariable [Temp_int_Variable]
+388:         case 0:
+404:             EX_IntConst 0
+413:             EX_InstanceVariable [Support_FL]
+388:         case 1:
+422:             EX_IntConst 1
+431:             EX_InstanceVariable [Support_FR]
+388:         case 2:
+440:             EX_IntConst 2
+449:             EX_InstanceVariable [Support_BL]
+388:         case 3:
+458:             EX_IntConst 3
+467:             EX_InstanceVariable [Support_BR]
+388:         default:
+476:             EX_LocalVariable [K2Node_Select_Default]
+485: EX_Let
+494:     EX_LocalVariable [CurrentSupportIndex]
+503:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+512: EX_SetArray
+513:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+523: EX_Context
+524:     EX_LocalVariable [SupportComponent]
+545:     EX_FinalFunction import /Script/Engine->SceneComponent->GetChildrenComponents
+554:         EX_False
+555:         EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+565: EX_Let
+574:     EX_LocalVariable [OldMeshes]
+583:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+592: EX_Let
+601:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+610:     EX_IntConst 0
+615: EX_Let
+624:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+633:     EX_IntConst 0
+
+=== Block @ 781 ===
+    Successors: 
+
+781: EX_Context
+782:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+803:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+812:         EX_LocalVariable [OldMeshes]
+821:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+830:         EX_LocalVariable [CallFunc_Array_Get_Item]
+840: EX_Context
+841:     EX_LocalVariable [CallFunc_Array_Get_Item]
+862:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+871:         EX_Self
+873: EX_PopExecutionFlow
+
+=== Block @ 2070 ===
+    Successors: 
+
+2070: EX_LocalVirtualFunction Get Support Socket Location
+2083:     EX_LocalVariable [CurrentSupportIndex]
+2092:     EX_ByteConst 2
+2094:     EX_NameConst None
+2107:     EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_2]
+2117: EX_Let
+2126:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+2135:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+2144:         EX_LocalVariable [MeshXScale]
+2153:         EX_DoubleConst 1
+2162:         EX_DoubleConst 1
+2172: EX_Let
+2181:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2190:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2199:         EX_LocalVariable [CallFunc_Get_Support_Socket_Location_Return_2]
+2208:         EX_LocalVariable [MeshRotation]
+2217:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+2227: EX_LetObj
+2228:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+2237:     EX_FinalFunction import /Script/Engine->Actor->AddComponent
+2246:         EX_NameConst NODE_AddStaticMeshComponent-0
+2259:         EX_False
+2260:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2269:         EX_Self
+2270:         EX_False
+2272: EX_Let
+2281:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+2290:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+2299:         EX_LocalVariable [Temp_int_Variable_1]
+2308:         EX_IntConst 1
+2314: EX_Let
+2323:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+2332:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+2341:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+2351: EX_Let
+2360:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+2369:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+2378:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+2387:         EX_LocalVariable [MeshDistance]
+2397: EX_Let
+2406:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+2415:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+2424:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+2433:         EX_DoubleConst 0
+2442:         EX_DoubleConst 0
+2452: EX_Context
+2453:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+2474:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddLocalOffset
+2483:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+2492:         EX_False
+2493:         EX_LocalVariable [CallFunc_K2_AddLocalOffset_SweepHitResult]
+2502:         EX_True
+2504: EX_Let
+2513:     EX_LocalVariable [Temp_name_Variable]
+2522:     EX_NameConst notexturevariant
+2535: EX_Let
+2544:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue]
+2553:     EX_Context
+2554:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2575:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+2584:             EX_Context
+2585:                 EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+2606:                 EX_InstanceVariable [ComponentTags]
+2615:             EX_LocalVariable [Temp_name_Variable]
+2625: EX_PopExecutionFlow
+

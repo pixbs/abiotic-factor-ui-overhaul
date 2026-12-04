@@ -1,0 +1,757 @@
+FunctionExport BndEvt__TextInputBox_K2Node_ComponentBoundEvent_0_OnEditableTextBoxCommittedEvent__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:1402 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_Text]
+9:     EX_LocalOutVariable [Text]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_CommitMethod]
+27:     EX_LocalVariable [CommitMethod]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+45:     EX_IntConst 1402
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ChangeTextChatVisibility
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:3189 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Visibility]
+9:     EX_LocalVariable [Visibility]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+27:     EX_IntConst 3189
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ChatBoxToggled__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ChatMessageReady
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:3866 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Text1]
+9:     EX_LocalVariable [Text1]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Text2]
+27:     EX_LocalVariable [Text2]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+45:     EX_IntConst 3866
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport CheckForTooManyTextLines
+=== Block @ 0 ===
+    Successors: 173 (JumpFalse), 102 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetChildrenCount_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [TextChat_Vbox]
+40:         EX_FinalFunction import /Script/UMG->PanelWidget->GetChildrenCount
+50: EX_LetBool
+51:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+60:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+69:         EX_LocalVariable [CallFunc_GetChildrenCount_ReturnValue]
+78:         EX_LocalVariable [MaxLines]
+88: EX_JumpIfNot 173
+93:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 173 ===
+    Successors: 
+
+173: EX_LetBool
+174:     EX_LocalOutVariable [RemovedLine]
+183:     EX_False
+184: EX_Return
+185:     EX_Nothing
+
+=== Block @ 102 ===
+    Successors: 184
+
+102: EX_LetBool
+103:     EX_LocalVariable [CallFunc_RemoveChildAt_ReturnValue]
+112:     EX_Context
+113:         EX_InstanceVariable [TextChat_Vbox]
+134:         EX_FinalFunction import /Script/UMG->PanelWidget->RemoveChildAt
+143:             EX_IntConst 0
+149: EX_LetBool
+150:     EX_LocalOutVariable [RemovedLine]
+159:     EX_LocalVariable [CallFunc_RemoveChildAt_ReturnValue]
+168: EX_Jump 184
+
+FunctionExport DisplayTextChatMessage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:2701 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Prefix]
+9:     EX_LocalVariable [Prefix]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_PrefixColor]
+27:     EX_LocalVariable [PrefixColor]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_MessageContent]
+45:     EX_LocalVariable [MessageContent]
+54: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_MessageColor]
+63:     EX_LocalVariable [MessageColor]
+72: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_IsPlayerChatMessage]
+81:     EX_LocalVariable [IsPlayerChatMessage]
+90: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+99:     EX_IntConst 2701
+105: EX_Return
+106:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_TextChatBox
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 733 ===
+    Successors: 3871
+
+733: EX_LetObj
+734:     EX_LocalVariable [CallFunc_AddChildToVerticalBox_ReturnValue]
+743:     EX_Context
+744:         EX_InstanceVariable [TextChat_Vbox]
+765:         EX_FinalFunction import /Script/UMG->VerticalBox->AddChildToVerticalBox
+774:             EX_LocalVariable [CallFunc_Create_ReturnValue]
+784: EX_BindDelegate ParentChatBoxStateChange
+797:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+806:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+815: EX_AddMulticastDelegate
+816:     EX_InstanceVariable [ChatBoxToggled]
+825:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+834: EX_LocalVirtualFunction CheckForTooManyTextLines
+847:     EX_IntConst 10
+852:     EX_LocalVariable [CallFunc_CheckForTooManyTextLines_RemovedLine]
+862: EX_Context
+863:     EX_InstanceVariable [ChatScrollBox]
+884:     EX_FinalFunction import /Script/UMG->ScrollBox->ScrollToEnd
+894: EX_Jump 3871
+
+=== Block @ 673 ===
+    Successors: 733
+
+673: EX_Context
+674:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+695:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+704:         EX_Self
+705:         EX_ObjectConst import /Game/Audio/UI/Chat/s_ui_newtextmessage->s_ui_newtextmessage
+714:         EX_FloatConst 1
+719:         EX_FloatConst 1
+724:         EX_FloatConst 0
+729:         EX_NoObject
+730:         EX_NoObject
+731:         EX_True
+
+=== Block @ 1255 ===
+    Successors: 3871
+
+1255: EX_Context
+1256:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1277:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1286:         EX_LocalVariable [Temp_string_Variable]
+1295:         EX_IntConst 0
+1300:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1310: EX_Context
+1311:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1332:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1341:         EX_LocalVariable [Temp_string_Variable]
+1350:         EX_IntConst 1
+1355:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1365: EX_LocalVirtualFunction ChatMessageReady
+1378:     EX_LocalVariable [CallFunc_Array_Get_Item]
+1387:     EX_LocalVariable [CallFunc_Array_Get_Item_1]
+1397: EX_Jump 3871
+
+=== Block @ 1170 ===
+    Successors: 3871
+
+1170: EX_Context
+1171:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1192:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1201:         EX_LocalVariable [Temp_string_Variable]
+1210:         EX_IntConst 0
+1215:         EX_LocalVariable [CallFunc_Array_Get_Item_2]
+1225: EX_LocalVirtualFunction ChatMessageReady
+1238:     EX_StringConst 
+1240:     EX_LocalVariable [CallFunc_Array_Get_Item_2]
+1250: EX_Jump 3871
+
+=== Block @ 1807 ===
+    Successors: 1445 (JumpFalse), 1852 (JumpTrue)
+
+1807: EX_LetBool
+1808:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+1817:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1826:         EX_LocalVariable [K2Node_ComponentBoundEvent_CommitMethod]
+1835:         EX_ByteConst 0
+1838: EX_JumpIfNot 1445
+1843:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 1445 ===
+    Successors: 2252 (JumpFalse), 1802 (JumpTrue)
+
+1445: EX_Context
+1446:     EX_InstanceVariable [TextInputBox]
+1467:     EX_FinalFunction import /Script/UMG->EditableTextBox->SetText
+1476:         EX_TextConst
+1479: EX_LocalVirtualFunction ChangeTextChatVisibility
+1492:     EX_ByteConst 3
+1495: EX_Context
+1496:     EX_InstanceVariable [ChatScrollBox]
+1517:     EX_FinalFunction import /Script/UMG->ScrollBox->ScrollToEnd
+1527: EX_LetObj
+1528:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1537:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+1546:         EX_Self
+1547:         EX_IntConst 0
+1553: EX_Let
+1562:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1571:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+1580:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1589: EX_Let
+1598:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1607:     EX_PrimitiveCast 1
+1609:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1618: EX_LetBool
+1619:     EX_Context
+1620:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1641:         EX_InstanceVariable [IsTextChatOpen]
+1650:     EX_False
+1651: EX_LetObj
+1652:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1661:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+1670:         EX_Self
+1671:         EX_IntConst 0
+1677: EX_Let
+1686:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1695:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+1704:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+1713: EX_Let
+1722:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1731:     EX_PrimitiveCast 1
+1733:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1742: EX_LetBool
+1743:     EX_LocalVariable [CallFunc_IsCheatMenuVisible_ReturnValue]
+1752:     EX_Context
+1753:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+1774:         EX_LocalVirtualFunction IsCheatMenuVisible
+1788: EX_JumpIfNot 2252
+1793:     EX_LocalVariable [CallFunc_IsCheatMenuVisible_ReturnValue]
+
+=== Block @ 2252 ===
+    Successors: 2628 (JumpFalse), 2431 (JumpTrue)
+
+2252: EX_LetObj
+2253:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2262:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+2271:         EX_Self
+2272:         EX_IntConst 0
+2278: EX_Let
+2287:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2296:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+2305:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2314: EX_Let
+2323:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2332:     EX_PrimitiveCast 1
+2334:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2343: EX_Context
+2344:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2365:     EX_LocalVirtualFunction GetCharacterInventory
+2378:         EX_LocalVariable [CallFunc_GetCharacterInventory_Inventory]
+2388: EX_LetBool
+2389:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+2398:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+2407:         EX_LocalVariable [CallFunc_GetCharacterInventory_Inventory]
+2417: EX_JumpIfNot 2628
+2422:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1802 ===
+    Successors: 3871
+
+1802: EX_Jump 3871
+
+=== Block @ 1852 ===
+    Successors: 1992 (JumpFalse), 1897 (JumpTrue)
+
+1852: EX_LetBool
+1853:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+1862:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1871:         EX_LocalVariable [K2Node_ComponentBoundEvent_CommitMethod]
+1880:         EX_ByteConst 1
+1883: EX_JumpIfNot 1992
+1888:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 1992 ===
+    Successors: 3871 (JumpFalse), 2074 (JumpTrue)
+
+1992: EX_Context
+1993:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+2014:     EX_LocalVirtualFunction GetAbioticGameInstance
+2027:         EX_Self
+2028:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+2038: EX_JumpIfNot 3871
+2043:     EX_Context
+2044:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+2065:         EX_InstanceVariable [bCanCommunicate]
+
+=== Block @ 1897 ===
+    Successors: 1445 (JumpFalse), 1942 (JumpTrue)
+
+1897: EX_LetBool
+1898:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+1907:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1916:         EX_LocalVariable [K2Node_ComponentBoundEvent_CommitMethod]
+1925:         EX_ByteConst 2
+1928: EX_JumpIfNot 1445
+1933:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 1942 ===
+    Successors: 1445 (JumpFalse), 1987 (JumpTrue)
+
+1942: EX_LetBool
+1943:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+1952:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1961:         EX_LocalVariable [K2Node_ComponentBoundEvent_CommitMethod]
+1970:         EX_ByteConst 3
+1973: EX_JumpIfNot 1445
+1978:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 1987 ===
+    Successors: 3871
+
+1987: EX_Jump 3871
+
+=== Block @ 3871 ===
+    Successors: 
+
+3871: EX_Return
+3872:     EX_Nothing
+
+=== Block @ 2074 ===
+    Successors: 1445
+
+2074: EX_Let
+2083:     EX_LocalVariable [CallFunc_Conv_TextToString_ReturnValue]
+2092:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_TextToString
+2101:         EX_LocalVariable [K2Node_ComponentBoundEvent_Text]
+2111: EX_LetObj
+2112:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2121:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+2130:         EX_Self
+2131:         EX_IntConst 0
+2137: EX_Let
+2146:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2155:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+2164:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2173: EX_Let
+2182:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2191:     EX_PrimitiveCast 1
+2193:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2202: EX_Context
+2203:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2224:     EX_VirtualFunction Request_SendTextChatMessage
+2237:         EX_LocalVariable [CallFunc_Conv_TextToString_ReturnValue]
+2247: EX_Jump 1445
+
+=== Block @ 2628 ===
+    Successors: 3871
+
+2628: EX_LetObj
+2629:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue_1]
+2638:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+2647:         EX_Self
+2648:         EX_IntConst 0
+2654: EX_Context
+2655:     EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+2676:     EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->SetInputMode_GameOnly
+2685:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue_1]
+2694:         EX_False
+2696: EX_Jump 3871
+
+=== Block @ 2431 ===
+    Successors: 2628 (JumpFalse), 2623 (JumpTrue)
+
+2431: EX_LetObj
+2432:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2441:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+2450:         EX_Self
+2451:         EX_IntConst 0
+2457: EX_Let
+2466:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2475:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+2484:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+2493: EX_Let
+2502:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2511:     EX_PrimitiveCast 1
+2513:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2522: EX_Context
+2523:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+2544:     EX_LocalVirtualFunction GetCharacterInventory
+2557:         EX_LocalVariable [CallFunc_GetCharacterInventory_Inventory]
+2567: EX_LetBool
+2568:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+2577:     EX_Context
+2578:         EX_LocalVariable [CallFunc_GetCharacterInventory_Inventory]
+2599:         EX_FinalFunction import /Script/UMG->Widget->IsVisible
+2609: EX_JumpIfNot 2628
+2614:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+
+=== Block @ 2623 ===
+    Successors: 3871
+
+2623: EX_Jump 3871
+
+=== Block @ 2864 ===
+    Successors: 3871 (JumpFalse), 3020 (JumpTrue)
+
+2864: EX_Let
+2873:     EX_InstanceVariable [CachedPrefixColor]
+2882:     EX_LocalVariable [K2Node_CustomEvent_PrefixColor]
+2891: EX_Let
+2900:     EX_InstanceVariable [CachedMessageColor]
+2909:     EX_LocalVariable [K2Node_CustomEvent_MessageColor]
+2918: EX_SetArray
+2919:     EX_LocalVariable [K2Node_MakeArray_Array]
+2928:     EX_LocalVariable [K2Node_CustomEvent_Prefix]
+2937:     EX_LocalVariable [K2Node_CustomEvent_MessageContent]
+2947: EX_LetObj
+2948:     EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+2957:     EX_CallMath import /Script/AdvancedSessions->ProfanityFilterCallbackProxy->ProfanityFilterDisplayNames
+2966:         EX_Self
+2967:         EX_LocalVariable [K2Node_MakeArray_Array]
+2977: EX_LetBool
+2978:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+2987:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+2996:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+3006: EX_JumpIfNot 3871
+3011:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 3020 ===
+    Successors: 3871
+
+3020: EX_BindDelegate OnSuccess_D45ABECA493003D81C88129368383068
+3033:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+3042:     EX_Self
+3043: EX_AddMulticastDelegate
+3044:     EX_Context
+3045:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+3066:         EX_InstanceVariable [OnSuccess]
+3075:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+3084: EX_BindDelegate OnFailure_D45ABECA493003D81C88129368383068
+3097:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+3106:     EX_Self
+3107: EX_AddMulticastDelegate
+3108:     EX_Context
+3109:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+3130:         EX_InstanceVariable [OnFailure]
+3139:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+3148: EX_Context
+3149:     EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+3170:     EX_VirtualFunction Activate
+3184: EX_Jump 3871
+
+=== Block @ 1402 ===
+    Successors: 1807 (JumpFalse), 1445 (JumpTrue)
+
+1402: EX_LetBool
+1403:     EX_LocalVariable [CallFunc_TextIsEmpty_ReturnValue]
+1412:     EX_CallMath import /Script/Engine->KismetTextLibrary->TextIsEmpty
+1421:         EX_LocalVariable [K2Node_ComponentBoundEvent_Text]
+1431: EX_JumpIfNot 1807
+1436:     EX_LocalVariable [CallFunc_TextIsEmpty_ReturnValue]
+
+=== Block @ 3189 ===
+    Successors: 3871
+
+3189: EX_Let
+3198:     EX_InstanceVariable [CurrentChatVisiblity]
+3207:     EX_LocalVariable [K2Node_CustomEvent_Visibility]
+3216: EX_Let
+3225:     EX_LocalVariable [Temp_byte_Variable]
+3234:     EX_ByteConst 2
+3236: EX_Let
+3245:     EX_LocalVariable [Temp_byte_Variable_1]
+3254:     EX_ByteConst 2
+3256: EX_Let
+3265:     EX_LocalVariable [Temp_byte_Variable_2]
+3274:     EX_ByteConst 3
+3276: EX_Let
+3285:     EX_LocalVariable [Temp_byte_Variable_3]
+3294:     EX_ByteConst 2
+3296: EX_Let
+3305:     EX_LocalVariable [Temp_byte_Variable_4]
+3314:     EX_InstanceVariable [CurrentChatVisiblity]
+3323: EX_Context
+3324:     EX_InstanceVariable [TextInputBox]
+3345:     EX_VirtualFunction SetVisibility
+3358:         EX_SwitchValue
+3365:             EX_LocalVariable [Temp_byte_Variable_4]
+3358:             case 0:
+3374:                 EX_ByteConst 0
+3380:                 EX_LocalVariable [Temp_byte_Variable_2]
+3358:             case 1:
+3389:                 EX_ByteConst 1
+3395:                 EX_LocalVariable [Temp_byte_Variable_1]
+3358:             case 2:
+3404:                 EX_ByteConst 2
+3410:                 EX_LocalVariable [Temp_byte_Variable]
+3358:             case 3:
+3419:                 EX_ByteConst 3
+3425:                 EX_LocalVariable [Temp_byte_Variable_3]
+3358:             default:
+3434:                 EX_LocalVariable [K2Node_Select_Default]
+3444: EX_Context
+3445:     EX_InstanceVariable [BG]
+3466:     EX_VirtualFunction SetVisibility
+3479:         EX_SwitchValue
+3486:             EX_LocalVariable [Temp_byte_Variable_4]
+3479:             case 0:
+3495:                 EX_ByteConst 0
+3501:                 EX_LocalVariable [Temp_byte_Variable_2]
+3479:             case 1:
+3510:                 EX_ByteConst 1
+3516:                 EX_LocalVariable [Temp_byte_Variable_1]
+3479:             case 2:
+3525:                 EX_ByteConst 2
+3531:                 EX_LocalVariable [Temp_byte_Variable]
+3479:             case 3:
+3540:                 EX_ByteConst 3
+3546:                 EX_LocalVariable [Temp_byte_Variable_3]
+3479:             default:
+3555:                 EX_LocalVariable [K2Node_Select_Default]
+3565: EX_Context
+3566:     EX_InstanceVariable [BGBlur]
+3587:     EX_VirtualFunction SetVisibility
+3600:         EX_SwitchValue
+3607:             EX_LocalVariable [Temp_byte_Variable_4]
+3600:             case 0:
+3616:                 EX_ByteConst 0
+3622:                 EX_LocalVariable [Temp_byte_Variable_2]
+3600:             case 1:
+3631:                 EX_ByteConst 1
+3637:                 EX_LocalVariable [Temp_byte_Variable_1]
+3600:             case 2:
+3646:                 EX_ByteConst 2
+3652:                 EX_LocalVariable [Temp_byte_Variable]
+3600:             case 3:
+3661:                 EX_ByteConst 3
+3667:                 EX_LocalVariable [Temp_byte_Variable_3]
+3600:             default:
+3676:                 EX_LocalVariable [K2Node_Select_Default]
+3686: EX_LetBool
+3687:     EX_LocalVariable [Temp_bool_Variable_1]
+3696:     EX_True
+3697: EX_LetBool
+3698:     EX_LocalVariable [Temp_bool_Variable_2]
+3707:     EX_False
+3708: EX_LetBool
+3709:     EX_LocalVariable [Temp_bool_Variable_3]
+3718:     EX_False
+3719: EX_LetBool
+3720:     EX_LocalVariable [Temp_bool_Variable_4]
+3729:     EX_False
+3730: EX_Let
+3739:     EX_LocalVariable [Temp_byte_Variable_5]
+3748:     EX_InstanceVariable [CurrentChatVisiblity]
+3757: EX_CallMulticastDelegate ChatBoxToggled__DelegateSignature
+3766:     EX_InstanceVariable [ChatBoxToggled]
+3775:     EX_SwitchValue
+3782:         EX_LocalVariable [Temp_byte_Variable_5]
+3775:         case 0:
+3791:             EX_ByteConst 0
+3797:             EX_LocalVariable [Temp_bool_Variable_1]
+3775:         case 1:
+3806:             EX_ByteConst 1
+3812:             EX_LocalVariable [Temp_bool_Variable_2]
+3775:         case 2:
+3821:             EX_ByteConst 2
+3827:             EX_LocalVariable [Temp_bool_Variable_3]
+3775:         case 3:
+3836:             EX_ByteConst 3
+3842:             EX_LocalVariable [Temp_bool_Variable_4]
+3775:         default:
+3851:             EX_LocalVariable [K2Node_Select_Default_1]
+3861: EX_Jump 3871
+
+=== Block @ 3866 ===
+    Successors: 733 (JumpFalse), 673 (JumpTrue)
+
+3866: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+20:     EX_Context
+21:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+42:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+51:             EX_Self
+52:             EX_ObjectConst import /Game/Blueprints/Widgets/TextChat/W_TextChatLine->W_TextChatLine_C
+61:             EX_NoObject
+63: EX_Let
+72:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+81:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+90:         EX_LocalVariable [K2Node_CustomEvent_Text2]
+100: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetTextPropertyByName
+109:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+118:     EX_NameConst Message
+131:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+141: EX_Context
+142:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+163:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+172:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+181:         EX_NameConst MessageColor
+194:         EX_InstanceVariable [CachedMessageColor]
+204: EX_Let
+213:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue_1]
+222:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+231:         EX_LocalVariable [K2Node_CustomEvent_Text1]
+241: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetTextPropertyByName
+250:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+259:     EX_NameConst Prefix
+272:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue_1]
+282: EX_Context
+283:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+304:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+313:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+322:         EX_NameConst PrefixColor
+335:         EX_InstanceVariable [CachedPrefixColor]
+345: EX_LetBool
+346:     EX_LocalVariable [CallFunc_HasKeyboardFocus_ReturnValue_1]
+355:     EX_Context
+356:         EX_InstanceVariable [TextInputBox]
+377:         EX_FinalFunction import /Script/UMG->Widget->HasKeyboardFocus
+387: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetBoolPropertyByName
+396:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+405:     EX_NameConst HasFadedOut
+418:     EX_LocalVariable [CallFunc_HasKeyboardFocus_ReturnValue_1]
+428: EX_Context
+429:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+450:     EX_LocalVirtualFunction TimeElapsedSince
+463:         EX_DoubleConst 0
+472:         EX_DoubleConst 8
+481:         EX_Self
+482:         EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+492: EX_LetBool
+493:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue_1]
+502:     EX_FinalFunction import /Script/UMG->Widget->IsVisible
+512: EX_LetBool
+513:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+522:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+531:         EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+540:         EX_LocalVariable [CallFunc_IsVisible_ReturnValue_1]
+550: EX_LetBool
+551:     EX_LocalVariable [CallFunc_HasKeyboardFocus_ReturnValue]
+560:     EX_Context
+561:         EX_InstanceVariable [TextInputBox]
+582:         EX_FinalFunction import /Script/UMG->Widget->HasKeyboardFocus
+592: EX_LetBool
+593:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+602:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+611:         EX_LocalVariable [CallFunc_HasKeyboardFocus_ReturnValue]
+621: EX_LetBool
+622:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_2]
+631:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+640:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+649:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+659: EX_JumpIfNot 733
+664:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_2]
+
+=== Block @ 2701 ===
+    Successors: 3871 (JumpFalse), 2864 (JumpTrue)
+
+2701: EX_LetBool
+2702:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2711:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+2720:         EX_LocalVariable [K2Node_CustomEvent_IsPlayerChatMessage]
+2730: EX_LetBool
+2731:     EX_LocalVariable [CallFunc_IsBuildType_ReturnValue]
+2740:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsBuildType
+2749:         EX_ByteConst 5
+2752: EX_LetBool
+2753:     EX_LocalVariable [CallFunc_IsBuildType_ReturnValue_1]
+2762:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsBuildType
+2771:         EX_ByteConst 4
+2774: EX_LetBool
+2775:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+2784:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+2793:         EX_LocalVariable [CallFunc_IsBuildType_ReturnValue]
+2802:         EX_LocalVariable [CallFunc_IsBuildType_ReturnValue_1]
+2812: EX_LetBool
+2813:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+2822:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+2831:         EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+2840:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2850: EX_JumpIfNot 3871
+2855:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+
+=== Block @ 899 ===
+    Successors: 3871
+
+899: EX_LetBool
+900:     EX_LocalVariable [Temp_bool_Variable]
+909:     EX_LocalVariable [K2Node_CustomEvent_bSuccess_1]
+918: EX_Let
+927:     EX_LocalVariable [Temp_string_Variable]
+936:     EX_LocalVariable [K2Node_CustomEvent_SanitizedMessages_1]
+945: EX_Jump 3871
+
+=== Block @ 950 ===
+    Successors: 1255 (JumpFalse), 1170 (JumpTrue)
+
+950: EX_LetBool
+951:     EX_LocalVariable [Temp_bool_Variable]
+960:     EX_LocalVariable [K2Node_CustomEvent_bSuccess]
+969: EX_Let
+978:     EX_LocalVariable [Temp_string_Variable]
+987:     EX_LocalVariable [K2Node_CustomEvent_SanitizedMessages]
+996: EX_Let
+1005:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+1014:     EX_Context
+1015:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1036:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+1045:             EX_LocalVariable [Temp_string_Variable]
+1055: EX_LetBool
+1056:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+1065:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+1074:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+1083:         EX_IntConst 1
+1089: EX_LetBool
+1090:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1099:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1108:         EX_LocalVariable [K2Node_CustomEvent_IsPlayerChatMessage]
+1118: EX_LetBool
+1119:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+1128:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1137:         EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+1146:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1156: EX_JumpIfNot 1255
+1161:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+FunctionExport OnFailure_D45ABECA493003D81C88129368383068
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:899 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bSuccess_1]
+9:     EX_LocalVariable [bSuccess]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SanitizedMessages_1]
+27:     EX_LocalOutVariable [SanitizedMessages]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+45:     EX_IntConst 899
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport OnSuccess_D45ABECA493003D81C88129368383068
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_TextChatBox:950 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bSuccess]
+9:     EX_LocalVariable [bSuccess]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SanitizedMessages]
+27:     EX_LocalOutVariable [SanitizedMessages]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_TextChatBox
+45:     EX_IntConst 950
+51: EX_Return
+52:     EX_Nothing
+

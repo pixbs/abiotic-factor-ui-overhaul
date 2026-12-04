@@ -1,0 +1,1162 @@
+FunctionExport Actor Add to Cage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:683 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwningCharacter_1]
+9:     EX_LocalVariable [OwningCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ActorToInteractWith]
+27:     EX_LocalVariable [ActorToInteractWith]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_SlotData_1]
+45:     EX_LocalVariable [SlotData]
+54: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+63:     EX_IntConst 683
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport Actor_RemoveFromCage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:684 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwningCharacter]
+9:     EX_LocalVariable [OwningCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_SlotData]
+27:     EX_LocalVariable [SlotData]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_ShootProjectileTransform]
+45:     EX_LocalVariable [ShootProjectileTransform]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_AttachedSocketTransform]
+63:     EX_LocalVariable [AttachedSocketTransform]
+72: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+81:     EX_IntConst 684
+87: EX_Return
+88:     EX_Nothing
+
+FunctionExport AlertNPCToNearbyPlayers
+=== Block @ 0 ===
+    Successors: 624 (Push), 5
+
+0: EX_PushExecutionFlow 624
+
+=== Block @ 624 ===
+    Successors: 
+
+624: EX_Return
+625:     EX_Nothing
+
+=== Block @ 109 ===
+    Successors: 411 (JumpTrue)
+
+109: EX_SetArray
+110:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+120: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+129:     EX_Self
+130:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+139:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+149: EX_Let
+158:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+167:     EX_Context
+168:         EX_LocalVariable [NPC]
+189:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+199: EX_Let
+208:     EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+217:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->SortActorsByDistanceFromOrigin
+226:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+235:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+244:         EX_False
+245:         EX_FloatConst 0
+250:         EX_True
+251:         EX_FloatConst 30000
+256:         EX_True
+258: EX_Let
+267:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+276:     EX_IntConst 0
+281: EX_Let
+290:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+299:     EX_IntConst 0
+304: EX_Let
+313:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+322:     EX_Context
+323:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+344:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+353:             EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+363: EX_LetBool
+364:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+373:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+382:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+391:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+401: EX_PopExecutionFlowIfNot
+402:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 411 ===
+    Successors: 550 (Push), 443
+
+411: EX_Let
+420:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+429:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+438: EX_PushExecutionFlow 550
+
+=== Block @ 550 ===
+    Successors: 304
+
+550: EX_Let
+559:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+568:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+577:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+586:         EX_IntConst 1
+592: EX_Let
+601:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+610:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+619: EX_Jump 304
+
+=== Block @ 5 ===
+    Successors: 109 (JumpTrue)
+
+5: EX_LetObj
+6:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+15:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+24:         EX_LocalVariable [NPC]
+34: EX_Let
+43:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+52:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+61:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+70: EX_Let
+79:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+88:     EX_PrimitiveCast 1
+90:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+99: EX_PopExecutionFlowIfNot
+100:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 443 ===
+    Successors: 
+
+443: EX_Context
+444:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+465:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+474:         EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+483:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+492:         EX_LocalVariable [CallFunc_Array_Get_Item]
+502: EX_Context
+503:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+524:     EX_LocalVirtualFunction UpdateTargetSpottedValue
+537:         EX_LocalVariable [CallFunc_Array_Get_Item]
+546:         EX_True
+547:         EX_False
+549: EX_PopExecutionFlow
+
+FunctionExport Broadcast_BlastWakeup
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:872 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+9:     EX_IntConst 872
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_True
+11: EX_LetObj
+12:     EX_LocalOutVariable [OptionalCrosshairIcon]
+21:     EX_NoObject
+22: EX_Let
+31:     EX_LocalOutVariable [OptionalTextLines]
+40:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+54: EX_Return
+55:     EX_Nothing
+
+FunctionExport CanInteractWith_B
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanLongInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanLongInteractWith_B
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CanUseSharedInteraction
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Can Use]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport DeliverDynamicProperty
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:690 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_FromSave]
+9:     EX_LocalVariable [FromSave]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Property]
+27:     EX_LocalVariable [Property]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+45:     EX_IntConst 690
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport DeliverInt
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:687 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_FromSave_1]
+9:     EX_LocalVariable [FromSave]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_New_Int]
+27:     EX_LocalVariable [New Int]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+45:     EX_IntConst 687
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport DeliverString
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:682 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_String]
+9:     EX_LocalVariable [String]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_FromSave_2]
+27:     EX_LocalVariable [FromSave]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+45:     EX_IntConst 682
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPCSpawn_Snowman
+=== Block @ 0 ===
+    Successors: 1140 (Push), 5
+
+0: EX_PushExecutionFlow 1140
+
+=== Block @ 1140 ===
+    Successors: 
+
+1140: EX_Return
+1141:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 145 (JumpTrue)
+
+53: EX_LocalVirtualFunction TrySpawnNPCNew
+66:     EX_False
+67:     EX_True
+68:     EX_False
+69:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Success]
+78:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+87:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_DebugMessage]
+96:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Response]
+106: EX_LetBool
+107:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+116:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+125:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+135: EX_PopExecutionFlowIfNot
+136:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 52 ===
+    Successors: 
+
+52: EX_PopExecutionFlow
+
+=== Block @ 145 ===
+    Successors: 
+
+145: EX_LocalVirtualFunction AlertNPCToNearbyPlayers
+158:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+168: EX_PopExecutionFlow
+
+=== Block @ 296 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:169 (Latent), 429
+
+296: EX_Let
+305:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+314:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+323:         EX_DoubleConst 0.05
+332:         EX_DoubleConst 0.15
+342: EX_Let
+351:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+360:     EX_PrimitiveCast 3
+362:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+371: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+380:     EX_Self
+381:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+390:     EX_StructConst import /Script/Engine->LatentActionInfo
+403:         EX_SkipOffsetConst 169
+408:         EX_IntConst -1190167780
+413:         EX_NameConst ExecuteUbergraph_NPCSpawn_Snowman
+426:         EX_Self
+
+=== Block @ 183 ===
+    Successors: 217 (JumpTrue)
+
+183: EX_LetBool
+184:     EX_LocalVariable [CallFunc_IsOnCooldown_ReturnValue]
+193:     EX_LocalVirtualFunction IsOnCooldown
+207: EX_PopExecutionFlowIfNot
+208:     EX_LocalVariable [CallFunc_IsOnCooldown_ReturnValue]
+
+=== Block @ 217 ===
+    Successors: 
+
+217: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+227: EX_LetBool
+228:     EX_InstanceVariable [Spawned]
+237:     EX_True
+238: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+247:     EX_Self
+248:     EX_IntConst 10
+253:     EX_NameConst Spawned
+267: EX_LocalVirtualFunction OnRep_Spawned
+281: EX_LocalVirtualFunction UpdateVisibleState
+295: EX_PopExecutionFlow
+
+=== Block @ 169 ===
+    Successors: 296 (JumpFalse), 183 (JumpTrue)
+
+169: EX_JumpIfNot 296
+174:     EX_InstanceVariable [WorldSaveHasModified]
+
+=== Block @ 437 ===
+    Successors: 
+
+437: EX_LetBool
+438:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+447:     EX_True
+448: EX_PopExecutionFlow
+
+=== Block @ 469 ===
+    Successors: 484 (JumpFalse), 483 (JumpTrue)
+
+469: EX_JumpIfNot 484
+474:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 660 ===
+    Successors: 437 (JumpTrue)
+
+660: EX_LetBool
+661:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+670:     EX_True
+671: EX_Jump 435
+435: EX_PopExecutionFlowIfNot
+436:     EX_False
+
+=== Block @ 468 ===
+    Successors: 
+
+468: EX_PopExecutionFlow
+
+=== Block @ 484 ===
+    Successors: 605 (Push), 500
+
+484: EX_LetBool
+485:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+494:     EX_True
+495: EX_PushExecutionFlow 605
+
+=== Block @ 483 ===
+    Successors: 
+
+483: EX_PopExecutionFlow
+
+=== Block @ 605 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:15 (Latent), 659
+
+605: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+614:     EX_Self
+615:     EX_FloatConst 1
+620:     EX_StructConst import /Script/Engine->LatentActionInfo
+633:         EX_SkipOffsetConst 15
+638:         EX_IntConst -781979372
+643:         EX_NameConst ExecuteUbergraph_NPCSpawn_Snowman
+656:         EX_Self
+
+=== Block @ 430 ===
+    Successors: 53 (JumpFalse), 52 (JumpTrue)
+
+430: EX_Jump 38
+38: EX_JumpIfNot 53
+43:     EX_InstanceVariable [Spawned]
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetBool
+16:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+25:     EX_False
+26: EX_LetBool
+27:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+36:     EX_True
+37: EX_PopExecutionFlow
+
+=== Block @ 733 ===
+    Successors: 816 (JumpFalse), 815 (JumpTrue)
+
+733: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+742:     EX_InstanceVariable [RequiredItemToSpawn]
+751:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+760:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+770: EX_LetBool
+771:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+780:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+789:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+798:         EX_ByteConst 0
+801: EX_JumpIfNot 816
+806:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 816 ===
+    Successors: 169
+
+816: EX_Let
+825:     EX_InstanceVariable [RequiredItemName]
+834:     EX_StructMemberContext [ItemName]
+843:         EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+852: EX_Jump 169
+
+=== Block @ 815 ===
+    Successors: 
+
+815: EX_PopExecutionFlow
+
+=== Block @ 449 ===
+    Successors: 469 (Push), 454
+
+449: EX_PushExecutionFlow 469
+
+=== Block @ 871 ===
+    Successors: 
+
+871: EX_PopExecutionFlow
+
+=== Block @ 683 ===
+    Successors: 
+
+683: EX_PopExecutionFlow
+
+=== Block @ 684 ===
+    Successors: 
+
+684: EX_PopExecutionFlow
+
+=== Block @ 872 ===
+    Successors: 
+
+872: EX_Let
+881:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+890:     EX_Context
+891:         EX_InstanceVariable [SK_NPC_Snowman]
+912:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+922: EX_LetObj
+923:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+932:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+941:         EX_Self
+942:         EX_ObjectConst import /Game/Particles/Niagara_Snowman_GroundPound->Niagara_Snowman_GroundPound
+951:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+960:         EX_RotationConst 0,0,0
+985:         EX_VectorConst 1,1,1
+1010:         EX_True
+1011:         EX_True
+1012:         EX_ByteConst 0
+1014:         EX_True
+1016: EX_Let
+1025:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1034:     EX_Context
+1035:         EX_InstanceVariable [SK_NPC_Snowman]
+1056:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1066: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+1075:     EX_Self
+1076:     EX_ObjectConst import /Game/Audio/Monsters/Snowman/SC_Snowman_Awaken_Poof->SC_Snowman_Awaken_Poof
+1085:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1094:     EX_RotationConst 0,0,0
+1119:     EX_FloatConst 1
+1124:     EX_FloatConst 1
+1129:     EX_FloatConst 0
+1134:     EX_NoObject
+1135:     EX_NoObject
+1136:     EX_NoObject
+1137:     EX_NoObject
+1139: EX_PopExecutionFlow
+
+=== Block @ 690 ===
+    Successors: 
+
+690: EX_PopExecutionFlow
+
+=== Block @ 687 ===
+    Successors: 
+
+687: EX_PopExecutionFlow
+
+=== Block @ 682 ===
+    Successors: 
+
+682: EX_PopExecutionFlow
+
+=== Block @ 691 ===
+    Successors: 
+
+691: EX_PopExecutionFlow
+
+=== Block @ 857 ===
+    Successors: 449 (JumpFalse), 871 (JumpTrue)
+
+857: EX_JumpIfNot 449
+862:     EX_InstanceVariable [Spawned]
+
+=== Block @ 679 ===
+    Successors: 
+
+679: EX_PopExecutionFlow
+
+=== Block @ 676 ===
+    Successors: 
+
+676: EX_PopExecutionFlow
+
+=== Block @ 680 ===
+    Successors: 
+
+680: EX_PopExecutionFlow
+
+=== Block @ 677 ===
+    Successors: 
+
+677: EX_PopExecutionFlow
+
+=== Block @ 678 ===
+    Successors: 
+
+678: EX_PopExecutionFlow
+
+=== Block @ 681 ===
+    Successors: 
+
+681: EX_PopExecutionFlow
+
+=== Block @ 686 ===
+    Successors: 
+
+686: EX_PopExecutionFlow
+
+=== Block @ 685 ===
+    Successors: 
+
+685: EX_PopExecutionFlow
+
+=== Block @ 689 ===
+    Successors: 
+
+689: EX_PopExecutionFlow
+
+=== Block @ 692 ===
+    Successors: 733 (JumpTrue)
+
+692: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->ReceiveBeginPlay
+702: EX_LetBool
+703:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+712:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+721:         EX_Self
+723: EX_PopExecutionFlowIfNot
+724:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 688 ===
+    Successors: 
+
+688: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 429 ===
+    Successors: 
+
+429: EX_PopExecutionFlow
+
+=== Block @ 500 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:430 (Latent), 604
+
+500: EX_Context
+501:     EX_InstanceVariable [RadialForce]
+522:     EX_VirtualFunction FireImpulse
+536: EX_VirtualFunction Broadcast_BlastWakeup
+550: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+559:     EX_Self
+560:     EX_FloatConst 0.75
+565:     EX_StructConst import /Script/Engine->LatentActionInfo
+578:         EX_SkipOffsetConst 430
+583:         EX_IntConst -1930643696
+588:         EX_NameConst ExecuteUbergraph_NPCSpawn_Snowman
+601:         EX_Self
+
+=== Block @ 659 ===
+    Successors: 
+
+659: EX_PopExecutionFlow
+
+=== Block @ 454 ===
+    Successors: 660 (JumpFalse), 468 (JumpTrue)
+
+454: EX_JumpIfNot 660
+459:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+=== Block @ 604 ===
+    Successors: 
+
+604: EX_PopExecutionFlow
+
+FunctionExport GetAttachedPowerCord
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Power Cord Found]
+18:     EX_ArrayConst
+        [Power Cord Found,Power Cord Found]
+32: EX_Return
+33:     EX_Nothing
+
+FunctionExport GetConstructionState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [UnderConstruction]
+10:     EX_False
+11: EX_Let
+20:     EX_LocalOutVariable [PercentComplete]
+29:     EX_DoubleConst 0
+38: EX_Return
+39:     EX_Nothing
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [SK_NPC_Snowman]
+20: EX_Let
+29:     EX_LocalOutVariable [Components]
+38:     EX_LocalVariable [K2Node_MakeArray_Array]
+47: EX_LetBool
+48:     EX_LocalOutVariable [DontHighlightPowerCord]
+57:     EX_False
+58: EX_Return
+59:     EX_Nothing
+
+FunctionExport GetInteractionBlocker
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [Blocker]
+10:     EX_NoObject
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [InteractText]
+18:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+        TableKey         = interaction_adjusthat
+121: EX_Let
+130:     EX_LocalOutVariable [LongInteractText]
+139:     EX_TextConst
+141: EX_Let
+150:     EX_LocalOutVariable [PackageText]
+159:     EX_TextConst
+161: EX_Let
+170:     EX_LocalOutVariable [LongPackageText]
+179:     EX_TextConst
+181: EX_Return
+182:     EX_Nothing
+
+FunctionExport GetItemChangeableData
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ChangeableData]
+18:     EX_StructConst import /Script/AbioticFactor->AbioticInventoryChangeableData
+31:         EX_StringConst -1
+35:         EX_DoubleConst 0
+44:         EX_DoubleConst 0
+53:         EX_IntConst 1
+58:         EX_IntConst 0
+63:         EX_IntConst -1
+68:         EX_ByteConst 0
+70:         EX_StructConst import /Script/AbioticFactor->TextureVariantRowHandle
+83:             EX_NameConst None
+97:         EX_False
+98:         EX_StringConst 
+100:         EX_StructConst import /Script/GameplayTags->GameplayTagContainer
+113:             EX_ArrayConst
+                [GameplayTags,GameplayTags]
+128:         EX_ArrayConst
+            [DynamicProperties,DynamicProperties]
+143: EX_Return
+144:     EX_Nothing
+
+FunctionExport GetItemNameText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_InstanceVariable [NPCName]
+27: EX_Return
+28:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetNewButtonPromptLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [ButtonPrompt]
+40:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+50: EX_Let
+59:     EX_LocalOutVariable [NewLocation]
+68:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+77: EX_Return
+78:     EX_Nothing
+
+FunctionExport GetOutlineComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ComponentEnabled]
+10:     EX_True
+11: EX_LetObj
+12:     EX_LocalOutVariable [Components]
+21:     EX_InstanceVariable [OutlineComponent]
+30: EX_Return
+31:     EX_Nothing
+
+FunctionExport GetStoredString
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [String]
+18:     EX_StringConst 
+20: EX_Return
+21:     EX_Nothing
+
+FunctionExport HasSitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [IsSittable]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport InteractTeleportUpdate
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:691 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_1]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TryingToTeleport]
+27:     EX_LocalVariable [TryingToTeleport]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TeleportSuccessful]
+45:     EX_LocalVariable [TeleportSuccessful]
+54: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+63:     EX_IntConst 691
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:857 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+45:     EX_IntConst 857
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport InteractWith_A_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:679 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hold_1]
+9:     EX_LocalVariable [Hold]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 679
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport InteractWith_B
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:676 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_6]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed_2]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+45:     EX_IntConst 676
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport InteractWith_B_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:680 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hold]
+9:     EX_LocalVariable [Hold]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 680
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport IsItemInPinnedRecipes
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [IsPinnedIngredient]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport IsPowerCord
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Return]
+10:     EX_False
+11: EX_Let
+20:     EX_LocalOutVariable [CableInteractionType]
+29:     EX_ByteConst 0
+31: EX_Return
+32:     EX_Nothing
+
+FunctionExport IsRadioactive
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_False
+11: EX_Return
+12:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport Landing Damage Multiplier
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [DamageMultiplier]
+18:     EX_DoubleConst 0
+27: EX_Return
+28:     EX_Nothing
+
+FunctionExport LongInteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:677 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_5]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 677
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport LongInteractWith_B
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:678 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_4]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 678
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport NPC_CanInteractWith
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport NPC_InteractWith
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:681 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_3]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 681
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnInteractHighlightEnd
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:686 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Component]
+9:     EX_LocalVariable [Component]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 686
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnInteractHighlightStart
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:685 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Component_1]
+9:     EX_LocalVariable [Component]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 685
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_Spawned
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateVisibleState
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport PlayerExitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Locations]
+18:     EX_ArrayConst
+        [Locations,Locations]
+32: EX_Return
+33:     EX_Nothing
+
+FunctionExport RadialWheelInteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:689 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_2]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed_1]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_SelectionWheelContentName]
+45:     EX_LocalVariable [SelectionWheelContentName]
+54: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+63:     EX_IntConst 689
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:692 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+9:     EX_IntConst 692
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RequiresToolToDismantle
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Tool Required]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport Set New Attached Power Cord
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPCSpawn_Snowman:688 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_New_Power_Cord]
+9:     EX_LocalVariable [New Power Cord]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPCSpawn_Snowman
+27:     EX_IntConst 688
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ShowPotentialInteraction
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Show]
+10:     EX_InstanceVariable [ShowCarrotGhost]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport SitLocationParent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ParentComponent]
+10:     EX_NoObject
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport SitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Locations]
+18:     EX_ArrayConst
+        [Locations,Locations]
+32: EX_Return
+33:     EX_Nothing
+
+FunctionExport TrySpawnNPCNew
+=== Block @ 0 ===
+    Successors: 377 (Push), 5
+
+0: EX_PushExecutionFlow 377
+
+=== Block @ 377 ===
+    Successors: 
+
+377: EX_Return
+378:     EX_Nothing
+
+=== Block @ 285 ===
+    Successors: 377
+
+285: EX_LetBool
+286:     EX_LocalOutVariable [Success]
+295:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Success]
+304: EX_LetObj
+305:     EX_LocalOutVariable [SpawnedNPC]
+314:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+323: EX_Let
+332:     EX_LocalOutVariable [DebugMessage]
+341:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_DebugMessage]
+350: EX_Let
+359:     EX_LocalOutVariable [Response]
+368:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Response]
+
+=== Block @ 5 ===
+    Successors: 285 (Push), 121
+
+5: EX_Context
+6:     EX_InstanceVariable [SK_NPC_Snowman]
+27:     EX_VirtualFunction SetCollisionEnabled
+40:         EX_ByteConst 0
+43: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->TrySpawnNPCNew
+52:     EX_LocalVariable [IsNight]
+61:     EX_LocalVariable [ForceSuccessByTrigger]
+70:     EX_LocalVariable [CheckOnlyNoSpawn]
+79:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Success]
+88:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+97:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_DebugMessage]
+106:     EX_LocalVariable [CallFunc_TrySpawnNPCNew_Response]
+116: EX_PushExecutionFlow 285
+
+=== Block @ 121 ===
+    Successors: 
+
+121: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+131: EX_LetBool
+132:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+141:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+150:         EX_LocalVariable [CallFunc_TrySpawnNPCNew_SpawnedNPC]
+160: EX_LetBool
+161:     EX_LocalVariable [CallFunc_IsOnCooldown_ReturnValue]
+170:     EX_LocalVirtualFunction IsOnCooldown
+184: EX_LetBool
+185:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+194:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+203:         EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+212:         EX_LocalVariable [CallFunc_IsOnCooldown_ReturnValue]
+222: EX_LetBool
+223:     EX_InstanceVariable [Spawned]
+232:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+241: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+250:     EX_Self
+251:     EX_IntConst 10
+256:     EX_NameConst Spawned
+270: EX_LocalVirtualFunction OnRep_Spawned
+284: EX_PopExecutionFlow
+
+FunctionExport UpdateVisibleState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+19:         EX_InstanceVariable [Spawned]
+29: EX_Context
+30:     EX_InstanceVariable [SK_NPC_Snowman]
+51:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+60:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+69:         EX_True
+71: EX_Let
+80:     EX_LocalVariable [Temp_byte_Variable]
+89:     EX_ByteConst 0
+91: EX_Let
+100:     EX_LocalVariable [Temp_byte_Variable_1]
+109:     EX_ByteConst 3
+111: EX_LetBool
+112:     EX_LocalVariable [Temp_bool_Variable]
+121:     EX_InstanceVariable [Spawned]
+130: EX_Context
+131:     EX_InstanceVariable [SK_NPC_Snowman]
+152:     EX_VirtualFunction SetCollisionEnabled
+165:         EX_SwitchValue
+172:             EX_LocalVariable [Temp_bool_Variable]
+165:             case 0:
+181:                 EX_False
+186:                 EX_LocalVariable [Temp_byte_Variable_1]
+165:             case 1:
+195:                 EX_True
+200:                 EX_LocalVariable [Temp_byte_Variable]
+165:             default:
+209:                 EX_LocalVariable [K2Node_Select_Default]
+219: EX_Return
+220:     EX_Nothing
+

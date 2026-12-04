@@ -1,0 +1,176 @@
+FunctionExport BndEvt__Projectile_Rocket_Sapper_AirburstOverlap_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Rocket_Sapper:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OverlappedComponent]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherActor]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherComp]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherBodyIndex]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_bFromSweep]
+81:     EX_LocalVariable [bFromSweep]
+90: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_SweepResult]
+99:     EX_LocalOutVariable [SweepResult]
+108: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Rocket_Sapper
+117:     EX_IntConst 15
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Projectile_Rocket_Sapper
+=== Block @ 0 ===
+    Successors: 707 (Push), 5
+
+0: EX_PushExecutionFlow 707
+
+=== Block @ 707 ===
+    Successors: 
+
+707: EX_Return
+708:     EX_Nothing
+
+=== Block @ 110 ===
+    Successors: 204 (JumpTrue)
+
+110: EX_LetObj
+111:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+120:     EX_Context
+121:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP_1]
+142:         EX_LocalVirtualFunction GetCurrentCombatTarget
+156: EX_LetBool
+157:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+166:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+175:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+184:         EX_LocalVariable [K2Node_ComponentBoundEvent_OtherActor]
+194: EX_PopExecutionFlowIfNot
+195:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 204 ===
+    Successors: ExecuteUbergraph_Projectile_Rocket_Sapper:259 (Latent), 258
+
+204: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+213:     EX_Self
+214:     EX_FloatConst 0.1
+219:     EX_StructConst import /Script/Engine->LatentActionInfo
+232:         EX_SkipOffsetConst 259
+237:         EX_IntConst 1185983740
+242:         EX_NameConst ExecuteUbergraph_Projectile_Rocket_Sapper
+255:         EX_Self
+
+=== Block @ 259 ===
+    Successors: 
+
+259: EX_LocalVirtualFunction Detonate
+273: EX_PopExecutionFlow
+
+=== Block @ 403 ===
+    Successors: 524 (JumpTrue)
+
+403: EX_LetObj
+404:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+413:     EX_Context
+414:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+435:         EX_LocalVirtualFunction GetCurrentCombatTarget
+449: EX_Let
+458:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+467:     EX_DynamicCast import /Script/AbioticFactor->AbioticCharacter
+476:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+485: EX_Let
+494:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+503:     EX_PrimitiveCast 1
+505:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+514: EX_PopExecutionFlowIfNot
+515:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 524 ===
+    Successors: 682 (JumpTrue)
+
+524: EX_LetBool
+525:     EX_LocalVariable [CallFunc_IsAiming_ReturnValue]
+534:     EX_Context
+535:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+556:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->IsAiming
+566: EX_LetBool
+567:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+576:     EX_Context
+577:         EX_Context
+578:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+599:             EX_InstanceVariable [CharacterMovement]
+620:         EX_VirtualFunction IsFlying
+634: EX_LetBool
+635:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+644:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+653:         EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+662:         EX_LocalVariable [CallFunc_IsAiming_ReturnValue]
+672: EX_PopExecutionFlowIfNot
+673:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 682 ===
+    Successors: 
+
+682: EX_Jump 274
+274: EX_Context
+275:     EX_InstanceVariable [AirburstOverlap]
+296:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetGenerateOverlapEvents
+305:         EX_True
+307: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 110 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+25:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+35: EX_Let
+44:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP_1]
+53:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+62:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+71: EX_Let
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+89:     EX_PrimitiveCast 1
+91:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP_1]
+100: EX_PopExecutionFlowIfNot
+101:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 702 ===
+    Successors: 403 (JumpTrue)
+
+702: EX_Jump 687
+687: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/Projectile_Grenade_ParentBP->Projectile_Grenade_ParentBP_C->ReceiveBeginPlay
+697: EX_Jump 308
+308: EX_LetObj
+309:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+318:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+328: EX_Let
+337:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+346:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+355:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+364: EX_Let
+373:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+382:     EX_PrimitiveCast 1
+384:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+393: EX_PopExecutionFlowIfNot
+394:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 258 ===
+    Successors: 
+
+258: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_Rocket_Sapper:702 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_Rocket_Sapper
+9:     EX_IntConst 702
+15: EX_Return
+16:     EX_Nothing
+

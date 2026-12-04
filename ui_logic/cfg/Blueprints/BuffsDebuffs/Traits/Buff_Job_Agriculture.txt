@@ -1,0 +1,124 @@
+FunctionExport ExecuteUbergraph_Buff_Job_Agriculture
+=== Block @ 0 ===
+    Successors: 603 (Push), 5
+
+0: EX_PushExecutionFlow 603
+
+=== Block @ 603 ===
+    Successors: 
+
+603: EX_Return
+604:     EX_Nothing
+
+=== Block @ 245 ===
+    Successors: 421 (JumpTrue)
+
+245: EX_Let
+254:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+263:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+272:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+281:         EX_IntConst 1
+287: EX_Let
+296:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+305:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+314: EX_Let
+323:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+332:     EX_Context
+333:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+354:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+363:             EX_InstanceVariable [Recipes To Give]
+373: EX_LetBool
+374:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+383:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+392:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+401:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+411: EX_PopExecutionFlowIfNot
+412:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 118 ===
+    Successors: 
+
+118: EX_Context
+119:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+140:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+149:         EX_InstanceVariable [Recipes To Give]
+158:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+167:         EX_LocalVariable [CallFunc_Array_Get_Item]
+177: EX_Context
+178:     EX_Context
+179:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+200:         EX_InstanceVariable [CharacterProgressionComponent]
+221:     EX_LocalVirtualFunction Server_TryUnlockRecipe
+234:         EX_LocalVariable [CallFunc_Array_Get_Item]
+244: EX_PopExecutionFlow
+
+=== Block @ 421 ===
+    Successors: 245 (Push), 20
+
+421: EX_Let
+430:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+439:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+448: EX_Jump 15
+15: EX_PushExecutionFlow 245
+
+=== Block @ 598 ===
+    Successors: 314
+
+598: EX_Jump 453
+453: EX_Let
+462:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+471:     EX_IntConst 0
+476: EX_Let
+485:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+494:     EX_IntConst 0
+499: EX_Jump 314
+
+=== Block @ 504 ===
+    Successors: 598 (JumpTrue)
+
+504: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/Traits/Buff_Trait_ItemGranter->Buff_Trait_ItemGranter_C->Server_OnBuffApply
+513:     EX_LocalVariable [K2Node_Event_Character]
+523: EX_Let
+532:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+541:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+550:         EX_LocalVariable [K2Node_Event_Character]
+559: EX_Let
+568:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+577:     EX_PrimitiveCast 1
+579:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+588: EX_PopExecutionFlowIfNot
+589:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 118 (JumpTrue)
+
+20: EX_Context
+21:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+42:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+51:         EX_InstanceVariable [Recipes To Give]
+60:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+69:         EX_LocalVariable [CallFunc_Array_Get_Item]
+79: EX_LetBool
+80:     EX_LocalVariable [CallFunc_IsAnyRecipeRowHandleValid_ReturnValue]
+89:     EX_CallMath import /Script/AbioticFactor->AnyRecipeHandleFunctionLibrary->IsAnyRecipeRowHandleValid
+98:         EX_LocalVariable [CallFunc_Array_Get_Item]
+108: EX_PopExecutionFlowIfNot
+109:     EX_LocalVariable [CallFunc_IsAnyRecipeRowHandleValid_ReturnValue]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_Job_Agriculture:504 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_Job_Agriculture
+27:     EX_IntConst 504
+33: EX_Return
+34:     EX_Nothing
+

@@ -1,0 +1,232 @@
+FunctionExport ExecuteUbergraph_Projectile_ExorSpike
+=== Block @ 0 ===
+    Successors: 630 (Push), 5
+
+0: EX_PushExecutionFlow 630
+
+=== Block @ 630 ===
+    Successors: 
+
+630: EX_Return
+631:     EX_Nothing
+
+=== Block @ 58 ===
+    Successors: 119 (JumpTrue)
+
+58: EX_LetBool
+59:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+68:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+77:         EX_Context
+78:             EX_InstanceVariable [ProjectileMovement]
+99:             EX_InstanceVariable [HomingTargetComponent]
+109: EX_PopExecutionFlowIfNot
+110:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 119 ===
+    Successors: 517 (JumpTrue)
+
+119: EX_Let
+128:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+137:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+147: EX_Let
+156:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+165:     EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+175: EX_Let
+184:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+193:     EX_Context
+194:         EX_Context
+195:             EX_InstanceVariable [ProjectileMovement]
+216:             EX_InstanceVariable [HomingTargetComponent]
+237:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+247: EX_Let
+256:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+265:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+274:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+283:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+293: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+302:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+311:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+320:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+329:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+339: EX_Let
+348:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+357:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+366:         EX_FloatConst 0
+371:         EX_FloatConst 0
+376:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+386: EX_Let
+395:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+404:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+413:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+423: EX_Let
+432:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+441:     EX_CallMath import /Script/Engine->KismetMathLibrary->Dot_VectorVector
+450:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+459:         EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+469: EX_LetBool
+470:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+479:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+488:         EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+497:         EX_DoubleConst 0
+507: EX_PopExecutionFlowIfNot
+508:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 517 ===
+    Successors: 
+
+517: EX_LetBool
+518:     EX_Context
+519:         EX_InstanceVariable [ProjectileMovement]
+540:         EX_InstanceVariable [bIsHomingProjectile]
+549:     EX_False
+550: EX_PopExecutionFlow
+
+=== Block @ 26 ===
+    Successors: 58 (JumpTrue)
+
+26: EX_PopExecutionFlowIfNot
+27:     EX_Context
+28:         EX_InstanceVariable [ProjectileMovement]
+49:         EX_InstanceVariable [bIsHomingProjectile]
+
+=== Block @ 551 ===
+    Successors: 
+
+551: EX_Jump 15
+15: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/AbioticProjectile_ParentBP->AbioticProjectile_ParentBP_C->ReceiveBeginPlay
+25: EX_PopExecutionFlow
+
+=== Block @ 556 ===
+    Successors: ExecuteUbergraph_Projectile_ExorSpike:26 (Latent), 629
+
+556: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+565:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+575: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+584:     EX_Self
+585:     EX_FloatConst 0.1
+590:     EX_StructConst import /Script/Engine->LatentActionInfo
+603:         EX_SkipOffsetConst 26
+608:         EX_IntConst 1499862805
+613:         EX_NameConst ExecuteUbergraph_Projectile_ExorSpike
+626:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 629 ===
+    Successors: 
+
+629: EX_PopExecutionFlow
+
+FunctionExport OnRep_SecondPhase
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+27:         EX_DoubleConst 130
+37: EX_Let
+46:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+64:         EX_Context
+65:             EX_InstanceVariable [ProjectileMovement]
+86:             EX_InstanceVariable [Velocity]
+95:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+105: EX_Let
+114:     EX_Context
+115:         EX_InstanceVariable [ProjectileMovement]
+136:         EX_InstanceVariable [Velocity]
+145:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+154: EX_Let
+163:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+172:     EX_Context
+173:         EX_InstanceVariable [SM_Appearance]
+194:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+204: EX_LetObj
+205:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+214:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+223:         EX_Self
+224:         EX_ObjectConst import /Game/sA_WeaponImpacts_1/Fx/NS_MetalHit_1->NS_MetalHit_1
+233:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+242:         EX_RotationConst 0,0,0
+267:         EX_VectorConst 2,2,2
+292:         EX_True
+293:         EX_True
+294:         EX_ByteConst 0
+296:         EX_True
+298: EX_Let
+307:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+316:     EX_Context
+317:         EX_InstanceVariable [SM_Appearance]
+338:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+348: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+357:     EX_Self
+358:     EX_ObjectConst import /Game/Audio/Guns/Crossbow/crossbow_fire_01_Cue->crossbow_fire_01_Cue
+367:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+376:     EX_RotationConst 0,0,0
+401:     EX_FloatConst 1
+406:     EX_FloatConst 1.5
+411:     EX_FloatConst 0
+416:     EX_NoObject
+417:     EX_NoObject
+418:     EX_NoObject
+419:     EX_NoObject
+421: EX_Return
+422:     EX_Nothing
+
+FunctionExport PointDamageTargetWasHit
+=== Block @ 0 ===
+    Successors: 144 (JumpFalse), 98 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Projectiles/AbioticProjectile_ParentBP->AbioticProjectile_ParentBP_C->PointDamageTargetWasHit
+9:     EX_LocalVariable [Target]
+19: EX_Let
+28:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+37:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+46:         EX_LocalVariable [Target]
+55: EX_Let
+64:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+73:     EX_PrimitiveCast 1
+75:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+84: EX_JumpIfNot 144
+89:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 144 ===
+    Successors: 
+
+144: EX_Return
+145:     EX_Nothing
+
+=== Block @ 98 ===
+    Successors: 144
+
+98: EX_Context
+99:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+120:     EX_LocalVirtualFunction ModifyStat_Radiation
+133:         EX_InstanceVariable [RadiationDamage]
+142:         EX_False
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_ExorSpike:551 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Projectile_ExorSpike
+9:     EX_IntConst 551
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Projectile_ExorSpike:556 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Projectile_ExorSpike
+27:     EX_IntConst 556
+33: EX_Return
+34:     EX_Nothing
+

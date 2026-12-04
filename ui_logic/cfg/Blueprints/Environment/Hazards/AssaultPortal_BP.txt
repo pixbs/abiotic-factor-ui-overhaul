@@ -1,0 +1,593 @@
+FunctionExport Broadcast_ExplodePortal
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:1693 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_CraftingBench]
+9:     EX_LocalVariable [CraftingBench]
+18: EX_LocalFinalFunction ExecuteUbergraph_AssaultPortal_BP
+27:     EX_IntConst 1693
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ClosePortalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:1557 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AssaultPortal_BP
+9:     EX_IntConst 1557
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_AssaultPortal_BP
+=== Block @ 0 ===
+    Successors: 2445 (Push), 5
+
+0: EX_PushExecutionFlow 2445
+
+=== Block @ 2445 ===
+    Successors: 
+
+2445: EX_Return
+2446:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 
+
+93: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveDestroyed
+103: EX_PopExecutionFlow
+
+=== Block @ 59 ===
+    Successors: 
+
+59: EX_Context
+60:     EX_InstanceVariable [Beam]
+81:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+90:         EX_Self
+92: EX_PopExecutionFlow
+
+=== Block @ 199 ===
+    Successors: 436 (JumpFalse), 234 (JumpTrue)
+
+199: EX_LetBool
+200:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+209:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+218:         EX_Self
+220: EX_JumpIfNot 436
+225:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 198 ===
+    Successors: 
+
+198: EX_PopExecutionFlow
+
+=== Block @ 436 ===
+    Successors: 569 (Push), 564
+
+436: EX_Context
+437:     EX_InstanceVariable [Niagara]
+458:     EX_VirtualFunction Activate
+471:         EX_True
+473: EX_Context
+474:     EX_InstanceVariable [Audio]
+495:     EX_VirtualFunction FadeIn
+508:         EX_FloatConst 1
+513:         EX_FloatConst 1
+518:         EX_FloatConst 0
+523:         EX_ByteConst 0
+526: EX_LetBool
+527:     EX_Context
+528:         EX_InstanceVariable [PostProcess]
+549:         EX_InstanceVariable [bEnabled]
+558:     EX_True
+559: EX_PushExecutionFlow 569
+
+=== Block @ 234 ===
+    Successors: 265 (JumpTrue)
+
+234: EX_LetBool
+235:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+244:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+253:         EX_Self
+255: EX_PopExecutionFlowIfNot
+256:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 265 ===
+    Successors: 693 (JumpFalse), 381 (JumpTrue)
+
+265: EX_LetObj
+266:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+275:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+284:         EX_Self
+285:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+295: EX_Context
+296:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+317:     EX_LocalVirtualFunction CheckForBenchesNearby
+330:         EX_StructConst import /Script/AbioticFactor->BenchUpgradeRowHandle
+343:             EX_NameConst PortalSuppression
+357:         EX_LocalVariable [CallFunc_CheckForBenchesNearby_Nearby]
+367: EX_JumpIfNot 693
+372:     EX_LocalVariable [CallFunc_CheckForBenchesNearby_Nearby]
+
+=== Block @ 693 ===
+    Successors: 788 (Push), 698
+
+693: EX_PushExecutionFlow 788
+
+=== Block @ 381 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:959 (Latent), 435
+
+381: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+390:     EX_Self
+391:     EX_FloatConst 10
+396:     EX_StructConst import /Script/Engine->LatentActionInfo
+409:         EX_SkipOffsetConst 959
+414:         EX_IntConst 2015988780
+419:         EX_NameConst ExecuteUbergraph_AssaultPortal_BP
+432:         EX_Self
+
+=== Block @ 959 ===
+    Successors: 1148 (JumpFalse), 1024 (JumpTrue)
+
+959: EX_LetBool
+960:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+969:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+978:         EX_Context
+979:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+1000:             EX_InstanceVariable [TargetAssaultBench]
+1010: EX_JumpIfNot 1148
+1015:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 569 ===
+    Successors: 
+
+569: EX_Let
+578:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+587:     EX_Context
+588:         EX_InstanceVariable [Audio]
+609:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+619: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+628:     EX_Self
+629:     EX_ObjectConst import /Game/Audio/Environment/Portals/portal_spawn->portal_spawn
+638:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+647:     EX_RotationConst 0,0,0
+672:     EX_FloatConst 1
+677:     EX_FloatConst 0.5
+682:     EX_FloatConst 0
+687:     EX_NoObject
+688:     EX_NoObject
+689:     EX_NoObject
+690:     EX_NoObject
+692: EX_PopExecutionFlow
+
+=== Block @ 788 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:179 (Latent), 958
+
+788: EX_Let
+797:     EX_LocalVariable [CallFunc_MakeLiteralDouble_ReturnValue]
+806:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralDouble
+815:         EX_DoubleConst 10000
+825: EX_Let
+834:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+843:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+852:         EX_LocalVariable [CallFunc_MakeLiteralDouble_ReturnValue]
+861:         EX_DoubleConst 2
+871: EX_Let
+880:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+889:     EX_PrimitiveCast 3
+891:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+900: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+909:     EX_Self
+910:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+919:     EX_StructConst import /Script/Engine->LatentActionInfo
+932:         EX_SkipOffsetConst 179
+937:         EX_IntConst -734998848
+942:         EX_NameConst ExecuteUbergraph_AssaultPortal_BP
+955:         EX_Self
+
+=== Block @ 179 ===
+    Successors: 
+
+179: EX_Jump 153
+153: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+163: EX_LetBool
+164:     EX_InstanceVariable [ClosePortal]
+173:     EX_True
+174: EX_Jump 119
+119: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+128:     EX_Self
+129:     EX_IntConst 10
+134:     EX_NameConst ClosePortal
+148: EX_Jump 104
+104: EX_LocalVirtualFunction OnRep_ClosePortal
+118: EX_PopExecutionFlow
+
+=== Block @ 1148 ===
+    Successors: 
+
+1148: EX_LocalVirtualFunction ForceClosePortal
+1162: EX_PopExecutionFlow
+
+=== Block @ 1024 ===
+    Successors: 1148 (JumpFalse), 1125 (JumpTrue)
+
+1024: EX_Let
+1033:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Crafting_Bench_Parent_BP]
+1042:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_CraftingBench_ParentBP->AbioticDeployed_CraftingBench_ParentBP_C
+1051:         EX_Context
+1052:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+1073:             EX_InstanceVariable [TargetAssaultBench]
+1082: EX_Let
+1091:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1100:     EX_PrimitiveCast 1
+1102:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Crafting_Bench_Parent_BP]
+1111: EX_JumpIfNot 1148
+1116:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1125 ===
+    Successors: 1148
+
+1125: EX_VirtualFunction Broadcast_ExplodePortal
+1138:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Crafting_Bench_Parent_BP]
+
+=== Block @ 1392 ===
+    Successors: 1407 (JumpFalse), 1406 (JumpTrue)
+
+1392: EX_JumpIfNot 1407
+1397:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 1367 ===
+    Successors: 1380 (JumpTrue)
+
+1367: EX_LetBool
+1368:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+1377:     EX_True
+1378: EX_PopExecutionFlowIfNot
+1379:     EX_False
+
+=== Block @ 1366 ===
+    Successors: 
+
+1366: EX_PopExecutionFlow
+
+=== Block @ 1380 ===
+    Successors: 
+
+1380: EX_LetBool
+1381:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+1390:     EX_True
+1391: EX_PopExecutionFlow
+
+=== Block @ 1407 ===
+    Successors: 
+
+1407: EX_LetBool
+1408:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+1417:     EX_True
+1418: EX_Jump 1287
+1287: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1297: EX_LetBool
+1298:     EX_InstanceVariable [ClosePortal]
+1307:     EX_True
+1308: EX_Jump 1253
+1253: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1262:     EX_Self
+1263:     EX_IntConst 10
+1268:     EX_NameConst ClosePortal
+1282: EX_Jump 1163
+1163: EX_LocalVirtualFunction OnRep_ClosePortal
+1177: EX_VirtualFunction SetLifeSpan
+1190:     EX_FloatConst 2
+1196: EX_Let
+1205:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1214:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1224: EX_CallMulticastDelegate PortalForcedClosed__DelegateSignature
+1233:     EX_InstanceVariable [PortalForcedClosed]
+1242:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1252: EX_PopExecutionFlow
+
+=== Block @ 1406 ===
+    Successors: 
+
+1406: EX_PopExecutionFlow
+
+=== Block @ 184 ===
+    Successors: 199 (JumpFalse), 198 (JumpTrue)
+
+184: EX_JumpIfNot 199
+189:     EX_InstanceVariable [ClosePortal]
+
+=== Block @ 1593 ===
+    Successors: 569
+
+1593: EX_Context
+1594:     EX_InstanceVariable [Niagara]
+1615:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetAsset
+1624:         EX_ObjectConst import /Game/Particles/Niagara_Portal_Rift_Collapse->Niagara_Portal_Rift_Collapse
+1633:         EX_True
+1635: EX_Context
+1636:     EX_InstanceVariable [Audio]
+1657:     EX_VirtualFunction FadeOut
+1670:         EX_FloatConst 1
+1675:         EX_FloatConst 0
+1680:         EX_ByteConst 0
+1683: EX_Jump 569
+
+=== Block @ 1592 ===
+    Successors: 
+
+1592: EX_PopExecutionFlow
+
+=== Block @ 1729 ===
+    Successors: 1958 (Push), 1734
+
+1729: EX_PushExecutionFlow 1958
+
+=== Block @ 1728 ===
+    Successors: 
+
+1728: EX_PopExecutionFlow
+
+=== Block @ 1958 ===
+    Successors: 2033 (JumpTrue)
+
+1958: EX_Let
+1967:     EX_LocalVariable [K2Node_DynamicCast_AsDeployed_Crafting_Bench_Default]
+1976:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Default->Deployed_CraftingBench_Default_C
+1985:         EX_LocalVariable [K2Node_CustomEvent_CraftingBench]
+1994: EX_Let
+2003:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+2012:     EX_PrimitiveCast 1
+2014:         EX_LocalVariable [K2Node_DynamicCast_AsDeployed_Crafting_Bench_Default]
+2023: EX_PopExecutionFlowIfNot
+2024:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2033 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:1313 (Latent), 2439
+
+2033: EX_Let
+2042:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+2051:     EX_Context
+2052:         EX_Context
+2053:             EX_Context
+2054:                 EX_LocalVariable [K2Node_DynamicCast_AsDeployed_Crafting_Bench_Default]
+2075:                 EX_InstanceVariable [BenchUpgrade_PortalSuppression]
+2096:             EX_InstanceVariable [ChildActor]
+2117:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+2127: EX_Let
+2136:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+2145:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+2154:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+2163:         EX_VectorConst 0,0,80
+2189: EX_LetObj
+2190:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+2199:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+2208:         EX_Self
+2209:         EX_ObjectConst import /Game/Particles/Niagara_Beam_PortalSuppression->Niagara_Beam_PortalSuppression
+2218:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+2227:         EX_RotationConst 0,0,0
+2252:         EX_VectorConst 1,1,1
+2277:         EX_True
+2278:         EX_True
+2279:         EX_ByteConst 1
+2281:         EX_True
+2283: EX_Let
+2292:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_3]
+2301:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+2311: EX_Context
+2312:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+2333:     EX_FinalFunction import /Script/Niagara->NiagaraComponent->SetNiagaraVariableVec3
+2342:         EX_StringConst User.BeamEnd
+2356:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_3]
+2366: EX_LetObj
+2367:     EX_InstanceVariable [Beam]
+2376:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+2385: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+2394:     EX_Self
+2395:     EX_FloatConst 0.5
+2400:     EX_StructConst import /Script/Engine->LatentActionInfo
+2413:         EX_SkipOffsetConst 1313
+2418:         EX_IntConst -1848527928
+2423:         EX_NameConst ExecuteUbergraph_AssaultPortal_BP
+2436:         EX_Self
+
+=== Block @ 1313 ===
+    Successors: 
+
+1313: EX_Context
+1314:     EX_InstanceVariable [Beam]
+1335:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+1344:         EX_Self
+1346: EX_PopExecutionFlow
+
+=== Block @ 1693 ===
+    Successors: 1729 (JumpFalse), 1728 (JumpTrue)
+
+1693: EX_LetBool
+1694:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+1703:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+1712:         EX_Self
+1714: EX_JumpIfNot 1729
+1719:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+
+=== Block @ 1557 ===
+    Successors: 1593 (JumpFalse), 1592 (JumpTrue)
+
+1557: EX_LetBool
+1558:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+1567:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+1576:         EX_Self
+1578: EX_JumpIfNot 1593
+1583:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 1688 ===
+    Successors: 1392 (Push), 1352
+
+1688: EX_Jump 1347
+1347: EX_PushExecutionFlow 1392
+
+=== Block @ 1423 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:184 (Latent), 1556
+
+1423: EX_Let
+1432:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1441:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1450:         EX_DoubleConst 5
+1459:         EX_DoubleConst 7
+1469: EX_Let
+1478:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_1]
+1487:     EX_PrimitiveCast 3
+1489:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1498: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1507:     EX_Self
+1508:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast_1]
+1517:     EX_StructConst import /Script/Engine->LatentActionInfo
+1530:         EX_SkipOffsetConst 184
+1535:         EX_IntConst 1889473073
+1540:         EX_NameConst ExecuteUbergraph_AssaultPortal_BP
+1553:         EX_Self
+
+=== Block @ 2440 ===
+    Successors: 93 (Push), 20
+
+2440: EX_Jump 15
+15: EX_PushExecutionFlow 93
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 564 ===
+    Successors: 234
+
+564: EX_Jump 234
+
+=== Block @ 698 ===
+    Successors: 
+
+698: EX_Let
+707:     EX_LocalVariable [CallFunc_MakeLiteralDouble_ReturnValue]
+716:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralDouble
+725:         EX_DoubleConst 10000
+735: EX_Let
+744:     EX_LocalVariable [CallFunc_SetLifeSpan_InLifespan_ImplicitCast]
+753:     EX_PrimitiveCast 3
+755:         EX_LocalVariable [CallFunc_MakeLiteralDouble_ReturnValue]
+764: EX_VirtualFunction SetLifeSpan
+777:     EX_LocalVariable [CallFunc_SetLifeSpan_InLifespan_ImplicitCast]
+787: EX_PopExecutionFlow
+
+=== Block @ 435 ===
+    Successors: 
+
+435: EX_PopExecutionFlow
+
+=== Block @ 958 ===
+    Successors: 
+
+958: EX_PopExecutionFlow
+
+=== Block @ 1734 ===
+    Successors: 
+
+1734: EX_Let
+1743:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1752:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1762: EX_LetObj
+1763:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue_1]
+1772:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+1781:         EX_Self
+1782:         EX_ObjectConst import /Game/Particles/Niagara_PortalSuppression_Explosion->Niagara_PortalSuppression_Explosion
+1791:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1800:         EX_RotationConst 0,0,0
+1825:         EX_VectorConst 1,1,1
+1850:         EX_True
+1851:         EX_True
+1852:         EX_ByteConst 1
+1854:         EX_True
+1856: EX_Let
+1865:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1874:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1884: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+1893:     EX_Self
+1894:     EX_ObjectConst import /Game/Audio/Environment/Portals/s_portal_collapse->s_portal_collapse
+1903:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1912:     EX_RotationConst 0,0,0
+1937:     EX_FloatConst 1
+1942:     EX_FloatConst 1
+1947:     EX_FloatConst 0
+1952:     EX_NoObject
+1953:     EX_NoObject
+1954:     EX_NoObject
+1955:     EX_NoObject
+1957: EX_PopExecutionFlow
+
+=== Block @ 2439 ===
+    Successors: 
+
+2439: EX_PopExecutionFlow
+
+=== Block @ 1352 ===
+    Successors: 1367 (JumpFalse), 1366 (JumpTrue)
+
+1352: EX_JumpIfNot 1367
+1357:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+=== Block @ 1556 ===
+    Successors: 
+
+1556: EX_PopExecutionFlow
+
+=== Block @ 20 ===
+    Successors: 59 (JumpTrue)
+
+20: EX_LetBool
+21:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+30:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+39:         EX_InstanceVariable [Beam]
+49: EX_PopExecutionFlowIfNot
+50:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport ForceClosePortal
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:1688 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AssaultPortal_BP
+9:     EX_IntConst 1688
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OnRep_ClosePortal
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction ClosePortalFX
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport PortalForcedClosed__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:1423 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AssaultPortal_BP
+9:     EX_IntConst 1423
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveDestroyed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AssaultPortal_BP:2440 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AssaultPortal_BP
+9:     EX_IntConst 2440
+15: EX_Return
+16:     EX_Nothing
+

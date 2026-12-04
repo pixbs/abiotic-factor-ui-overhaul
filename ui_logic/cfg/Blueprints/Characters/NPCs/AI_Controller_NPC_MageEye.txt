@@ -1,0 +1,537 @@
+FunctionExport AlertMageToTarget
+=== Block @ 0 ===
+    Successors: 645 (Push), 5
+
+0: EX_PushExecutionFlow 645
+
+=== Block @ 645 ===
+    Successors: 
+
+645: EX_Return
+646:     EX_Nothing
+
+=== Block @ 44 ===
+    Successors: 119 (JumpTrue)
+
+44: EX_Let
+53:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+62:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_MageEye->NPC_MageEye_C
+71:         EX_InstanceVariable [MyPawn]
+80: EX_Let
+89:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+98:     EX_PrimitiveCast 1
+100:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+109: EX_PopExecutionFlowIfNot
+110:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 119 ===
+    Successors: 180 (JumpTrue)
+
+119: EX_LetBool
+120:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+129:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+138:         EX_Context
+139:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+160:             EX_InstanceVariable [OwningMage]
+170: EX_PopExecutionFlowIfNot
+171:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 180 ===
+    Successors: 306 (JumpTrue)
+
+180: EX_LetObj
+181:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+190:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+199:         EX_Context
+200:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+221:             EX_InstanceVariable [OwningMage]
+231: EX_Let
+240:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+249:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+258:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+267: EX_Let
+276:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+285:     EX_PrimitiveCast 1
+287:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+296: EX_PopExecutionFlowIfNot
+297:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 306 ===
+    Successors: 462 (Push), 311
+
+306: EX_PushExecutionFlow 462
+
+=== Block @ 462 ===
+    Successors: 
+
+462: EX_Context
+463:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+484:     EX_LocalVirtualFunction AddOrUpdatePotentialTarget
+497:         EX_LocalOutVariable [PotentialTarget]
+506:         EX_True
+508: EX_Let
+517:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+526:     EX_Context
+527:         EX_LocalOutVariable [PotentialTarget]
+548:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+558: EX_Context
+559:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+580:     EX_LocalVirtualFunction BT_SetLastKnownLocation
+593:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+602:         EX_True
+603:         EX_False
+605: EX_PopExecutionFlow
+
+=== Block @ 606 ===
+    Successors: 
+
+606: EX_Context
+607:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+628:     EX_LocalVirtualFunction TryDialogQuip
+641:         EX_ByteConst 15
+644: EX_PopExecutionFlow
+
+=== Block @ 461 ===
+    Successors: 
+
+461: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 44 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+24:         EX_InstanceVariable [MyPawn]
+34: EX_PopExecutionFlowIfNot
+35:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 311 ===
+    Successors: 606 (JumpFalse), 461 (JumpTrue)
+
+311: EX_LetObj
+312:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+321:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+330:         EX_Context
+331:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+352:             EX_InstanceVariable [OwningMage]
+362: EX_LetObj
+363:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+372:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+381:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+391: EX_LetBool
+392:     EX_LocalVariable [CallFunc_GetValueAsBool_ReturnValue]
+401:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsBool
+410:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+419:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+432:             EX_NameConst CanSeeTarget
+447: EX_JumpIfNot 606
+452:     EX_LocalVariable [CallFunc_GetValueAsBool_ReturnValue]
+
+FunctionExport CheckTargetLineOfSight
+=== Block @ 0 ===
+    Successors: 389 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [MyPawn]
+29: EX_JumpIfNot 389
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 389 ===
+    Successors: 
+
+389: EX_Return
+390:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 389 (JumpFalse), 129 (JumpTrue)
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+53:     EX_LocalVirtualFunction GetCurrentCombatTarget
+67: EX_LetObj
+68:     EX_LocalVariable [CurrentTarget]
+77:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+86: EX_LetBool
+87:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+96:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+105:         EX_LocalVariable [CurrentTarget]
+115: EX_JumpIfNot 389
+120:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 129 ===
+    Successors: 343 (JumpFalse), 208 (JumpTrue)
+
+129: EX_Let
+138:     EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+147:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Targetable->I_Targetable_C
+156:         EX_LocalVariable [CurrentTarget]
+165: EX_Let
+174:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+183:     EX_PrimitiveCast 2
+185:         EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+194: EX_JumpIfNot 343
+199:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 343 ===
+    Successors: 389 (JumpFalse), 315 (JumpTrue)
+
+343: EX_Context
+344:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+365:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+374:         EX_LocalVariable [CallFunc_GetSpottablePoints_SpottablePoints]
+384: EX_Jump 254
+254: EX_LocalVirtualFunction CheckLineOfSightToLocations
+267:     EX_LocalVariable [CallFunc_GetSpottablePoints_SpottablePoints]
+276:     EX_LocalVariable [CurrentTarget]
+285:     EX_IntConst 1
+290:     EX_True
+291:     EX_LocalVariable [CallFunc_CheckLineOfSightToLocations_Can_See]
+301: EX_JumpIfNot 389
+306:     EX_LocalVariable [CallFunc_CheckLineOfSightToLocations_Can_See]
+
+=== Block @ 208 ===
+    Successors: 254
+
+208: EX_Context
+209:     EX_InterfaceContext
+210:         EX_LocalVariable [K2Node_DynamicCast_AsI_Targetable]
+231:     EX_LocalVirtualFunction GetSpottablePoints
+244:         EX_LocalVariable [CallFunc_GetSpottablePoints_SpottablePoints]
+
+=== Block @ 315 ===
+    Successors: 389
+
+315: EX_LocalVirtualFunction AlertMageToTarget
+328:     EX_LocalVariable [CurrentTarget]
+338: EX_Jump 389
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_MageEye
+=== Block @ 0 ===
+    Successors: 1086 (Push), 5
+
+0: EX_PushExecutionFlow 1086
+
+=== Block @ 1086 ===
+    Successors: 
+
+1086: EX_Return
+1087:     EX_Nothing
+
+=== Block @ 54 ===
+    Successors: 129 (JumpTrue)
+
+54: EX_Let
+63:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+72:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_MageEye->NPC_MageEye_C
+81:         EX_InstanceVariable [MyPawn]
+90: EX_Let
+99:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+108:     EX_PrimitiveCast 1
+110:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+119: EX_PopExecutionFlowIfNot
+120:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 129 ===
+    Successors: 190 (JumpTrue)
+
+129: EX_LetBool
+130:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+139:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+148:         EX_Context
+149:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+170:             EX_InstanceVariable [OwningMage]
+180: EX_PopExecutionFlowIfNot
+181:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 190 ===
+    Successors: 316 (JumpTrue)
+
+190: EX_LetObj
+191:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+200:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+209:         EX_Context
+210:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Mage_Eye]
+231:             EX_InstanceVariable [OwningMage]
+241: EX_Let
+250:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+259:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+268:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+277: EX_Let
+286:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+295:     EX_PrimitiveCast 1
+297:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+306: EX_PopExecutionFlowIfNot
+307:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 316 ===
+    Successors: 401 (JumpTrue)
+
+316: EX_LetObj
+317:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+326:     EX_Context
+327:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+348:         EX_LocalVirtualFunction GetCurrentCombatTarget
+362: EX_LetBool
+363:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+372:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+381:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+391: EX_PopExecutionFlowIfNot
+392:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 401 ===
+    Successors: 
+
+401: EX_LetObj
+402:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+411:     EX_Context
+412:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+433:         EX_LocalVirtualFunction GetCurrentCombatTarget
+447: EX_LocalVirtualFunction SetCurrentCombatTarget
+460:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+470: EX_LetObj
+471:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+480:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+489:         EX_Self
+491: EX_LetObj
+492:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+501:     EX_Context
+502:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+523:         EX_LocalVirtualFunction GetCurrentCombatTarget
+537: EX_LetBool
+538:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+547:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+556:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue_1]
+566: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+575:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+584:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+597:         EX_NameConst HasHeardSound
+611:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+621: EX_LocalVirtualFunction CheckTargetLineOfSight
+635: EX_PopExecutionFlow
+
+=== Block @ 861 ===
+    Successors: 955 (JumpTrue)
+
+861: EX_LetObj
+862:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+871:     EX_LocalVirtualFunction GetCurrentCombatTarget
+885: EX_LetBool
+886:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+895:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+904:         EX_Context
+905:             EX_InstanceVariable [MyPawn]
+926:             EX_InstanceVariable [StationaryTarget]
+935:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+945: EX_PopExecutionFlowIfNot
+946:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 955 ===
+    Successors: 
+
+955: EX_Context
+956:     EX_InstanceVariable [MyPawn]
+977:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+987: EX_Jump 752
+752: EX_LetObj
+753:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+762:     EX_LocalVirtualFunction GetCurrentCombatTarget
+776: EX_LetObj
+777:     EX_Context
+778:         EX_InstanceVariable [MyPawn]
+799:         EX_InstanceVariable [StationaryTarget]
+808:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+817: EX_Jump 636
+636: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+645:     EX_InstanceVariable [MyPawn]
+654:     EX_IntConst 112
+659:     EX_NameConst StationaryTarget
+673: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 54 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_InstanceVariable [MyPawn]
+44: EX_PopExecutionFlowIfNot
+45:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 1066 ===
+    Successors: 
+
+1066: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+1076: EX_Jump 674
+674: EX_BindDelegate UpdateStationaryTarget
+687:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+696:     EX_Self
+697: EX_Let
+706:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+715:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+724:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+733:         EX_FloatConst 0.25
+738:         EX_True
+739:         EX_True
+740:         EX_FloatConst 0
+745:         EX_FloatConst 0
+751: EX_PopExecutionFlow
+
+=== Block @ 992 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_MageEye:15 (Latent), 1065
+
+992: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveTick
+1001:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+1011: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1020:     EX_Self
+1021:     EX_FloatConst 0.5
+1026:     EX_StructConst import /Script/Engine->LatentActionInfo
+1039:         EX_SkipOffsetConst 15
+1044:         EX_IntConst 644612650
+1049:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_MageEye
+1062:         EX_Self
+
+=== Block @ 1081 ===
+    Successors: 861 (JumpTrue)
+
+1081: EX_Jump 822
+822: EX_LetBool
+823:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+832:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+841:         EX_InstanceVariable [MyPawn]
+851: EX_PopExecutionFlowIfNot
+852:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1065 ===
+    Successors: 
+
+1065: EX_PopExecutionFlow
+
+FunctionExport IncreasePotentialTargetPerceptionValue
+=== Block @ 0 ===
+    Successors: 237 (Push), 5
+
+0: EX_PushExecutionFlow 237
+
+=== Block @ 237 ===
+    Successors: 
+
+237: EX_Return
+238:     EX_Nothing
+
+=== Block @ 218 ===
+    Successors: 237
+
+218: EX_LetBool
+219:     EX_LocalOutVariable [MaxSpotValue]
+228:     EX_LocalVariable [CallFunc_IncreasePotentialTargetPerceptionValue_MaxSpotValue]
+
+=== Block @ 66 ===
+    Successors: 
+
+66: EX_LocalVirtualFunction AlertMageToTarget
+79:     EX_LocalOutVariable [Target]
+89: EX_LocalVirtualFunction SetCurrentCombatTarget
+102:     EX_LocalOutVariable [Target]
+112: EX_LetObj
+113:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+122:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+131:         EX_Self
+133: EX_LetBool
+134:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+143:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+152:         EX_LocalOutVariable [Target]
+162: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+171:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+180:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+193:         EX_NameConst HasHeardSound
+207:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+217: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 218 (Push), 56
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->IncreasePotentialTargetPerceptionValue
+14:     EX_LocalOutVariable [Target]
+23:     EX_LocalVariable [ForceMaximumValue]
+32:     EX_LocalVariable [Maintain]
+41:     EX_LocalVariable [CallFunc_IncreasePotentialTargetPerceptionValue_MaxSpotValue]
+51: EX_PushExecutionFlow 218
+
+=== Block @ 56 ===
+    Successors: 66 (JumpTrue)
+
+56: EX_PopExecutionFlowIfNot
+57:     EX_LocalVariable [CallFunc_IncreasePotentialTargetPerceptionValue_MaxSpotValue]
+
+FunctionExport JustTookDamage
+=== Block @ 0 ===
+    Successors: 74 (JumpFalse), 69 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->JustTookDamage
+9:     EX_LocalVariable [FromCharacter]
+18:     EX_LocalVariable [FromLocation]
+27:     EX_LocalVariable [Damage]
+36:     EX_LocalVariable [FriendlyFire]
+45:     EX_LocalVariable [SkipPainLine]
+55: EX_JumpIfNot 74
+60:     EX_LocalVariable [FriendlyFire]
+
+=== Block @ 74 ===
+    Successors: 
+
+74: EX_LocalVirtualFunction AlertMageToTarget
+87:     EX_LocalVariable [FromCharacter]
+97: EX_Return
+98:     EX_Nothing
+
+=== Block @ 69 ===
+    Successors: 97
+
+69: EX_Jump 97
+
+FunctionExport ProcessPerceptionList
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ProcessPerceptionList
+10: EX_Return
+11:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_MageEye:1066 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_MageEye
+9:     EX_IntConst 1066
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_MageEye:992 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_MageEye
+27:     EX_IntConst 992
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateStationaryTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_MageEye:1081 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_MageEye
+9:     EX_IntConst 1081
+15: EX_Return
+16:     EX_Nothing
+

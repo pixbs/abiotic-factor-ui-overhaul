@@ -1,0 +1,95 @@
+FunctionExport ExecuteUbergraph_BuffZone_NoJetpack
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 129 ===
+    Successors: 
+
+129: EX_LocalFinalFunction import /Game/Blueprints/Environment/Volumes/BuffZone_ParentBP->BuffZone_ParentBP_C->ProcessNewBuffZoneOverlap
+138:     EX_LocalVariable [K2Node_Event_NewActor]
+147:     EX_LocalVariable [K2Node_Event_BuffToAdd]
+157: EX_Jump 258
+258: EX_Return
+259:     EX_Nothing
+
+=== Block @ 124 ===
+    Successors: 258
+
+124: EX_Jump 258
+
+=== Block @ 248 ===
+    Successors: 129 (JumpFalse), 124 (JumpTrue)
+
+248: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+20:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+29:         EX_Self
+30:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+50:     EX_Context
+51:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+72:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+81:             EX_Self
+82:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+95:                 EX_NameConst EndBossDefeated
+110: EX_JumpIfNot 129
+115:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 253 ===
+    Successors: 129 (JumpFalse), 248 (JumpTrue)
+
+253: EX_Jump 162
+162: EX_LetObj
+163:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+172:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+181:         EX_Self
+182:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+192: EX_LetBool
+193:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+202:     EX_Context
+203:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+224:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+234: EX_JumpIfNot 129
+239:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+FunctionExport ExtraRemoveCheck
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+11: EX_Context
+12:     EX_LocalVariable [Character]
+33:     EX_FinalFunction import /Script/Engine->Actor->GetOverlappingActors
+42:         EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+51:         EX_ObjectConst export BuffZone_NoJetpack_C
+61: EX_LetBool
+62:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+71:     EX_Context
+72:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+93:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+102:             EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+112: EX_LetBool
+113:     EX_LocalOutVariable [ShouldRemoveBuff]
+122:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+131: EX_Return
+132:     EX_Nothing
+
+FunctionExport ProcessNewBuffZoneOverlap
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffZone_NoJetpack:253 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewActor]
+9:     EX_LocalVariable [NewActor]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_BuffToAdd]
+27:     EX_LocalVariable [BuffToAdd]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffZone_NoJetpack
+45:     EX_IntConst 253
+51: EX_Return
+52:     EX_Nothing
+

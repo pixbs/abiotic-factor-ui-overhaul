@@ -1,0 +1,116 @@
+FunctionExport Check for Similar Gear Item in Slot
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Gear_Trinket_ParentBP->Gear_Trinket_ParentBP_C->Check for Similar Gear Item in Slot
+9:     EX_LocalVariable [Slot Type To Check]
+18:     EX_LocalVariable [CallFunc_Check_for_Similar_Gear_Item_in_Slot_Same]
+28: EX_LetBool
+29:     EX_LocalOutVariable [Same]
+38:     EX_False
+39: EX_Return
+40:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Gear_Trinket_GeigerCounter
+=== Block @ 0 ===
+    Successors: 168 (Push), 5
+
+0: EX_PushExecutionFlow 168
+
+=== Block @ 168 ===
+    Successors: 
+
+168: EX_Return
+169:     EX_Nothing
+
+=== Block @ 30 ===
+    Successors: 
+
+30: EX_LocalVirtualFunction RemoveGearBuffs
+44: EX_PopExecutionFlow
+
+=== Block @ 29 ===
+    Successors: 
+
+29: EX_PopExecutionFlow
+
+=== Block @ 86 ===
+    Successors: 
+
+86: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Item_Gear_ParentBP->Item_Gear_ParentBP_C->ReceiveDestroyed
+96: EX_PopExecutionFlow
+
+=== Block @ 81 ===
+    Successors: 30 (JumpFalse), 29 (JumpTrue)
+
+81: EX_Jump 15
+15: EX_JumpIfNot 30
+20:     EX_InstanceVariable [Equipped]
+
+=== Block @ 138 ===
+    Successors: 153 (JumpFalse), 152 (JumpTrue)
+
+138: EX_JumpIfNot 153
+143:     EX_InstanceVariable [Equipped]
+
+=== Block @ 153 ===
+    Successors: 
+
+153: EX_LocalVirtualFunction ApplyGearBuffs
+167: EX_PopExecutionFlow
+
+=== Block @ 152 ===
+    Successors: 
+
+152: EX_PopExecutionFlow
+
+=== Block @ 45 ===
+    Successors: 86 (Push), 50
+
+45: EX_PushExecutionFlow 86
+
+=== Block @ 97 ===
+    Successors: 138 (JumpTrue)
+
+97: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->SetupItem
+107: EX_LetBool
+108:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+117:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+126:         EX_Self
+128: EX_PopExecutionFlowIfNot
+129:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 50 ===
+    Successors: 81 (JumpTrue)
+
+50: EX_LetBool
+51:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+60:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+69:         EX_Self
+71: EX_PopExecutionFlowIfNot
+72:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+FunctionExport ReceiveDestroyed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_GeigerCounter:45 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_GeigerCounter
+9:     EX_IntConst 45
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetupItem
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_GeigerCounter:97 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_GeigerCounter
+9:     EX_IntConst 97
+15: EX_Return
+16:     EX_Nothing
+

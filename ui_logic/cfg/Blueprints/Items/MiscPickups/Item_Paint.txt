@@ -1,0 +1,852 @@
+FunctionExport Can Use_Secondary
+=== Block @ 0 ===
+    Successors: 326 (JumpFalse), 136 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->Can Use_Secondary
+9:     EX_LocalVariable [CallFunc_Can_Use_Secondary_Can_Use]
+18:     EX_LocalVariable [CallFunc_Can_Use_Secondary_TargetActor]
+27:     EX_LocalVariable [CallFunc_Can_Use_Secondary_OverrideLogic]
+37: EX_LetObj
+38:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+47:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+57: EX_Let
+66:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+84:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+93: EX_Let
+102:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+111:     EX_PrimitiveCast 1
+113:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+122: EX_JumpIfNot 326
+127:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 326 ===
+    Successors: 
+
+326: EX_Return
+327:     EX_Nothing
+
+=== Block @ 136 ===
+    Successors: 277 (JumpFalse), 201 (JumpTrue)
+
+136: EX_LetBool
+137:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+146:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+155:         EX_Context
+156:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+177:             EX_InstanceVariable [BestInteractable_InteractA]
+187: EX_JumpIfNot 277
+192:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 277 ===
+    Successors: 326
+
+277: EX_LetBool
+278:     EX_LocalOutVariable [Can Use]
+287:     EX_False
+288: EX_LetObj
+289:     EX_LocalOutVariable [TargetActor]
+298:     EX_LocalVariable [CallFunc_Can_Use_Secondary_TargetActor]
+307: EX_LetBool
+308:     EX_LocalOutVariable [OverrideLogic]
+317:     EX_LocalVariable [CallFunc_Can_Use_Secondary_OverrideLogic]
+
+=== Block @ 201 ===
+    Successors: 326
+
+201: EX_LetBool
+202:     EX_LocalOutVariable [Can Use]
+211:     EX_True
+212: EX_LetObj
+213:     EX_LocalOutVariable [TargetActor]
+222:     EX_Context
+223:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+244:         EX_InstanceVariable [BestInteractable_InteractA]
+253: EX_LetBool
+254:     EX_LocalOutVariable [OverrideLogic]
+263:     EX_LocalVariable [CallFunc_Can_Use_Secondary_OverrideLogic]
+272: EX_Jump 326
+
+FunctionExport CanPaintActor
+=== Block @ 0 ===
+    Successors: 341 (Push), 5
+
+0: EX_PushExecutionFlow 341
+
+=== Block @ 341 ===
+    Successors: 
+
+341: EX_Return
+342:     EX_Nothing
+
+=== Block @ 330 ===
+    Successors: 341
+
+330: EX_LetBool
+331:     EX_LocalOutVariable [CanPaint]
+340:     EX_False
+
+=== Block @ 85 ===
+    Successors: 140 (JumpTrue)
+
+85: EX_Context
+86:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+107:     EX_LocalVirtualFunction CanBePainted
+120:         EX_LocalVariable [CallFunc_CanBePainted_SupportsPaint]
+130: EX_PopExecutionFlowIfNot
+131:     EX_LocalVariable [CallFunc_CanBePainted_SupportsPaint]
+
+=== Block @ 140 ===
+    Successors: 341
+
+140: EX_Let
+149:     EX_LocalVariable [Temp_byte_Variable]
+158:     EX_ByteConst 12
+160: EX_LetBool
+161:     EX_LocalVariable [Temp_bool_Variable]
+170:     EX_LocalVariable [RemovePaint]
+179: EX_LocalVirtualFunction GetPaintColor
+192:     EX_LocalVariable [CallFunc_GetPaintColor_Color]
+202: EX_LetBool
+203:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+212:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+221:         EX_Context
+222:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+243:             EX_InstanceVariable [PaintedColor]
+252:         EX_SwitchValue
+259:             EX_LocalVariable [Temp_bool_Variable]
+252:             case 0:
+268:                 EX_False
+273:                 EX_LocalVariable [CallFunc_GetPaintColor_Color]
+252:             case 1:
+282:                 EX_True
+287:                 EX_LocalVariable [Temp_byte_Variable]
+252:             default:
+296:                 EX_LocalVariable [K2Node_Select_Default]
+306: EX_LetBool
+307:     EX_LocalOutVariable [CanPaint]
+316:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+325: EX_Jump 341
+
+=== Block @ 5 ===
+    Successors: 330 (Push), 10
+
+5: EX_PushExecutionFlow 330
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+28:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C
+37:         EX_LocalVariable [Actor]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport CanUse
+=== Block @ 0 ===
+    Successors: 334 (JumpFalse), 136 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->CanUse
+9:     EX_LocalVariable [CallFunc_CanUse_CanUse]
+18:     EX_LocalVariable [CallFunc_CanUse_TargetActor]
+27:     EX_LocalVariable [CallFunc_CanUse_OverrideLogic]
+37: EX_LetObj
+38:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+47:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+57: EX_Let
+66:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+84:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+93: EX_Let
+102:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+111:     EX_PrimitiveCast 1
+113:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+122: EX_JumpIfNot 334
+127:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 334 ===
+    Successors: 
+
+334: EX_Return
+335:     EX_Nothing
+
+=== Block @ 136 ===
+    Successors: 277 (JumpFalse), 201 (JumpTrue)
+
+136: EX_LetBool
+137:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+146:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+155:         EX_Context
+156:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+177:             EX_InstanceVariable [BestInteractable_InteractA]
+187: EX_JumpIfNot 277
+192:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 277 ===
+    Successors: 334
+
+277: EX_LetBool
+278:     EX_LocalOutVariable [CanUse]
+287:     EX_LocalVariable [CallFunc_CanUse_CanUse]
+296: EX_LetObj
+297:     EX_LocalOutVariable [TargetActor]
+306:     EX_LocalVariable [CallFunc_CanUse_TargetActor]
+315: EX_LetBool
+316:     EX_LocalOutVariable [OverrideLogic]
+325:     EX_LocalVariable [CallFunc_CanUse_OverrideLogic]
+
+=== Block @ 201 ===
+    Successors: 334
+
+201: EX_LetBool
+202:     EX_LocalOutVariable [CanUse]
+211:     EX_True
+212: EX_LetObj
+213:     EX_LocalOutVariable [TargetActor]
+222:     EX_Context
+223:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+244:         EX_InstanceVariable [BestInteractable_InteractA]
+253: EX_LetBool
+254:     EX_LocalOutVariable [OverrideLogic]
+263:     EX_LocalVariable [CallFunc_CanUse_OverrideLogic]
+272: EX_Jump 334
+
+FunctionExport ColorizePaintMaskMaterials
+=== Block @ 0 ===
+    Successors: 915 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [Instigator]
+29: EX_JumpIfNot 915
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 915 ===
+    Successors: 
+
+915: EX_Return
+916:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 580 (JumpFalse), 121 (JumpTrue)
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+53:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+62:         EX_Self
+63:         EX_IntConst 0
+69: EX_LetBool
+70:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+79:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+88:         EX_InstanceVariable [Instigator]
+97:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+107: EX_JumpIfNot 580
+112:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 580 ===
+    Successors: 915 (JumpFalse), 659 (JumpTrue)
+
+580: EX_Let
+589:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+598:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+607:         EX_InstanceVariable [Instigator]
+616: EX_Let
+625:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+634:     EX_PrimitiveCast 1
+636:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+645: EX_JumpIfNot 915
+650:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 121 ===
+    Successors: 915 (JumpFalse), 226 (JumpTrue)
+
+121: EX_LetObj
+122:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue_1]
+131:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+140:         EX_Self
+141:         EX_IntConst 0
+147: EX_Let
+156:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+165:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+174:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue_1]
+183: EX_Let
+192:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+201:     EX_PrimitiveCast 1
+203:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+212: EX_JumpIfNot 915
+217:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 226 ===
+    Successors: 915 (JumpFalse), 291 (JumpTrue)
+
+226: EX_LetBool
+227:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+236:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+245:         EX_Context
+246:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+267:             EX_InstanceVariable [CurrentFPItemMesh]
+277: EX_JumpIfNot 915
+282:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 291 ===
+    Successors: 915 (JumpFalse), 443 (JumpTrue)
+
+291: EX_LetObj
+292:     EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+301:     EX_Context
+302:         EX_Context
+303:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+324:             EX_InstanceVariable [CurrentFPItemMesh]
+345:         EX_VirtualFunction GetMaterial
+358:             EX_IntConst 1
+364: EX_Let
+373:     EX_LocalVariable [K2Node_DynamicCast_AsMaterial_Instance_Dynamic]
+382:     EX_DynamicCast import /Script/Engine->MaterialInstanceDynamic
+391:         EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+400: EX_Let
+409:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+418:     EX_PrimitiveCast 1
+420:         EX_LocalVariable [K2Node_DynamicCast_AsMaterial_Instance_Dynamic]
+429: EX_JumpIfNot 915
+434:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 443 ===
+    Successors: 915
+
+443: EX_LocalVirtualFunction GetPaintColor
+456:     EX_LocalVariable [CallFunc_GetPaintColor_Color]
+466: EX_Context
+467:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+488:     EX_LocalVirtualFunction GetPaintColor
+501:         EX_LocalVariable [CallFunc_GetPaintColor_Color]
+510:         EX_Self
+511:         EX_LocalVariable [CallFunc_GetPaintColor_FinalColor]
+521: EX_Context
+522:     EX_LocalVariable [K2Node_DynamicCast_AsMaterial_Instance_Dynamic]
+543:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+552:         EX_NameConst MaskColor
+565:         EX_LocalVariable [CallFunc_GetPaintColor_FinalColor]
+575: EX_Jump 915
+
+=== Block @ 659 ===
+    Successors: 915 (JumpFalse), 724 (JumpTrue)
+
+659: EX_LetBool
+660:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+669:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+678:         EX_Context
+679:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+700:             EX_InstanceVariable [TP_ItemInHand]
+710: EX_JumpIfNot 915
+715:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 724 ===
+    Successors: 915
+
+724: EX_LocalVirtualFunction GetPaintColor
+737:     EX_LocalVariable [CallFunc_GetPaintColor_Color_1]
+747: EX_Context
+748:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+769:     EX_LocalVirtualFunction GetPaintColor
+782:         EX_LocalVariable [CallFunc_GetPaintColor_Color_1]
+791:         EX_Self
+792:         EX_LocalVariable [CallFunc_GetPaintColor_FinalColor_1]
+802: EX_Let
+811:     EX_LocalVariable [CallFunc_Conv_LinearColorToVector_ReturnValue]
+820:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_LinearColorToVector
+829:         EX_LocalVariable [CallFunc_GetPaintColor_FinalColor_1]
+839: EX_Context
+840:     EX_Context
+841:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+862:         EX_InstanceVariable [TP_ItemInHand]
+883:     EX_FinalFunction import /Script/Engine->MeshComponent->SetVectorParameterValueOnMaterials
+892:         EX_NameConst MaskColor
+905:         EX_LocalVariable [CallFunc_Conv_LinearColorToVector_ReturnValue]
+
+FunctionExport ExecuteUbergraph_Item_Paint
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 609 ===
+    Successors: 
+
+609: EX_Return
+610:     EX_Nothing
+
+=== Block @ 122 ===
+    Successors: 609 (JumpFalse), 201 (JumpTrue)
+
+122: EX_Let
+131:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+140:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C
+149:         EX_LocalVariable [K2Node_Event_TargetActor_3]
+158: EX_Let
+167:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+176:     EX_PrimitiveCast 1
+178:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+187: EX_JumpIfNot 609
+192:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 201 ===
+    Successors: 609
+
+201: EX_Context
+202:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP]
+223:     EX_LocalVirtualFunction SetPaintColor
+236:         EX_ByteConst 12
+238:         EX_False
+240: EX_Jump 609
+
+=== Block @ 292 ===
+    Successors: 609 (JumpFalse), 371 (JumpTrue)
+
+292: EX_Let
+301:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP_1]
+310:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C
+319:         EX_LocalVariable [K2Node_Event_TargetActor_2]
+328: EX_Let
+337:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+346:     EX_PrimitiveCast 1
+348:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP_1]
+357: EX_JumpIfNot 609
+362:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 371 ===
+    Successors: 609
+
+371: EX_LocalVirtualFunction GetPaintColor
+384:     EX_LocalVariable [CallFunc_GetPaintColor_Color]
+394: EX_Context
+395:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Parent_BP_1]
+416:     EX_LocalVirtualFunction SetPaintColor
+429:         EX_LocalVariable [CallFunc_GetPaintColor_Color]
+438:         EX_False
+440: EX_Jump 609
+
+=== Block @ 492 ===
+    Successors: 609
+
+492: EX_Context
+493:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+514:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+523:         EX_Self
+524:         EX_ObjectConst import /Game/Audio/Equipment/Paint/s_paintbrush_hit->s_paintbrush_hit
+533:         EX_FloatConst 1
+538:         EX_FloatConst 1
+543:         EX_FloatConst 0
+548:         EX_NoObject
+549:         EX_NoObject
+550:         EX_True
+552: EX_Jump 609
+
+=== Block @ 604 ===
+    Successors: 609
+
+604: EX_Jump 10
+10: EX_Context
+11:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+32:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+41:         EX_Self
+42:         EX_ObjectConst import /Game/Audio/Equipment/Paint/s_paintbrush_remove->s_paintbrush_remove
+51:         EX_FloatConst 1
+56:         EX_FloatConst 1
+61:         EX_FloatConst 0
+66:         EX_NoObject
+67:         EX_NoObject
+68:         EX_True
+70: EX_Jump 609
+
+=== Block @ 75 ===
+    Successors: 609 (JumpFalse), 122 (JumpTrue)
+
+75: EX_LocalVirtualFunction CanPaintActor
+88:     EX_LocalVariable [K2Node_Event_TargetActor_3]
+97:     EX_True
+98:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint]
+108: EX_JumpIfNot 609
+113:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint]
+
+=== Block @ 245 ===
+    Successors: 609 (JumpFalse), 292 (JumpTrue)
+
+245: EX_LocalVirtualFunction CanPaintActor
+258:     EX_LocalVariable [K2Node_Event_TargetActor_2]
+267:     EX_False
+268:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_2]
+278: EX_JumpIfNot 609
+283:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_2]
+
+=== Block @ 445 ===
+    Successors: 609 (JumpFalse), 492 (JumpTrue)
+
+445: EX_LocalVirtualFunction CanPaintActor
+458:     EX_LocalVariable [K2Node_Event_TargetActor_1]
+467:     EX_False
+468:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_1]
+478: EX_JumpIfNot 609
+483:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_1]
+
+=== Block @ 557 ===
+    Successors: 609 (JumpFalse), 604 (JumpTrue)
+
+557: EX_LocalVirtualFunction CanPaintActor
+570:     EX_LocalVariable [K2Node_Event_TargetActor]
+579:     EX_True
+580:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_3]
+590: EX_JumpIfNot 609
+595:     EX_LocalVariable [CallFunc_CanPaintActor_CanPaint_3]
+
+FunctionExport GetPaintColor
+=== Block @ 0 ===
+    Successors: 790 (JumpFalse), 93 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+18:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->BreakGlobalItemRowHandle
+27:         EX_InstanceVariable [ItemDataRow]
+37: EX_LetBool
+38:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+47:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+56:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+65:         EX_NameConst paint_white
+79: EX_JumpIfNot 790
+84:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 790 ===
+    Successors: 
+
+790: EX_Let
+799:     EX_LocalOutVariable [Color]
+808:     EX_ByteConst 0
+810: EX_Jump 1110
+1110: EX_Return
+1111:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 815 (JumpFalse), 149 (JumpTrue)
+
+93: EX_LetBool
+94:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+103:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+112:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+121:         EX_NameConst paint_blue
+135: EX_JumpIfNot 815
+140:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 815 ===
+    Successors: 1110
+
+815: EX_Let
+824:     EX_LocalOutVariable [Color]
+833:     EX_ByteConst 1
+835: EX_Jump 1110
+
+=== Block @ 149 ===
+    Successors: 840 (JumpFalse), 205 (JumpTrue)
+
+149: EX_LetBool
+150:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+159:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+168:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+177:         EX_NameConst paint_red
+191: EX_JumpIfNot 840
+196:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 840 ===
+    Successors: 1110
+
+840: EX_Let
+849:     EX_LocalOutVariable [Color]
+858:     EX_ByteConst 2
+860: EX_Jump 1110
+
+=== Block @ 205 ===
+    Successors: 865 (JumpFalse), 261 (JumpTrue)
+
+205: EX_LetBool
+206:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+215:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+224:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+233:         EX_NameConst paint_green
+247: EX_JumpIfNot 865
+252:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 865 ===
+    Successors: 1110
+
+865: EX_Let
+874:     EX_LocalOutVariable [Color]
+883:     EX_ByteConst 3
+885: EX_Jump 1110
+
+=== Block @ 261 ===
+    Successors: 890 (JumpFalse), 317 (JumpTrue)
+
+261: EX_LetBool
+262:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+271:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+280:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+289:         EX_NameConst paint_orange
+303: EX_JumpIfNot 890
+308:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 890 ===
+    Successors: 1110
+
+890: EX_Let
+899:     EX_LocalOutVariable [Color]
+908:     EX_ByteConst 4
+910: EX_Jump 1110
+
+=== Block @ 317 ===
+    Successors: 915 (JumpFalse), 373 (JumpTrue)
+
+317: EX_LetBool
+318:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+327:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+336:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+345:         EX_NameConst paint_purple
+359: EX_JumpIfNot 915
+364:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 915 ===
+    Successors: 1110
+
+915: EX_Let
+924:     EX_LocalOutVariable [Color]
+933:     EX_ByteConst 5
+935: EX_Jump 1110
+
+=== Block @ 373 ===
+    Successors: 940 (JumpFalse), 429 (JumpTrue)
+
+373: EX_LetBool
+374:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+383:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+392:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+401:         EX_NameConst paint_yellow
+415: EX_JumpIfNot 940
+420:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 940 ===
+    Successors: 1110
+
+940: EX_Let
+949:     EX_LocalOutVariable [Color]
+958:     EX_ByteConst 6
+960: EX_Jump 1110
+
+=== Block @ 429 ===
+    Successors: 965 (JumpFalse), 485 (JumpTrue)
+
+429: EX_LetBool
+430:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+439:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+448:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+457:         EX_NameConst paint_black
+471: EX_JumpIfNot 965
+476:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 965 ===
+    Successors: 1110
+
+965: EX_Let
+974:     EX_LocalOutVariable [Color]
+983:     EX_ByteConst 7
+985: EX_Jump 1110
+
+=== Block @ 485 ===
+    Successors: 990 (JumpFalse), 541 (JumpTrue)
+
+485: EX_LetBool
+486:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+495:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+504:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+513:         EX_NameConst paint_cyan
+527: EX_JumpIfNot 990
+532:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 990 ===
+    Successors: 1110
+
+990: EX_Let
+999:     EX_LocalOutVariable [Color]
+1008:     EX_ByteConst 8
+1010: EX_Jump 1110
+
+=== Block @ 541 ===
+    Successors: 1015 (JumpFalse), 597 (JumpTrue)
+
+541: EX_LetBool
+542:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+551:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+560:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+569:         EX_NameConst paint_lime
+583: EX_JumpIfNot 1015
+588:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 1015 ===
+    Successors: 1110
+
+1015: EX_Let
+1024:     EX_LocalOutVariable [Color]
+1033:     EX_ByteConst 9
+1035: EX_Jump 1110
+
+=== Block @ 597 ===
+    Successors: 1040 (JumpFalse), 653 (JumpTrue)
+
+597: EX_LetBool
+598:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+607:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+616:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+625:         EX_NameConst paint_pink
+639: EX_JumpIfNot 1040
+644:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 1040 ===
+    Successors: 1110
+
+1040: EX_Let
+1049:     EX_LocalOutVariable [Color]
+1058:     EX_ByteConst 10
+1060: EX_Jump 1110
+
+=== Block @ 653 ===
+    Successors: 1065 (JumpFalse), 709 (JumpTrue)
+
+653: EX_LetBool
+654:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+663:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+672:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+681:         EX_NameConst paint_brown
+695: EX_JumpIfNot 1065
+700:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 1065 ===
+    Successors: 1110
+
+1065: EX_Let
+1074:     EX_LocalOutVariable [Color]
+1083:     EX_ByteConst 11
+1085: EX_Jump 1110
+
+=== Block @ 709 ===
+    Successors: 1090 (JumpFalse), 765 (JumpTrue)
+
+709: EX_LetBool
+710:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+719:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+728:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+737:         EX_NameConst paint_glitch
+751: EX_JumpIfNot 1090
+756:     EX_LocalVariable [K2Node_SwitchName_CmpSuccess]
+
+=== Block @ 1090 ===
+    Successors: 1110
+
+1090: EX_Let
+1099:     EX_LocalOutVariable [Color]
+1108:     EX_ByteConst 13
+
+=== Block @ 765 ===
+    Successors: 1110
+
+765: EX_Let
+774:     EX_LocalOutVariable [Color]
+783:     EX_ByteConst 12
+785: EX_Jump 1110
+
+FunctionExport GetPrimaryItemActionArray
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->ItemActionRowHandle
+23:         EX_NameConst Paint
+38: EX_Let
+47:     EX_LocalOutVariable [ReturnValue]
+56:     EX_LocalVariable [K2Node_MakeArray_Array]
+65: EX_Return
+66:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetSecondaryItemActionArray
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->ItemActionRowHandle
+23:         EX_NameConst PaintRemove
+38: EX_Let
+47:     EX_LocalOutVariable [ReturnValue]
+56:     EX_LocalVariable [K2Node_MakeArray_Array]
+65: EX_Return
+66:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport Use Item_Secondary
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Paint:75 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter_3]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Transform_1]
+27:     EX_LocalVariable [Transform]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor_3]
+45:     EX_LocalVariable [TargetActor]
+54: EX_LocalFinalFunction ExecuteUbergraph_Item_Paint
+63:     EX_IntConst 75
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport UseItem
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Paint:245 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter_2]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Transform]
+27:     EX_LocalVariable [Transform]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor_2]
+45:     EX_LocalVariable [TargetActor]
+54: EX_LocalFinalFunction ExecuteUbergraph_Item_Paint
+63:     EX_IntConst 245
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport UseItem_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Paint:445 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter_1]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor_1]
+27:     EX_LocalVariable [TargetActor]
+36: EX_LocalFinalFunction ExecuteUbergraph_Item_Paint
+45:     EX_IntConst 445
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport UseItemSecondary_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Paint:557 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor]
+27:     EX_LocalVariable [TargetActor]
+36: EX_LocalFinalFunction ExecuteUbergraph_Item_Paint
+45:     EX_IntConst 557
+51: EX_Return
+52:     EX_Nothing
+

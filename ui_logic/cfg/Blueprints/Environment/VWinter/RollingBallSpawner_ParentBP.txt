@@ -1,0 +1,805 @@
+FunctionExport CheckForBallSpawn
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_RollingBallSpawner_ParentBP:2341 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_RollingBallSpawner_ParentBP
+9:     EX_IntConst 2341
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_RollingBallSpawner_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 825 ===
+    Successors: 3597 (JumpFalse), 860 (JumpTrue)
+
+825: EX_LetBool
+826:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+835:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+844:         EX_Self
+846: EX_JumpIfNot 3597
+851:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 370 ===
+    Successors: 825
+
+370: EX_Let
+379:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+388:     EX_Context
+389:         EX_InstanceVariable [ActiveBall]
+410:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+420: EX_Let
+429:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+438:     EX_Context
+439:         EX_InstanceVariable [ActiveBall]
+460:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+470: EX_Let
+479:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+488:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+497:         EX_InstanceVariable [PreviousBallLocation]
+506:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+516: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+525:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+534:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+543:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+552:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+562: EX_Let
+571:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue_1]
+580:     EX_Context
+581:         EX_InstanceVariable [ActiveBall]
+602:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+612: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+621:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue_1]
+630:     EX_LocalVariable [CallFunc_BreakRotator_Roll_1]
+639:     EX_LocalVariable [CallFunc_BreakRotator_Pitch_1]
+648:     EX_LocalVariable [CallFunc_BreakRotator_Yaw_1]
+658: EX_Let
+667:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+676:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+685:         EX_LocalVariable [CallFunc_BreakRotator_Roll_1]
+694:         EX_LocalVariable [CallFunc_BreakRotator_Pitch_1]
+703:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+713: EX_Let
+722:     EX_LocalVariable [CallFunc_RInterpTo_ReturnValue]
+731:     EX_CallMath import /Script/Engine->KismetMathLibrary->RInterpTo
+740:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+749:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+758:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+767:         EX_FloatConst 10
+773: EX_LetBool
+774:     EX_LocalVariable [CallFunc_K2_SetActorRotation_ReturnValue]
+783:     EX_Context
+784:         EX_InstanceVariable [ActiveBall]
+805:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorRotation
+814:             EX_LocalVariable [CallFunc_RInterpTo_ReturnValue]
+823:             EX_False
+
+=== Block @ 3597 ===
+    Successors: 
+
+3597: EX_Return
+3598:     EX_Nothing
+
+=== Block @ 860 ===
+    Successors: 3597 (JumpFalse), 1209 (JumpTrue)
+
+860: EX_LetBool
+861:     EX_LocalVariable [Temp_bool_Variable]
+870:     EX_InstanceVariable [ReverseSplineDirection]
+879: EX_LetBool
+880:     EX_LocalVariable [CallFunc_IsClosedLoop_ReturnValue_1]
+889:     EX_Context
+890:         EX_InstanceVariable [Path]
+911:         EX_FinalFunction import /Script/Engine->SplineComponent->IsClosedLoop
+921: EX_LetBool
+922:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+931:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+940:         EX_LocalVariable [CallFunc_IsClosedLoop_ReturnValue_1]
+950: EX_Let
+959:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_A_ImplicitCast]
+968:     EX_PrimitiveCast 4
+970:         EX_InstanceVariable [PreviousSplinePosition]
+979: EX_Let
+988:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_B_ImplicitCast]
+997:     EX_PrimitiveCast 4
+999:         EX_InstanceVariable [SplineLength]
+1008: EX_LetBool
+1009:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+1018:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+1027:         EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_A_ImplicitCast]
+1036:         EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_B_ImplicitCast]
+1046: EX_Let
+1055:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1064:     EX_PrimitiveCast 4
+1066:         EX_InstanceVariable [PreviousSplinePosition]
+1075: EX_LetBool
+1076:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+1085:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+1094:         EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1103:         EX_DoubleConst 0
+1113: EX_LetBool
+1114:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+1123:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1132:         EX_SwitchValue
+1139:             EX_LocalVariable [Temp_bool_Variable]
+1132:             case 0:
+1148:                 EX_False
+1153:                 EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+1132:             case 1:
+1162:                 EX_True
+1167:                 EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+1132:             default:
+1176:                 EX_LocalVariable [K2Node_Select_Default]
+1185:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1195: EX_JumpIfNot 3597
+1200:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1209 ===
+    Successors: 3597
+
+1209: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1219: EX_Let
+1228:     EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue_2]
+1237:     EX_Context
+1238:         EX_InstanceVariable [Path]
+1259:         EX_FinalFunction import /Script/Engine->SplineComponent->GetSplineLength
+1269: EX_Let
+1278:     EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast_1]
+1287:     EX_PrimitiveCast 4
+1289:         EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue_2]
+1298: EX_Let
+1307:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_2]
+1316:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+1325:         EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast_1]
+1334:         EX_DoubleConst 0
+1343:         EX_InstanceVariable [ReverseSplineDirection]
+1353: EX_Let
+1362:     EX_LocalVariable [K2Node_VariableSet_PreviousSplinePosition_ImplicitCast]
+1371:     EX_PrimitiveCast 3
+1373:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_2]
+1382: EX_Let
+1391:     EX_InstanceVariable [PreviousSplinePosition]
+1400:     EX_LocalVariable [K2Node_VariableSet_PreviousSplinePosition_ImplicitCast]
+1409: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1418:     EX_Self
+1419:     EX_IntConst 11
+1424:     EX_NameConst PreviousSplinePosition
+1438: EX_Context
+1439:     EX_InstanceVariable [ActiveBall]
+1460:     EX_LocalVirtualFunction DestroyedByParent
+1473:         EX_NoObject
+1475: EX_Jump 3597
+
+=== Block @ 2223 ===
+    Successors: 3597
+
+2223: EX_Context
+2224:     EX_InstanceVariable [ActiveBall]
+2245:     EX_VirtualFunction SetLifeSpan
+2258:         EX_InstanceVariable [BallLifeSpan]
+2268: EX_Jump 3597
+
+=== Block @ 2389 ===
+    Successors: 3597 (JumpFalse), 3174 (JumpTrue)
+
+2389: EX_Let
+2398:     EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue]
+2407:     EX_Context
+2408:         EX_InstanceVariable [Path]
+2429:         EX_FinalFunction import /Script/Engine->SplineComponent->GetSplineLength
+2439: EX_Let
+2448:     EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast]
+2457:     EX_PrimitiveCast 4
+2459:         EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue]
+2468: EX_Let
+2477:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+2486:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+2495:         EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast]
+2504:         EX_DoubleConst 0
+2513:         EX_InstanceVariable [ReverseSplineDirection]
+2523: EX_Let
+2532:     EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_Distance_ImplicitCast]
+2541:     EX_PrimitiveCast 3
+2543:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+2552: EX_Let
+2561:     EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue]
+2570:     EX_Context
+2571:         EX_InstanceVariable [Path]
+2592:         EX_FinalFunction import /Script/Engine->SplineComponent->GetLocationAtDistanceAlongSpline
+2601:             EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_Distance_ImplicitCast]
+2610:             EX_ByteConst 1
+2613: EX_Let
+2622:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2631:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2640:         EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue]
+2649:         EX_RotationConst 0,0,0
+2674:         EX_VectorConst 1,1,1
+2700: EX_LetObj
+2701:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2710:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+2719:         EX_Self
+2720:         EX_InstanceVariable [BallClass]
+2729:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2738:         EX_ByteConst 1
+2740:         EX_Self
+2741:         EX_ByteConst 1
+2744: EX_Let
+2753:     EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue]
+2762:     EX_Context
+2763:         EX_InstanceVariable [Path]
+2784:         EX_FinalFunction import /Script/Engine->SplineComponent->GetSplineLength
+2794: EX_Let
+2803:     EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast]
+2812:     EX_PrimitiveCast 4
+2814:         EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue]
+2823: EX_Let
+2832:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+2841:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+2850:         EX_LocalVariable [CallFunc_SelectFloat_A_ImplicitCast]
+2859:         EX_DoubleConst 0
+2868:         EX_InstanceVariable [ReverseSplineDirection]
+2878: EX_Let
+2887:     EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_Distance_ImplicitCast]
+2896:     EX_PrimitiveCast 3
+2898:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+2907: EX_Let
+2916:     EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue]
+2925:     EX_Context
+2926:         EX_InstanceVariable [Path]
+2947:         EX_FinalFunction import /Script/Engine->SplineComponent->GetLocationAtDistanceAlongSpline
+2956:             EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_Distance_ImplicitCast]
+2965:             EX_ByteConst 1
+2968: EX_Let
+2977:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2986:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2995:         EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue]
+3004:         EX_RotationConst 0,0,0
+3029:         EX_VectorConst 1,1,1
+3055: EX_LetObj
+3056:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+3065:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+3074:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+3083:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+3092:         EX_ByteConst 1
+3095: EX_Let
+3104:     EX_LocalVariable [K2Node_DynamicCast_AsRolling_Ball_Parent_BP]
+3113:     EX_DynamicCast import /Game/Blueprints/Environment/VWinter/RollingBall_ParentBP->RollingBall_ParentBP_C
+3122:         EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+3131: EX_Let
+3140:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+3149:     EX_PrimitiveCast 1
+3151:         EX_LocalVariable [K2Node_DynamicCast_AsRolling_Ball_Parent_BP]
+3160: EX_JumpIfNot 3597
+3165:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2384 ===
+    Successors: 3597
+
+2384: EX_Jump 3597
+
+=== Block @ 3174 ===
+    Successors: 3597 (JumpFalse), 2223 (JumpTrue)
+
+3174: EX_Jump 2307
+2307: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+2317: EX_LetObj
+2318:     EX_InstanceVariable [ActiveBall]
+2327:     EX_LocalVariable [K2Node_DynamicCast_AsRolling_Ball_Parent_BP]
+2336: EX_Jump 2273
+2273: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2282:     EX_Self
+2283:     EX_IntConst 10
+2288:     EX_NameConst ActiveBall
+2302: EX_Jump 2078
+2078: EX_LocalVirtualFunction OnRep_ActiveBall
+2092: EX_BindDelegate DestroyedByParent
+2105:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+2114:     EX_InstanceVariable [ActiveBall]
+2123: EX_AddMulticastDelegate
+2124:     EX_InstanceVariable [OnDestroyed]
+2133:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+2142: EX_Let
+2151:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_A_ImplicitCast]
+2160:     EX_PrimitiveCast 4
+2162:         EX_InstanceVariable [BallLifeSpan]
+2171: EX_LetBool
+2172:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+2181:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+2190:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_A_ImplicitCast]
+2199:         EX_DoubleConst 0
+2209: EX_JumpIfNot 3597
+2214:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 3222 ===
+    Successors: 825 (JumpFalse), 370 (JumpTrue)
+
+3222: EX_Let
+3231:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+3240:     EX_Context
+3241:         EX_InstanceVariable [ActiveBall]
+3262:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+3272: EX_Let
+3281:     EX_InstanceVariable [PreviousBallLocation]
+3290:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+3299: EX_Jump 1480
+1480: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1490: EX_LetBool
+1491:     EX_LocalVariable [CallFunc_IsClosedLoop_ReturnValue]
+1500:     EX_Context
+1501:         EX_InstanceVariable [Path]
+1522:         EX_FinalFunction import /Script/Engine->SplineComponent->IsClosedLoop
+1532: EX_Let
+1541:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1550:     EX_PrimitiveCast 4
+1552:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+1561: EX_Let
+1570:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1579:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1588:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1597:         EX_InstanceVariable [BallSpeed]
+1607: EX_Let
+1616:     EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+1625:     EX_PrimitiveCast 4
+1627:         EX_InstanceVariable [PreviousSplinePosition]
+1636: EX_Let
+1645:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1654:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+1663:         EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+1672:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1682: EX_Let
+1691:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+1700:     EX_PrimitiveCast 4
+1702:         EX_InstanceVariable [PreviousSplinePosition]
+1711: EX_Let
+1720:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+1729:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+1738:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+1747:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1757: EX_Let
+1766:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_1]
+1775:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+1784:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+1793:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1802:         EX_InstanceVariable [ReverseSplineDirection]
+1812: EX_Let
+1821:     EX_LocalVariable [CallFunc_Add_DoubleDouble_B_ImplicitCast]
+1830:     EX_PrimitiveCast 4
+1832:         EX_InstanceVariable [SplineLength]
+1841: EX_Let
+1850:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+1859:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+1868:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_1]
+1877:         EX_LocalVariable [CallFunc_Add_DoubleDouble_B_ImplicitCast]
+1887: EX_Let
+1896:     EX_LocalVariable [CallFunc_Percent_FloatFloat_B_ImplicitCast]
+1905:     EX_PrimitiveCast 4
+1907:         EX_InstanceVariable [SplineLength]
+1916: EX_Let
+1925:     EX_LocalVariable [CallFunc_Percent_FloatFloat_ReturnValue]
+1934:     EX_CallMath import /Script/Engine->KismetMathLibrary->Percent_FloatFloat
+1943:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+1952:         EX_LocalVariable [CallFunc_Percent_FloatFloat_B_ImplicitCast]
+1962: EX_Let
+1971:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_3]
+1980:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+1989:         EX_LocalVariable [CallFunc_Percent_FloatFloat_ReturnValue]
+1998:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_1]
+2007:         EX_LocalVariable [CallFunc_IsClosedLoop_ReturnValue]
+2017: EX_Let
+2026:     EX_LocalVariable [K2Node_VariableSet_PreviousSplinePosition_ImplicitCast_1]
+2035:     EX_PrimitiveCast 3
+2037:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_3]
+2046: EX_Let
+2055:     EX_InstanceVariable [PreviousSplinePosition]
+2064:     EX_LocalVariable [K2Node_VariableSet_PreviousSplinePosition_ImplicitCast_1]
+2073: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_Self
+20:     EX_IntConst 11
+25:     EX_NameConst PreviousSplinePosition
+39: EX_Let
+48:     EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue_1]
+57:     EX_Context
+58:         EX_InstanceVariable [Path]
+79:         EX_FinalFunction import /Script/Engine->SplineComponent->GetLocationAtDistanceAlongSpline
+88:             EX_InstanceVariable [PreviousSplinePosition]
+97:             EX_ByteConst 1
+100: EX_Let
+109:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+118:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+127:         EX_DoubleConst 0
+136:         EX_DoubleConst 0
+145:         EX_InstanceVariable [ZOffset]
+155: EX_Let
+164:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+173:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+182:         EX_LocalVariable [CallFunc_GetLocationAtDistanceAlongSpline_ReturnValue_1]
+191:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+201: EX_LetBool
+202:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+211:     EX_Context
+212:         EX_InstanceVariable [ActiveBall]
+233:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+242:             EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+251:             EX_False
+252:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+261:             EX_False
+263: EX_Let
+272:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+281:     EX_Context
+282:         EX_InstanceVariable [ActiveBall]
+303:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+313: EX_LetBool
+314:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+323:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+332:         EX_InstanceVariable [PreviousBallLocation]
+341:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+350:         EX_FloatConst 1
+356: EX_JumpIfNot 825
+361:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 3339 ===
+    Successors: 3597 (JumpFalse), 3353 (JumpTrue)
+
+3339: EX_JumpIfNot 3597
+3344:     EX_InstanceVariable [AutoSpawn]
+
+=== Block @ 3353 ===
+    Successors: 3476 (JumpFalse), 3367 (JumpTrue)
+
+3353: EX_JumpIfNot 3476
+3358:     EX_InstanceVariable [AutoRespawn]
+
+=== Block @ 3476 ===
+    Successors: 3597
+
+3476: EX_LocalVirtualFunction CheckForBallSpawn
+3490: EX_Jump 3597
+
+=== Block @ 3367 ===
+    Successors: 3597
+
+3367: EX_BindDelegate CheckForBallSpawn
+3380:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+3389:     EX_Self
+3390: EX_Let
+3399:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+3408:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+3417:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+3426:         EX_FloatConst 1
+3431:         EX_True
+3432:         EX_True
+3433:         EX_FloatConst 0
+3438:         EX_FloatConst 0
+3444: EX_Let
+3453:     EX_InstanceVariable [BallTimer]
+3462:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+3471: EX_Jump 3597
+
+=== Block @ 2341 ===
+    Successors: 2389 (JumpFalse), 2384 (JumpTrue)
+
+2341: EX_LetBool
+2342:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+2351:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+2360:         EX_InstanceVariable [ActiveBall]
+2370: EX_JumpIfNot 2389
+2375:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 3592 ===
+    Successors: 3597 (JumpFalse), 3339 (JumpTrue)
+
+3592: EX_Jump 3577
+3577: EX_LocalFinalFunction import /Game/Blueprints/Meta/AbioticActor->AbioticActor_C->ReceiveBeginPlay
+3587: EX_Jump 3495
+3495: EX_Let
+3504:     EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue_1]
+3513:     EX_Context
+3514:         EX_InstanceVariable [Path]
+3535:         EX_FinalFunction import /Script/Engine->SplineComponent->GetSplineLength
+3545: EX_Let
+3554:     EX_InstanceVariable [SplineLength]
+3563:     EX_LocalVariable [CallFunc_GetSplineLength_ReturnValue_1]
+3572: EX_Jump 3304
+3304: EX_LetBool
+3305:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+3314:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+3323:         EX_Self
+3325: EX_JumpIfNot 3597
+3330:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 3179 ===
+    Successors: 3597 (JumpFalse), 3222 (JumpTrue)
+
+3179: EX_LetBool
+3180:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+3189:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+3198:         EX_InstanceVariable [ActiveBall]
+3208: EX_JumpIfNot 3597
+3213:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+FunctionExport ExplodeTheBall
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 1162 (JumpFalse), 83 (JumpTrue)
+
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+50:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+59:         EX_InstanceVariable [ActiveBall]
+69: EX_JumpIfNot 1162
+74:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 35 ===
+    Successors: 1162
+
+35: EX_Jump 1162
+
+=== Block @ 1162 ===
+    Successors: 
+
+1162: EX_Return
+1163:     EX_Nothing
+
+=== Block @ 83 ===
+    Successors: 1162 (JumpFalse), 709 (JumpTrue)
+
+83: EX_Let
+92:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+101:     EX_Context
+102:         EX_InstanceVariable [ActiveBall]
+123:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+133: EX_LetObj
+134:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+143:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+152:         EX_Self
+153:         EX_ObjectConst import /Game/Particles/Niagara_BigSnowballExplode->Niagara_BigSnowballExplode
+162:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+171:         EX_RotationConst 0,0,0
+196:         EX_VectorConst 1,1,1
+221:         EX_True
+222:         EX_True
+223:         EX_ByteConst 1
+225:         EX_True
+227: EX_LetObj
+228:     EX_LocalVariable [Temp_object_Variable]
+237:     EX_ObjectConst import /Game/Audio/Environment/Snowball/S_RollingSnowball_ImpactLarge->S_RollingSnowball_ImpactLarge
+246: EX_LetObj
+247:     EX_LocalVariable [Temp_object_Variable_1]
+256:     EX_ObjectConst import /Game/Audio/Environment/Snowball/S_RollingSnowball_ImpactSmall->S_RollingSnowball_ImpactSmall
+265: EX_Let
+274:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+283:     EX_Context
+284:         EX_InstanceVariable [ActiveBall]
+305:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+315: EX_LetBool
+316:     EX_LocalVariable [Temp_bool_Variable]
+325:     EX_Context
+326:         EX_InstanceVariable [ActiveBall]
+347:         EX_InstanceVariable [SizeIsDangerous]
+356: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+365:     EX_Self
+366:     EX_SwitchValue
+373:         EX_LocalVariable [Temp_bool_Variable]
+366:         case 0:
+382:             EX_False
+387:             EX_LocalVariable [Temp_object_Variable_1]
+366:         case 1:
+396:             EX_True
+401:             EX_LocalVariable [Temp_object_Variable]
+366:         default:
+410:             EX_LocalVariable [K2Node_Select_Default]
+419:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+428:     EX_RotationConst 0,0,0
+453:     EX_FloatConst 1
+458:     EX_FloatConst 1
+463:     EX_FloatConst 0
+468:     EX_ObjectConst import /Game/Audio/Att_NearbySound_NoOcclude->Att_NearbySound_NoOcclude
+477:     EX_NoObject
+478:     EX_NoObject
+479:     EX_NoObject
+481: EX_Let
+490:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+499:     EX_Context
+500:         EX_InstanceVariable [ActiveBall]
+521:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+531: EX_LetObj
+532:     EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+541:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerCameraManager
+550:         EX_Self
+551:         EX_IntConst 0
+557: EX_Let
+566:     EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+575:     EX_Context
+576:         EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+597:         EX_VirtualFunction GetCameraLocation
+611: EX_Let
+620:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+629:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+638:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+647:         EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+657: EX_LetBool
+658:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+667:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+676:         EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+685:         EX_InstanceVariable [FootstepShakeDistance]
+695: EX_JumpIfNot 1162
+700:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 709 ===
+    Successors: 1162
+
+709: EX_Let
+718:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+727:     EX_Context
+728:         EX_InstanceVariable [ActiveBall]
+749:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+759: EX_Let
+768:     EX_LocalVariable [CallFunc_GetAccessibilitySetting_Float_ReturnValue]
+777:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAccessibilitySetting_Float
+786:         EX_StructConst import /Script/AbioticFactor->AccessibilitySettingRowHandle
+799:             EX_NameConst CameraShake
+814: EX_LetObj
+815:     EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+824:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerCameraManager
+833:         EX_Self
+834:         EX_IntConst 0
+840: EX_Let
+849:     EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+858:     EX_Context
+859:         EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+880:         EX_VirtualFunction GetCameraLocation
+894: EX_Let
+903:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+912:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+921:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+930:         EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+940: EX_Let
+949:     EX_LocalVariable [CallFunc_MapRangeClamped_OutRangeB_ImplicitCast]
+958:     EX_PrimitiveCast 4
+960:         EX_LocalVariable [CallFunc_GetAccessibilitySetting_Float_ReturnValue]
+969: EX_Let
+978:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+987:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+996:         EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+1005:         EX_InstanceVariable [FootstepShakeDistance]
+1014:         EX_DoubleConst 0
+1023:         EX_DoubleConst 0
+1032:         EX_LocalVariable [CallFunc_MapRangeClamped_OutRangeB_ImplicitCast]
+1042: EX_Let
+1051:     EX_LocalVariable [CallFunc_StartCameraShake_Scale_ImplicitCast]
+1060:     EX_PrimitiveCast 3
+1062:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+1071: EX_LetObj
+1072:     EX_LocalVariable [CallFunc_StartCameraShake_ReturnValue]
+1081:     EX_Context
+1082:         EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+1103:         EX_VirtualFunction StartCameraShake
+1116:             EX_ObjectConst import /Game/Blueprints/Camera/CameraShake_GrenadeExplosion->CameraShake_GrenadeExplosion_C
+1125:             EX_LocalVariable [CallFunc_StartCameraShake_Scale_ImplicitCast]
+1134:             EX_ByteConst 0
+1136:             EX_RotationConst 0,0,0
+
+FunctionExport OnRep_ActiveBall
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateActiveBall
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_RollingBallSpawner_ParentBP:3592 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_RollingBallSpawner_ParentBP
+9:     EX_IntConst 3592
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_RollingBallSpawner_ParentBP:3179 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_RollingBallSpawner_ParentBP
+27:     EX_IntConst 3179
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetNextPath
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [PossibleLocation]
+18:     EX_VectorConst 0,0,0
+43: EX_Let
+52:     EX_LocalVariable [PreviousLocation]
+61:     EX_VectorConst 0,0,0
+86: EX_Let
+95:     EX_LocalVariable [NextLocation]
+104:     EX_VectorConst 0,0,0
+129: EX_LetObj
+130:     EX_InstanceVariable [NextPath]
+139:     EX_LocalVariable [NewPath]
+148: EX_Return
+149:     EX_Nothing
+
+FunctionExport UpdateActiveBall
+=== Block @ 0 ===
+    Successors: 374 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [ActiveBall]
+29: EX_JumpIfNot 374
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 374 ===
+    Successors: 
+
+374: EX_VirtualFunction SetActorTickEnabled
+387:     EX_False
+389: EX_Return
+390:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 389
+
+43: EX_LetObj
+44:     EX_Context
+45:         EX_InstanceVariable [ActiveBall]
+66:         EX_InstanceVariable [Spawner]
+75:     EX_Self
+76: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+86: EX_Let
+95:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+104:     EX_Context
+105:         EX_InstanceVariable [ActiveBall]
+126:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+136: EX_Let
+145:     EX_LocalVariable [CallFunc_GetDistanceAlongSplineAtLocation_ReturnValue]
+154:     EX_Context
+155:         EX_InstanceVariable [Path]
+176:         EX_FinalFunction import /Script/Engine->SplineComponent->GetDistanceAlongSplineAtLocation
+185:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+194:             EX_ByteConst 1
+197: EX_Let
+206:     EX_InstanceVariable [PreviousSplinePosition]
+215:     EX_LocalVariable [CallFunc_GetDistanceAlongSplineAtLocation_ReturnValue]
+224: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+233:     EX_Self
+234:     EX_IntConst 11
+239:     EX_NameConst PreviousSplinePosition
+253: EX_VirtualFunction SetActorTickEnabled
+266:     EX_True
+268: EX_BindDelegate ExplodeTheBall
+281:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+290:     EX_Self
+291: EX_AddMulticastDelegate
+292:     EX_Context
+293:         EX_InstanceVariable [ActiveBall]
+314:         EX_InstanceVariable [OnDestroyed]
+323:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+332: EX_Context
+333:     EX_InstanceVariable [ActiveBall]
+354:     EX_VirtualFunction SetOwner
+367:         EX_Self
+369: EX_Jump 389
+

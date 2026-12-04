@@ -1,0 +1,916 @@
+FunctionExport CanSpawn
+=== Block @ 0 ===
+    Successors: 1414 (Push), 5
+
+0: EX_PushExecutionFlow 1414
+
+=== Block @ 1414 ===
+    Successors: 
+
+1414: EX_Return
+1415:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 401 ===
+    Successors: 1414
+
+401: EX_LetBool
+402:     EX_LocalOutVariable [ReturnValue]
+411:     EX_False
+412: EX_Jump 1414
+
+=== Block @ 39 ===
+    Successors: 417 (Push), 44
+
+39: EX_PushExecutionFlow 417
+
+=== Block @ 417 ===
+    Successors: 1414
+
+417: EX_LocalVirtualFunction CheckForStuckNPC
+431: EX_LetBool
+432:     EX_LocalOutVariable [ReturnValue]
+441:     EX_False
+442: EX_Jump 1414
+
+=== Block @ 447 ===
+    Successors: 543 (JumpTrue)
+
+447: EX_LetObj
+448:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+457:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+466:         EX_Self
+468: EX_Let
+477:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+486:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+495:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+504: EX_Let
+513:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+522:     EX_PrimitiveCast 1
+524:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+533: EX_PopExecutionFlowIfNot
+534:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 87 ===
+    Successors: 1106 (JumpFalse), 235 (JumpTrue)
+
+87: EX_LetBool
+88:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+97:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_DoubleDouble
+106:         EX_InstanceVariable [TimeLastLeyakSpawn]
+115:         EX_DoubleConst 0
+125: EX_LetBool
+126:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+135:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+144:         EX_InstanceVariable [ActiveStalkingNPC]
+154: EX_LetBool
+155:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+164:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+173:         EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+183: EX_LetBool
+184:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+193:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+202:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+211:         EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+221: EX_JumpIfNot 1106
+226:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1106 ===
+    Successors: 1315 (JumpFalse), 1233 (JumpTrue)
+
+1106: EX_Let
+1115:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1124:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+1133:         EX_Self
+1135: EX_Let
+1144:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1153:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+1162:         EX_InstanceVariable [TimeLastLeyakSpawn]
+1171:         EX_InstanceVariable [LeyakCooldown]
+1181: EX_LetBool
+1182:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+1191:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+1200:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1209:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+1219: EX_JumpIfNot 1315
+1224:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 235 ===
+    Successors: 
+
+235: EX_LocalVirtualFunction AtLeast1PlayerWithTag
+248:     EX_InstanceVariable [StalkingTag]
+257:     EX_LocalVariable [CallFunc_AtLeast1PlayerWithTag_Found]
+267: EX_Let
+276:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+285:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+294:         EX_InstanceVariable [SuperTauntCooldownMultiplier]
+303:         EX_InstanceVariable [LeyakTauntCooldownMultiplier]
+312:         EX_InstanceVariable [SuperTauntActive]
+322: EX_Let
+331:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_1]
+340:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+349:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+358:         EX_DoubleConst 1
+367:         EX_LocalVariable [CallFunc_AtLeast1PlayerWithTag_Found]
+377: EX_LocalVirtualFunction SetLeyakOnCooldown
+390:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue_1]
+400: EX_PopExecutionFlow
+
+=== Block @ 543 ===
+    Successors: 575 (JumpTrue)
+
+543: EX_PopExecutionFlowIfNot
+544:     EX_Context
+545:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+566:         EX_InstanceVariable [PersistentSaveDataLoaded]
+
+=== Block @ 575 ===
+    Successors: 1085 (JumpFalse), 772 (JumpTrue)
+
+575: EX_SetArray
+576:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+586: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+595:     EX_Self
+596:     EX_ObjectConst import /Game/Blueprints/DeployedObjects/Furniture/Deployed_LeyakContainment->Deployed_LeyakContainment_C
+605:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+615: EX_Let
+624:     EX_LocalVariable [Temp_int_Variable_1]
+633:     EX_IntConst 0
+638: EX_Let
+647:     EX_LocalVariable [Temp_int_Variable]
+656:     EX_IntConst 0
+661: EX_Let
+670:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+679:     EX_Context
+680:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+701:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+710:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+720: EX_LetBool
+721:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+730:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+739:         EX_LocalVariable [Temp_int_Variable_1]
+748:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+758: EX_JumpIfNot 1085
+763:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 1085 ===
+    Successors: 87
+
+1085: EX_LocalVirtualFunction SetLeyakContainmentID
+1098:     EX_StringConst 
+1101: EX_Jump 87
+
+=== Block @ 772 ===
+    Successors: 1011 (Push), 804
+
+772: EX_Let
+781:     EX_LocalVariable [Temp_int_Variable]
+790:     EX_LocalVariable [Temp_int_Variable_1]
+799: EX_PushExecutionFlow 1011
+
+=== Block @ 1011 ===
+    Successors: 661
+
+1011: EX_Let
+1020:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1029:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1038:         EX_LocalVariable [Temp_int_Variable_1]
+1047:         EX_IntConst 1
+1053: EX_Let
+1062:     EX_LocalVariable [Temp_int_Variable_1]
+1071:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1080: EX_Jump 661
+
+=== Block @ 920 ===
+    Successors: 1414
+
+920: EX_LocalVirtualFunction Director Print Debug
+933:     EX_StringConst Leyak Spawning - Leyak Containment ID is active
+982:     EX_DoubleConst 30
+991:     EX_ByteConst 2
+993:     EX_False
+995: EX_LetBool
+996:     EX_LocalOutVariable [ReturnValue]
+1005:     EX_False
+1006: EX_Jump 1414
+
+=== Block @ 1315 ===
+    Successors: 
+
+1315: EX_LocalVirtualFunction Director Print Debug
+1328:     EX_StringConst Leyak Spawning - Leyak not off cooldown - running checks for bad Leyak
+1400:     EX_DoubleConst 30
+1409:     EX_ByteConst 2
+1411:     EX_False
+1413: EX_PopExecutionFlow
+
+=== Block @ 1233 ===
+    Successors: 1414
+
+1233: EX_LetBool
+1234:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1243:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1252:         EX_InstanceVariable [ActiveStalkingNPC]
+1262: EX_LetBool
+1263:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1272:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1281:         EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1291: EX_LetBool
+1292:     EX_LocalOutVariable [ReturnValue]
+1301:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1310: EX_Jump 1414
+
+=== Block @ 5 ===
+    Successors: 401 (JumpFalse), 39 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+15:     EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->CanSpawn
+25: EX_JumpIfNot 401
+30:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+
+=== Block @ 44 ===
+    Successors: 447 (JumpFalse), 87 (JumpTrue)
+
+44: EX_LetBool
+45:     EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue]
+54:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->StringIsEmpty
+63:         EX_InstanceVariable [ActiveLeyakContainmentID]
+73: EX_JumpIfNot 447
+78:     EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue]
+
+=== Block @ 804 ===
+    Successors: 920 (JumpTrue)
+
+804: EX_Context
+805:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+826:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+835:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+844:         EX_LocalVariable [Temp_int_Variable]
+853:         EX_LocalVariable [CallFunc_Array_Get_Item]
+863: EX_LetBool
+864:     EX_LocalVariable [CallFunc_IsActiveContainmentForLeyakDirector_ReturnValue]
+873:     EX_Context
+874:         EX_LocalVariable [CallFunc_Array_Get_Item]
+895:         EX_LocalVirtualFunction IsActiveContainmentForLeyakDirector
+908:             EX_Self
+910: EX_PopExecutionFlowIfNot
+911:     EX_LocalVariable [CallFunc_IsActiveContainmentForLeyakDirector_ReturnValue]
+
+FunctionExport CheckForStuckNPC
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:1158 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_LeyakDirectorComponent
+9:     EX_IntConst 1158
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_LeyakDirectorComponent
+=== Block @ 0 ===
+    Successors: 1858 (Push), 5
+
+0: EX_PushExecutionFlow 1858
+
+=== Block @ 1858 ===
+    Successors: 
+
+1858: EX_Return
+1859:     EX_Nothing
+
+=== Block @ 387 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:15 (Latent), 477
+
+387: EX_Context
+388:     EX_InstanceVariable [ActiveStalkingNPC]
+409:     EX_VirtualFunction K2_DestroyActor
+423: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+432:     EX_Self
+433:     EX_FloatConst 0.1
+438:     EX_StructConst import /Script/Engine->LatentActionInfo
+451:         EX_SkipOffsetConst 15
+456:         EX_IntConst -1813498917
+461:         EX_NameConst ExecuteUbergraph_LeyakDirectorComponent
+474:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalVirtualFunction CheckForTrackingNpcSpawn
+29: EX_LocalVirtualFunction Director Print Debug
+42:     EX_StringConst LEYAK - REMOVING A BAD LEYAK - TRYING AGAIN
+87:     EX_DoubleConst 30
+96:     EX_ByteConst 2
+98:     EX_True
+100: EX_PopExecutionFlow
+
+=== Block @ 522 ===
+    Successors: 669 (JumpFalse), 668 (JumpTrue)
+
+522: EX_LetBool
+523:     EX_InstanceVariable [SuperTauntActive]
+532:     EX_LocalVariable [K2Node_CustomEvent_SuperTaunt]
+541: EX_Let
+550:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+559:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+568:         EX_Self
+570: EX_Let
+579:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+588:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+597:         EX_InstanceVariable [TimeLastLeyakSpawn]
+606:         EX_InstanceVariable [LeyakCooldown]
+616: EX_LetBool
+617:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+626:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+635:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+644:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+654: EX_JumpIfNot 669
+659:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 521 ===
+    Successors: 
+
+521: EX_PopExecutionFlow
+
+=== Block @ 669 ===
+    Successors: 985 (JumpTrue)
+
+669: EX_Let
+678:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+687:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+696:         EX_Self
+698: EX_Let
+707:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+716:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+725:         EX_InstanceVariable [TimeLastLeyakSpawn]
+734:         EX_InstanceVariable [LeyakCooldown]
+744: EX_Let
+753:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_2]
+762:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+771:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+780:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+790: EX_Let
+799:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+808:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+817:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_2]
+826:         EX_DoubleConst -1
+836: EX_Let
+845:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+854:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+863:         EX_InstanceVariable [SuperTauntCooldownMultiplier]
+872:         EX_InstanceVariable [LeyakTauntCooldownMultiplier]
+881:         EX_InstanceVariable [SuperTauntActive]
+891: EX_Let
+900:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_3]
+909:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+918:         EX_InstanceVariable [LeyakCooldown]
+927:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+937: EX_LetBool
+938:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+947:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+956:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+965:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_3]
+975: EX_PopExecutionFlowIfNot
+976:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 668 ===
+    Successors: 
+
+668: EX_PopExecutionFlow
+
+=== Block @ 985 ===
+    Successors: 
+
+985: EX_Let
+994:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+1003:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+1012:         EX_InstanceVariable [SuperTauntCooldownMultiplier]
+1021:         EX_InstanceVariable [LeyakTauntCooldownMultiplier]
+1030:         EX_InstanceVariable [SuperTauntActive]
+1040: EX_LocalVirtualFunction SetLeyakOnCooldown
+1053:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+1063: EX_LocalVirtualFunction Director Print Debug
+1076:     EX_StringConst LEYAK - Cooldown is long, but someone Taunted... Shorten cooldown.
+1144:     EX_DoubleConst 30
+1153:     EX_ByteConst 2
+1155:     EX_False
+1157: EX_PopExecutionFlow
+
+=== Block @ 1207 ===
+    Successors: 1444 (JumpFalse), 1272 (JumpTrue)
+
+1207: EX_LetBool
+1208:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+1217:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1226:         EX_Context
+1227:             EX_InstanceVariable [ActiveStalkingNPC]
+1248:             EX_InstanceVariable [NPC_Controller]
+1258: EX_JumpIfNot 1444
+1263:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 1444 ===
+    Successors: 
+
+1444: EX_LocalVirtualFunction LeyakFailsafeRemove
+1458: EX_PopExecutionFlow
+
+=== Block @ 1272 ===
+    Successors: 1347 (JumpTrue)
+
+1272: EX_Let
+1281:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+1290:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Leyak->NPC_Leyak_C
+1299:         EX_InstanceVariable [ActiveStalkingNPC]
+1308: EX_Let
+1317:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1326:     EX_PrimitiveCast 1
+1328:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+1337: EX_PopExecutionFlowIfNot
+1338:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1347 ===
+    Successors: 1444 (JumpFalse), 1412 (JumpTrue)
+
+1347: EX_LetBool
+1348:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+1357:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1366:         EX_Context
+1367:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+1388:             EX_InstanceVariable [TargetPlayer]
+1398: EX_JumpIfNot 1444
+1403:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_4]
+
+=== Block @ 1412 ===
+    Successors: 1444 (JumpTrue)
+
+1412: EX_PopExecutionFlowIfNot
+1413:     EX_Context
+1414:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+1435:         EX_InstanceVariable [AbsolutelyStuck]
+
+=== Block @ 1729 ===
+    Successors: 
+
+1729: EX_BindDelegate LoadContainmentIDs
+1742:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1751:     EX_Self
+1752: EX_AddMulticastDelegate
+1753:     EX_Context
+1754:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+1775:         EX_InstanceVariable [OnLoadLeyakContainmentIDs]
+1784:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1793: EX_BindDelegate UpdateContainmentIDs
+1806:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1815:     EX_Self
+1816: EX_AddMulticastDelegate
+1817:     EX_Context
+1818:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+1839:         EX_InstanceVariable [OnUpdatedLeyakContainment]
+1848:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1857: EX_PopExecutionFlow
+
+=== Block @ 1158 ===
+    Successors: 1207 (JumpTrue)
+
+1158: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->CheckForStuckNPC
+1168: EX_LetBool
+1169:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+1178:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1187:         EX_InstanceVariable [ActiveStalkingNPC]
+1197: EX_PopExecutionFlowIfNot
+1198:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 348 ===
+    Successors: 387 (JumpTrue)
+
+348: EX_LetBool
+349:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+358:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+367:         EX_InstanceVariable [ActiveStalkingNPC]
+377: EX_PopExecutionFlowIfNot
+378:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 478 ===
+    Successors: 522 (JumpFalse), 521 (JumpTrue)
+
+478: EX_LetBool
+479:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+488:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+497:         EX_InstanceVariable [ActiveStalkingNPC]
+507: EX_JumpIfNot 522
+512:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 1459 ===
+    Successors: 1729 (JumpTrue)
+
+1459: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->ReceiveBeginPlay
+1469: EX_Let
+1478:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1487:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1496:         EX_DoubleConst 0.6
+1505:         EX_DoubleConst 0.8
+1515: EX_Let
+1524:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_2]
+1533:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1542:         EX_InstanceVariable [LeyakCooldown]
+1551:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1561: EX_Let
+1570:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_3]
+1579:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+1588:         EX_DoubleConst 0
+1597:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_2]
+1607: EX_Let
+1616:     EX_InstanceVariable [TimeLastLeyakSpawn]
+1625:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_3]
+1634: EX_LetObj
+1635:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1644:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+1654: EX_Let
+1663:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+1672:     EX_DynamicCast import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+1681:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+1690: EX_Let
+1699:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1708:     EX_PrimitiveCast 1
+1710:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+1719: EX_PopExecutionFlowIfNot
+1720:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 101 ===
+    Successors: 
+
+101: EX_Let
+110:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+119:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+128:         EX_InstanceVariable [LeyakCooldown]
+137:         EX_LocalVariable [K2Node_CustomEvent_CooldownReductionMultiplier]
+147: EX_Let
+156:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+165:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+174:         EX_InstanceVariable [LeyakCooldown]
+183:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+193: EX_Let
+202:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+211:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+220:         EX_Self
+222: EX_Let
+231:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_1]
+240:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+249:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+258:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+268: EX_Let
+277:     EX_InstanceVariable [TimeLastLeyakSpawn]
+286:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue_1]
+295: EX_LocalVirtualFunction Director Print Debug
+308:     EX_StringConst LEYAK - Cooldown Started
+334:     EX_DoubleConst 30
+343:     EX_ByteConst 2
+345:     EX_True
+347: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 477 ===
+    Successors: 
+
+477: EX_PopExecutionFlow
+
+FunctionExport IncreaseLeyakViewCounter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+27:         EX_InstanceVariable [LeyakViewCounter]
+36:         EX_IntConst 1
+42: EX_Let
+51:     EX_LocalVariable [CallFunc_Min_ReturnValue]
+60:     EX_CallMath import /Script/Engine->KismetMathLibrary->Min
+69:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+78:         EX_IntConst 6
+84: EX_Let
+93:     EX_InstanceVariable [LeyakViewCounter]
+102:     EX_LocalVariable [CallFunc_Min_ReturnValue]
+111: EX_Return
+112:     EX_Nothing
+
+FunctionExport LeyakFailsafeRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:348 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_LeyakDirectorComponent
+9:     EX_IntConst 348
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport LoadContainmentIDs
+=== Block @ 0 ===
+    Successors: 421 (JumpFalse), 99 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+10:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+20: EX_Let
+29:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+38:     EX_DynamicCast import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+47:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+74:     EX_PrimitiveCast 1
+76:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+85: EX_JumpIfNot 421
+90:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 421 ===
+    Successors: 
+
+421: EX_Return
+422:     EX_Nothing
+
+=== Block @ 99 ===
+    Successors: 401 (JumpFalse), 241 (JumpTrue)
+
+99: EX_Let
+108:     EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+117:     EX_CallMath import /Script/AbioticFactor->NPCHandleFunctionLibrary->Conv_NPCToName
+126:         EX_InstanceVariable [SpawnRow]
+136: EX_LetBool
+137:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+146:     EX_Context
+147:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+168:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+177:             EX_Context
+178:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+199:                 EX_InstanceVariable [LeyakContainmentIDs]
+208:             EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+217:             EX_LocalVariable [CallFunc_Map_Find_Value]
+227: EX_JumpIfNot 401
+232:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+
+=== Block @ 401 ===
+    Successors: 421
+
+401: EX_Let
+410:     EX_InstanceVariable [ActiveLeyakContainmentID]
+419:     EX_StringConst 
+
+=== Block @ 241 ===
+    Successors: 421
+
+241: EX_Let
+250:     EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+259:     EX_CallMath import /Script/AbioticFactor->NPCHandleFunctionLibrary->Conv_NPCToName
+268:         EX_InstanceVariable [SpawnRow]
+278: EX_LetBool
+279:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+288:     EX_Context
+289:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+310:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+319:             EX_Context
+320:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AIDirector]
+341:                 EX_InstanceVariable [LeyakContainmentIDs]
+350:             EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+359:             EX_LocalVariable [CallFunc_Map_Find_Value]
+369: EX_Let
+378:     EX_InstanceVariable [ActiveLeyakContainmentID]
+387:     EX_LocalVariable [CallFunc_Map_Find_Value]
+396: EX_Jump 421
+
+FunctionExport PlayerTauntedLeyak
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:478 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SuperTaunt]
+9:     EX_LocalVariable [SuperTaunt]
+18: EX_LocalFinalFunction ExecuteUbergraph_LeyakDirectorComponent
+27:     EX_IntConst 478
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:1459 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_LeyakDirectorComponent
+9:     EX_IntConst 1459
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ResetLeyakViewCounter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_InstanceVariable [LeyakViewCounter]
+18:     EX_IntConst 1
+23: EX_Return
+24:     EX_Nothing
+
+FunctionExport SetLeyakContainmentID
+=== Block @ 0 ===
+    Successors: 163 (JumpFalse), 127 (JumpTrue)
+
+0: EX_Let
+9:     EX_InstanceVariable [ActiveLeyakContainmentID]
+18:     EX_LocalVariable [NewID]
+27: EX_LetObj
+28:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+37:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+46:         EX_Self
+48: EX_Let
+57:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+66:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+75:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+84: EX_Let
+93:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+102:     EX_PrimitiveCast 1
+104:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+113: EX_JumpIfNot 163
+118:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 163 ===
+    Successors: 
+
+163: EX_Return
+164:     EX_Nothing
+
+=== Block @ 127 ===
+    Successors: 163
+
+127: EX_Context
+128:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+149:     EX_LocalVirtualFunction UpdateActiveLeyakContainmentID
+
+FunctionExport SetLeyakOnCooldown
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_LeyakDirectorComponent:101 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_CooldownReductionMultiplier]
+9:     EX_LocalVariable [CooldownReductionMultiplier]
+18: EX_LocalFinalFunction ExecuteUbergraph_LeyakDirectorComponent
+27:     EX_IntConst 101
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SlowDebugTick
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport SpawnNPC_Internal
+=== Block @ 0 ===
+    Successors: 737 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_ClassDynamicCast_AsNPC_Leyak]
+18:     EX_MetaCast import /Game/Blueprints/Characters/NPCs/NPC_Leyak->NPC_Leyak_C
+27:         EX_LocalVariable [Class]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_ClassDynamicCast_AsNPC_Leyak]
+65: EX_JumpIfNot 737
+70:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+
+=== Block @ 737 ===
+    Successors: 
+
+737: EX_Return
+738:     EX_Nothing
+
+=== Block @ 79 ===
+    Successors: 737
+
+79: EX_Let
+88:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+97:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+106:         EX_LocalVariable [Location]
+115:         EX_VectorConst 0,0,90
+141: EX_Let
+150:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+159:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+168:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+177:         EX_RotationConst 0,0,0
+202:         EX_VectorConst 1,1,1
+228: EX_LetObj
+229:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+238:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+247:         EX_Self
+248:         EX_LocalVariable [K2Node_ClassDynamicCast_AsNPC_Leyak]
+257:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+266:         EX_ByteConst 2
+268:         EX_NoObject
+269:         EX_ByteConst 1
+272: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+281:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+290:     EX_NameConst TargetPlayer
+303:     EX_InstanceVariable [CurrentStalkingNpcTarget]
+313: EX_Let
+322:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+331:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+340:         EX_DoubleConst 4.5
+349:         EX_DoubleConst 6.5
+359: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+368:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+377:     EX_NameConst SeenDespawnTime
+390:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+400: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+409:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+418:     EX_NameConst LinkedLeyakDirector
+431:     EX_Self
+433: EX_Let
+442:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+451:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+460:         EX_LocalVariable [Location]
+469:         EX_VectorConst 0,0,90
+495: EX_Let
+504:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+513:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+522:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+531:         EX_RotationConst 0,0,0
+556:         EX_VectorConst 1,1,1
+582: EX_LetObj
+583:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+592:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+601:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+610:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+619:         EX_ByteConst 1
+622: EX_LetObj
+623:     EX_InstanceVariable [ActiveStalkingNPC]
+632:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+641: EX_Let
+650:     EX_InstanceVariable [TimeLastLeyakSpawn]
+659:     EX_DoubleConst 0
+668: EX_LetBool
+669:     EX_InstanceVariable [SuperTauntActive]
+678:     EX_False
+679: EX_LocalVirtualFunction Director Print Debug
+692:     EX_StringConst Leyak Spawning - Spawned leyak
+724:     EX_DoubleConst 10
+733:     EX_ByteConst 2
+735:     EX_False
+
+FunctionExport UpdateContainmentIDs
+=== Block @ 0 ===
+    Successors: 259 (JumpFalse), 135 (JumpTrue)
+
+0: EX_Context
+1:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+22:     EX_LocalVirtualFunction GetAbioticGameInstance
+35:         EX_Self
+36:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+46: EX_LetObj
+47:     EX_LocalVariable [CallFunc_LoadWorldMetaData_ReturnValue]
+56:     EX_Context
+57:         EX_LocalVariable [CallFunc_GetAbioticGameInstance_GameInstance]
+78:         EX_LocalVirtualFunction LoadWorldMetaData
+92: EX_LetBool
+93:     EX_LocalVariable [CallFunc_IsEmpty_ReturnValue]
+102:     EX_CallMath import /Script/Engine->KismetStringLibrary->IsEmpty
+111:         EX_InstanceVariable [ActiveLeyakContainmentID]
+121: EX_JumpIfNot 259
+126:     EX_LocalVariable [CallFunc_IsEmpty_ReturnValue]
+
+=== Block @ 259 ===
+    Successors: 
+
+259: EX_Let
+268:     EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+277:     EX_CallMath import /Script/AbioticFactor->NPCHandleFunctionLibrary->Conv_NPCToName
+286:         EX_InstanceVariable [SpawnRow]
+296: EX_Context
+297:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+318:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+327:         EX_Context
+328:             EX_LocalVariable [CallFunc_LoadWorldMetaData_ReturnValue]
+349:             EX_InstanceVariable [LeyakContainmentIDs]
+358:         EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue]
+367:         EX_InstanceVariable [ActiveLeyakContainmentID]
+377: EX_Return
+378:     EX_Nothing
+
+=== Block @ 135 ===
+    Successors: 377
+
+135: EX_Let
+144:     EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue_1]
+153:     EX_CallMath import /Script/AbioticFactor->NPCHandleFunctionLibrary->Conv_NPCToName
+162:         EX_InstanceVariable [SpawnRow]
+172: EX_LetBool
+173:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+182:     EX_Context
+183:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+204:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+213:             EX_Context
+214:                 EX_LocalVariable [CallFunc_LoadWorldMetaData_ReturnValue]
+235:                 EX_InstanceVariable [LeyakContainmentIDs]
+244:             EX_LocalVariable [CallFunc_Conv_NPCToName_ReturnValue_1]
+254: EX_Jump 377
+

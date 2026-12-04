@@ -1,0 +1,109 @@
+FunctionExport ExecuteUbergraph_BuffObject_FloorResting
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 568 ===
+    Successors: 
+
+568: EX_Return
+569:     EX_Nothing
+
+=== Block @ 113 ===
+    Successors: 237 (JumpFalse), 187 (JumpTrue)
+
+113: EX_LetBool
+114:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+123:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+132:         EX_Context
+133:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+154:             EX_InstanceVariable [CurrentFatigue]
+163:         EX_DoubleConst 90
+173: EX_JumpIfNot 237
+178:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 237 ===
+    Successors: 568 (JumpFalse), 523 (JumpTrue)
+
+237: EX_Let
+246:     EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+255:     EX_PrimitiveCast 3
+257:         EX_Context
+258:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+279:             EX_InstanceVariable [FatigueRequiredToSleep]
+288: EX_Let
+297:     EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+306:     EX_Context
+307:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+328:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetStatModifierValue
+337:             EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+346:             EX_StructConst import /Script/AbioticFactor->StatModifierRowHandle
+359:                 EX_NameConst FatigueRequiredToSleep_Multiply
+374: EX_Let
+383:     EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+392:     EX_PrimitiveCast 4
+394:         EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+421:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+430:         EX_LocalVariable [CallFunc_Add_DoubleDouble_A_ImplicitCast]
+439:         EX_DoubleConst 1
+449: EX_LetBool
+450:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+459:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+468:         EX_Context
+469:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+490:             EX_InstanceVariable [CurrentFatigue]
+499:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+509: EX_JumpIfNot 568
+514:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 187 ===
+    Successors: 568
+
+187: EX_Context
+188:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+209:     EX_LocalVirtualFunction ModifyStat_Fatigue
+222:         EX_DoubleConst -0.3
+232: EX_Jump 568
+
+=== Block @ 523 ===
+    Successors: 568
+
+523: EX_Context
+524:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+545:     EX_LocalVirtualFunction ModifyStat_Fatigue
+558:         EX_DoubleConst -0.15
+
+=== Block @ 10 ===
+    Successors: 568 (JumpFalse), 113 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+19:     EX_LocalVariable [K2Node_Event_Character]
+28:     EX_IntConst 1
+34: EX_Let
+43:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+52:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+61:         EX_LocalVariable [K2Node_Event_Character]
+70: EX_Let
+79:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+88:     EX_PrimitiveCast 1
+90:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+99: EX_JumpIfNot 568
+104:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_FloorResting:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_FloorResting
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

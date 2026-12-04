@@ -1,0 +1,199 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_DF_Reactor
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 842 ===
+    Successors: 214 (JumpFalse), 879 (JumpTrue)
+
+842: EX_VirtualFunction SetActorTickEnabled
+855:     EX_LocalVariable [K2Node_Event_Activated]
+865: EX_JumpIfNot 214
+870:     EX_LocalVariable [K2Node_Event_Activated]
+
+=== Block @ 837 ===
+    Successors: 
+
+837: EX_Jump 966
+966: EX_Return
+967:     EX_Nothing
+
+=== Block @ 214 ===
+    Successors: 966
+
+214: EX_Context
+215:     EX_InstanceVariable [Audio]
+236:     EX_VirtualFunction FadeOut
+249:         EX_FloatConst 5
+254:         EX_FloatConst 0
+259:         EX_ByteConst 0
+262: EX_Jump 104
+104: EX_LetObj
+105:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+114:     EX_Context
+115:         EX_InstanceVariable [RotationMesh]
+136:         EX_VirtualFunction CreateDynamicMaterialInstance
+149:             EX_IntConst 0
+154:             EX_ObjectConst import /Game/Models/Environment/Labs/M_Reactor->M_Reactor
+163:             EX_NameConst None
+177: EX_Context
+178:     EX_InstanceVariable [Timeline]
+199:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+209: EX_Jump 966
+
+=== Block @ 879 ===
+    Successors: 104
+
+879: EX_Jump 267
+267: EX_Let
+276:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+285:     EX_Context
+286:         EX_InstanceVariable [Audio]
+307:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+317: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+326:     EX_Self
+327:     EX_ObjectConst import /Game/Audio/Environment/Machinery/S_Reactor_BootUp->S_Reactor_BootUp
+336:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+345:     EX_RotationConst 0,0,0
+370:     EX_FloatConst 1
+375:     EX_FloatConst 1
+380:     EX_FloatConst 0
+385:     EX_NoObject
+386:     EX_NoObject
+387:     EX_NoObject
+388:     EX_NoObject
+390: EX_Jump 10
+10: EX_Context
+11:     EX_InstanceVariable [Audio]
+32:     EX_VirtualFunction Play
+45:         EX_FloatConst 0
+51: EX_Context
+52:     EX_InstanceVariable [Audio]
+73:     EX_VirtualFunction FadeIn
+86:         EX_FloatConst 7
+91:         EX_FloatConst 1
+96:         EX_FloatConst 0
+101:         EX_ByteConst 0
+
+=== Block @ 783 ===
+    Successors: 842 (JumpFalse), 837 (JumpTrue)
+
+783: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+792:     EX_LocalVariable [K2Node_Event_Activated]
+802: EX_LetBool
+803:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+812:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+821:         EX_Self
+823: EX_JumpIfNot 842
+828:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 510 ===
+    Successors: 966
+
+510: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+519:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+529: EX_Let
+538:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+547:     EX_PrimitiveCast 4
+549:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+558: EX_Let
+567:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+576:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+585:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+594:         EX_DoubleConst -200
+604: EX_Let
+613:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+622:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+631:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+640:         EX_InstanceVariable [TotalSpeed]
+650: EX_Let
+659:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+668:     EX_PrimitiveCast 3
+670:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+679: EX_Let
+688:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+697:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+706:         EX_FloatConst 0
+711:         EX_FloatConst 0
+716:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+726: EX_Context
+727:     EX_InstanceVariable [RotationMesh]
+748:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+757:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+766:         EX_False
+767:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+776:         EX_False
+778: EX_Jump 966
+
+=== Block @ 889 ===
+    Successors: 966
+
+889: EX_Let
+898:     EX_InstanceVariable [TotalSpeed]
+907:     EX_DoubleConst 1
+916: EX_Context
+917:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+938:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+947:         EX_NameConst EmissiveIntensity
+960:         EX_FloatConst 1
+
+=== Block @ 884 ===
+    Successors: 966
+
+884: EX_Jump 395
+395: EX_Let
+404:     EX_LocalVariable [K2Node_VariableSet_TotalSpeed_ImplicitCast]
+413:     EX_PrimitiveCast 4
+415:         EX_InstanceVariable [Timeline_NewTrack_0_84F6F4E946B0575E932AFAA5CE2A6117]
+424: EX_Let
+433:     EX_InstanceVariable [TotalSpeed]
+442:     EX_LocalVariable [K2Node_VariableSet_TotalSpeed_ImplicitCast]
+451: EX_Context
+452:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+473:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+482:         EX_NameConst EmissiveIntensity
+495:         EX_InstanceVariable [Timeline_NewTrack_1_84F6F4E946B0575E932AFAA5CE2A6117]
+505: EX_Jump 966
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DF_Reactor:783 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DF_Reactor
+27:     EX_IntConst 783
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DF_Reactor:510 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DF_Reactor
+27:     EX_IntConst 510
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Timeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DF_Reactor:889 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DF_Reactor
+9:     EX_IntConst 889
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Timeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DF_Reactor:884 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DF_Reactor
+9:     EX_IntConst 884
+15: EX_Return
+16:     EX_Nothing
+

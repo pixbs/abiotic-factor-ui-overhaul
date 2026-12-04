@@ -1,0 +1,46 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_DamageZone
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 115 ===
+    Successors: 
+
+115: EX_Return
+116:     EX_Nothing
+
+=== Block @ 110 ===
+    Successors: 115
+
+110: EX_Jump 10
+10: EX_Context
+11:     EX_InstanceVariable [ChildActor_DamageZone]
+32:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+41:         EX_Self
+43: EX_Jump 115
+
+=== Block @ 48 ===
+    Successors: 115 (JumpFalse), 110 (JumpTrue)
+
+48: EX_LocalFinalFunction import /Game/Blueprints/Environment/Effects/WorldFlagFX_BP->WorldFlagFX_BP_C->Local_ToggleFX
+57:     EX_LocalVariable [K2Node_Event_Activated]
+67: EX_LetBool
+68:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+77:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+86:         EX_LocalVariable [K2Node_Event_Activated]
+96: EX_JumpIfNot 115
+101:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_DamageZone:48 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_DamageZone
+27:     EX_IntConst 48
+33: EX_Return
+34:     EX_Nothing
+

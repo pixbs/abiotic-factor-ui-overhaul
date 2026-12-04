@@ -1,0 +1,933 @@
+FunctionExport CacheDayNightManager
+=== Block @ 0 ===
+    Successors: 97 (JumpFalse), 92 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+10:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+19:         EX_Self
+20:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+30: EX_LetObj
+31:     EX_InstanceVariable [DayNightManager]
+40:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+49: EX_LetBool
+50:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+59:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+68:         EX_InstanceVariable [DayNightManager]
+78: EX_JumpIfNot 97
+83:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 97 ===
+    Successors: 
+
+97: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+106:     EX_Self
+107:     EX_StringConst ERROR: No day night manager
+136:     EX_True
+137:     EX_True
+138:     EX_StructConst import /Script/CoreUObject->LinearColor
+151:         EX_FloatConst 1
+156:         EX_FloatConst 0
+161:         EX_FloatConst 0
+166:         EX_FloatConst 1
+172:     EX_FloatConst 10
+177:     EX_NameConst None
+191: EX_Return
+192:     EX_Nothing
+
+=== Block @ 92 ===
+    Successors: 191
+
+92: EX_Jump 191
+
+FunctionExport CanBeHarvested
+=== Block @ 0 ===
+    Successors: 283 (Push), 5
+
+0: EX_PushExecutionFlow 283
+
+=== Block @ 283 ===
+    Successors: 
+
+283: EX_Return
+284:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 272 ===
+    Successors: 283
+
+272: EX_LetBool
+273:     EX_LocalOutVariable [ReturnValue]
+282:     EX_False
+
+=== Block @ 40 ===
+    Successors: 135 (JumpTrue)
+
+40: EX_LetObj
+41:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+50:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+60: EX_Let
+69:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+78:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+87:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+96: EX_Let
+105:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+114:     EX_PrimitiveCast 1
+116:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+125: EX_PopExecutionFlowIfNot
+126:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 135 ===
+    Successors: 283
+
+135: EX_Context
+136:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+157:     EX_LocalVirtualFunction IsDeadOrDBNO?
+170:         EX_False
+171:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+181: EX_LetBool
+182:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+191:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+200:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+210: EX_LetBool
+211:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+220:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+229:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+238:         EX_InstanceVariable [ReadyToHarvest]
+248: EX_LetBool
+249:     EX_LocalOutVariable [ReturnValue]
+258:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+267: EX_Jump 283
+
+=== Block @ 5 ===
+    Successors: 272 (Push), 10
+
+5: EX_PushExecutionFlow 272
+
+=== Block @ 10 ===
+    Successors: 40 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+20:     EX_FinalFunction import /Script/Engine->ActorComponent->IsActive
+30: EX_PopExecutionFlowIfNot
+31:     EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+
+FunctionExport ExecuteUbergraph_HarvestingComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 197 ===
+    Successors: 578
+
+197: EX_LocalVirtualFunction OnComponentDeactivated_Event
+210:     EX_NoObject
+212: EX_Jump 578
+
+=== Block @ 176 ===
+    Successors: 578
+
+176: EX_LocalVirtualFunction OnComponentActivated_Event
+189:     EX_NoObject
+190:     EX_False
+192: EX_Jump 578
+
+=== Block @ 578 ===
+    Successors: 
+
+578: EX_Return
+579:     EX_Nothing
+
+=== Block @ 289 ===
+    Successors: 578
+
+289: EX_LetObj
+290:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+299:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+309: EX_Let
+318:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+327:     EX_Context
+328:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+349:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+359: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+368:     EX_Self
+369:     EX_InstanceVariable [HarvestSound]
+378:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+387:     EX_RotationConst 0,0,0
+412:     EX_FloatConst 1
+417:     EX_FloatConst 1
+422:     EX_FloatConst 0
+427:     EX_NoObject
+428:     EX_NoObject
+429:     EX_NoObject
+430:     EX_NoObject
+432: EX_Jump 578
+
+=== Block @ 490 ===
+    Successors: 578
+
+490: EX_LocalVirtualFunction UpdateHarvestedState
+504: EX_Jump 578
+
+=== Block @ 557 ===
+    Successors: 578
+
+557: EX_LetBool
+558:     EX_InstanceVariable [ReadyToHarvest]
+567:     EX_False
+568: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_Self
+20:     EX_IntConst 2
+25:     EX_NameConst ReadyToHarvest
+39: EX_LocalVirtualFunction OnRep_ReadyToHarvest
+53: EX_Jump 578
+
+=== Block @ 573 ===
+    Successors: 578 (JumpFalse), 289 (JumpTrue)
+
+573: EX_Jump 246
+246: EX_LetBool
+247:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+256:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+265:         EX_InstanceVariable [HarvestSound]
+275: EX_JumpIfNot 578
+280:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 509 ===
+    Successors: 578
+
+509: EX_LocalVirtualFunction UpdateHarvestedState
+523: EX_Jump 578
+
+=== Block @ 528 ===
+    Successors: 578 (JumpFalse), 557 (JumpTrue)
+
+528: EX_VirtualFunction SetComponentTickEnabled
+541:     EX_False
+543: EX_JumpIfNot 578
+548:     EX_InstanceVariable [ReadyToHarvest]
+
+=== Block @ 217 ===
+    Successors: 197 (JumpFalse), 176 (JumpTrue)
+
+217: EX_LocalFinalFunction import /Script/Engine->ActorComponent->ReceiveBeginPlay
+227: EX_LocalVirtualFunction CacheDayNightManager
+241: EX_Jump 58
+58: EX_BindDelegate OnComponentActivated_Event
+71:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+80:     EX_Self
+81: EX_AddMulticastDelegate
+82:     EX_InstanceVariable [OnComponentActivated]
+91:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+100: EX_BindDelegate OnComponentDeactivated_Event
+113:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+122:     EX_Self
+123: EX_AddMulticastDelegate
+124:     EX_InstanceVariable [OnComponentDeactivated]
+133:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+142: EX_LetBool
+143:     EX_LocalVariable [CallFunc_IsActive_ReturnValue_1]
+152:     EX_FinalFunction import /Script/Engine->ActorComponent->IsActive
+162: EX_JumpIfNot 197
+167:     EX_LocalVariable [CallFunc_IsActive_ReturnValue_1]
+
+=== Block @ 437 ===
+    Successors: 578 (JumpFalse), 490 (JumpTrue)
+
+437: EX_LocalFinalFunction import /Script/Engine->ActorComponent->ReceiveTick
+446:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+456: EX_LetBool
+457:     EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+466:     EX_FinalFunction import /Script/Engine->ActorComponent->IsActive
+476: EX_JumpIfNot 578
+481:     EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+
+FunctionExport GetDynamicProperties
+=== Block @ 0 ===
+    Successors: 288 (Push), 5
+
+0: EX_PushExecutionFlow 288
+
+=== Block @ 288 ===
+    Successors: 
+
+288: EX_Return
+289:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 256 ===
+    Successors: 288
+
+256: EX_Let
+265:     EX_LocalOutVariable [ReturnValue]
+274:     EX_ArrayConst
+        [ReturnValue,ReturnValue]
+
+=== Block @ 105 ===
+    Successors: 170 (JumpTrue)
+
+105: EX_LetBool
+106:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+115:     EX_Context
+116:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+137:         EX_LocalVirtualFunction GetFollowerBuff
+150:             EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+160: EX_PopExecutionFlowIfNot
+161:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+
+=== Block @ 170 ===
+    Successors: 288
+
+170: EX_Let
+179:     EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+188:     EX_Context
+189:         EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+210:         EX_LocalVirtualFunction GetDynamicProperties
+224: EX_Let
+233:     EX_LocalOutVariable [ReturnValue]
+242:     EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+251: EX_Jump 288
+
+=== Block @ 5 ===
+    Successors: 256 (Push), 10
+
+5: EX_PushExecutionFlow 256
+
+=== Block @ 10 ===
+    Successors: 105 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+20:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+30: EX_Let
+39:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+48:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+57:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+66: EX_Let
+75:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+84:     EX_PrimitiveCast 1
+86:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+95: EX_PopExecutionFlowIfNot
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport GetHarvestInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_CanBeHarvested_ReturnValue]
+10:     EX_LocalVirtualFunction CanBeHarvested
+24: EX_Let
+33:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+42:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+51:         EX_InstanceVariable [HarvestInteract]
+60:         EX_LocalVariable [DefaultText]
+69:         EX_LocalVariable [CallFunc_CanBeHarvested_ReturnValue]
+79: EX_Let
+88:     EX_LocalOutVariable [ReturnValue]
+97:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+106: EX_Return
+107:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport IsHarvestOffCooldown
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+18:     EX_LocalVirtualFunction GetDynamicProperties
+32: EX_LetBool
+33:     EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+42:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->GetDynamicProperty
+51:         EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+60:         EX_InstanceVariable [HarvestDynProperty]
+69:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+79: EX_Let
+88:     EX_LocalVariable [CallFunc_GetTotalInGameMinutes_ReturnValue]
+97:     EX_Context
+98:         EX_InstanceVariable [DayNightManager]
+119:         EX_LocalVirtualFunction GetTotalInGameMinutes
+133: EX_LetBool
+134:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+143:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+152:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+161:         EX_LocalVariable [CallFunc_GetTotalInGameMinutes_ReturnValue]
+171: EX_LetBool
+172:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+190:         EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+199:         EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+209: EX_LetBool
+210:     EX_LocalOutVariable [ReturnValue]
+219:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+228: EX_Return
+229:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport Multicast_PlayHarvestSound
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_HarvestingComponent:573 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_HarvestingComponent
+9:     EX_IntConst 573
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OnComponentActivated_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_HarvestingComponent:509 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Component_1]
+9:     EX_LocalVariable [Component]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bReset]
+27:     EX_LocalVariable [bReset]
+36: EX_LocalFinalFunction ExecuteUbergraph_HarvestingComponent
+45:     EX_IntConst 509
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport OnComponentDeactivated_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_HarvestingComponent:528 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Component]
+9:     EX_LocalVariable [Component]
+18: EX_LocalFinalFunction ExecuteUbergraph_HarvestingComponent
+27:     EX_IntConst 528
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnHarvestedServer__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport OnReadyToHarvest__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport OnRep_ReadyToHarvest
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateReadyToHarvest
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_HarvestingComponent:217 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_HarvestingComponent
+9:     EX_IntConst 217
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_HarvestingComponent:437 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_HarvestingComponent
+27:     EX_IntConst 437
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport RefreshHarvestTick
+=== Block @ 0 ===
+    Successors: 249 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 249
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 249 ===
+    Successors: 
+
+249: EX_Return
+250:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 215 (JumpFalse), 102 (JumpTrue)
+
+35: EX_LetBool
+36:     EX_LocalVariable [CallFunc_IsHarvestOffCooldown_ReturnValue]
+45:     EX_LocalVirtualFunction IsHarvestOffCooldown
+59: EX_LetBool
+60:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+69:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+78:         EX_LocalVariable [CallFunc_IsHarvestOffCooldown_ReturnValue]
+88: EX_JumpIfNot 215
+93:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 215 ===
+    Successors: 249
+
+215: EX_VirtualFunction SetComponentTickEnabled
+228:     EX_False
+230: EX_Jump 249
+
+=== Block @ 102 ===
+    Successors: 235 (JumpFalse), 195 (JumpTrue)
+
+102: EX_Let
+111:     EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+120:     EX_LocalVirtualFunction GetDynamicProperties
+134: EX_LetBool
+135:     EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+144:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->GetDynamicProperty
+153:         EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+162:         EX_InstanceVariable [HarvestDynProperty]
+171:         EX_LocalVariable [CallFunc_GetDynamicProperty_Value]
+181: EX_JumpIfNot 235
+186:     EX_LocalVariable [CallFunc_GetDynamicProperty_ReturnValue]
+
+=== Block @ 235 ===
+    Successors: 249
+
+235: EX_LocalVirtualFunction ResetHarvestCooldown
+
+=== Block @ 195 ===
+    Successors: 249
+
+195: EX_VirtualFunction SetComponentTickEnabled
+208:     EX_True
+210: EX_Jump 249
+
+FunctionExport ResetHarvestCooldown
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+18:     EX_LocalVirtualFunction GetDynamicProperties
+32: EX_Let
+41:     EX_LocalVariable [CallFunc_GetTotalInGameMinutes_ReturnValue]
+50:     EX_Context
+51:         EX_InstanceVariable [DayNightManager]
+72:         EX_LocalVirtualFunction GetTotalInGameMinutes
+86: EX_Let
+95:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+104:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+113:         EX_LocalVariable [CallFunc_GetTotalInGameMinutes_ReturnValue]
+122:         EX_InstanceVariable [HarvestCooldown]
+132: EX_Let
+141:     EX_LocalVariable [CallFunc_SetDynamicProperty_ReturnValue]
+150:     EX_CallMath import /Script/AbioticFactor->DynamicPropertyFunctionLibrary->SetDynamicProperty
+159:         EX_LocalVariable [CallFunc_GetDynamicProperties_ReturnValue]
+168:         EX_InstanceVariable [HarvestDynProperty]
+177:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+187: EX_LetBool
+188:     EX_LocalVariable [CallFunc_SetDynamicProperties_ReturnValue]
+197:     EX_LocalVirtualFunction SetDynamicProperties
+210:         EX_LocalVariable [CallFunc_SetDynamicProperty_ReturnValue]
+220: EX_VirtualFunction SetComponentTickEnabled
+233:     EX_False
+235: EX_LocalVirtualFunction UpdateHarvestedState
+249: EX_Return
+250:     EX_Nothing
+
+FunctionExport SetDynamicProperties
+=== Block @ 0 ===
+    Successors: 243 (Push), 5
+
+0: EX_PushExecutionFlow 243
+
+=== Block @ 243 ===
+    Successors: 
+
+243: EX_Return
+244:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 232 ===
+    Successors: 243
+
+232: EX_LetBool
+233:     EX_LocalOutVariable [ReturnValue]
+242:     EX_False
+
+=== Block @ 105 ===
+    Successors: 170 (JumpTrue)
+
+105: EX_LetBool
+106:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+115:     EX_Context
+116:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+137:         EX_LocalVirtualFunction GetFollowerBuff
+150:             EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+160: EX_PopExecutionFlowIfNot
+161:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+
+=== Block @ 170 ===
+    Successors: 243
+
+170: EX_Context
+171:     EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+192:     EX_LocalVirtualFunction SetDynamicProperties
+205:         EX_LocalOutVariable [NewDynamicProperties]
+214:         EX_True
+216: EX_LetBool
+217:     EX_LocalOutVariable [ReturnValue]
+226:     EX_True
+227: EX_Jump 243
+
+=== Block @ 5 ===
+    Successors: 232 (Push), 10
+
+5: EX_PushExecutionFlow 232
+
+=== Block @ 10 ===
+    Successors: 105 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+20:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+30: EX_Let
+39:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+48:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+57:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+66: EX_Let
+75:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+84:     EX_PrimitiveCast 1
+86:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+95: EX_PopExecutionFlowIfNot
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport TryHarvestItem
+=== Block @ 0 ===
+    Successors: 959 (Push), 5
+
+0: EX_PushExecutionFlow 959
+
+=== Block @ 959 ===
+    Successors: 
+
+959: EX_Return
+960:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 368 ===
+    Successors: 959
+
+368: EX_LetBool
+369:     EX_LocalOutVariable [ReturnValue]
+378:     EX_False
+379: EX_Jump 959
+
+=== Block @ 85 ===
+    Successors: 119 (JumpTrue)
+
+85: EX_LetBool
+86:     EX_LocalVariable [CallFunc_CanBeHarvested_ReturnValue]
+95:     EX_LocalVirtualFunction CanBeHarvested
+109: EX_PopExecutionFlowIfNot
+110:     EX_LocalVariable [CallFunc_CanBeHarvested_ReturnValue]
+
+=== Block @ 119 ===
+    Successors: 285 (JumpFalse), 191 (JumpTrue)
+
+119: EX_LetBool
+120:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+129:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+138:         EX_InstanceVariable [RequiredItemRow]
+148: EX_LetBool
+149:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_2]
+158:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+167:         EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue_1]
+177: EX_JumpIfNot 285
+182:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_2]
+
+=== Block @ 285 ===
+    Successors: 501 (JumpFalse), 367 (JumpTrue)
+
+285: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+294:     EX_InstanceVariable [HarvestedItemRow]
+303:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+312:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+322: EX_LetBool
+323:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+341:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+350:         EX_ByteConst 0
+353: EX_JumpIfNot 501
+358:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 191 ===
+    Successors: 384 (JumpFalse), 285 (JumpTrue)
+
+191: EX_Context
+192:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+213:     EX_LocalVirtualFunction DoesInventoryContainItem
+226:         EX_InstanceVariable [RequiredItemRow]
+235:         EX_IntConst 1
+240:         EX_True
+241:         EX_False
+242:         EX_LocalVariable [Temp_object_Variable]
+251:         EX_False
+252:         EX_LocalVariable [CallFunc_DoesInventoryContainItem_ContainsItem]
+261:         EX_LocalVariable [CallFunc_DoesInventoryContainItem_CountFound]
+271: EX_JumpIfNot 384
+276:     EX_LocalVariable [CallFunc_DoesInventoryContainItem_ContainsItem]
+
+=== Block @ 384 ===
+    Successors: 452 (JumpTrue)
+
+384: EX_LetBool
+385:     EX_LocalVariable [CallFunc_TextIsEmpty_ReturnValue]
+394:     EX_CallMath import /Script/Engine->KismetTextLibrary->TextIsEmpty
+403:         EX_InstanceVariable [RequiredItemError]
+413: EX_LetBool
+414:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+423:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+432:         EX_LocalVariable [CallFunc_TextIsEmpty_ReturnValue]
+442: EX_PopExecutionFlowIfNot
+443:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 501 ===
+    Successors: 688 (JumpTrue)
+
+501: EX_Let
+510:     EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+519:     EX_Context
+520:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+541:         EX_LocalVirtualFunction CreateDefaultChangeableData
+554:             EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+563:             EX_IntConst 1
+568:             EX_StructConst import /Script/AbioticFactor->TextureVariantRowHandle
+581:                 EX_NameConst None
+595:             EX_LocalVariable [Temp_struct_Variable]
+604:             EX_Self
+606: EX_Context
+607:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+628:     EX_LocalVirtualFunction TryPickupItemAndFindBestSlotForIt
+641:         EX_InstanceVariable [HarvestedItemRow]
+650:         EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+659:         EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_PickedUpEntireStack]
+668:         EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_NumberOfItemsLeftOver]
+678: EX_PopExecutionFlowIfNot
+679:     EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_PickedUpEntireStack]
+
+=== Block @ 367 ===
+    Successors: 
+
+367: EX_PopExecutionFlow
+
+=== Block @ 452 ===
+    Successors: 
+
+452: EX_Context
+453:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+474:     EX_VirtualFunction Client_DisplayWarningMessage
+487:         EX_InstanceVariable [RequiredItemError]
+496:         EX_ByteConst 3
+498:         EX_False
+500: EX_PopExecutionFlow
+
+=== Block @ 688 ===
+    Successors: 869 (Push), 707
+
+688: EX_LocalVirtualFunction ResetHarvestCooldown
+702: EX_PushExecutionFlow 869
+
+=== Block @ 869 ===
+    Successors: 959
+
+869: EX_CallMulticastDelegate OnHarvestedServer__DelegateSignature
+878:     EX_InstanceVariable [OnHarvestedServer]
+887:     EX_Self
+889: EX_LetBool
+890:     EX_LocalOutVariable [ReturnValue]
+899:     EX_True
+900: EX_Jump 959
+
+=== Block @ 905 ===
+    Successors: 944 (JumpTrue)
+
+905: EX_LetBool
+906:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+915:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+924:         EX_InstanceVariable [HarvestSound]
+934: EX_PopExecutionFlowIfNot
+935:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 818 ===
+    Successors: 
+
+818: EX_Context
+819:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+840:     EX_LocalVirtualFunction ConsumeItemOfSpecificCount
+853:         EX_InstanceVariable [RequiredItemRow]
+862:         EX_IntConst 1
+868: EX_PopExecutionFlow
+
+=== Block @ 944 ===
+    Successors: 
+
+944: EX_VirtualFunction Multicast_PlayHarvestSound
+958: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 368 (Push), 10
+
+5: EX_PushExecutionFlow 368
+
+=== Block @ 707 ===
+    Successors: 905 (Push), 712
+
+707: EX_PushExecutionFlow 905
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+37:         EX_LocalVariable [HarvestingCharacter]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 712 ===
+    Successors: 818 (JumpTrue)
+
+712: EX_LetBool
+713:     EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+722:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleNull
+731:         EX_InstanceVariable [RequiredItemRow]
+741: EX_LetBool
+742:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+751:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+760:         EX_LocalVariable [CallFunc_IsRowHandleNull_ReturnValue]
+770: EX_LetBool
+771:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+780:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+789:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+798:         EX_InstanceVariable [ConsumeRequiredItem]
+808: EX_PopExecutionFlowIfNot
+809:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+FunctionExport UpdateHarvestedState
+=== Block @ 0 ===
+    Successors: 249 (Push), 5
+
+0: EX_PushExecutionFlow 249
+
+=== Block @ 249 ===
+    Successors: 
+
+249: EX_Return
+250:     EX_Nothing
+
+=== Block @ 94 ===
+    Successors: 234 (Push), 99
+
+94: EX_PushExecutionFlow 234
+
+=== Block @ 234 ===
+    Successors: 
+
+234: EX_LocalVirtualFunction RefreshHarvestTick
+248: EX_PopExecutionFlow
+
+=== Block @ 171 ===
+    Successors: 
+
+171: EX_LetBool
+172:     EX_InstanceVariable [ReadyToHarvest]
+181:     EX_LocalVariable [CallFunc_IsHarvestOffCooldown_ReturnValue]
+190: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+199:     EX_Self
+200:     EX_IntConst 2
+205:     EX_NameConst ReadyToHarvest
+219: EX_LocalVirtualFunction OnRep_ReadyToHarvest
+233: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 94 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+24:         EX_Self
+26: EX_LetBool
+27:     EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+36:     EX_FinalFunction import /Script/Engine->ActorComponent->IsActive
+46: EX_LetBool
+47:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+56:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+65:         EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+74:         EX_LocalVariable [CallFunc_IsActive_ReturnValue]
+84: EX_PopExecutionFlowIfNot
+85:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 99 ===
+    Successors: 171 (JumpTrue)
+
+99: EX_LetBool
+100:     EX_LocalVariable [CallFunc_IsHarvestOffCooldown_ReturnValue]
+109:     EX_LocalVirtualFunction IsHarvestOffCooldown
+123: EX_LetBool
+124:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+133:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+142:         EX_InstanceVariable [ReadyToHarvest]
+151:         EX_LocalVariable [CallFunc_IsHarvestOffCooldown_ReturnValue]
+161: EX_PopExecutionFlowIfNot
+162:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+FunctionExport UpdateReadyToHarvest
+=== Block @ 0 ===
+    Successors: 215 (JumpFalse), 72 (JumpTrue)
+
+0: EX_CallMulticastDelegate OnReadyToHarvest__DelegateSignature
+9:     EX_InstanceVariable [OnReadyToHarvest]
+18:     EX_Self
+19:     EX_InstanceVariable [ReadyToHarvest]
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+39:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+48:         EX_InstanceVariable [ReadyToHarvestSound]
+58: EX_JumpIfNot 215
+63:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 215 ===
+    Successors: 
+
+215: EX_Return
+216:     EX_Nothing
+
+=== Block @ 72 ===
+    Successors: 215
+
+72: EX_LetObj
+73:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+82:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+92: EX_Let
+101:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+110:     EX_Context
+111:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+132:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+142: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+151:     EX_Self
+152:     EX_InstanceVariable [ReadyToHarvestSound]
+161:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+170:     EX_RotationConst 0,0,0
+195:     EX_FloatConst 1
+200:     EX_FloatConst 1
+205:     EX_FloatConst 0
+210:     EX_NoObject
+211:     EX_NoObject
+212:     EX_NoObject
+213:     EX_NoObject
+

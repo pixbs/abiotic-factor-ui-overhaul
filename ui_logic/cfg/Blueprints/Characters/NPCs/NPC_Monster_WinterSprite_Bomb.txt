@@ -1,0 +1,411 @@
+FunctionExport All_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:1088 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+9:     EX_IntConst 1088
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport BombogiDetonate
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:1677 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+9:     EX_IntConst 1677
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DelayedScaleUp
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:1509 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+9:     EX_IntConst 1509
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+=== Block @ 0 ===
+    Successors: 1682 (Push), 5
+
+0: EX_PushExecutionFlow 1682
+
+=== Block @ 1682 ===
+    Successors: 
+
+1682: EX_Return
+1683:     EX_Nothing
+
+=== Block @ 103 ===
+    Successors: 
+
+103: EX_Jump 15
+15: EX_LocalVirtualFunction BombogiDetonate
+29: EX_PopExecutionFlow
+
+=== Block @ 305 ===
+    Successors: 
+
+305: EX_Let
+314:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+323:     EX_Context
+324:         EX_LocalVariable [K2Node_Event_AttackingCharacter]
+345:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+355: EX_Let
+364:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+373:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+383: EX_Let
+392:     EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+401:     EX_CallMath import /Script/Engine->GameplayStatics->MakeHitResult
+410:         EX_False
+411:         EX_False
+412:         EX_FloatConst 0
+417:         EX_FloatConst 0
+422:         EX_VectorConst 0,0,0
+447:         EX_VectorConst 0,0,0
+472:         EX_VectorConst 0,0,1
+497:         EX_VectorConst 0,0,1
+522:         EX_NoObject
+523:         EX_NoObject
+524:         EX_NoObject
+525:         EX_NameConst None
+538:         EX_NameConst None
+551:         EX_IntConst 0
+556:         EX_IntConst 0
+561:         EX_IntConst 0
+566:         EX_VectorConst 0,0,0
+591:         EX_VectorConst 0,0,0
+617: EX_Let
+626:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+635:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+644:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+653:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+663: EX_Let
+672:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+681:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+690:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+700: EX_LetObj
+701:     EX_LocalVariable [CallFunc_GetController_ReturnValue]
+710:     EX_FinalFunction import /Script/Engine->Pawn->GetController
+720: EX_Let
+729:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+738:     EX_Context
+739:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+760:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+769:             EX_LocalVariable [K2Node_Event_AttackingCharacter]
+778:             EX_FloatConst 25
+783:             EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+792:             EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+801:             EX_LocalVariable [CallFunc_GetController_ReturnValue]
+810:             EX_Self
+811:             EX_ObjectConst import /Game/Blueprints/DamageTypes/DamageType_Fire->DamageType_Fire_C
+821: EX_PopExecutionFlow
+
+=== Block @ 872 ===
+    Successors: 882 (JumpTrue)
+
+872: EX_PopExecutionFlowIfNot
+873:     EX_LocalVariable [K2Node_Event_IsInCombat]
+
+=== Block @ 882 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:103 (Latent), 102
+
+882: EX_Jump 142
+142: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+152: EX_LetBool
+153:     EX_InstanceVariable [FuseLit]
+162:     EX_True
+163: EX_Jump 108
+108: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+117:     EX_Self
+118:     EX_IntConst 118
+123:     EX_NameConst FuseLit
+137: EX_Jump 30
+30: EX_LocalVirtualFunction OnRep_FuseLit
+44: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+53:     EX_Self
+54:     EX_InstanceVariable [FuseDuration]
+63:     EX_StructConst import /Script/Engine->LatentActionInfo
+76:         EX_SkipOffsetConst 103
+81:         EX_IntConst 1577194674
+86:         EX_NameConst ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+99:         EX_Self
+
+=== Block @ 217 ===
+    Successors: 
+
+217: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+227: EX_LetBool
+228:     EX_InstanceVariable [FuseLit]
+237:     EX_False
+238: EX_Jump 183
+183: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+192:     EX_Self
+193:     EX_IntConst 118
+198:     EX_NameConst FuseLit
+212: EX_Jump 168
+168: EX_LocalVirtualFunction OnRep_FuseLit
+182: EX_PopExecutionFlow
+
+=== Block @ 243 ===
+    Successors: 
+
+243: EX_Context
+244:     EX_InstanceVariable [Timeline_0]
+265:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+275: EX_PopExecutionFlow
+
+=== Block @ 1088 ===
+    Successors: 217 (Push), 902
+
+1088: EX_Jump 887
+887: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_WinterSprite->NPC_Monster_WinterSprite_C->All_PerformDeathSequence
+897: EX_PushExecutionFlow 217
+
+=== Block @ 1677 ===
+    Successors: 
+
+1677: EX_Jump 1094
+1094: EX_Let
+1103:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1112:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1122: EX_Let
+1131:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1140:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1149:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1158:         EX_RotationConst 0,0,0
+1183:         EX_VectorConst 1,1,1
+1209: EX_LetObj
+1210:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1219:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+1228:         EX_Self
+1229:         EX_ObjectConst import /Game/Blueprints/Projectiles/Projectile_Grenade_LamogiBomb->Projectile_Grenade_LamogiBomb_C
+1238:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1247:         EX_ByteConst 1
+1249:         EX_NoObject
+1250:         EX_ByteConst 1
+1253: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+1262:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1271:     EX_NameConst DamageFromWeapon
+1284:     EX_StructMemberContext [MeleeAttackDamagePerHit]
+1293:         EX_InstanceVariable [NPCData]
+1303: EX_Let
+1312:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1321:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1331: EX_Let
+1340:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1349:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1358:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_2]
+1367:         EX_RotationConst 0,0,0
+1392:         EX_VectorConst 1,1,1
+1418: EX_LetObj
+1419:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1428:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+1437:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1446:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1455:         EX_ByteConst 1
+1458: EX_Context
+1459:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1480:     EX_LocalVirtualFunction Detonate
+1494: EX_VirtualFunction K2_DestroyActor
+1508: EX_PopExecutionFlow
+
+=== Block @ 1509 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:243 (Latent), 1671
+
+1509: EX_Let
+1518:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+1527:     EX_PrimitiveCast 4
+1529:         EX_InstanceVariable [FuseDuration]
+1538: EX_Let
+1547:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+1556:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+1565:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+1574:         EX_DoubleConst 0.25
+1584: EX_Let
+1593:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1602:     EX_PrimitiveCast 3
+1604:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+1613: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1622:     EX_Self
+1623:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1632:     EX_StructConst import /Script/Engine->LatentActionInfo
+1645:         EX_SkipOffsetConst 243
+1650:         EX_IntConst -975309100
+1655:         EX_NameConst ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+1668:         EX_Self
+
+=== Block @ 276 ===
+    Successors: 305 (JumpTrue)
+
+276: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_WinterSprite->NPC_Monster_WinterSprite_C->OnHeadBounce
+285:     EX_LocalVariable [K2Node_Event_AttackingCharacter]
+295: EX_PopExecutionFlowIfNot
+296:     EX_InstanceVariable [FuseLit]
+
+=== Block @ 1093 ===
+    Successors: 
+
+1093: EX_PopExecutionFlow
+
+=== Block @ 1672 ===
+    Successors: 
+
+1672: EX_Jump 907
+907: EX_Let
+916:     EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+925:     EX_PrimitiveCast 4
+927:         EX_InstanceVariable [Timeline_0_NewTrack_0_73CC12104401117101D96892BE778956]
+936: EX_Let
+945:     EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+954:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+963:         EX_DoubleConst 1
+972:         EX_DoubleConst 2
+981:         EX_LocalVariable [CallFunc_Lerp_Alpha_ImplicitCast]
+991: EX_Let
+1000:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+1009:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+1018:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+1027:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+1036:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+1046: EX_Context
+1047:     EX_InstanceVariable [Mesh]
+1068:     EX_FinalFunction import /Script/Engine->SceneComponent->SetRelativeScale3D
+1077:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+1087: EX_PopExecutionFlow
+
+=== Block @ 822 ===
+    Successors: 872 (JumpTrue)
+
+822: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ToggleCombatStateFX
+831:     EX_LocalVariable [K2Node_Event_IsInCombat]
+841: EX_LetBool
+842:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+851:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+860:         EX_Self
+862: EX_PopExecutionFlowIfNot
+863:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 102 ===
+    Successors: 
+
+102: EX_PopExecutionFlow
+
+=== Block @ 902 ===
+    Successors: 243
+
+902: EX_Jump 243
+
+=== Block @ 1671 ===
+    Successors: 
+
+1671: EX_PopExecutionFlow
+
+FunctionExport OnHeadBounce
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:276 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_AttackingCharacter]
+9:     EX_LocalVariable [AttackingCharacter]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+27:     EX_IntConst 276
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_FuseLit
+=== Block @ 0 ===
+    Successors: 296 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 296
+5:     EX_InstanceVariable [FuseLit]
+
+=== Block @ 296 ===
+    Successors: 
+
+296: EX_Context
+297:     EX_InstanceVariable [FuseParticles]
+318:     EX_VirtualFunction Deactivate
+332: EX_Context
+333:     EX_InstanceVariable [FuseAudio]
+354:     EX_VirtualFunction FadeOut
+367:         EX_FloatConst 0.25
+372:         EX_FloatConst 0
+377:         EX_ByteConst 0
+380: EX_Return
+381:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 380
+
+14: EX_Context
+15:     EX_InstanceVariable [FuseParticles]
+36:     EX_VirtualFunction SetActive
+49:         EX_True
+50:         EX_True
+52: EX_LetObj
+53:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+62:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+71:         EX_ObjectConst import /Game/Audio/Monsters/WinterSprite/S_WinterSprite_FuseStart->S_WinterSprite_FuseStart
+80:         EX_InstanceVariable [Mesh]
+89:         EX_NameConst wick
+102:         EX_VectorConst 0,0,0
+127:         EX_RotationConst 0,0,0
+152:         EX_ByteConst 2
+154:         EX_False
+155:         EX_FloatConst 1
+160:         EX_FloatConst 1
+165:         EX_FloatConst 0
+170:         EX_NoObject
+171:         EX_NoObject
+172:         EX_True
+174: EX_Context
+175:     EX_InstanceVariable [Mesh]
+196:     EX_VirtualFunction SetMaterial
+209:         EX_IntConst 0
+214:         EX_ObjectConst import /Game/Models/Characters/NPCs/GameSprite/M_TheGameSprite_Bomb->M_TheGameSprite_Bomb
+224: EX_Context
+225:     EX_InstanceVariable [FuseAudio]
+246:     EX_VirtualFunction FadeIn
+259:         EX_FloatConst 0.5
+264:         EX_FloatConst 1
+269:         EX_FloatConst 0
+274:         EX_ByteConst 0
+277: EX_LocalVirtualFunction DelayedScaleUp
+291: EX_Jump 380
+
+FunctionExport Timeline_0__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:1093 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+9:     EX_IntConst 1093
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Timeline_0__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:1672 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+9:     EX_IntConst 1672
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ToggleCombatStateFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb:822 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_IsInCombat]
+9:     EX_LocalVariable [IsInCombat]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_WinterSprite_Bomb
+27:     EX_IntConst 822
+33: EX_Return
+34:     EX_Nothing
+

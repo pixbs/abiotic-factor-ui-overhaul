@@ -1,0 +1,58 @@
+FunctionExport ExtraRemoveCheck
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+11: EX_Context
+12:     EX_LocalVariable [Character]
+33:     EX_FinalFunction import /Script/Engine->Actor->GetOverlappingActors
+42:         EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+51:         EX_ObjectConst export VinePlantZone_C
+61: EX_LetBool
+62:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+71:     EX_Context
+72:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+93:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+102:             EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+112: EX_LetBool
+113:     EX_LocalOutVariable [ShouldRemoveBuff]
+122:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+131: EX_Return
+132:     EX_Nothing
+
+FunctionExport IsValidCharacterInsideZone?
+=== Block @ 0 ===
+    Successors: 131 (JumpFalse), 107 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Volumes/BuffZone_ParentBP->BuffZone_ParentBP_C->IsValidCharacterInsideZone?
+9:     EX_LocalVariable [CharacterToCheck]
+18:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+28: EX_Let
+37:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+46:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+55:         EX_LocalVariable [CharacterToCheck]
+64: EX_Let
+73:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+82:     EX_PrimitiveCast 1
+84:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+93: EX_JumpIfNot 131
+98:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 131 ===
+    Successors: 
+
+131: EX_LetBool
+132:     EX_LocalOutVariable [Valid]
+141:     EX_False
+142: EX_Return
+143:     EX_Nothing
+
+=== Block @ 107 ===
+    Successors: 142
+
+107: EX_LetBool
+108:     EX_LocalOutVariable [Valid]
+117:     EX_LocalVariable [CallFunc_IsValidCharacterInsideZone__Valid]
+126: EX_Jump 142
+

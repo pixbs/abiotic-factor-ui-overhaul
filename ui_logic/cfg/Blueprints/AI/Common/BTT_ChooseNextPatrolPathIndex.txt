@@ -1,0 +1,351 @@
+FunctionExport ExecuteUbergraph_BTT_ChooseNextPatrolPathIndex
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 26 ===
+    Successors: 
+
+26: EX_LocalVirtualFunction IncrementPatrolIndex
+39:     EX_LocalVariable [K2Node_Event_OwnerController]
+49: EX_Jump 10
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 54
+54: EX_Return
+55:     EX_Nothing
+
+FunctionExport IncrementPatrolIndex
+=== Block @ 0 ===
+    Successors: 2196 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+27:         EX_LocalVariable [Controller]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+65: EX_JumpIfNot 2196
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2196 ===
+    Successors: 
+
+2196: EX_Return
+2197:     EX_Nothing
+
+=== Block @ 79 ===
+    Successors: 507 (JumpFalse), 157 (JumpTrue)
+
+79: EX_LetObj
+80:     EX_LocalVariable [AbioticController]
+89:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+98: EX_Let
+107:     EX_Context
+108:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+129:         EX_InstanceVariable [TimesFailedToGetToPatrolPath]
+138:     EX_IntConst 0
+143: EX_JumpIfNot 507
+148:     EX_InstanceVariable [IsPatrolLoop]
+
+=== Block @ 507 ===
+    Successors: 885 (JumpFalse), 543 (JumpTrue)
+
+507: EX_JumpIfNot 885
+512:     EX_Context
+513:         EX_LocalVariable [AbioticController]
+534:         EX_InstanceVariable [PatrollingPositively]
+
+=== Block @ 157 ===
+    Successors: 1147 (JumpFalse), 193 (JumpTrue)
+
+157: EX_JumpIfNot 1147
+162:     EX_Context
+163:         EX_LocalVariable [AbioticController]
+184:         EX_InstanceVariable [PatrollingPositively]
+
+=== Block @ 1147 ===
+    Successors: 1461 (JumpFalse), 1330 (JumpTrue)
+
+1147: EX_LetObj
+1148:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1157:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1166:         EX_LocalVariable [AbioticController]
+1176: EX_Let
+1185:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1194:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+1203:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1212:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1225:             EX_NameConst PatrolPathIndex
+1240: EX_Let
+1249:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+1258:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+1267:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1276:         EX_IntConst 1
+1282: EX_LetBool
+1283:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+1292:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+1301:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+1310:         EX_IntConst 0
+1316: EX_JumpIfNot 1461
+1321:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 193 ===
+    Successors: 1646 (JumpFalse), 461 (JumpTrue)
+
+193: EX_Let
+202:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue_1]
+211:     EX_Context
+212:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+233:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+242:             EX_Context
+243:                 EX_LocalVariable [AbioticController]
+264:                 EX_InstanceVariable [PatrolIndeces]
+274: EX_LetObj
+275:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+284:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+293:         EX_LocalVariable [AbioticController]
+303: EX_Let
+312:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+321:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+330:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+339:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+352:             EX_NameConst PatrolPathIndex
+367: EX_Let
+376:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+385:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+394:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+403:         EX_IntConst 1
+409: EX_LetBool
+410:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue_1]
+419:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+428:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+437:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue_1]
+447: EX_JumpIfNot 1646
+452:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue_1]
+
+=== Block @ 1646 ===
+    Successors: 2196
+
+1646: EX_LetObj
+1647:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1656:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1665:         EX_LocalVariable [AbioticController]
+1675: EX_Let
+1684:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1693:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+1702:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1711:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1724:             EX_NameConst PatrolPathIndex
+1739: EX_Let
+1748:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1757:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1766:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1775:         EX_IntConst 1
+1781: EX_Context
+1782:     EX_LocalVariable [AbioticController]
+1803:     EX_LocalVirtualFunction BT_SetPatrolIndex
+1816:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1826: EX_Jump 2196
+
+=== Block @ 461 ===
+    Successors: 2196
+
+461: EX_Context
+462:     EX_LocalVariable [AbioticController]
+483:     EX_LocalVirtualFunction BT_SetPatrolIndex
+496:         EX_IntConst 0
+502: EX_Jump 2196
+
+=== Block @ 885 ===
+    Successors: 2016 (JumpFalse), 1068 (JumpTrue)
+
+885: EX_LetObj
+886:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+895:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+904:         EX_LocalVariable [AbioticController]
+914: EX_Let
+923:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+932:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+941:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+950:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+963:             EX_NameConst PatrolPathIndex
+978: EX_Let
+987:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+996:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+1005:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1014:         EX_IntConst 1
+1020: EX_LetBool
+1021:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+1030:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+1039:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+1048:         EX_IntConst 0
+1054: EX_JumpIfNot 2016
+1059:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+
+=== Block @ 543 ===
+    Successors: 1831 (JumpFalse), 811 (JumpTrue)
+
+543: EX_Let
+552:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue_2]
+561:     EX_Context
+562:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+583:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+592:             EX_Context
+593:                 EX_LocalVariable [AbioticController]
+614:                 EX_InstanceVariable [PatrolIndeces]
+624: EX_LetObj
+625:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+634:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+643:         EX_LocalVariable [AbioticController]
+653: EX_Let
+662:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+671:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+680:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+689:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+702:             EX_NameConst PatrolPathIndex
+717: EX_Let
+726:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+735:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+744:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+753:         EX_IntConst 1
+759: EX_LetBool
+760:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+769:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+778:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+787:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue_2]
+797: EX_JumpIfNot 1831
+802:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 1831 ===
+    Successors: 2196
+
+1831: EX_LetObj
+1832:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1841:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1850:         EX_LocalVariable [AbioticController]
+1860: EX_Let
+1869:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1878:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+1887:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1896:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1909:             EX_NameConst PatrolPathIndex
+1924: EX_Let
+1933:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1942:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1951:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1960:         EX_IntConst 1
+1966: EX_Context
+1967:     EX_LocalVariable [AbioticController]
+1988:     EX_LocalVirtualFunction BT_SetPatrolIndex
+2001:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+2011: EX_Jump 2196
+
+=== Block @ 811 ===
+    Successors: 885
+
+811: EX_LetBool
+812:     EX_Context
+813:         EX_LocalVariable [AbioticController]
+834:         EX_InstanceVariable [PatrollingPositively]
+843:     EX_False
+844: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->PatrolPath_ReachedEndPoint__DelegateSignature
+853:     EX_Context
+854:         EX_LocalVariable [AbioticController]
+875:         EX_InstanceVariable [PatrolPath_ReachedEndPoint]
+
+=== Block @ 2016 ===
+    Successors: 2196
+
+2016: EX_LetObj
+2017:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+2026:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+2035:         EX_LocalVariable [AbioticController]
+2045: EX_Let
+2054:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+2063:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+2072:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+2081:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+2094:             EX_NameConst PatrolPathIndex
+2109: EX_Let
+2118:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+2127:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+2136:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+2145:         EX_IntConst 1
+2151: EX_Context
+2152:     EX_LocalVariable [AbioticController]
+2173:     EX_LocalVirtualFunction BT_SetPatrolIndex
+2186:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue_1]
+
+=== Block @ 1068 ===
+    Successors: 543
+
+1068: EX_LetBool
+1069:     EX_Context
+1070:         EX_LocalVariable [AbioticController]
+1091:         EX_InstanceVariable [PatrollingPositively]
+1100:     EX_True
+1101: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->PatrolPath_ReturnedHome__DelegateSignature
+1110:     EX_Context
+1111:         EX_LocalVariable [AbioticController]
+1132:         EX_InstanceVariable [PatrolPath_ReturnedHome]
+1142: EX_Jump 543
+
+=== Block @ 1461 ===
+    Successors: 2196
+
+1461: EX_LetObj
+1462:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1471:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1480:         EX_LocalVariable [AbioticController]
+1490: EX_Let
+1499:     EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1508:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsInt
+1517:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1526:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1539:             EX_NameConst PatrolPathIndex
+1554: EX_Let
+1563:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+1572:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+1581:         EX_LocalVariable [CallFunc_GetValueAsInt_ReturnValue]
+1590:         EX_IntConst 1
+1596: EX_Context
+1597:     EX_LocalVariable [AbioticController]
+1618:     EX_LocalVirtualFunction BT_SetPatrolIndex
+1631:         EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+1641: EX_Jump 2196
+
+=== Block @ 1330 ===
+    Successors: 2196
+
+1330: EX_Let
+1339:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+1348:     EX_Context
+1349:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1370:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+1379:             EX_Context
+1380:                 EX_LocalVariable [AbioticController]
+1401:                 EX_InstanceVariable [PatrolIndeces]
+1411: EX_Context
+1412:     EX_LocalVariable [AbioticController]
+1433:     EX_LocalVirtualFunction BT_SetPatrolIndex
+1446:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+1456: EX_Jump 2196
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ChooseNextPatrolPathIndex:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_ChooseNextPatrolPathIndex
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

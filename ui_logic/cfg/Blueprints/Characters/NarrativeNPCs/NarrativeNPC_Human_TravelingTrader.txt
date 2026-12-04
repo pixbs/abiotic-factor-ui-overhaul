@@ -1,0 +1,144 @@
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 159 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+19:         EX_InstanceVariable [CombatState]
+29: EX_JumpIfNot 159
+34:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 159 ===
+    Successors: 
+
+159: EX_LetBool
+160:     EX_LocalOutVariable [Success]
+169:     EX_False
+170: EX_LetObj
+171:     EX_LocalOutVariable [OptionalCrosshairIcon]
+180:     EX_NoObject
+181: EX_Let
+190:     EX_LocalOutVariable [OptionalTextLines]
+199:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+213: EX_Return
+214:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 213
+
+43: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->CanInteractWith_A
+52:     EX_LocalVariable [HitComponent]
+61:     EX_LocalVariable [CallFunc_CanInteractWith_A_Success]
+70:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalCrosshairIcon]
+79:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalTextLines]
+89: EX_LetBool
+90:     EX_LocalOutVariable [Success]
+99:     EX_LocalVariable [CallFunc_CanInteractWith_A_Success]
+108: EX_LetObj
+109:     EX_LocalOutVariable [OptionalCrosshairIcon]
+118:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalCrosshairIcon]
+127: EX_Let
+136:     EX_LocalOutVariable [OptionalTextLines]
+145:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalTextLines]
+154: EX_Jump 213
+
+FunctionExport CanInteractWith_B
+=== Block @ 0 ===
+    Successors: 95 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+19:         EX_InstanceVariable [CombatState]
+29: EX_JumpIfNot 95
+34:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 95 ===
+    Successors: 
+
+95: EX_LetBool
+96:     EX_LocalOutVariable [Success]
+105:     EX_False
+106: EX_Return
+107:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 106
+
+43: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->CanInteractWith_B
+52:     EX_LocalVariable [HitComponent]
+61:     EX_LocalVariable [CallFunc_CanInteractWith_B_Success]
+71: EX_LetBool
+72:     EX_LocalOutVariable [Success]
+81:     EX_LocalVariable [CallFunc_CanInteractWith_B_Success]
+90: EX_Jump 106
+
+FunctionExport CanLongInteractWith_B
+=== Block @ 0 ===
+    Successors: 95 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+19:         EX_InstanceVariable [CombatState]
+29: EX_JumpIfNot 95
+34:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 95 ===
+    Successors: 
+
+95: EX_LetBool
+96:     EX_LocalOutVariable [Success]
+105:     EX_False
+106: EX_Return
+107:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 106
+
+43: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->CanLongInteractWith_B
+52:     EX_LocalVariable [HitComponent]
+61:     EX_LocalVariable [CallFunc_CanLongInteractWith_B_Success]
+71: EX_LetBool
+72:     EX_LocalOutVariable [Success]
+81:     EX_LocalVariable [CallFunc_CanLongInteractWith_B_Success]
+90: EX_Jump 106
+
+FunctionExport SetCombatState
+=== Block @ 0 ===
+    Successors: 141 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 141
+5:     EX_InstanceVariable [CanEnterCombat]
+
+=== Block @ 141 ===
+    Successors: 
+
+141: EX_Return
+142:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 141 (JumpFalse), 105 (JumpTrue)
+
+14: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->SetCombatState
+23:     EX_LocalVariable [NewCombatState]
+33: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+43: EX_LetBool
+44:     EX_InstanceVariable [CombatState]
+53:     EX_LocalVariable [NewCombatState]
+62: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+71:     EX_Self
+72:     EX_IntConst 108
+77:     EX_NameConst CombatState
+91: EX_JumpIfNot 141
+96:     EX_InstanceVariable [CombatState]
+
+=== Block @ 105 ===
+    Successors: 141
+
+105: EX_Context
+106:     EX_InstanceVariable [TraderComponent]
+127:     EX_LocalVirtualFunction Server_StopAllTrading
+

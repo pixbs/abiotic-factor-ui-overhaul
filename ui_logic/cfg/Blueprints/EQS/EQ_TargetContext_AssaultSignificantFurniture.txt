@@ -1,0 +1,79 @@
+FunctionExport ProvideActorsSet
+=== Block @ 0 ===
+    Successors: 196 (JumpFalse), 73 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+10:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+19:         EX_Self
+20:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+40:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+49:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+59: EX_JumpIfNot 196
+64:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 196 ===
+    Successors: 378 (JumpFalse), 275 (JumpTrue)
+
+196: EX_Let
+205:     EX_LocalVariable [K2Node_DynamicCast_AsEQSTesting_Pawn]
+214:     EX_DynamicCast import /Script/AIModule->EQSTestingPawn
+223:         EX_LocalVariable [QuerierActor]
+232: EX_Let
+241:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+250:     EX_PrimitiveCast 1
+252:         EX_LocalVariable [K2Node_DynamicCast_AsEQSTesting_Pawn]
+261: EX_JumpIfNot 378
+266:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 73 ===
+    Successors: 196 (JumpFalse), 133 (JumpTrue)
+
+73: EX_LetBool
+74:     EX_LocalVariable [CallFunc_HasValidAssaultLocation_ReturnValue]
+83:     EX_Context
+84:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+105:         EX_LocalVirtualFunction HasValidAssaultLocation
+119: EX_JumpIfNot 196
+124:     EX_LocalVariable [CallFunc_HasValidAssaultLocation_ReturnValue]
+
+=== Block @ 133 ===
+    Successors: 
+
+133: EX_Let
+142:     EX_LocalOutVariable [ResultingActorsSet]
+151:     EX_StructMemberContext [SignificantFurniture]
+160:         EX_Context
+161:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+182:             EX_InstanceVariable [CurrentlyTargetedPlayerBase]
+191: EX_Jump 410
+410: EX_Return
+411:     EX_Nothing
+
+=== Block @ 378 ===
+    Successors: 410
+
+378: EX_Let
+387:     EX_LocalOutVariable [ResultingActorsSet]
+396:     EX_ArrayConst
+        [ResultingActorsSet,ResultingActorsSet]
+
+=== Block @ 275 ===
+    Successors: 410
+
+275: EX_SetArray
+276:     EX_LocalVariable [CallFunc_GetAllActorsOfClassWithTag_OutActors]
+286: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClassWithTag
+295:     EX_Self
+296:     EX_ObjectConst import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C
+305:     EX_ClassContext
+306:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/Abiotic_AIDirector->Abiotic_AIDirector_C
+327:         EX_DefaultVariable [PlayerBaseTag]
+336:     EX_LocalVariable [CallFunc_GetAllActorsOfClassWithTag_OutActors]
+346: EX_Let
+355:     EX_LocalOutVariable [ResultingActorsSet]
+364:     EX_LocalVariable [CallFunc_GetAllActorsOfClassWithTag_OutActors]
+373: EX_Jump 410
+

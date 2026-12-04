@@ -1,0 +1,536 @@
+FunctionExport DistantShoreCheck
+=== Block @ 0 ===
+    Successors: 580 (JumpFalse), 232 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+10:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetGameInstanceSubsystem
+19:         EX_Self
+20:         EX_ObjectConst import /Script/AbioticFactor->AchievementsSubsystem
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_HasUnlockedAchievement_ReturnValue]
+40:     EX_Context
+41:         EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+62:         EX_FinalFunction import /Script/AbioticFactor->AchievementsSubsystem->HasUnlockedAchievement
+71:             EX_StructConst import /Script/AbioticFactor->AchievementRowHandle
+84:                 EX_NameConst ACH_SHORE
+99: EX_Let
+108:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+117:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+126:         EX_DoubleConst 0.05
+135:         EX_DoubleConst 0.5
+144:         EX_LocalVariable [CallFunc_HasUnlockedAchievement_ReturnValue]
+154: EX_Context
+155:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+176:     EX_LocalVirtualFunction CalculatePercentageChance
+189:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+198:         EX_Self
+199:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+208:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+218: EX_JumpIfNot 580
+223:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+
+=== Block @ 580 ===
+    Successors: 
+
+580: EX_LetBool
+581:     EX_LocalOutVariable [DistantShore]
+590:     EX_False
+591: EX_Jump 607
+607: EX_Return
+608:     EX_Nothing
+
+=== Block @ 232 ===
+    Successors: 580 (JumpFalse), 306 (JumpTrue)
+
+232: EX_LetBool
+233:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+242:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+251:         EX_Context
+252:             EX_LocalVariable [Character]
+273:             EX_InstanceVariable [CurrentContinence]
+282:         EX_DoubleConst 15
+292: EX_JumpIfNot 580
+297:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 306 ===
+    Successors: 596 (JumpFalse), 580 (JumpTrue)
+
+306: EX_Context
+307:     EX_Context
+308:         EX_LocalVariable [Character]
+329:         EX_InstanceVariable [BuffDebuffComponent]
+350:     EX_LocalVirtualFunction HasBuff?
+363:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+376:             EX_NameConst Debuff_SevereBleeding
+390:         EX_False
+391:         EX_ByteConst 0
+393:         EX_IntConst 1
+398:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+407:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+417: EX_Context
+418:     EX_Context
+419:         EX_LocalVariable [Character]
+440:         EX_InstanceVariable [BuffDebuffComponent]
+461:     EX_LocalVirtualFunction HasBuff?
+474:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+487:             EX_NameConst Debuff_Bleeding
+501:         EX_False
+502:         EX_ByteConst 0
+504:         EX_IntConst 1
+509:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff_1]
+518:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs_1]
+528: EX_LetBool
+529:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+538:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+547:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff_1]
+556:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+566: EX_JumpIfNot 596
+571:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 596 ===
+    Successors: 607
+
+596: EX_LetBool
+597:     EX_LocalOutVariable [DistantShore]
+606:     EX_True
+
+FunctionExport DrainContinence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Toilet_Portal:1493 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Toilet_Portal
+27:     EX_IntConst 1493
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_Toilet_Portal
+=== Block @ 0 ===
+    Successors: 2370 (Push), 5
+
+0: EX_PushExecutionFlow 2370
+
+=== Block @ 2370 ===
+    Successors: 
+
+2370: EX_Return
+2371:     EX_Nothing
+
+=== Block @ 123 ===
+    Successors: 185 (JumpTrue)
+
+123: EX_LetBool
+124:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+133:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+142:         EX_Context
+143:             EX_LocalVariable [K2Node_CustomEvent_Character]
+164:             EX_InstanceVariable [CurrentSeat]
+173:         EX_Self
+175: EX_PopExecutionFlowIfNot
+176:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 185 ===
+    Successors: 218 (JumpTrue)
+
+185: EX_LocalVirtualFunction IsPowered
+198:     EX_LocalVariable [CallFunc_IsPowered_PowerOn_1]
+208: EX_PopExecutionFlowIfNot
+209:     EX_LocalVariable [CallFunc_IsPowered_PowerOn_1]
+
+=== Block @ 218 ===
+    Successors: 653 (JumpFalse), 652 (JumpTrue)
+
+218: EX_Context
+219:     EX_LocalVariable [K2Node_CustomEvent_Character]
+240:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+250: EX_Let
+259:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+268:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+277:         EX_Context
+278:             EX_LocalVariable [K2Node_CustomEvent_Character]
+299:             EX_InstanceVariable [CurrentContinence]
+308:         EX_DoubleConst 7
+318: EX_Let
+327:     EX_LocalVariable [CallFunc_FMin_ReturnValue]
+336:     EX_CallMath import /Script/Engine->KismetMathLibrary->FMin
+345:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+354:         EX_Context
+355:             EX_LocalVariable [K2Node_CustomEvent_Character]
+376:             EX_InstanceVariable [MaxContinence]
+386: EX_Let
+395:     EX_Context
+396:         EX_LocalVariable [K2Node_CustomEvent_Character]
+417:         EX_InstanceVariable [CurrentContinence]
+426:     EX_LocalVariable [CallFunc_FMin_ReturnValue]
+435: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+444:     EX_LocalVariable [K2Node_CustomEvent_Character]
+453:     EX_IntConst 61
+458:     EX_NameConst CurrentContinence
+472: EX_Context
+473:     EX_LocalVariable [K2Node_CustomEvent_Character]
+494:     EX_LocalVirtualFunction OnRep_CurrentContinence
+508: EX_Let
+517:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+526:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+535:         EX_InstanceVariable [ExtraContinenceDrainCounter]
+544:         EX_IntConst 1
+550: EX_Let
+559:     EX_LocalVariable [Temp_int_Variable]
+568:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+577: EX_Let
+586:     EX_InstanceVariable [ExtraContinenceDrainCounter]
+595:     EX_LocalVariable [Temp_int_Variable]
+604: EX_LetBool
+605:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+614:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+623:         EX_LocalVariable [Temp_int_Variable]
+632:         EX_IntConst 7
+638: EX_JumpIfNot 653
+643:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 653 ===
+    Successors: ExecuteUbergraph_Deployed_Toilet_Portal:62 (Latent), 707
+
+653: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+662:     EX_Self
+663:     EX_FloatConst 0.35
+668:     EX_StructConst import /Script/Engine->LatentActionInfo
+681:         EX_SkipOffsetConst 62
+686:         EX_IntConst 1626694689
+691:         EX_NameConst ExecuteUbergraph_Deployed_Toilet_Portal
+704:         EX_Self
+
+=== Block @ 652 ===
+    Successors: 
+
+652: EX_PopExecutionFlow
+
+=== Block @ 62 ===
+    Successors: 123 (JumpTrue)
+
+62: EX_LetBool
+63:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+72:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+81:         EX_Context
+82:             EX_LocalVariable [K2Node_CustomEvent_Character]
+103:             EX_InstanceVariable [CurrentSeat]
+113: EX_PopExecutionFlowIfNot
+114:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1456 ===
+    Successors: 
+
+1456: EX_Context
+1457:     EX_InstanceVariable [Audio]
+1478:     EX_VirtualFunction Stop
+1492: EX_PopExecutionFlow
+
+=== Block @ 1279 ===
+    Successors: 
+
+1279: EX_Context
+1280:     EX_InstanceVariable [Audio]
+1301:     EX_VirtualFunction FadeIn
+1314:         EX_FloatConst 1
+1319:         EX_FloatConst 1
+1324:         EX_FloatConst 0
+1329:         EX_ByteConst 0
+1332: EX_Let
+1341:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1350:     EX_Context
+1351:         EX_InstanceVariable [Audio]
+1372:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1382: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+1391:     EX_Self
+1392:     EX_ObjectConst import /Game/Audio/Deployables/s_laser_power_on->s_laser_power_on
+1401:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1410:     EX_RotationConst 0,0,0
+1435:     EX_FloatConst 1
+1440:     EX_FloatConst 1
+1445:     EX_FloatConst 0
+1450:     EX_NoObject
+1451:     EX_NoObject
+1452:     EX_NoObject
+1453:     EX_NoObject
+1455: EX_PopExecutionFlow
+
+=== Block @ 1532 ===
+    Successors: 1633 (JumpTrue)
+
+1532: EX_LetObj
+1533:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1542:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1551:         EX_Self
+1552:         EX_IntConst 0
+1558: EX_Let
+1567:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1576:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1585:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1594: EX_Let
+1603:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1612:     EX_PrimitiveCast 1
+1614:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1623: EX_PopExecutionFlowIfNot
+1624:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1531 ===
+    Successors: 
+
+1531: EX_PopExecutionFlow
+
+=== Block @ 1633 ===
+    Successors: 
+
+1633: EX_LocalVirtualFunction DistantShoreCheck
+1646:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1655:     EX_LocalVariable [CallFunc_DistantShoreCheck_DistantShore]
+1665: EX_Context
+1666:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1687:     EX_VirtualFunction Request_TeleportToPortalDestination
+1700:         EX_NameConst distantshore
+1713:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Objects.StringTable_Objects
+            TableKey             = object_redchair_rejection
+1810:         EX_Self
+1811:         EX_LocalVariable [CallFunc_DistantShoreCheck_DistantShore]
+1821: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Let
+24:     EX_InstanceVariable [ExtraContinenceDrainCounter]
+33:     EX_IntConst 0
+38: EX_LocalVirtualFunction DrainContinence
+51:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+61: EX_PopExecutionFlow
+
+=== Block @ 1836 ===
+    Successors: 1846 (JumpTrue)
+
+1836: EX_PopExecutionFlowIfNot
+1837:     EX_LocalVariable [K2Node_Event_TeleportSuccessful]
+
+=== Block @ 1846 ===
+    Successors: 1921 (JumpTrue)
+
+1846: EX_Let
+1855:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1864:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1873:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+1882: EX_Let
+1891:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1900:     EX_PrimitiveCast 1
+1902:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1911: EX_PopExecutionFlowIfNot
+1912:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1921 ===
+    Successors: 
+
+1921: EX_Context
+1922:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1943:     EX_VirtualFunction Client_TeleportFX
+1956:         EX_StructConst import /Script/CoreUObject->LinearColor
+1969:             EX_FloatConst 0.135417
+1974:             EX_FloatConst 0.038023
+1979:             EX_FloatConst 0
+1984:             EX_FloatConst 1
+1990:         EX_DoubleConst 5
+1999:         EX_False
+2000:         EX_False
+2001:         EX_False
+2003: EX_Context
+2004:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2025:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+2035: EX_Let
+2044:     EX_Context
+2045:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2066:         EX_InstanceVariable [CurrentContinence]
+2075:     EX_Context
+2076:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2097:         EX_InstanceVariable [MaxContinence]
+2106: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2115:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2124:     EX_IntConst 61
+2129:     EX_NameConst CurrentContinence
+2143: EX_Context
+2144:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2165:     EX_LocalVirtualFunction OnRep_CurrentContinence
+2179: EX_Context
+2180:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2201:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+2211: EX_Let
+2220:     EX_Context
+2221:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2242:         EX_InstanceVariable [ContinenceToReceive]
+2251:     EX_DoubleConst 1
+2260: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+2269:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2278:     EX_IntConst 60
+2283:     EX_NameConst ContinenceToReceive
+2297: EX_Context
+2298:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2319:     EX_LocalVirtualFunction OnRep_CurrentContinence
+2333: EX_Context
+2334:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+2355:     EX_LocalVirtualFunction Timer_ComputeContinence
+2369: EX_PopExecutionFlow
+
+=== Block @ 1493 ===
+    Successors: 653
+
+1493: EX_Jump 653
+
+=== Block @ 1822 ===
+    Successors: 15 (JumpFalse), 1836 (JumpTrue)
+
+1822: EX_JumpIfNot 15
+1827:     EX_LocalVariable [K2Node_Event_TryingToTeleport]
+
+=== Block @ 1498 ===
+    Successors: 1532 (JumpFalse), 1531 (JumpTrue)
+
+1498: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->InteractWith_A_LocalFX
+1507:     EX_LocalVariable [K2Node_Event_Hold]
+1517: EX_JumpIfNot 1532
+1522:     EX_LocalVariable [K2Node_Event_Hold]
+
+=== Block @ 708 ===
+    Successors: 1456 (JumpFalse), 1279 (JumpTrue)
+
+708: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+718: EX_LocalVirtualFunction IsPowered
+731:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+741: EX_Let
+750:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+759:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+768:         EX_DoubleConst 1
+777:         EX_DoubleConst 0
+786:         EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+796: EX_Let
+805:     EX_LocalVariable [CallFunc_SetScalarParameterValueOnMaterials_ParameterValue_ImplicitCast]
+814:     EX_PrimitiveCast 3
+816:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+825: EX_Context
+826:     EX_InstanceVariable [FurnitureMesh]
+847:     EX_FinalFunction import /Script/Engine->MeshComponent->SetScalarParameterValueOnMaterials
+856:         EX_NameConst EmissiveIntensity
+869:         EX_LocalVariable [CallFunc_SetScalarParameterValueOnMaterials_ParameterValue_ImplicitCast]
+879: EX_LetBool
+880:     EX_LocalVariable [Temp_bool_Variable]
+889:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+898: EX_LetObj
+899:     EX_LocalVariable [Temp_object_Variable_2]
+908:     EX_ObjectConst import /Game/Textures/M_SolidBlack->M_SolidBlack
+917: EX_LetObj
+918:     EX_LocalVariable [Temp_object_Variable_3]
+927:     EX_ObjectConst import /Game/Sky/M_AlienSky_DistantShore->M_AlienSky_DistantShore
+936: EX_Context
+937:     EX_InstanceVariable [FurnitureMesh]
+958:     EX_VirtualFunction SetMaterial
+971:         EX_IntConst 3
+976:         EX_SwitchValue
+983:             EX_LocalVariable [Temp_bool_Variable]
+976:             case 0:
+992:                 EX_False
+997:                 EX_LocalVariable [Temp_object_Variable_2]
+976:             case 1:
+1006:                 EX_True
+1011:                 EX_LocalVariable [Temp_object_Variable_3]
+976:             default:
+1020:                 EX_LocalVariable [K2Node_Select_Default_1]
+1030: EX_LetObj
+1031:     EX_LocalVariable [Temp_object_Variable]
+1040:     EX_ObjectConst import /Game/Models/Items/Misc/M_LaserInput->M_LaserInput
+1049: EX_LetObj
+1050:     EX_LocalVariable [Temp_object_Variable_1]
+1059:     EX_ObjectConst import /Game/Models/Items/Misc/M_LaserInput_ON->M_LaserInput_ON
+1068: EX_LetBool
+1069:     EX_LocalVariable [Temp_bool_Variable_1]
+1078:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+1087: EX_Context
+1088:     EX_InstanceVariable [FurnitureMesh]
+1109:     EX_VirtualFunction SetMaterial
+1122:         EX_IntConst 5
+1127:         EX_SwitchValue
+1134:             EX_LocalVariable [Temp_bool_Variable_1]
+1127:             case 0:
+1143:                 EX_False
+1148:                 EX_LocalVariable [Temp_object_Variable]
+1127:             case 1:
+1157:                 EX_True
+1162:                 EX_LocalVariable [Temp_object_Variable_1]
+1127:             default:
+1171:                 EX_LocalVariable [K2Node_Select_Default]
+1181: EX_Context
+1182:     EX_InstanceVariable [Storm1]
+1203:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1212:         EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+1221:         EX_False
+1223: EX_Context
+1224:     EX_InstanceVariable [Storm2]
+1245:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+1254:         EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+1263:         EX_False
+1265: EX_JumpIfNot 1456
+1270:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 707 ===
+    Successors: 
+
+707: EX_PopExecutionFlow
+
+FunctionExport GetLaserReceiverPort
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_InstanceVariable [LaserPowerCollider]
+19: EX_Return
+20:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport InteractTeleportUpdate
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Toilet_Portal:1822 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TryingToTeleport]
+27:     EX_LocalVariable [TryingToTeleport]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TeleportSuccessful]
+45:     EX_LocalVariable [TeleportSuccessful]
+54: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Toilet_Portal
+63:     EX_IntConst 1822
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport InteractWith_A_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Toilet_Portal:1498 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hold]
+9:     EX_LocalVariable [Hold]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Toilet_Portal
+27:     EX_IntConst 1498
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Toilet_Portal:708 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Toilet_Portal
+9:     EX_IntConst 708
+15: EX_Return
+16:     EX_Nothing
+

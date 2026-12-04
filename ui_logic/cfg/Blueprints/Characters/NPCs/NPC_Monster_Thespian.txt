@@ -1,0 +1,300 @@
+FunctionExport Broadcast_ReachThroughDoor
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:332 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Thespian
+9:     EX_IntConst 332
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport BroadcastPerformIgnited
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:491 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Thespian
+9:     EX_IntConst 491
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport BuffTagsUpdated
+=== Block @ 0 ===
+    Successors: 126 (JumpFalse), 93 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->BuffTagsUpdated
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+20:     EX_Context
+21:         EX_InstanceVariable [BuffDebuffComponent]
+42:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+51:             EX_StructConst import /Script/GameplayTags->GameplayTag
+64:                 EX_NameConst Buff.Ignited
+79: EX_JumpIfNot 126
+84:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 126 ===
+    Successors: 
+
+126: EX_Return
+127:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 112 (JumpFalse), 107 (JumpTrue)
+
+93: EX_JumpIfNot 112
+98:     EX_InstanceVariable [CurrentlyIgnited]
+
+=== Block @ 112 ===
+    Successors: 126
+
+112: EX_VirtualFunction BroadcastPerformIgnited
+
+=== Block @ 107 ===
+    Successors: 126
+
+107: EX_Jump 126
+
+FunctionExport CheckForHealthDebuffs
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Monster_Thespian
+=== Block @ 0 ===
+    Successors: 540 (Push), 5
+
+0: EX_PushExecutionFlow 540
+
+=== Block @ 540 ===
+    Successors: 
+
+540: EX_Return
+541:     EX_Nothing
+
+=== Block @ 87 ===
+    Successors: 118 (JumpTrue)
+
+87: EX_LetBool
+88:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+97:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+106:         EX_Self
+108: EX_PopExecutionFlowIfNot
+109:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetBool
+16:     EX_InstanceVariable [CurrentlyIgnited]
+25:     EX_False
+26: EX_PopExecutionFlow
+
+=== Block @ 118 ===
+    Successors: 
+
+118: EX_LetBool
+119:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+128:     EX_Context
+129:         EX_InstanceVariable [BuffDebuffComponent]
+150:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+159:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+172:                 EX_NameConst Debuff_Ignited
+186:             EX_True
+187:             EX_ByteConst 0
+189:             EX_False
+191: EX_PopExecutionFlow
+
+=== Block @ 27 ===
+    Successors: 87 (Push), 32
+
+27: EX_PushExecutionFlow 87
+
+=== Block @ 192 ===
+    Successors: 
+
+192: EX_LocalVirtualFunction ClearInfoOnCurrentTarget
+206: EX_PopExecutionFlow
+
+=== Block @ 332 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:192 (Latent), 449
+
+332: EX_Let
+341:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue_1]
+350:     EX_VirtualFunction PlayAnimMontage
+363:         EX_ObjectConst import /Game/Animations/Characters/Yeti/Anim_Yeti_ReachThroughDoor_Montage->Anim_Yeti_ReachThroughDoor_Montage
+372:         EX_FloatConst 1
+377:         EX_NameConst None
+391: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+400:     EX_Self
+401:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue_1]
+410:     EX_StructConst import /Script/Engine->LatentActionInfo
+423:         EX_SkipOffsetConst 192
+428:         EX_IntConst 1901196314
+433:         EX_NameConst ExecuteUbergraph_NPC_Monster_Thespian
+446:         EX_Self
+
+=== Block @ 491 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:27 (Latent), 331
+
+491: EX_Jump 450
+450: EX_Context
+451:     EX_InstanceVariable [CharacterMovement]
+472:     EX_VirtualFunction StopMovementImmediately
+486: EX_Jump 207
+207: EX_LetBool
+208:     EX_InstanceVariable [CurrentlyIgnited]
+217:     EX_True
+218: EX_Let
+227:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue]
+236:     EX_VirtualFunction PlayAnimMontage
+249:         EX_ObjectConst import /Game/Animations/Characters/Yeti/Anim_Yeti_Extinguish_Montage->Anim_Yeti_Extinguish_Montage
+258:         EX_FloatConst 1
+263:         EX_NameConst None
+277: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+286:     EX_Self
+287:     EX_FloatConst 4
+292:     EX_StructConst import /Script/Engine->LatentActionInfo
+305:         EX_SkipOffsetConst 27
+310:         EX_IntConst -176988012
+315:         EX_NameConst ExecuteUbergraph_NPC_Monster_Thespian
+328:         EX_Self
+
+=== Block @ 496 ===
+    Successors: 
+
+496: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Tarasque->NPC_Monster_Tarasque_C->ReceiveBeginPlay
+506: EX_Context
+507:     EX_InstanceVariable [AbioticTargetingComponent_Sockets]
+528:     EX_FinalFunction import /Script/AbioticFactor->AbioticTargetingComponent->SetEnabled
+537:         EX_False
+539: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 32 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:15 (Latent), 86
+
+32: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+41:     EX_Self
+42:     EX_FloatConst 0.75
+47:     EX_StructConst import /Script/Engine->LatentActionInfo
+60:         EX_SkipOffsetConst 15
+65:         EX_IntConst 1380062502
+70:         EX_NameConst ExecuteUbergraph_NPC_Monster_Thespian
+83:         EX_Self
+
+=== Block @ 449 ===
+    Successors: 
+
+449: EX_PopExecutionFlow
+
+=== Block @ 331 ===
+    Successors: 
+
+331: EX_PopExecutionFlow
+
+=== Block @ 86 ===
+    Successors: 
+
+86: EX_PopExecutionFlow
+
+FunctionExport FindBonesParentLimb
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Limb]
+18:     EX_ByteConst 4
+20: EX_Return
+21:     EX_Nothing
+
+FunctionExport GetStaggerDirection
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [Temp_byte_Variable]
+18:     EX_ByteConst 2
+20: EX_Let
+29:     EX_LocalVariable [Temp_byte_Variable_1]
+38:     EX_ByteConst 1
+40: EX_Let
+49:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+58:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+67:         EX_IntConst 0
+72:         EX_IntConst 2
+78: EX_Let
+87:     EX_LocalVariable [Temp_byte_Variable_2]
+96:     EX_ByteConst 0
+98: EX_Let
+107:     EX_LocalVariable [Temp_int_Variable]
+116:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+125: EX_Let
+134:     EX_LocalOutVariable [ReturnValue]
+143:     EX_SwitchValue
+150:         EX_LocalVariable [Temp_int_Variable]
+143:         case 0:
+159:             EX_IntConst 0
+168:             EX_LocalVariable [Temp_byte_Variable_2]
+143:         case 1:
+177:             EX_IntConst 1
+186:             EX_LocalVariable [Temp_byte_Variable_1]
+143:         case 2:
+195:             EX_IntConst 2
+204:             EX_LocalVariable [Temp_byte_Variable]
+143:         default:
+213:             EX_LocalVariable [K2Node_Select_Default]
+222: EX_Return
+223:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport IsNPCBusy
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsNPCBusy_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Tarasque->NPC_Monster_Tarasque_C->IsNPCBusy
+20: EX_LetBool
+21:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+30:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+39:         EX_LocalVariable [CallFunc_IsNPCBusy_ReturnValue]
+48:         EX_InstanceVariable [CurrentlyIgnited]
+58: EX_LetBool
+59:     EX_LocalOutVariable [ReturnValue]
+68:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+77: EX_Return
+78:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport PerformDoorReach
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_ReturnValue]
+10:     EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocationAndRotation
+19:         EX_LocalVariable [Location]
+28:         EX_LocalVariable [Rotation]
+37:         EX_False
+38:         EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_SweepHitResult]
+47:         EX_True
+49: EX_VirtualFunction Broadcast_ReachThroughDoor
+63: EX_LetBool
+64:     EX_LocalOutVariable [ReturnValue]
+73:     EX_True
+74: EX_Return
+75:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Thespian:496 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Thespian
+9:     EX_IntConst 496
+15: EX_Return
+16:     EX_Nothing
+

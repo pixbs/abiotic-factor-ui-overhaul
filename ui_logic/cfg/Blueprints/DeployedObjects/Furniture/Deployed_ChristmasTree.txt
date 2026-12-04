@@ -1,0 +1,138 @@
+FunctionExport ExecuteUbergraph_Deployed_ChristmasTree
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 359 ===
+    Successors: 
+
+359: EX_VirtualFunction SetActorTickEnabled
+372:     EX_False
+374: EX_Context
+375:     EX_InstanceVariable [TreeMusic]
+396:     EX_VirtualFunction SetActive
+409:         EX_False
+410:         EX_False
+412: EX_Jump 110
+110: EX_LetObj
+111:     EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+120:     EX_Context
+121:         EX_InstanceVariable [FurnitureMesh]
+142:         EX_VirtualFunction GetMaterial
+155:             EX_IntConst 0
+161: EX_LetObj
+162:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+171:     EX_Context
+172:         EX_InstanceVariable [FurnitureMesh]
+193:         EX_VirtualFunction CreateDynamicMaterialInstance
+206:             EX_IntConst 0
+211:             EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+220:             EX_NameConst None
+234: EX_Let
+243:     EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+252:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_BoolToDouble
+261:         EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+271: EX_Let
+280:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+289:     EX_PrimitiveCast 3
+291:         EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+300: EX_Context
+301:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+322:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+331:         EX_NameConst EmissiveIntensity
+344:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+354: EX_Jump 639
+639: EX_Return
+640:     EX_Nothing
+
+=== Block @ 57 ===
+    Successors: 110
+
+57: EX_VirtualFunction SetActorTickEnabled
+70:     EX_True
+72: EX_Context
+73:     EX_InstanceVariable [TreeMusic]
+94:     EX_VirtualFunction SetActive
+107:         EX_True
+108:         EX_False
+
+=== Block @ 417 ===
+    Successors: 639
+
+417: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveTick
+426:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+436: EX_Let
+445:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+454:     EX_PrimitiveCast 4
+456:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+465: EX_Let
+474:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+483:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+492:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+501:         EX_DoubleConst 30
+511: EX_Let
+520:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+529:     EX_PrimitiveCast 3
+531:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+540: EX_Let
+549:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+558:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+567:         EX_FloatConst 0
+572:         EX_FloatConst 0
+577:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+587: EX_Context
+588:     EX_InstanceVariable [SM_ChristmasTree_Star]
+609:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+618:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+627:         EX_False
+628:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+637:         EX_False
+
+=== Block @ 10 ===
+    Successors: 359 (JumpFalse), 57 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+20: EX_LocalVirtualFunction IsPowered
+33:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+43: EX_JumpIfNot 359
+48:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [FurnitureMesh]
+19:     EX_InstanceVariable [SM_ChristmasTree_Star]
+29: EX_Let
+38:     EX_LocalOutVariable [Components]
+47:     EX_LocalVariable [K2Node_MakeArray_Array]
+56: EX_LetBool
+57:     EX_LocalOutVariable [DontHighlightPowerCord]
+66:     EX_False
+67: EX_Return
+68:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ChristmasTree:417 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ChristmasTree
+27:     EX_IntConst 417
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ChristmasTree:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ChristmasTree
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+

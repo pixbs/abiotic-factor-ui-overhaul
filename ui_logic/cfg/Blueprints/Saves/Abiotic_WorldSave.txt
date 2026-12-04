@@ -1,0 +1,581 @@
+FunctionExport AddWorldFlag
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_WorldSave:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_WorldFlagToSet]
+9:     EX_LocalVariable [WorldFlagToSet]
+18: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_WorldSave
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ApplyVersion2Upgrade
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_True
+11: EX_Return
+12:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ExecuteUbergraph_Abiotic_WorldSave
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue]
+28:     EX_CallMath import /Script/AbioticFactor->WorldFlagHandleFunctionLibrary->BreakWorldFlagRowHandle
+37:         EX_LocalVariable [K2Node_CustomEvent_WorldFlagToSet]
+47: EX_Let
+56:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue]
+65:     EX_Context
+66:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+87:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+96:             EX_InstanceVariable [WorldFlags]
+105:             EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue]
+115: EX_Return
+116:     EX_Nothing
+
+FunctionExport GenerateLevelGUID
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_NewGuid_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetGuidLibrary->NewGuid
+28: EX_Let
+37:     EX_LocalVariable [CallFunc_Conv_GuidToString_ReturnValue]
+46:     EX_CallMath import /Script/Engine->KismetGuidLibrary->Conv_GuidToString
+55:         EX_LocalVariable [CallFunc_NewGuid_ReturnValue]
+65: EX_Let
+74:     EX_InstanceVariable [LevelGUID]
+83:     EX_LocalVariable [CallFunc_Conv_GuidToString_ReturnValue]
+92: EX_Return
+93:     EX_Nothing
+
+FunctionExport ResetButtonMap
+=== Block @ 0 ===
+    Successors: 597 (Push), 5
+
+0: EX_PushExecutionFlow 597
+
+=== Block @ 597 ===
+    Successors: 
+
+597: EX_Return
+598:     EX_Nothing
+
+=== Block @ 219 ===
+    Successors: 403 (Push), 251
+
+219: EX_Let
+228:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+237:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+246: EX_PushExecutionFlow 403
+
+=== Block @ 403 ===
+    Successors: 219 (JumpTrue)
+
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+421:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+430:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+439:         EX_IntConst 1
+445: EX_Let
+454:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+463:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+472: EX_Jump 112
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+130:     EX_Context
+131:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+152:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+161:             EX_LocalVariable [CallFunc_Map_Keys_Keys]
+171: EX_LetBool
+172:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+190:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+199:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+209: EX_PopExecutionFlowIfNot
+210:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 477 ===
+    Successors: 
+
+477: EX_Context
+478:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+499:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+508:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+517:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+526:         EX_LocalVariable [CallFunc_Array_Get_Item]
+536: EX_LetBool
+537:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+546:     EX_Context
+547:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+568:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+577:             EX_InstanceVariable [ButtonMap]
+586:             EX_LocalVariable [CallFunc_Array_Get_Item]
+596: EX_PopExecutionFlow
+
+=== Block @ 402 ===
+    Successors: 
+
+402: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 112
+
+5: EX_SetArray
+6:     EX_LocalVariable [CallFunc_Map_Keys_Keys]
+16: EX_Context
+17:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+38:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Keys
+47:         EX_InstanceVariable [ButtonMap]
+56:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+66: EX_Let
+75:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+84:     EX_IntConst 0
+89: EX_Let
+98:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+107:     EX_IntConst 0
+
+=== Block @ 251 ===
+    Successors: 477 (JumpFalse), 402 (JumpTrue)
+
+251: EX_Context
+252:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+273:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+282:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+291:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+300:         EX_LocalVariable [CallFunc_Array_Get_Item]
+310: EX_LetBool
+311:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+320:     EX_Context
+321:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+342:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+351:             EX_InstanceVariable [ButtonMap]
+360:             EX_LocalVariable [CallFunc_Array_Get_Item]
+369:             EX_LocalVariable [CallFunc_Map_Find_Value]
+379: EX_JumpIfNot 477
+384:     EX_StructMemberContext [bNoReset]
+393:         EX_LocalVariable [CallFunc_Map_Find_Value]
+
+FunctionExport ResetDeployedObjectMap
+=== Block @ 0 ===
+    Successors: 912 (Push), 5
+
+0: EX_PushExecutionFlow 912
+
+=== Block @ 912 ===
+    Successors: 
+
+912: EX_Return
+913:     EX_Nothing
+
+=== Block @ 344 ===
+    Successors: 528 (Push), 376
+
+344: EX_Let
+353:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+362:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+371: EX_PushExecutionFlow 528
+
+=== Block @ 528 ===
+    Successors: 344 (JumpTrue)
+
+528: EX_Let
+537:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+546:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+555:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+564:         EX_IntConst 1
+570: EX_Let
+579:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+588:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+597: EX_Jump 237
+237: EX_Let
+246:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+255:     EX_Context
+256:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+277:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+286:             EX_LocalVariable [CallFunc_Map_Keys_Keys]
+296: EX_LetBool
+297:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+306:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+315:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+324:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+334: EX_PopExecutionFlowIfNot
+335:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 602 ===
+    Successors: 792 (JumpFalse), 791 (JumpTrue)
+
+602: EX_Context
+603:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+624:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+633:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+642:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+651:         EX_LocalVariable [CallFunc_Array_Get_Item]
+661: EX_LetBool
+662:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+671:     EX_Context
+672:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+693:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+702:             EX_InstanceVariable [DeployedObjectMap]
+711:             EX_LocalVariable [CallFunc_Array_Get_Item]
+720:             EX_LocalVariable [CallFunc_Map_Find_Value]
+730: EX_LetBool
+731:     EX_LocalVariable [CallFunc_EqualEqual_SoftClassReference_ReturnValue]
+740:     EX_CallMath import /Script/Engine->KismetSystemLibrary->EqualEqual_SoftClassReference
+749:         EX_LocalVariable [GatekeeperForceFieldClass]
+758:         EX_StructMemberContext [DeployableClass]
+767:             EX_LocalVariable [CallFunc_Map_Find_Value]
+777: EX_JumpIfNot 792
+782:     EX_LocalVariable [CallFunc_EqualEqual_SoftClassReference_ReturnValue]
+
+=== Block @ 527 ===
+    Successors: 
+
+527: EX_PopExecutionFlow
+
+=== Block @ 792 ===
+    Successors: 
+
+792: EX_Context
+793:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+814:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+823:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+832:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+841:         EX_LocalVariable [CallFunc_Array_Get_Item]
+851: EX_LetBool
+852:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+861:     EX_Context
+862:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+883:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+892:             EX_InstanceVariable [DeployedObjectMap]
+901:             EX_LocalVariable [CallFunc_Array_Get_Item]
+911: EX_PopExecutionFlow
+
+=== Block @ 791 ===
+    Successors: 
+
+791: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 237
+
+5: EX_Let
+14:     EX_LocalVariable [GatekeeperForceFieldClass]
+23:     EX_SoftObjectConst
+24:         EX_StringConst /Game/Blueprints/DeployedObjects/Furniture/Deployed_GatekeeperForceField.Deployed_GatekeeperForceField_C
+130: EX_SetArray
+131:     EX_LocalVariable [CallFunc_Map_Keys_Keys]
+141: EX_Context
+142:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+163:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Keys
+172:         EX_InstanceVariable [DeployedObjectMap]
+181:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+191: EX_Let
+200:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+209:     EX_IntConst 0
+214: EX_Let
+223:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+232:     EX_IntConst 0
+
+=== Block @ 376 ===
+    Successors: 602 (JumpFalse), 527 (JumpTrue)
+
+376: EX_Context
+377:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+398:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+407:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+416:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+425:         EX_LocalVariable [CallFunc_Array_Get_Item]
+435: EX_LetBool
+436:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+445:     EX_Context
+446:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+467:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+476:             EX_InstanceVariable [DeployedObjectMap]
+485:             EX_LocalVariable [CallFunc_Array_Get_Item]
+494:             EX_LocalVariable [CallFunc_Map_Find_Value]
+504: EX_JumpIfNot 602
+509:     EX_StructMemberContext [bNoResetVignette]
+518:         EX_LocalVariable [CallFunc_Map_Find_Value]
+
+FunctionExport ResetSecurityDoorMap
+=== Block @ 0 ===
+    Successors: 597 (Push), 5
+
+0: EX_PushExecutionFlow 597
+
+=== Block @ 597 ===
+    Successors: 
+
+597: EX_Return
+598:     EX_Nothing
+
+=== Block @ 219 ===
+    Successors: 403 (Push), 251
+
+219: EX_Let
+228:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+237:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+246: EX_PushExecutionFlow 403
+
+=== Block @ 403 ===
+    Successors: 219 (JumpTrue)
+
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+421:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+430:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+439:         EX_IntConst 1
+445: EX_Let
+454:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+463:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+472: EX_Jump 112
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+130:     EX_Context
+131:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+152:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+161:             EX_LocalVariable [CallFunc_Map_Keys_Keys]
+171: EX_LetBool
+172:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+190:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+199:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+209: EX_PopExecutionFlowIfNot
+210:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 477 ===
+    Successors: 
+
+477: EX_Context
+478:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+499:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+508:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+517:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+526:         EX_LocalVariable [CallFunc_Array_Get_Item]
+536: EX_LetBool
+537:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+546:     EX_Context
+547:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+568:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+577:             EX_InstanceVariable [SecurityDoorMap]
+586:             EX_LocalVariable [CallFunc_Array_Get_Item]
+596: EX_PopExecutionFlow
+
+=== Block @ 402 ===
+    Successors: 
+
+402: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 112
+
+5: EX_SetArray
+6:     EX_LocalVariable [CallFunc_Map_Keys_Keys]
+16: EX_Context
+17:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+38:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Keys
+47:         EX_InstanceVariable [SecurityDoorMap]
+56:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+66: EX_Let
+75:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+84:     EX_IntConst 0
+89: EX_Let
+98:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+107:     EX_IntConst 0
+
+=== Block @ 251 ===
+    Successors: 477 (JumpFalse), 402 (JumpTrue)
+
+251: EX_Context
+252:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+273:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+282:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+291:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+300:         EX_LocalVariable [CallFunc_Array_Get_Item]
+310: EX_LetBool
+311:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+320:     EX_Context
+321:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+342:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+351:             EX_InstanceVariable [SecurityDoorMap]
+360:             EX_LocalVariable [CallFunc_Array_Get_Item]
+369:             EX_LocalVariable [CallFunc_Map_Find_Value]
+379: EX_JumpIfNot 477
+384:     EX_StructMemberContext [bNoReset]
+393:         EX_LocalVariable [CallFunc_Map_Find_Value]
+
+FunctionExport ResetSimpleDoorMap
+=== Block @ 0 ===
+    Successors: 597 (Push), 5
+
+0: EX_PushExecutionFlow 597
+
+=== Block @ 597 ===
+    Successors: 
+
+597: EX_Return
+598:     EX_Nothing
+
+=== Block @ 219 ===
+    Successors: 403 (Push), 251
+
+219: EX_Let
+228:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+237:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+246: EX_PushExecutionFlow 403
+
+=== Block @ 403 ===
+    Successors: 219 (JumpTrue)
+
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+421:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+430:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+439:         EX_IntConst 1
+445: EX_Let
+454:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+463:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+472: EX_Jump 112
+112: EX_Let
+121:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+130:     EX_Context
+131:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+152:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+161:             EX_LocalVariable [CallFunc_Map_Keys_Keys]
+171: EX_LetBool
+172:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+190:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+199:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+209: EX_PopExecutionFlowIfNot
+210:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 477 ===
+    Successors: 
+
+477: EX_Context
+478:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+499:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+508:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+517:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+526:         EX_LocalVariable [CallFunc_Array_Get_Item]
+536: EX_LetBool
+537:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+546:     EX_Context
+547:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+568:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+577:             EX_InstanceVariable [DoorMap]
+586:             EX_LocalVariable [CallFunc_Array_Get_Item]
+596: EX_PopExecutionFlow
+
+=== Block @ 402 ===
+    Successors: 
+
+402: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 112
+
+5: EX_SetArray
+6:     EX_LocalVariable [CallFunc_Map_Keys_Keys]
+16: EX_Context
+17:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+38:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Keys
+47:         EX_InstanceVariable [DoorMap]
+56:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+66: EX_Let
+75:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+84:     EX_IntConst 0
+89: EX_Let
+98:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+107:     EX_IntConst 0
+
+=== Block @ 251 ===
+    Successors: 477 (JumpFalse), 402 (JumpTrue)
+
+251: EX_Context
+252:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+273:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+282:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+291:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+300:         EX_LocalVariable [CallFunc_Array_Get_Item]
+310: EX_LetBool
+311:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+320:     EX_Context
+321:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+342:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+351:             EX_InstanceVariable [DoorMap]
+360:             EX_LocalVariable [CallFunc_Array_Get_Item]
+369:             EX_LocalVariable [CallFunc_Map_Find_Value]
+379: EX_JumpIfNot 477
+384:     EX_StructMemberContext [bNoReset]
+393:         EX_LocalVariable [CallFunc_Map_Find_Value]
+
+FunctionExport ResetVignette
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction ResetSimpleDoorMap
+14: EX_LocalVirtualFunction ResetDeployedObjectMap
+28: EX_Context
+29:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+50:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+59:         EX_InstanceVariable [ResourceNodeMap]
+69: EX_Context
+70:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+91:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+100:         EX_InstanceVariable [DestructibleMap]
+110: EX_LocalVirtualFunction ResetSecurityDoorMap
+124: EX_Context
+125:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+146:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+155:         EX_InstanceVariable [ElevatorMap]
+165: EX_LocalVirtualFunction ResetButtonMap
+179: EX_Context
+180:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+201:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+210:         EX_InstanceVariable [TriggerMap]
+220: EX_Context
+221:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+242:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+251:         EX_InstanceVariable [NPCSpawnMap]
+261: EX_Context
+262:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+283:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+292:         EX_InstanceVariable [VehicleMap]
+302: EX_Context
+303:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+324:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+333:         EX_InstanceVariable [TramMap]
+343: EX_Context
+344:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+365:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+374:         EX_InstanceVariable [DestroyedActorPaths]
+384: EX_Context
+385:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+406:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+415:         EX_InstanceVariable [PetNPCMap]
+425: EX_Context
+426:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+447:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+456:         EX_InstanceVariable [CorpseMap]
+466: EX_Context
+467:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+488:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Clear
+497:         EX_InstanceVariable [TravelingNPCMap]
+507: EX_LocalVirtualFunction GenerateLevelGUID
+521: EX_Return
+522:     EX_Nothing
+

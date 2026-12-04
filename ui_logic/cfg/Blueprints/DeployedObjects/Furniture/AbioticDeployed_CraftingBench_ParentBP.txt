@@ -1,0 +1,1075 @@
+FunctionExport AddUpgrade
+=== Block @ 0 ===
+    Successors: 625 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 625
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 625 ===
+    Successors: 
+
+625: EX_Return
+626:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 87 (JumpFalse), 82 (JumpTrue)
+
+35: EX_LetBool
+36:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+45:     EX_LocalVirtualFunction Has Upgrade
+58:         EX_LocalVariable [Upgrade]
+68: EX_JumpIfNot 87
+73:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+
+=== Block @ 87 ===
+    Successors: 174 (JumpFalse), 169 (JumpTrue)
+
+87: EX_CallMath import /Script/AbioticFactor->BenchUpgradeHandleFunctionLibrary->GetBenchUpgradeRow
+96:     EX_LocalVariable [Upgrade]
+105:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+114:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+124: EX_LetBool
+125:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+134:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+143:         EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+152:         EX_ByteConst 0
+155: EX_JumpIfNot 174
+160:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 82 ===
+    Successors: 625
+
+82: EX_Jump 625
+
+=== Block @ 174 ===
+    Successors: 625
+
+174: EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->AddGameplayTag
+183:     EX_InstanceVariable [UpgradeTagContainer]
+192:     EX_StructMemberContext [GameplayTag]
+201:         EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+211: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+220:     EX_Self
+221:     EX_IntConst 27
+226:     EX_NameConst UpgradeTagContainer
+240: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+250: EX_Let
+259:     EX_InstanceVariable [UpgradeTagContainer]
+268:     EX_InstanceVariable [UpgradeTagContainer]
+277: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+286:     EX_Self
+287:     EX_IntConst 27
+292:     EX_NameConst UpgradeTagContainer
+306: EX_LocalVirtualFunction OnRep_UpgradeTagContainer
+320: EX_Let
+329:     EX_LocalVariable [CallFunc_AddTagToChangeableData_ReturnValue]
+338:     EX_Context
+339:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+360:         EX_LocalVirtualFunction AddTagToChangeableData
+373:             EX_InstanceVariable [ChangeableData]
+382:             EX_StructMemberContext [GameplayTag]
+391:                 EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+400:             EX_Self
+402: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+411:     EX_Self
+412:     EX_IntConst 10
+417:     EX_NameConst ChangeableData
+431: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+441: EX_Let
+450:     EX_InstanceVariable [ChangeableData]
+459:     EX_LocalVariable [CallFunc_AddTagToChangeableData_ReturnValue]
+468: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+477:     EX_Self
+478:     EX_IntConst 10
+483:     EX_NameConst ChangeableData
+497: EX_LocalVirtualFunction SaveDeployable
+510:     EX_False
+512: EX_LetObj
+513:     EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+522:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetGameInstanceSubsystem
+531:         EX_Self
+532:         EX_ObjectConst import /Script/AbioticFactor->AnalyticsSubsystem
+542: EX_Let
+551:     EX_LocalVariable [CallFunc_BreakBenchUpgradeRowHandle_ReturnValue]
+560:     EX_CallMath import /Script/AbioticFactor->BenchUpgradeHandleFunctionLibrary->BreakBenchUpgradeRowHandle
+569:         EX_LocalVariable [Upgrade]
+579: EX_Context
+580:     EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+601:     EX_FinalFunction import /Script/AbioticFactor->AnalyticsSubsystem->TriggerBenchUpgradeEvent
+610:         EX_LocalVariable [CallFunc_BreakBenchUpgradeRowHandle_ReturnValue]
+619:         EX_IntConst 1
+
+=== Block @ 169 ===
+    Successors: 625
+
+169: EX_Jump 625
+
+FunctionExport Broadcast_BenchUpgradeInteraction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP:1788 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_BenchUpgradeTag]
+9:     EX_LocalVariable [BenchUpgradeTag]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Duration]
+27:     EX_LocalVariable [Duration]
+36: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+45:     EX_IntConst 1788
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->CanInteractWith_A
+9:     EX_LocalVariable [HitComponent]
+18:     EX_LocalVariable [CallFunc_CanInteractWith_A_Success]
+27:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalCrosshairIcon]
+36:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalTextLines]
+46: EX_Let
+55:     EX_LocalVariable [CallFunc_CreateScrewdriverBuildLines_ReturnValue]
+64:     EX_LocalVirtualFunction CreateScrewdriverBuildLines
+78: EX_LetBool
+79:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+88:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+97:         EX_InstanceVariable [ConstructionModeActive]
+107: EX_LetBool
+108:     EX_LocalOutVariable [Success]
+117:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+126: EX_LetObj
+127:     EX_LocalOutVariable [OptionalCrosshairIcon]
+136:     EX_LocalVariable [CallFunc_CanInteractWith_A_OptionalCrosshairIcon]
+145: EX_Let
+154:     EX_LocalOutVariable [OptionalTextLines]
+163:     EX_LocalVariable [CallFunc_CreateScrewdriverBuildLines_ReturnValue]
+172: EX_Return
+173:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+=== Block @ 0 ===
+    Successors: 2001 (Push), 5
+
+0: EX_PushExecutionFlow 2001
+
+=== Block @ 2001 ===
+    Successors: 
+
+2001: EX_Return
+2002:     EX_Nothing
+
+=== Block @ 378 ===
+    Successors: 611 (Push), 410
+
+378: EX_Let
+387:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+396:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+405: EX_PushExecutionFlow 611
+
+=== Block @ 611 ===
+    Successors: 378 (JumpTrue)
+
+611: EX_Let
+620:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+629:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+638:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+647:         EX_IntConst 1
+653: EX_Let
+662:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+671:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+680: EX_Jump 167
+167: EX_LetBool
+168:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+177:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+186:         EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+196: EX_Let
+205:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+214:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+223:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+233: EX_Let
+242:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+251:     EX_Context
+252:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+273:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+282:             EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+292: EX_LetBool
+293:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+302:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+311:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+320:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+330: EX_LetBool
+331:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+340:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+349:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+358:         EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+368: EX_PopExecutionFlowIfNot
+369:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+=== Block @ 685 ===
+    Successors: 742 (JumpTrue)
+
+685: EX_LetBool
+686:     EX_LocalVariable [CallFunc_EqualEqual_GameplayTag_ReturnValue]
+695:     EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->EqualEqual_GameplayTag
+704:         EX_StructMemberContext [GameplayTag]
+713:             EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+722:         EX_LocalVariable [K2Node_CustomEvent_BenchUpgradeTag]
+732: EX_PopExecutionFlowIfNot
+733:     EX_LocalVariable [CallFunc_EqualEqual_GameplayTag_ReturnValue]
+
+=== Block @ 610 ===
+    Successors: 
+
+610: EX_PopExecutionFlow
+
+=== Block @ 742 ===
+    Successors: 899 (JumpTrue)
+
+742: EX_Let
+751:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+760:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+769:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+779: EX_Context
+780:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+801:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+810:         EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+819:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+828:         EX_LocalVariable [CallFunc_Array_Get_Item]
+838: EX_LetBool
+839:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+848:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+857:         EX_Context
+858:             EX_LocalVariable [CallFunc_Array_Get_Item]
+879:             EX_InstanceVariable [ChildActor]
+889: EX_PopExecutionFlowIfNot
+890:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 899 ===
+    Successors: 1092 (JumpTrue)
+
+899: EX_Let
+908:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+917:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+926:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+936: EX_Context
+937:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+958:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+967:         EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+976:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+985:         EX_LocalVariable [CallFunc_Array_Get_Item]
+995: EX_Let
+1004:     EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+1013:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/BenchUpgrades/BenchUpgrade_ParentBP->BenchUpgrade_ParentBP_C
+1022:         EX_Context
+1023:             EX_LocalVariable [CallFunc_Array_Get_Item]
+1044:             EX_InstanceVariable [ChildActor]
+1053: EX_Let
+1062:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1071:     EX_PrimitiveCast 1
+1073:         EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+1082: EX_PopExecutionFlowIfNot
+1083:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1092 ===
+    Successors: 
+
+1092: EX_Context
+1093:     EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+1114:     EX_LocalVirtualFunction Local_ToggleBenchUpgrade
+1127:         EX_LocalVariable [K2Node_CustomEvent_Duration]
+1137: EX_LetBool
+1138:     EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+1147:     EX_True
+1148: EX_PopExecutionFlow
+
+=== Block @ 1244 ===
+    Successors: 1345 (JumpTrue)
+
+1244: EX_LetObj
+1245:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1254:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1263:         EX_Self
+1264:         EX_IntConst 0
+1270: EX_Let
+1279:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1288:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1297:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1306: EX_Let
+1315:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1324:     EX_PrimitiveCast 1
+1326:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1335: EX_PopExecutionFlowIfNot
+1336:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1243 ===
+    Successors: 
+
+1243: EX_PopExecutionFlow
+
+=== Block @ 1345 ===
+    Successors: 1405 (JumpFalse), 1404 (JumpTrue)
+
+1345: EX_LocalVirtualFunction IsPowered
+1358:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+1368: EX_JumpIfNot 1405
+1373:     EX_Context
+1374:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1395:         EX_InstanceVariable [IsInventoryOpen]
+
+=== Block @ 1405 ===
+    Successors: 1565 (JumpFalse), 1419 (JumpTrue)
+
+1405: EX_JumpIfNot 1565
+1410:     EX_InstanceVariable [SupportsUpgrades]
+
+=== Block @ 1404 ===
+    Successors: 
+
+1404: EX_PopExecutionFlow
+
+=== Block @ 1565 ===
+    Successors: 
+
+1565: EX_SetArray
+1566:     EX_LocalVariable [K2Node_MakeArray_Array]
+1575:     EX_InstanceVariable [BenchDataTableRow]
+1585: EX_LetBool
+1586:     EX_LocalVariable [Temp_bool_Variable]
+1595:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+1604: EX_SetArray
+1605:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+1615: EX_Context
+1616:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1637:     EX_LocalVirtualFunction ToggleInventory
+1650:         EX_False
+1651:         EX_InstanceVariable [CraftBenchMode]
+1660:         EX_SwitchValue
+1667:             EX_LocalVariable [Temp_bool_Variable]
+1660:             case 0:
+1676:                 EX_False
+1681:                 EX_LocalVariable [K2Node_MakeArray_Array_1]
+1660:             case 1:
+1690:                 EX_True
+1695:                 EX_LocalVariable [K2Node_MakeArray_Array]
+1660:             default:
+1704:                 EX_LocalVariable [K2Node_Select_Default]
+1713:         EX_NoObject
+1714:         EX_False
+1716: EX_PopExecutionFlow
+
+=== Block @ 1419 ===
+    Successors: 1565 (JumpFalse), 1484 (JumpTrue)
+
+1419: EX_LetBool
+1420:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+1429:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1438:         EX_Context
+1439:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1460:             EX_InstanceVariable [InventoryReference]
+1470: EX_JumpIfNot 1565
+1475:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 1484 ===
+    Successors: 1565
+
+1484: EX_Context
+1485:     EX_Context
+1486:         EX_Context
+1487:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1508:             EX_InstanceVariable [InventoryReference]
+1529:         EX_InstanceVariable [W_Inventory_CraftingArea]
+1550:     EX_LocalVirtualFunction SetBenchReference
+1563:         EX_Self
+
+=== Block @ 1758 ===
+    Successors: 
+
+1758: EX_Jump 59
+59: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+69: EX_Let
+78:     EX_InstanceVariable [UpgradeTagContainer]
+87:     EX_StructMemberContext [GameplayTags]
+96:         EX_InstanceVariable [ChangeableData]
+105: EX_Jump 15
+15: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+24:     EX_Self
+25:     EX_IntConst 27
+30:     EX_NameConst UpgradeTagContainer
+44: EX_LocalVirtualFunction OnRep_UpgradeTagContainer
+58: EX_PopExecutionFlow
+
+=== Block @ 1896 ===
+    Successors: 
+
+1896: EX_Let
+1905:     EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+1914:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->BreakGlobalItemRowHandle
+1923:         EX_InstanceVariable [DeconstructedItemData]
+1933: EX_Context
+1934:     EX_Context
+1935:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1956:         EX_InstanceVariable [CharacterProgressionComponent]
+1977:     EX_VirtualFunction Server_CheckNewItemPickedUp
+1990:         EX_LocalVariable [CallFunc_BreakGlobalItemRowHandle_ReturnValue]
+2000: EX_PopExecutionFlow
+
+=== Block @ 1788 ===
+    Successors: 167
+
+1788: EX_Jump 110
+110: EX_LetBool
+111:     EX_LocalVariable [Temp_bool_True_if_break_was_hit_Variable]
+120:     EX_False
+121: EX_Let
+130:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+139:     EX_IntConst 0
+144: EX_Let
+153:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+162:     EX_IntConst 0
+
+=== Block @ 1793 ===
+    Successors: 1896 (JumpTrue)
+
+1793: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->InteractWith_A
+1802:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+1811:     EX_LocalVariable [K2Node_Event_ComponentUsed]
+1821: EX_Let
+1830:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1839:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1848:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+1857: EX_Let
+1866:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+1875:     EX_PrimitiveCast 1
+1877:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+1886: EX_PopExecutionFlowIfNot
+1887:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 1149 ===
+    Successors: 1244 (JumpFalse), 1243 (JumpTrue)
+
+1149: EX_LetBool
+1150:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+1159:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+1168:         EX_Self
+1170: EX_LetBool
+1171:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1180:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1189:         EX_Self
+1191: EX_LetBool
+1192:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+1201:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1210:         EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+1219:         EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1229: EX_JumpIfNot 1244
+1234:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1717 ===
+    Successors: 1758 (JumpTrue)
+
+1717: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveBeginPlay
+1727: EX_LetBool
+1728:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+1737:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1746:         EX_Self
+1748: EX_PopExecutionFlowIfNot
+1749:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 1763 ===
+    Successors: 
+
+1763: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+1773: EX_LocalVirtualFunction UpdateUpgradePowerStates
+1787: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 410 ===
+    Successors: 685 (JumpFalse), 610 (JumpTrue)
+
+410: EX_Let
+419:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+428:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+437:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+447: EX_Context
+448:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+469:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+478:         EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+487:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+496:         EX_LocalVariable [CallFunc_Array_Get_Item]
+506: EX_CallMath import /Script/AbioticFactor->BenchUpgradeHandleFunctionLibrary->GetBenchUpgradeRow
+515:     EX_Context
+516:         EX_LocalVariable [CallFunc_Array_Get_Item]
+537:         EX_InstanceVariable [BenchUpgrade]
+546:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+555:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+565: EX_LetBool
+566:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+575:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+584:         EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+593:         EX_ByteConst 0
+596: EX_JumpIfNot 685
+601:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+FunctionExport GetDamageReduction
+=== Block @ 0 ===
+    Successors: 180 (JumpFalse), 102 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->GetDamageReduction
+9:     EX_LocalVariable [BaseDamage]
+18:     EX_LocalVariable [DamageTypeMultiplier]
+27:     EX_LocalVariable [CallFunc_GetDamageReduction_FinalDamageToApply]
+37: EX_LetBool
+38:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+47:     EX_LocalVirtualFunction Has Upgrade
+60:         EX_StructConst import /Script/AbioticFactor->BenchUpgradeRowHandle
+73:             EX_NameConst TougherBench
+88: EX_JumpIfNot 180
+93:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+
+=== Block @ 180 ===
+    Successors: 
+
+180: EX_Let
+189:     EX_LocalOutVariable [FinalDamageToApply]
+198:     EX_LocalVariable [CallFunc_GetDamageReduction_FinalDamageToApply]
+207: EX_Return
+208:     EX_Nothing
+
+=== Block @ 102 ===
+    Successors: 207
+
+102: EX_Let
+111:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+120:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+129:         EX_LocalVariable [CallFunc_GetDamageReduction_FinalDamageToApply]
+138:         EX_DoubleConst 0.7
+148: EX_Let
+157:     EX_LocalOutVariable [FinalDamageToApply]
+166:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+175: EX_Jump 207
+
+FunctionExport Has Upgrade
+=== Block @ 0 ===
+    Successors: 175 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+19:         EX_LocalVariable [Upgrade]
+29: EX_JumpIfNot 175
+34:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 175 ===
+    Successors: 
+
+175: EX_LetBool
+176:     EX_LocalOutVariable [ReturnValue]
+185:     EX_False
+186: EX_Jump 258
+258: EX_Return
+259:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 43 ===
+    Successors: 191 (JumpFalse), 125 (JumpTrue)
+
+43: EX_CallMath import /Script/AbioticFactor->BenchUpgradeHandleFunctionLibrary->GetBenchUpgradeRow
+52:     EX_LocalVariable [Upgrade]
+61:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+70:     EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+80: EX_LetBool
+81:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+90:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+99:         EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+108:         EX_ByteConst 0
+111: EX_JumpIfNot 191
+116:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 191 ===
+    Successors: 258
+
+191: EX_LetBool
+192:     EX_LocalVariable [CallFunc_HasTag_ReturnValue]
+201:     EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->HasTag
+210:         EX_InstanceVariable [UpgradeTagContainer]
+219:         EX_StructMemberContext [GameplayTag]
+228:             EX_LocalVariable [CallFunc_GetBenchUpgradeRow_Data]
+237:         EX_False
+239: EX_LetBool
+240:     EX_LocalOutVariable [ReturnValue]
+249:     EX_LocalVariable [CallFunc_HasTag_ReturnValue]
+
+=== Block @ 125 ===
+    Successors: 175 (JumpFalse), 170 (JumpTrue)
+
+125: EX_LetBool
+126:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+135:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+144:         EX_LocalVariable [CallFunc_GetBenchUpgradeRow_ReturnPath]
+153:         EX_ByteConst 1
+156: EX_JumpIfNot 175
+161:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 170 ===
+    Successors: 258
+
+170: EX_Jump 258
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP:1793 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+45:     EX_IntConst 1793
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport InteractWith_A_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP:1149 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hold]
+9:     EX_LocalVariable [Hold]
+18: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+27:     EX_IntConst 1149
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Is Location Close Enough?
+=== Block @ 0 ===
+    Successors: 202 (JumpFalse), 82 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->Is Location Close Enough?
+9:     EX_LocalVariable [LocationToCheck]
+18:     EX_LocalVariable [Upgrade]
+27:     EX_LocalVariable [DirectorDebugOn]
+36:     EX_LocalVariable [SpawnRadius]
+45:     EX_NameConst None
+58:     EX_LocalVariable [CallFunc_Is_Location_Close_Enough__LocationNearby]
+68: EX_JumpIfNot 202
+73:     EX_LocalVariable [CallFunc_Is_Location_Close_Enough__LocationNearby]
+
+=== Block @ 202 ===
+    Successors: 
+
+202: EX_LetBool
+203:     EX_LocalOutVariable [LocationNearby]
+212:     EX_False
+213: EX_Jump 229
+229: EX_Return
+230:     EX_Nothing
+
+=== Block @ 82 ===
+    Successors: 172 (JumpFalse), 125 (JumpTrue)
+
+82: EX_LetBool
+83:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+92:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+101:         EX_LocalVariable [Upgrade]
+111: EX_JumpIfNot 172
+116:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 172 ===
+    Successors: 186 (JumpFalse), 186 (JumpTrue)
+
+172: EX_JumpIfNot 186
+177:     EX_LocalVariable [DirectorDebugOn]
+
+=== Block @ 125 ===
+    Successors: 218 (JumpFalse), 172 (JumpTrue)
+
+125: EX_LetBool
+126:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+135:     EX_LocalVirtualFunction Has Upgrade
+148:         EX_LocalVariable [Upgrade]
+158: EX_JumpIfNot 218
+163:     EX_LocalVariable [CallFunc_Has_Upgrade_ReturnValue]
+
+=== Block @ 218 ===
+    Successors: 229
+
+218: EX_LetBool
+219:     EX_LocalOutVariable [LocationNearby]
+228:     EX_False
+
+=== Block @ 186 ===
+    Successors: 229
+
+186: EX_LetBool
+187:     EX_LocalOutVariable [LocationNearby]
+196:     EX_True
+197: EX_Jump 229
+
+FunctionExport OnRep_UpgradeTagContainer
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_CallMulticastDelegate TagContainerUpdated__DelegateSignature
+9:     EX_InstanceVariable [TagContainerUpdated]
+19: EX_LocalVirtualFunction UpdateUpgradeComponents
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP:1717 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+9:     EX_IntConst 1717
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RefreshConstructionModeStateFX
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->RefreshConstructionModeStateFX
+10: EX_LocalVirtualFunction UpdateUpgradeComponents
+24: EX_Return
+25:     EX_Nothing
+
+FunctionExport TagContainerUpdated__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP:1763 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AbioticDeployed_CraftingBench_ParentBP
+9:     EX_IntConst 1763
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Update Upgrade Current States On Load
+=== Block @ 0 ===
+    Successors: 641 (Push), 5
+
+0: EX_PushExecutionFlow 641
+
+=== Block @ 641 ===
+    Successors: 
+
+641: EX_Return
+642:     EX_Nothing
+
+=== Block @ 222 ===
+    Successors: 567 (Push), 254
+
+222: EX_Let
+231:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+240:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+249: EX_PushExecutionFlow 567
+
+=== Block @ 567 ===
+    Successors: 222 (JumpTrue)
+
+567: EX_Let
+576:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+585:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+594:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+603:         EX_IntConst 1
+609: EX_Let
+618:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+627:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+636: EX_Jump 115
+115: EX_Let
+124:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+133:     EX_Context
+134:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+155:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+164:             EX_LocalVariable [UpgradeComponents]
+174: EX_LetBool
+175:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+184:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+193:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+202:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+212: EX_PopExecutionFlowIfNot
+213:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 374 ===
+    Successors: 530 (JumpTrue)
+
+374: EX_Context
+375:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+396:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+405:         EX_LocalVariable [UpgradeComponents]
+414:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+423:         EX_LocalVariable [CallFunc_Array_Get_Item]
+433: EX_Let
+442:     EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+451:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/BenchUpgrades/BenchUpgrade_ParentBP->BenchUpgrade_ParentBP_C
+460:         EX_Context
+461:             EX_LocalVariable [CallFunc_Array_Get_Item]
+482:             EX_InstanceVariable [ChildActor]
+491: EX_Let
+500:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+509:     EX_PrimitiveCast 1
+511:         EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+520: EX_PopExecutionFlowIfNot
+521:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 530 ===
+    Successors: 
+
+530: EX_Context
+531:     EX_LocalVariable [K2Node_DynamicCast_AsBench_Upgrade_Parent_BP]
+552:     EX_LocalVirtualFunction LoadBenchUpgradeStatesFromSave
+566: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 115
+
+5: EX_Let
+14:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+23:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+32:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+42: EX_Let
+51:     EX_LocalVariable [UpgradeComponents]
+60:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+69: EX_Let
+78:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+87:     EX_IntConst 0
+92: EX_Let
+101:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+110:     EX_IntConst 0
+
+=== Block @ 254 ===
+    Successors: 374 (JumpTrue)
+
+254: EX_Context
+255:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+276:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+285:         EX_LocalVariable [UpgradeComponents]
+294:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+303:         EX_LocalVariable [CallFunc_Array_Get_Item]
+313: EX_LetBool
+314:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+323:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+332:         EX_Context
+333:             EX_LocalVariable [CallFunc_Array_Get_Item]
+354:             EX_InstanceVariable [ChildActor]
+364: EX_PopExecutionFlowIfNot
+365:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport UpdateOverlappingContainers
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport UpdateUpgradeComponents
+=== Block @ 0 ===
+    Successors: 444 (Push), 5
+
+0: EX_PushExecutionFlow 444
+
+=== Block @ 444 ===
+    Successors: 
+
+444: EX_Return
+445:     EX_Nothing
+
+=== Block @ 20 ===
+    Successors: 237 (JumpTrue)
+
+20: EX_Let
+29:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+38:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+47:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+57: EX_Let
+66:     EX_LocalVariable [UpgradeComponents]
+75:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+84: EX_Let
+93:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+102:     EX_IntConst 0
+107: EX_Let
+116:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+125:     EX_IntConst 0
+130: EX_Let
+139:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+148:     EX_Context
+149:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+170:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+179:             EX_LocalVariable [UpgradeComponents]
+189: EX_LetBool
+190:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+199:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+208:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+217:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+227: EX_PopExecutionFlowIfNot
+228:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 19 ===
+    Successors: 
+
+19: EX_PopExecutionFlow
+
+=== Block @ 237 ===
+    Successors: 370 (Push), 269
+
+237: EX_Let
+246:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+255:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+264: EX_PushExecutionFlow 370
+
+=== Block @ 370 ===
+    Successors: 130
+
+370: EX_Let
+379:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+388:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+397:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+406:         EX_IntConst 1
+412: EX_Let
+421:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+430:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+439: EX_Jump 130
+
+=== Block @ 5 ===
+    Successors: 20 (JumpFalse), 19 (JumpTrue)
+
+5: EX_JumpIfNot 20
+10:     EX_InstanceVariable [ConstructionModeActive]
+
+=== Block @ 269 ===
+    Successors: 
+
+269: EX_Context
+270:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+291:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+300:         EX_LocalVariable [UpgradeComponents]
+309:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+318:         EX_LocalVariable [CallFunc_Array_Get_Item]
+328: EX_Context
+329:     EX_LocalVariable [CallFunc_Array_Get_Item]
+350:     EX_FinalFunction import /Script/AbioticFactor->BenchUpgradeActorComponent->RefreshUpgradeState
+359:         EX_InstanceVariable [UpgradeTagContainer]
+369: EX_PopExecutionFlow
+
+FunctionExport UpdateUpgradePowerStates
+=== Block @ 0 ===
+    Successors: 642 (Push), 5
+
+0: EX_PushExecutionFlow 642
+
+=== Block @ 642 ===
+    Successors: 
+
+642: EX_Return
+643:     EX_Nothing
+
+=== Block @ 222 ===
+    Successors: 568 (Push), 254
+
+222: EX_Let
+231:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+240:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+249: EX_PushExecutionFlow 568
+
+=== Block @ 568 ===
+    Successors: 222 (JumpTrue)
+
+568: EX_Let
+577:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+586:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+595:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+604:         EX_IntConst 1
+610: EX_Let
+619:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+628:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+637: EX_Jump 115
+115: EX_Let
+124:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+133:     EX_Context
+134:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+155:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+164:             EX_LocalVariable [UpgradeComponents]
+174: EX_LetBool
+175:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+184:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+193:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+202:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+212: EX_PopExecutionFlowIfNot
+213:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 374 ===
+    Successors: 530 (JumpTrue)
+
+374: EX_Context
+375:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+396:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+405:         EX_LocalVariable [UpgradeComponents]
+414:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+423:         EX_LocalVariable [CallFunc_Array_Get_Item]
+433: EX_Let
+442:     EX_LocalVariable [K2Node_DynamicCast_AsI_Powerable]
+451:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Powerable->I_Powerable_C
+460:         EX_Context
+461:             EX_LocalVariable [CallFunc_Array_Get_Item]
+482:             EX_InstanceVariable [ChildActor]
+491: EX_Let
+500:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+509:     EX_PrimitiveCast 2
+511:         EX_LocalVariable [K2Node_DynamicCast_AsI_Powerable]
+520: EX_PopExecutionFlowIfNot
+521:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 530 ===
+    Successors: 
+
+530: EX_Context
+531:     EX_InterfaceContext
+532:         EX_LocalVariable [K2Node_DynamicCast_AsI_Powerable]
+553:     EX_LocalVirtualFunction TogglePowerFX
+567: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 115
+
+5: EX_Let
+14:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+23:     EX_FinalFunction import /Script/Engine->Actor->K2_GetComponentsByClass
+32:         EX_ObjectConst import /Script/AbioticFactor->BenchUpgradeActorComponent
+42: EX_Let
+51:     EX_LocalVariable [UpgradeComponents]
+60:     EX_LocalVariable [CallFunc_K2_GetComponentsByClass_ReturnValue]
+69: EX_Let
+78:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+87:     EX_IntConst 0
+92: EX_Let
+101:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+110:     EX_IntConst 0
+
+=== Block @ 254 ===
+    Successors: 374 (JumpTrue)
+
+254: EX_Context
+255:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+276:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+285:         EX_LocalVariable [UpgradeComponents]
+294:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+303:         EX_LocalVariable [CallFunc_Array_Get_Item]
+313: EX_LetBool
+314:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+323:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+332:         EX_Context
+333:             EX_LocalVariable [CallFunc_Array_Get_Item]
+354:             EX_InstanceVariable [ChildActor]
+364: EX_PopExecutionFlowIfNot
+365:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+

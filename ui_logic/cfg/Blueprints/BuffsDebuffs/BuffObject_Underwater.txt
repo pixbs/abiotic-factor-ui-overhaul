@@ -1,0 +1,262 @@
+FunctionExport ExecuteUbergraph_BuffObject_Underwater
+=== Block @ 0 ===
+    Successors: 1130 (Push), 5
+
+0: EX_PushExecutionFlow 1130
+
+=== Block @ 1130 ===
+    Successors: 
+
+1130: EX_Return
+1131:     EX_Nothing
+
+=== Block @ 90 ===
+    Successors: 
+
+90: EX_Context
+91:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+112:     EX_VirtualFunction Broadcast_Play3DSoundEffect
+125:         EX_ObjectConst import /Game/Audio/Player/Generic/drowning_generic_Cue->drowning_generic_Cue
+134:         EX_True
+135:         EX_VectorConst 0,0,0
+160:         EX_False
+162: EX_Context
+163:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+184:     EX_VirtualFunction Client_Play2DSoundEffect
+197:         EX_ObjectConst import /Game/Audio/Player/Generic/drowning_generic_Cue->drowning_generic_Cue
+207: EX_PopExecutionFlow
+
+=== Block @ 208 ===
+    Successors: 
+
+208: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+218: EX_PopExecutionFlow
+
+=== Block @ 340 ===
+    Successors: 415 (JumpTrue)
+
+340: EX_Let
+349:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+358:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+367:         EX_LocalVariable [K2Node_Event_Character_1]
+376: EX_Let
+385:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+394:     EX_PrimitiveCast 1
+396:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+405: EX_PopExecutionFlowIfNot
+406:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 415 ===
+    Successors: 512 (JumpTrue)
+
+415: EX_Let
+424:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+433:     EX_DynamicCast import /Script/AbioticFactor->AbioticCharacterMovementComponent
+442:         EX_Context
+443:             EX_LocalVariable [K2Node_Event_Character_1]
+464:             EX_InstanceVariable [CharacterMovement]
+473: EX_Let
+482:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+491:     EX_PrimitiveCast 1
+493:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+502: EX_PopExecutionFlowIfNot
+503:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 512 ===
+    Successors: 670 (JumpFalse), 665 (JumpTrue)
+
+512: EX_Let
+521:     EX_LocalVariable [CallFunc_GetImmersionDepth_ReturnValue]
+530:     EX_Context
+531:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+552:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacterMovementComponent->GetImmersionDepth
+562: EX_Let
+571:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+580:     EX_PrimitiveCast 4
+582:         EX_LocalVariable [CallFunc_GetImmersionDepth_ReturnValue]
+591: EX_LetBool
+592:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+601:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+610:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+619:         EX_Context
+620:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+641:             EX_InstanceVariable [UnderwaterImmersionDepth]
+651: EX_JumpIfNot 670
+656:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 670 ===
+    Successors: 819 (JumpTrue)
+
+670: EX_Let
+679:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+688:     EX_PrimitiveCast 4
+690:         EX_InstanceVariable [BuffDuration]
+699: EX_Let
+708:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+717:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+726:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_A_ImplicitCast]
+735:         EX_DoubleConst 15
+745: EX_Context
+746:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+767:     EX_LocalVirtualFunction TimeElapsedSince
+780:         EX_InstanceVariable [UnderwaterStartTime]
+789:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+798:         EX_Self
+799:         EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+809: EX_PopExecutionFlowIfNot
+810:     EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+
+=== Block @ 665 ===
+    Successors: 
+
+665: EX_Jump 219
+219: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+229: EX_PopExecutionFlow
+
+=== Block @ 819 ===
+    Successors: ExecuteUbergraph_BuffObject_Underwater:15 (Latent), 873
+
+819: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+828:     EX_Self
+829:     EX_FloatConst 3
+834:     EX_StructConst import /Script/Engine->LatentActionInfo
+847:         EX_SkipOffsetConst 15
+852:         EX_IntConst -113798428
+857:         EX_NameConst ExecuteUbergraph_BuffObject_Underwater
+870:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 90 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+33:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+42:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+51: EX_Let
+60:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+69:     EX_PrimitiveCast 1
+71:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+80: EX_PopExecutionFlowIfNot
+81:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1020 ===
+    Successors: 
+
+1020: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffRemove
+1029:     EX_LocalVariable [K2Node_Event_Character_2]
+1038:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+1048: EX_PopExecutionFlow
+
+=== Block @ 889 ===
+    Successors: 
+
+889: EX_LetObj
+890:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+899:     EX_Context
+900:         EX_LocalVariable [K2Node_Event_Character_2]
+921:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+930:             EX_ObjectConst import /Script/AbioticFactor->CharacterBuffComponent
+940: EX_LetBool
+941:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+950:     EX_Context
+951:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+972:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+981:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+994:                 EX_NameConst Debuff_Drowning
+1008:             EX_False
+1009:             EX_FloatConst 10
+1014:             EX_ByteConst 0
+1016:             EX_NoObject
+1017:             EX_False
+1019: EX_PopExecutionFlow
+
+=== Block @ 1054 ===
+    Successors: 
+
+1054: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffApply
+1063:     EX_LocalVariable [K2Node_Event_Character]
+1073: EX_Let
+1082:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1091:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+1100:         EX_Self
+1102: EX_Let
+1111:     EX_InstanceVariable [UnderwaterStartTime]
+1120:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+1129: EX_PopExecutionFlow
+
+=== Block @ 1049 ===
+    Successors: 1020 (Push), 879
+
+1049: EX_Jump 874
+874: EX_PushExecutionFlow 1020
+
+=== Block @ 230 ===
+    Successors: 208 (JumpFalse), 340 (JumpTrue)
+
+230: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+239:     EX_LocalVariable [K2Node_Event_Character_1]
+248:     EX_LocalVariable [K2Node_Event_Stack]
+258: EX_LetBool
+259:     EX_LocalVariable [CallFunc_IsSwimming_ReturnValue]
+268:     EX_Context
+269:         EX_Context
+270:             EX_LocalVariable [K2Node_Event_Character_1]
+291:             EX_InstanceVariable [CharacterMovement]
+312:         EX_VirtualFunction IsSwimming
+326: EX_JumpIfNot 208
+331:     EX_LocalVariable [CallFunc_IsSwimming_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 873 ===
+    Successors: 
+
+873: EX_PopExecutionFlow
+
+=== Block @ 879 ===
+    Successors: 889 (JumpTrue)
+
+879: EX_PopExecutionFlowIfNot
+880:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_Underwater:1054 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_Underwater
+27:     EX_IntConst 1054
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_Underwater:1049 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_2]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_Underwater
+45:     EX_IntConst 1049
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_Underwater:230 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_Underwater
+45:     EX_IntConst 230
+51: EX_Return
+52:     EX_Nothing
+

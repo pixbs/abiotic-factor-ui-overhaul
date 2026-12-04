@@ -1,0 +1,237 @@
+FunctionExport BT_SetCombatState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->BT_SetCombatState
+9:     EX_LocalVariable [State]
+18:     EX_False
+19:     EX_LocalVariable [CallFunc_BT_SetCombatState_Success]
+29: EX_LetBool
+30:     EX_LocalOutVariable [Success]
+39:     EX_LocalVariable [CallFunc_BT_SetCombatState_Success]
+48: EX_Return
+49:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle
+=== Block @ 0 ===
+    Successors: 1011 (Push), 5
+
+0: EX_PushExecutionFlow 1011
+
+=== Block @ 1011 ===
+    Successors: 
+
+1011: EX_Return
+1012:     EX_Nothing
+
+=== Block @ 54 ===
+    Successors: 370 (JumpTrue)
+
+54: EX_LetObj
+55:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+64:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+73:         EX_Self
+74:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+84: EX_Let
+93:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+102:     EX_Context
+103:         EX_InstanceVariable [MyPawn]
+124:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+134: EX_Let
+143:     EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+152:     EX_Context
+153:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+174:         EX_FinalFunction import /Script/AbioticFactor->LevelManagerSubsystem->GetNearbyCharacters
+183:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+192:             EX_FloatConst 50000
+197:             EX_False
+198:             EX_LocalVariable [Temp_object_Variable]
+207:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+217: EX_Let
+226:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+235:     EX_IntConst 0
+240: EX_Let
+249:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+258:     EX_IntConst 0
+263: EX_Let
+272:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+281:     EX_Context
+282:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+303:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+312:             EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+322: EX_LetBool
+323:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+341:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+350:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+360: EX_PopExecutionFlowIfNot
+361:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 370 ===
+    Successors: 487 (Push), 402
+
+370: EX_Let
+379:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+388:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+397: EX_PushExecutionFlow 487
+
+=== Block @ 487 ===
+    Successors: 263
+
+487: EX_Let
+496:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+505:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+514:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+523:         EX_IntConst 1
+529: EX_Let
+538:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+547:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+556: EX_Jump 263
+
+=== Block @ 708 ===
+    Successors: 802 (JumpTrue)
+
+708: EX_LetObj
+709:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+718:     EX_LocalVirtualFunction GetCurrentCombatTarget
+732: EX_LetBool
+733:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+742:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+751:         EX_Context
+752:             EX_InstanceVariable [MyPawn]
+773:             EX_InstanceVariable [StationaryTarget]
+782:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+792: EX_PopExecutionFlowIfNot
+793:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 802 ===
+    Successors: 
+
+802: EX_Context
+803:     EX_InstanceVariable [MyPawn]
+824:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+834: EX_Jump 599
+599: EX_LetObj
+600:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+609:     EX_LocalVirtualFunction GetCurrentCombatTarget
+623: EX_LetObj
+624:     EX_Context
+625:         EX_InstanceVariable [MyPawn]
+646:         EX_InstanceVariable [StationaryTarget]
+655:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+664: EX_Jump 561
+561: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+570:     EX_InstanceVariable [MyPawn]
+579:     EX_IntConst 112
+584:     EX_NameConst StationaryTarget
+598: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 54 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_InstanceVariable [MyPawn]
+44: EX_PopExecutionFlowIfNot
+45:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 991 ===
+    Successors: 
+
+991: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+1001: EX_Jump 839
+839: EX_BindDelegate UpdateStationaryTarget
+852:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+861:     EX_Self
+862: EX_Let
+871:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+880:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+889:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+898:         EX_FloatConst 0.25
+903:         EX_True
+904:         EX_True
+905:         EX_FloatConst 0
+910:         EX_FloatConst 0
+916: EX_PopExecutionFlow
+
+=== Block @ 917 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle:15 (Latent), 990
+
+917: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveTick
+926:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+936: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+945:     EX_Self
+946:     EX_FloatConst 1
+951:     EX_StructConst import /Script/Engine->LatentActionInfo
+964:         EX_SkipOffsetConst 15
+969:         EX_IntConst -329238583
+974:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle
+987:         EX_Self
+
+=== Block @ 1006 ===
+    Successors: 708 (JumpTrue)
+
+1006: EX_Jump 669
+669: EX_LetBool
+670:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+679:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+688:         EX_InstanceVariable [MyPawn]
+698: EX_PopExecutionFlowIfNot
+699:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 402 ===
+    Successors: 
+
+402: EX_Context
+403:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+424:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+433:         EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+442:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+451:         EX_LocalVariable [CallFunc_Array_Get_Item]
+461: EX_LocalVirtualFunction UpdateTargetSpottedValue
+474:     EX_LocalVariable [CallFunc_Array_Get_Item]
+483:     EX_True
+484:     EX_False
+486: EX_PopExecutionFlow
+
+=== Block @ 990 ===
+    Successors: 
+
+990: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle:991 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle
+9:     EX_IntConst 991
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle:917 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle
+27:     EX_IntConst 917
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateStationaryTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle:1006 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Boss_Tentacle
+9:     EX_IntConst 1006
+15: EX_Return
+16:     EX_Nothing
+

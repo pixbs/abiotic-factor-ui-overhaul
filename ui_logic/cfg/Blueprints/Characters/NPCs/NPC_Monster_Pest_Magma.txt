@@ -1,0 +1,341 @@
+FunctionExport All_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: 84 (JumpFalse), 48 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C->All_PerformDeathSequence
+10: EX_LocalVirtualFunction IsDeadOrDBNO?
+23:     EX_False
+24:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+34: EX_JumpIfNot 84
+39:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 84 ===
+    Successors: 
+
+84: EX_Return
+85:     EX_Nothing
+
+=== Block @ 48 ===
+    Successors: 84
+
+48: EX_Context
+49:     EX_InstanceVariable [FireVFX]
+70:     EX_VirtualFunction Deactivate
+
+FunctionExport Broadcast_MeleeAttackImpact
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:1003 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit]
+9:     EX_LocalVariable [Hit]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_DamageHitType]
+27:     EX_LocalVariable [DamageHitType]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Magma
+45:     EX_IntConst 1003
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Broadcast_SplatOnSurface
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:1036 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Magma
+9:     EX_IntConst 1036
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Monster_Pest_Magma
+=== Block @ 0 ===
+    Successors: 1107 (Push), 5
+
+0: EX_PushExecutionFlow 1107
+
+=== Block @ 1107 ===
+    Successors: 
+
+1107: EX_Return
+1108:     EX_Nothing
+
+=== Block @ 117 ===
+    Successors: 
+
+117: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+127: EX_LetBool
+128:     EX_InstanceVariable [ReadyForSpecialAttack]
+137:     EX_True
+138: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+147:     EX_Self
+148:     EX_IntConst 120
+153:     EX_NameConst ReadyForSpecialAttack
+167: EX_LocalVirtualFunction OnRep_ReadyForSpecialAttack
+181: EX_PopExecutionFlow
+
+=== Block @ 312 ===
+    Successors: 343 (JumpTrue)
+
+312: EX_LetBool
+313:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+322:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+331:         EX_Self
+333: EX_PopExecutionFlowIfNot
+334:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 348 ===
+    Successors: 
+
+348: EX_Let
+357:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+366:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+376: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+385:     EX_Self
+386:     EX_ObjectConst import /Game/Audio/Monsters/GatekeeperMage/S_Fireball_Throw_Cue->S_Fireball_Throw_Cue
+395:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+404:     EX_RotationConst 0,0,0
+429:     EX_FloatConst 0.88
+434:     EX_FloatConst 1.5
+439:     EX_FloatConst 0
+444:     EX_NoObject
+445:     EX_NoObject
+446:     EX_NoObject
+447:     EX_NoObject
+449: EX_Let
+458:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+467:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+476:         EX_DoubleConst -180
+485:         EX_DoubleConst 180
+495: EX_Let
+504:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+513:     EX_PrimitiveCast 3
+515:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+524: EX_Let
+533:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+542:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+551:         EX_FloatConst 0
+556:         EX_FloatConst 0
+561:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+571: EX_Let
+580:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+589:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+599: EX_LetObj
+600:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+609:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+618:         EX_Self
+619:         EX_ObjectConst import /Game/Particles/Niagara_MagmaPest_Explosion->Niagara_MagmaPest_Explosion
+628:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+637:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+646:         EX_VectorConst 1,1,1
+671:         EX_True
+672:         EX_True
+673:         EX_ByteConst 1
+675:         EX_True
+677: EX_PopExecutionFlow
+
+=== Block @ 311 ===
+    Successors: 
+
+311: EX_PopExecutionFlow
+
+=== Block @ 343 ===
+    Successors: 
+
+343: EX_Jump 242
+242: EX_VirtualFunction Server_AoeDamage
+256: EX_LocalVirtualFunction StartSpecialAttackCooldown
+270: EX_PopExecutionFlow
+
+=== Block @ 688 ===
+    Successors: 312 (Push), 276
+
+688: EX_Jump 271
+271: EX_PushExecutionFlow 312
+
+=== Block @ 1092 ===
+    Successors: 
+
+1092: EX_LocalVirtualFunction StartSpecialAttackCooldown
+1106: EX_PopExecutionFlow
+
+=== Block @ 1003 ===
+    Successors: 688 (JumpTrue)
+
+1003: EX_FinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Broadcast_MeleeAttackImpact
+1012:     EX_LocalVariable [K2Node_Event_Hit]
+1021:     EX_LocalVariable [K2Node_Event_DamageHitType]
+1031: EX_Jump 678
+678: EX_PopExecutionFlowIfNot
+679:     EX_InstanceVariable [ReadyForSpecialAttack]
+
+=== Block @ 1036 ===
+    Successors: 678
+
+1036: EX_FinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C->Broadcast_SplatOnSurface
+1046: EX_Jump 678
+
+=== Block @ 1051 ===
+    Successors: 1092 (JumpTrue)
+
+1051: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C->ReceiveBeginPlay
+1061: EX_LetBool
+1062:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+1071:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1080:         EX_Self
+1082: EX_PopExecutionFlowIfNot
+1083:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 698 ===
+    Successors: 
+
+698: EX_Let
+707:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+716:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+726: EX_SetArray
+727:     EX_LocalVariable [K2Node_MakeArray_Array]
+736:     EX_Self
+738: EX_LetObj
+739:     EX_LocalVariable [CallFunc_GetController_ReturnValue]
+748:     EX_FinalFunction import /Script/Engine->Pawn->GetController
+758: EX_Let
+767:     EX_LocalVariable [CallFunc_GetPetSpecialAttack_ReturnValue]
+776:     EX_LocalVirtualFunction GetPetSpecialAttack
+789:         EX_InstanceVariable [SpecialAttackDamage]
+799: EX_Let
+808:     EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+817:     EX_PrimitiveCast 3
+819:         EX_LocalVariable [CallFunc_GetPetSpecialAttack_ReturnValue]
+828: EX_Let
+837:     EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+846:     EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetStatModifierValue
+855:         EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+864:         EX_StructConst import /Script/AbioticFactor->StatModifierRowHandle
+877:             EX_NameConst OverallDamage_Multiply
+892: EX_LetBool
+893:     EX_LocalVariable [CallFunc_ApplyRadialDamage_ReturnValue]
+902:     EX_Context
+903:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+924:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyRadialDamage
+933:             EX_Self
+934:             EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+943:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+952:             EX_InstanceVariable [SpecialAttackRadius]
+961:             EX_StructMemberContext [DamageType_Ranged]
+970:                 EX_InstanceVariable [NPCData]
+979:             EX_LocalVariable [K2Node_MakeArray_Array]
+988:             EX_Self
+989:             EX_LocalVariable [CallFunc_GetController_ReturnValue]
+998:             EX_True
+999:             EX_ByteConst 16
+1002: EX_PopExecutionFlow
+
+=== Block @ 693 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:117 (Latent), 116
+
+693: EX_Jump 216
+216: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+226: EX_LetBool
+227:     EX_InstanceVariable [ReadyForSpecialAttack]
+236:     EX_False
+237: EX_Jump 182
+182: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+191:     EX_Self
+192:     EX_IntConst 120
+197:     EX_NameConst ReadyForSpecialAttack
+211: EX_Jump 15
+15: EX_LocalVirtualFunction OnRep_ReadyForSpecialAttack
+29: EX_Let
+38:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+47:     EX_PrimitiveCast 3
+49:         EX_InstanceVariable [SpecialAttackCooldown]
+58: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+67:     EX_Self
+68:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+77:     EX_StructConst import /Script/Engine->LatentActionInfo
+90:         EX_SkipOffsetConst 117
+95:         EX_IntConst 803120526
+100:         EX_NameConst ExecuteUbergraph_NPC_Monster_Pest_Magma
+113:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 276 ===
+    Successors: 348 (JumpFalse), 311 (JumpTrue)
+
+276: EX_LetBool
+277:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+286:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+295:         EX_Self
+297: EX_JumpIfNot 348
+302:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 116 ===
+    Successors: 
+
+116: EX_PopExecutionFlow
+
+FunctionExport GetThermalOverlapPrimitives
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [ThermalVolume]
+20: EX_Let
+29:     EX_LocalOutVariable [OutPrimitives]
+38:     EX_LocalVariable [K2Node_MakeArray_Array]
+47: EX_Return
+48:     EX_Nothing
+
+FunctionExport OnRep_ReadyForSpecialAttack
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction IsDeadOrDBNO?
+13:     EX_False
+14:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+24: EX_LetBool
+25:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+34:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+43:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+53: EX_LetBool
+54:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+63:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+72:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+81:         EX_InstanceVariable [ReadyForSpecialAttack]
+91: EX_Context
+92:     EX_InstanceVariable [FireVFX]
+113:     EX_VirtualFunction SetActive
+126:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+135:         EX_True
+137: EX_Return
+138:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:1051 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Magma
+9:     EX_IntConst 1051
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_AoeDamage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:698 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Magma
+9:     EX_IntConst 698
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartSpecialAttackCooldown
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Monster_Pest_Magma:693 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Monster_Pest_Magma
+9:     EX_IntConst 693
+15: EX_Return
+16:     EX_Nothing
+

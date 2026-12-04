@@ -1,0 +1,105 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 399 (JumpFalse), 211 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [LocationToCheck]
+18:     EX_VectorConst 0,0,0
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+53:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+62:         EX_LocalVariable [OwnerController]
+72: EX_LetObj
+73:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+82:     EX_Context
+83:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+104:         EX_FinalFunction import /Script/AIModule->BlackboardComponent->GetValueAsObject
+113:             EX_StructMemberContext [SelectedKeyName]
+122:                 EX_InstanceVariable [LocationKey]
+132: EX_Let
+141:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+150:     EX_DynamicCast import /Script/Engine->Actor
+159:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+168: EX_Let
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+186:     EX_PrimitiveCast 1
+188:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+197: EX_JumpIfNot 399
+202:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 399 ===
+    Successors: 641 (JumpFalse), 511 (JumpTrue)
+
+399: EX_LetObj
+400:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+409:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+418:         EX_LocalVariable [OwnerController]
+428: EX_LetBool
+429:     EX_LocalVariable [CallFunc_GetLocationFromEntry_ReturnValue]
+438:     EX_Context
+439:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+460:         EX_FinalFunction import /Script/AIModule->BlackboardComponent->GetLocationFromEntry
+469:             EX_StructMemberContext [SelectedKeyName]
+478:                 EX_InstanceVariable [LocationKey]
+487:             EX_LocalVariable [CallFunc_GetLocationFromEntry_ResultLocation]
+497: EX_JumpIfNot 641
+502:     EX_LocalVariable [CallFunc_GetLocationFromEntry_ReturnValue]
+
+=== Block @ 211 ===
+    Successors: 
+
+211: EX_Let
+220:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+229:     EX_Context
+230:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+251:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+261: EX_Let
+270:     EX_LocalVariable [LocationToCheck]
+279:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+288: EX_LetBool
+289:     EX_LocalVariable [CallFunc_K2_ProjectPointToNavigation_ReturnValue]
+298:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->K2_ProjectPointToNavigation
+307:         EX_Self
+308:         EX_LocalVariable [LocationToCheck]
+317:         EX_LocalVariable [CallFunc_K2_ProjectPointToNavigation_ProjectedLocation]
+326:         EX_NoObject
+327:         EX_InstanceVariable [Filter]
+336:         EX_InstanceVariable [QueryExtent]
+346: EX_LetBool
+347:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+356:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+365:         EX_LocalVariable [CallFunc_K2_ProjectPointToNavigation_ReturnValue]
+375: EX_LetBool
+376:     EX_LocalOutVariable [ReturnValue]
+385:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+394: EX_Jump 652
+652: EX_Return
+653:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 641 ===
+    Successors: 652
+
+641: EX_LetBool
+642:     EX_LocalOutVariable [ReturnValue]
+651:     EX_False
+
+=== Block @ 511 ===
+    Successors: 288
+
+511: EX_LetObj
+512:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+521:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+530:         EX_LocalVariable [OwnerController]
+540: EX_LetBool
+541:     EX_LocalVariable [CallFunc_GetLocationFromEntry_ReturnValue]
+550:     EX_Context
+551:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+572:         EX_FinalFunction import /Script/AIModule->BlackboardComponent->GetLocationFromEntry
+581:             EX_StructMemberContext [SelectedKeyName]
+590:                 EX_InstanceVariable [LocationKey]
+599:             EX_LocalVariable [CallFunc_GetLocationFromEntry_ResultLocation]
+609: EX_Let
+618:     EX_LocalVariable [LocationToCheck]
+627:     EX_LocalVariable [CallFunc_GetLocationFromEntry_ResultLocation]
+636: EX_Jump 288
+

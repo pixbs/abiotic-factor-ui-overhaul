@@ -1,0 +1,175 @@
+FunctionExport ApplyStatsFromItemData
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Consumable_KIZZ:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_AffectedCharacter]
+9:     EX_LocalVariable [AffectedCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter]
+27:     EX_LocalVariable [UsingCharacter]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_InItemData]
+45:     EX_LocalOutVariable [InItemData]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_AlreadyRefilledThirst]
+63:     EX_LocalVariable [AlreadyRefilledThirst]
+72: EX_LetValueOnPersistentFrame [K2Node_Event_StatMultiplier]
+81:     EX_LocalVariable [StatMultiplier]
+90: EX_LocalFinalFunction ExecuteUbergraph_Item_Consumable_KIZZ
+99:     EX_IntConst 10
+105: EX_Return
+106:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Item_Consumable_KIZZ
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 175 ===
+    Successors: 927 (JumpFalse), 763 (JumpTrue)
+
+175: EX_SetArray
+176:     EX_LocalVariable [K2Node_MakeArray_Array]
+185:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+198:         EX_NameConst Buff_Radpills
+212:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+225:         EX_NameConst Buff_SugarHigh
+239:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+252:         EX_NameConst Buff_SweetTooth
+266:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+279:         EX_NameConst Buff_Caffeinated
+293:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+306:         EX_NameConst Buff_MegaAnte
+320:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+333:         EX_NameConst Buff_SyringeHeal
+348: EX_Let
+357:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+366:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+375:         EX_IntConst 0
+380:         EX_IntConst 2
+386: EX_Context
+387:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+408:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Random
+417:         EX_LocalVariable [K2Node_MakeArray_Array]
+426:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+435:         EX_LocalVariable [CallFunc_Array_Random_OutIndex]
+445: EX_LetBool
+446:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+455:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+464:         EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+473:         EX_IntConst 0
+479: EX_SetArray
+480:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+489:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+502:         EX_NameConst Debuff_Stinky
+516:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+529:         EX_NameConst Debuff_SuddenPoop
+544: EX_Context
+545:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+566:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Random
+575:         EX_LocalVariable [K2Node_MakeArray_Array_1]
+584:         EX_LocalVariable [CallFunc_Array_Random_OutItem_1]
+593:         EX_LocalVariable [CallFunc_Array_Random_OutIndex_1]
+603: EX_LetBool
+604:     EX_LocalVariable [Temp_bool_Variable]
+613:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+622: EX_Let
+631:     EX_InstanceVariable [ChosenBuff]
+640:     EX_SwitchValue
+647:         EX_LocalVariable [Temp_bool_Variable]
+640:         case 0:
+656:             EX_False
+661:             EX_LocalVariable [CallFunc_Array_Random_OutItem]
+640:         case 1:
+670:             EX_True
+675:             EX_LocalVariable [CallFunc_Array_Random_OutItem_1]
+640:         default:
+684:             EX_LocalVariable [K2Node_Select_Default]
+693: EX_LetBool
+694:     EX_LocalVariable [CallFunc_Equal_BuffDebuffRowHandle_ReturnValue]
+703:     EX_CallMath import /Script/AbioticFactor->BuffDebuffHandleFunctionLibrary->Equal_BuffDebuffRowHandle
+712:         EX_InstanceVariable [ChosenBuff]
+721:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+734:             EX_NameConst Debuff_SuddenPoop
+749: EX_JumpIfNot 927
+754:     EX_LocalVariable [CallFunc_Equal_BuffDebuffRowHandle_ReturnValue]
+
+=== Block @ 170 ===
+    Successors: 
+
+170: EX_Jump 1119
+1119: EX_Return
+1120:     EX_Nothing
+
+=== Block @ 927 ===
+    Successors: 1119
+
+927: EX_LetBool
+928:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue_1]
+937:     EX_Context
+938:         EX_Context
+939:             EX_LocalVariable [K2Node_Event_AffectedCharacter]
+960:             EX_InstanceVariable [BuffDebuffComponent]
+981:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+990:             EX_InstanceVariable [ChosenBuff]
+999:             EX_True
+1000:             EX_InstanceVariable [KizzBuffDurationDefault]
+1009:             EX_ByteConst 0
+1011:             EX_NoObject
+1012:             EX_False
+1014: EX_LetBool
+1015:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+1024:     EX_Context
+1025:         EX_Context
+1026:             EX_LocalVariable [K2Node_Event_AffectedCharacter]
+1047:             EX_InstanceVariable [BuffDebuffComponent]
+1068:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+1077:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+1090:                 EX_NameConst Debuff_RecentKizz
+1104:             EX_True
+1105:             EX_InstanceVariable [KizzBuffDurationDefault]
+1114:             EX_ByteConst 0
+1116:             EX_NoObject
+1117:             EX_False
+
+=== Block @ 763 ===
+    Successors: 1119
+
+763: EX_Let
+772:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+781:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+790:         EX_Context
+791:             EX_LocalVariable [K2Node_Event_AffectedCharacter]
+812:             EX_InstanceVariable [CurrentContinence]
+821:         EX_DoubleConst -1
+831: EX_Let
+840:     EX_LocalVariable [CallFunc_FMin_ReturnValue]
+849:     EX_CallMath import /Script/Engine->KismetMathLibrary->FMin
+858:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+867:         EX_DoubleConst -1
+877: EX_Context
+878:     EX_LocalVariable [K2Node_Event_AffectedCharacter]
+899:     EX_LocalVirtualFunction ModifyStat_Continence
+912:         EX_LocalVariable [CallFunc_FMin_ReturnValue]
+922: EX_Jump 1119
+
+=== Block @ 10 ===
+    Successors: 175 (JumpFalse), 170 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Items/Consumables/Item_Consumable_ParentBP->Item_Consumable_ParentBP_C->ApplyStatsFromItemData
+19:     EX_LocalVariable [K2Node_Event_AffectedCharacter]
+28:     EX_LocalVariable [K2Node_Event_UsingCharacter]
+37:     EX_LocalVariable [K2Node_Event_InItemData]
+46:     EX_LocalVariable [K2Node_Event_AlreadyRefilledThirst]
+55:     EX_LocalVariable [K2Node_Event_StatMultiplier]
+65: EX_LetBool
+66:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+75:     EX_Context
+76:         EX_Context
+77:             EX_LocalVariable [K2Node_Event_AffectedCharacter]
+98:             EX_InstanceVariable [BuffDebuffComponent]
+119:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+128:             EX_StructConst import /Script/GameplayTags->GameplayTag
+141:                 EX_NameConst Character.RecentKizz
+156: EX_JumpIfNot 175
+161:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+

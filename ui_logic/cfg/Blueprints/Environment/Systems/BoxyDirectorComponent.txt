@@ -1,0 +1,226 @@
+FunctionExport CanSpawn
+=== Block @ 0 ===
+    Successors: 118 (JumpFalse), 34 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->CanSpawn
+20: EX_JumpIfNot 118
+25:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+
+=== Block @ 118 ===
+    Successors: 409
+
+118: EX_LetBool
+119:     EX_LocalOutVariable [ReturnValue]
+128:     EX_False
+129: EX_Jump 409
+
+=== Block @ 34 ===
+    Successors: 409 (JumpFalse), 77 (JumpTrue)
+
+34: EX_LetBool
+35:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+44:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+53:         EX_InstanceVariable [DayNightManager]
+63: EX_JumpIfNot 409
+68:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 409 ===
+    Successors: 
+
+409: EX_Return
+410:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 77 ===
+    Successors: 134 (JumpFalse), 113 (JumpTrue)
+
+77: EX_JumpIfNot 134
+82:     EX_Context
+83:         EX_InstanceVariable [DayNightManager]
+104:         EX_InstanceVariable [IsNight]
+
+=== Block @ 134 ===
+    Successors: 277 (JumpFalse), 261 (JumpTrue)
+
+134: EX_Let
+143:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+152:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+161:         EX_Self
+163: EX_Let
+172:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+190:         EX_InstanceVariable [LastBoxySpawnTime]
+199:         EX_InstanceVariable [BoxySpawnFrequency]
+209: EX_LetBool
+210:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+219:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+228:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+237:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue_1]
+247: EX_JumpIfNot 277
+252:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+
+=== Block @ 113 ===
+    Successors: 409
+
+113: EX_Jump 409
+
+=== Block @ 277 ===
+    Successors: 409
+
+277: EX_Let
+286:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+295:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+304:         EX_Self
+306: EX_Let
+315:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+324:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+333:         EX_InstanceVariable [LastBoxySpawnTime]
+342:         EX_InstanceVariable [BoxySpawnFrequency_Encumbered]
+352: EX_LetBool
+353:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+362:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+371:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+380:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+390: EX_LetBool
+391:     EX_LocalOutVariable [ReturnValue]
+400:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 261 ===
+    Successors: 409
+
+261: EX_LetBool
+262:     EX_LocalOutVariable [ReturnValue]
+271:     EX_True
+272: EX_Jump 409
+
+FunctionExport ExecuteUbergraph_BoxyDirectorComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 64 ===
+    Successors: 
+
+64: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->ReceiveBeginPlay
+74: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+20:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+29:         EX_Self
+30:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+40: EX_LetObj
+41:     EX_InstanceVariable [DayNightManager]
+50:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+59: EX_Jump 79
+79: EX_Return
+80:     EX_Nothing
+
+FunctionExport IsValidTarget
+=== Block @ 0 ===
+    Successors: 397 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValidTarget_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->IsValidTarget
+19:         EX_LocalVariable [Player]
+28:         EX_LocalVariable [AllowDuringCombat]
+38: EX_JumpIfNot 397
+43:     EX_LocalVariable [CallFunc_IsValidTarget_ReturnValue]
+
+=== Block @ 397 ===
+    Successors: 
+
+397: EX_LetBool
+398:     EX_LocalOutVariable [ReturnValue]
+407:     EX_False
+408: EX_Jump 424
+424: EX_Return
+425:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 52 ===
+    Successors: 413 (JumpFalse), 131 (JumpTrue)
+
+52: EX_Let
+61:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+70:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+79:         EX_LocalVariable [Player]
+88: EX_Let
+97:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+106:     EX_PrimitiveCast 1
+108:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+117: EX_JumpIfNot 413
+122:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 413 ===
+    Successors: 424
+
+413: EX_LetBool
+414:     EX_LocalOutVariable [ReturnValue]
+423:     EX_False
+
+=== Block @ 131 ===
+    Successors: 424
+
+131: EX_LetBool
+132:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+141:     EX_Context
+142:         EX_Context
+143:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+164:             EX_InstanceVariable [BuffDebuffComponent]
+185:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+194:             EX_StructConst import /Script/GameplayTags->GameplayTag
+207:                 EX_NameConst Buff.Encumbered
+222: EX_Let
+231:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+240:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+249:         EX_Self
+251: EX_Let
+260:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+269:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+278:         EX_InstanceVariable [LastBoxySpawnTime]
+287:         EX_InstanceVariable [BoxySpawnFrequency]
+297: EX_LetBool
+298:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+307:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+316:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+325:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+335: EX_LetBool
+336:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+345:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+354:         EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+363:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+373: EX_LetBool
+374:     EX_LocalOutVariable [ReturnValue]
+383:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+392: EX_Jump 424
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BoxyDirectorComponent:64 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BoxyDirectorComponent
+9:     EX_IntConst 64
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SpawnNPC_Internal
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->SpawnNPC_Internal
+9:     EX_LocalVariable [Class]
+18:     EX_LocalVariable [Location]
+27:     EX_LocalVariable [Rotation]
+37: EX_Let
+46:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+64:         EX_Self
+66: EX_Let
+75:     EX_InstanceVariable [LastBoxySpawnTime]
+84:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+93: EX_Return
+94:     EX_Nothing
+

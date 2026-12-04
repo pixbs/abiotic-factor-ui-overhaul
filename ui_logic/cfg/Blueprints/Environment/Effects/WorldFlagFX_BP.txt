@@ -1,0 +1,389 @@
+FunctionExport ExecuteUbergraph_WorldFlagFX_BP
+=== Block @ 0 ===
+    Successors: 174 (Push), 5
+
+0: EX_PushExecutionFlow 174
+
+=== Block @ 174 ===
+    Successors: 
+
+174: EX_Return
+175:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LocalVirtualFunction RefreshWorldEffect
+29: EX_PopExecutionFlow
+
+=== Block @ 30 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_BP:15 (Latent), 173
+
+30: EX_LocalFinalFunction import /Game/Blueprints/Meta/AbioticActor->AbioticActor_C->ReceiveBeginPlay
+40: EX_Let
+49:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+58:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+67:         EX_DoubleConst 0.1
+76:         EX_DoubleConst 0.3
+86: EX_Let
+95:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+104:     EX_PrimitiveCast 3
+106:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+115: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+124:     EX_Self
+125:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+134:     EX_StructConst import /Script/Engine->LatentActionInfo
+147:         EX_SkipOffsetConst 15
+152:         EX_IntConst -688934666
+157:         EX_NameConst ExecuteUbergraph_WorldFlagFX_BP
+170:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 173 ===
+    Successors: 
+
+173: EX_PopExecutionFlow
+
+FunctionExport Local_ToggleFX
+=== Block @ 0 ===
+    Successors: 311 (Push), 5
+
+0: EX_PushExecutionFlow 311
+
+=== Block @ 311 ===
+    Successors: 
+
+311: EX_Return
+312:     EX_Nothing
+
+=== Block @ 63 ===
+    Successors: 124 (JumpTrue)
+
+63: EX_LetBool
+64:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+73:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+82:         EX_Context
+83:             EX_InstanceVariable [Audio]
+104:             EX_InstanceVariable [Sound]
+114: EX_PopExecutionFlowIfNot
+115:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 274 ===
+    Successors: 
+
+274: EX_Context
+275:     EX_InstanceVariable [Niagara]
+296:     EX_VirtualFunction Deactivate
+310: EX_PopExecutionFlow
+
+=== Block @ 24 ===
+    Successors: 
+
+24: EX_Context
+25:     EX_InstanceVariable [Niagara]
+46:     EX_VirtualFunction SetActive
+59:         EX_True
+60:         EX_True
+62: EX_PopExecutionFlow
+
+=== Block @ 124 ===
+    Successors: 225 (JumpFalse), 138 (JumpTrue)
+
+124: EX_JumpIfNot 225
+129:     EX_LocalVariable [Activated]
+
+=== Block @ 225 ===
+    Successors: 
+
+225: EX_Context
+226:     EX_InstanceVariable [Audio]
+247:     EX_VirtualFunction FadeOut
+260:         EX_FloatConst 0.25
+265:         EX_FloatConst 0
+270:         EX_ByteConst 0
+273: EX_PopExecutionFlow
+
+=== Block @ 138 ===
+    Successors: 
+
+138: EX_Let
+147:     EX_LocalVariable [CallFunc_FadeIn_FadeInDuration_ImplicitCast]
+156:     EX_PrimitiveCast 3
+158:         EX_InstanceVariable [SoundFadeInTime]
+167: EX_Context
+168:     EX_InstanceVariable [Audio]
+189:     EX_VirtualFunction FadeIn
+202:         EX_LocalVariable [CallFunc_FadeIn_FadeInDuration_ImplicitCast]
+211:         EX_FloatConst 1
+216:         EX_FloatConst 0
+221:         EX_ByteConst 0
+224: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 63 (Push), 10
+
+5: EX_PushExecutionFlow 63
+
+=== Block @ 10 ===
+    Successors: 274 (JumpFalse), 24 (JumpTrue)
+
+10: EX_JumpIfNot 274
+15:     EX_LocalVariable [Activated]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WorldFlagFX_BP:30 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WorldFlagFX_BP
+9:     EX_IntConst 30
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RefreshWorldEffect
+=== Block @ 0 ===
+    Successors: 392 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_1]
+10:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+19:         EX_InstanceVariable [ActivationFlag]
+29: EX_JumpIfNot 392
+34:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_1]
+
+=== Block @ 392 ===
+    Successors: 
+
+392: EX_Let
+401:     EX_LocalVariable [CallFunc_GetObjectName_ReturnValue]
+410:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetObjectName
+419:         EX_Self
+421: EX_Let
+430:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+439:     EX_CallMath import /Script/Engine->KismetStringLibrary->Concat_StrStr
+448:         EX_LocalVariable [CallFunc_GetObjectName_ReturnValue]
+457:         EX_StringConst  is missing a valid world flag to activate, it will never be activated.
+531: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+540:     EX_Self
+541:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+550:     EX_True
+551:     EX_True
+552:     EX_StructConst import /Script/CoreUObject->LinearColor
+565:         EX_FloatConst 0.976
+570:         EX_FloatConst 0.161458
+575:         EX_FloatConst 0.161458
+580:         EX_FloatConst 1
+586:     EX_FloatConst 10
+591:     EX_NameConst None
+605: EX_Jump 749
+749: EX_Return
+750:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 610 (JumpFalse), 139 (JumpTrue)
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+53:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+62:         EX_Self
+63:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+73: EX_LetBool
+74:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+83:     EX_Context
+84:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+105:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+114:             EX_Self
+115:             EX_InstanceVariable [ActivationFlag]
+125: EX_JumpIfNot 610
+130:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+
+=== Block @ 610 ===
+    Successors: 749
+
+610: EX_BindDelegate RefreshWorldEffect
+623:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+632:     EX_Self
+633: EX_LetObj
+634:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+643:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+652:         EX_Self
+653:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+663: EX_AddMulticastDelegate
+664:     EX_Context
+665:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+686:         EX_InstanceVariable [OnWorldFlagUpdated]
+695:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+704: EX_Jump 749
+
+=== Block @ 139 ===
+    Successors: 709 (JumpFalse), 182 (JumpTrue)
+
+139: EX_LetBool
+140:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+149:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+158:         EX_InstanceVariable [DeactivationFlag]
+168: EX_JumpIfNot 709
+173:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 709 ===
+    Successors: 749
+
+709: EX_LocalVirtualFunction Local_ToggleFX
+722:     EX_True
+724: EX_Jump 293
+293: EX_BindDelegate RefreshWorldEffect
+306:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+315:     EX_Self
+316: EX_LetObj
+317:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_3]
+326:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+335:         EX_Self
+336:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+346: EX_RemoveMulticastDelegate
+347:     EX_Context
+348:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_3]
+369:         EX_InstanceVariable [OnWorldFlagUpdated]
+378:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+387: EX_Jump 749
+
+=== Block @ 182 ===
+    Successors: 729 (JumpFalse), 278 (JumpTrue)
+
+182: EX_LetObj
+183:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+192:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+201:         EX_Self
+202:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+212: EX_LetBool
+213:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+222:     EX_Context
+223:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+244:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+253:             EX_Self
+254:             EX_InstanceVariable [DeactivationFlag]
+264: EX_JumpIfNot 729
+269:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 729 ===
+    Successors: 610
+
+729: EX_LocalVirtualFunction Local_ToggleFX
+742:     EX_True
+744: EX_Jump 610
+
+=== Block @ 278 ===
+    Successors: 293
+
+278: EX_LocalVirtualFunction Local_ToggleFX
+291:     EX_False
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Script/Engine->Actor->UserConstructionScript
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue_1]
+28:     EX_CallMath import /Script/AbioticFactor->WorldFlagHandleFunctionLibrary->BreakWorldFlagRowHandle
+37:         EX_InstanceVariable [ActivationFlag]
+47: EX_Let
+56:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue_1]
+65:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_NameToText
+74:         EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue_1]
+84: EX_Let
+93:     EX_StructMemberContext [ArgumentName]
+102:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+111:     EX_StringConst 0
+114: EX_Let
+123:     EX_StructMemberContext [ArgumentValueType]
+132:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+141:     EX_ByteConst 4
+143: EX_Let
+152:     EX_StructMemberContext [ArgumentValue]
+161:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+170:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue_1]
+179: EX_Let
+188:     EX_StructMemberContext [ArgumentValueInt]
+197:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+206:     EX_Int64Const 0
+215: EX_Let
+224:     EX_StructMemberContext [ArgumentValueFloat]
+233:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+242:     EX_FloatConst 0
+247: EX_Let
+256:     EX_StructMemberContext [ArgumentValueDouble]
+265:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+274:     EX_DoubleConst 0
+283: EX_Let
+292:     EX_StructMemberContext [ArgumentValueGender]
+301:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+310:     EX_ByteConst 0
+312: EX_SetArray
+313:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+322:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+332: EX_Let
+341:     EX_LocalVariable [CallFunc_Format_ReturnValue_1]
+350:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+359:         EX_TextConst
+            SourceString             = ON: {0}
+370:         EX_LocalVariable [K2Node_MakeArray_Array_1]
+380: EX_Context
+381:     EX_InstanceVariable [WF_Act]
+402:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+411:         EX_LocalVariable [CallFunc_Format_ReturnValue_1]
+421: EX_Let
+430:     EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue]
+439:     EX_CallMath import /Script/AbioticFactor->WorldFlagHandleFunctionLibrary->BreakWorldFlagRowHandle
+448:         EX_InstanceVariable [DeactivationFlag]
+458: EX_Let
+467:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue]
+476:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_NameToText
+485:         EX_LocalVariable [CallFunc_BreakWorldFlagRowHandle_ReturnValue]
+495: EX_Let
+504:     EX_StructMemberContext [ArgumentName]
+513:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+522:     EX_StringConst 0
+525: EX_Let
+534:     EX_StructMemberContext [ArgumentValueType]
+543:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+552:     EX_ByteConst 4
+554: EX_Let
+563:     EX_StructMemberContext [ArgumentValue]
+572:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+581:     EX_LocalVariable [CallFunc_Conv_NameToText_ReturnValue]
+590: EX_Let
+599:     EX_StructMemberContext [ArgumentValueInt]
+608:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+617:     EX_Int64Const 0
+626: EX_Let
+635:     EX_StructMemberContext [ArgumentValueFloat]
+644:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+653:     EX_FloatConst 0
+658: EX_Let
+667:     EX_StructMemberContext [ArgumentValueDouble]
+676:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+685:     EX_DoubleConst 0
+694: EX_Let
+703:     EX_StructMemberContext [ArgumentValueGender]
+712:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+721:     EX_ByteConst 0
+723: EX_SetArray
+724:     EX_LocalVariable [K2Node_MakeArray_Array]
+733:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+743: EX_Let
+752:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+761:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+770:         EX_TextConst
+            SourceString             = OFF: {0}
+782:         EX_LocalVariable [K2Node_MakeArray_Array]
+792: EX_Context
+793:     EX_InstanceVariable [WF_Deac]
+814:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+823:         EX_LocalVariable [CallFunc_Format_ReturnValue]
+833: EX_Return
+834:     EX_Nothing
+

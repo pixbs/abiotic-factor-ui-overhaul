@@ -1,0 +1,58 @@
+FunctionExport ExecuteUbergraph_BTT_ChooseTarget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 214 ===
+    Successors: 
+
+214: EX_Return
+215:     EX_Nothing
+
+=== Block @ 89 ===
+    Successors: 214
+
+89: EX_LetBool
+90:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+99:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+108:         EX_Context
+109:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+130:             EX_InstanceVariable [IsInCombat]
+140: EX_LetBool
+141:     EX_LocalVariable [CallFunc_BT_ChooseBestTarget_ReturnValue]
+150:     EX_Context
+151:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+172:         EX_LocalVirtualFunction BT_ChooseBestTarget
+185:             EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+195: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+204:     EX_LocalVariable [CallFunc_BT_ChooseBestTarget_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 214 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+37:         EX_LocalVariable [K2Node_Event_OwnerController]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+75: EX_JumpIfNot 214
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ChooseTarget:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_ChooseTarget
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

@@ -1,0 +1,464 @@
+FunctionExport Can Grab Character
+=== Block @ 0 ===
+    Successors: 265 (JumpFalse), 42 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Can Grab Character
+9:     EX_LocalVariable [CharacterToGrab]
+18:     EX_LocalVariable [CallFunc_Can_Grab_Character_Success]
+28: EX_JumpIfNot 265
+33:     EX_LocalVariable [CallFunc_Can_Grab_Character_Success]
+
+=== Block @ 265 ===
+    Successors: 
+
+265: EX_LetBool
+266:     EX_LocalOutVariable [Success]
+275:     EX_False
+276: EX_Return
+277:     EX_Nothing
+
+=== Block @ 42 ===
+    Successors: 276
+
+42: EX_Let
+51:     EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+60:     EX_Context
+61:         EX_Context
+62:             EX_LocalVariable [CharacterToGrab]
+83:             EX_InstanceVariable [BuffDebuffComponent]
+104:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuff
+113:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+126:                 EX_NameConst Debuff_ContainmentBotAttacked
+140:             EX_False
+141:             EX_ByteConst 0
+144: EX_Let
+153:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+162:     EX_Context
+163:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+184:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+193:             EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+203: EX_LetBool
+204:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+213:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+222:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+231:         EX_InstanceVariable [RequiredHitCountForGrab]
+241: EX_LetBool
+242:     EX_LocalOutVariable [Success]
+251:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+260: EX_Jump 276
+
+FunctionExport DropHoldingCharacter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->DropHoldingCharacter
+10: EX_LetObj
+11:     EX_InstanceVariable [TargetContianmentCell]
+20:     EX_NoObject
+21: EX_Return
+22:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Robot_Containment
+=== Block @ 0 ===
+    Successors: 1104 (Push), 5
+
+0: EX_PushExecutionFlow 1104
+
+=== Block @ 1104 ===
+    Successors: 
+
+1104: EX_Return
+1105:     EX_Nothing
+
+=== Block @ 161 ===
+    Successors: 200 (JumpTrue)
+
+161: EX_LetBool
+162:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+171:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+180:         EX_InstanceVariable [NPC_Controller]
+190: EX_PopExecutionFlowIfNot
+191:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_3]
+
+=== Block @ 200 ===
+    Successors: 
+
+200: EX_Let
+209:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+218:     EX_Context
+219:         EX_InstanceVariable [TargetContianmentCell]
+240:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+250: EX_LetObj
+251:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+260:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+269:         EX_InstanceVariable [NPC_Controller]
+279: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsVector
+288:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+297:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+310:         EX_NameConst TargetLocation
+324:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+334: EX_PopExecutionFlow
+
+=== Block @ 374 ===
+    Successors: 
+
+374: EX_LetBool
+375:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+384:     EX_Context
+385:         EX_Context
+386:             EX_InstanceVariable [HoldingCharacter]
+407:             EX_InstanceVariable [BuffDebuffComponent]
+428:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+437:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+450:                 EX_NameConst Debuff_ContainmentBotAttacked
+464:             EX_True
+465:             EX_ByteConst 0
+467:             EX_False
+469: EX_PopExecutionFlow
+
+=== Block @ 718 ===
+    Successors: 790 (JumpTrue)
+
+718: EX_LocalVirtualFunction IsDeadOrDBNO?
+731:     EX_False
+732:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_2]
+742: EX_LetBool
+743:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+752:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+761:         EX_InstanceVariable [HoldingContainmentTarget]
+770:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_2]
+780: EX_PopExecutionFlowIfNot
+781:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+
+=== Block @ 513 ===
+    Successors: 795 (Push), 518
+
+513: EX_PushExecutionFlow 795
+
+=== Block @ 795 ===
+    Successors: 71 (JumpFalse), 900 (JumpTrue)
+
+795: EX_LocalVirtualFunction IsDeadOrDBNO?
+808:     EX_False
+809:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+819: EX_LetBool
+820:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+829:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+838:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+848: EX_LetBool
+849:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+858:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+867:         EX_InstanceVariable [HoldingContainmentTarget]
+876:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+886: EX_JumpIfNot 71
+891:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 703 ===
+    Successors: 
+
+703: EX_LocalVirtualFunction DropHoldingCharacter
+717: EX_PopExecutionFlow
+
+=== Block @ 790 ===
+    Successors: 
+
+790: EX_Jump 45
+45: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+55: EX_LetBool
+56:     EX_InstanceVariable [HoldingContainmentTarget]
+65:     EX_False
+66: EX_Jump 15
+15: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+24:     EX_Self
+25:     EX_IntConst 118
+30:     EX_NameConst HoldingContainmentTarget
+44: EX_PopExecutionFlow
+
+=== Block @ 71 ===
+    Successors: 
+
+71: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+81: EX_LetBool
+82:     EX_InstanceVariable [HoldingContainmentTarget]
+91:     EX_True
+92: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+101:     EX_Self
+102:     EX_IntConst 118
+107:     EX_NameConst HoldingContainmentTarget
+121: EX_PopExecutionFlow
+
+=== Block @ 900 ===
+    Successors: 
+
+900: EX_PopExecutionFlow
+
+=== Block @ 470 ===
+    Successors: 718 (JumpFalse), 513 (JumpTrue)
+
+470: EX_LetBool
+471:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+480:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+489:         EX_InstanceVariable [HoldingCharacter]
+499: EX_JumpIfNot 718
+504:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 1049 ===
+    Successors: 470 (Push), 906
+
+1049: EX_Jump 901
+901: EX_PushExecutionFlow 470
+
+=== Block @ 1093 ===
+    Successors: 
+
+1093: EX_LocalFinalFunction import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C->Local_DoHitReaction
+1103: EX_PopExecutionFlow
+
+=== Block @ 1092 ===
+    Successors: 
+
+1092: EX_PopExecutionFlow
+
+=== Block @ 997 ===
+    Successors: 
+
+997: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+1006:     EX_InstanceVariable [CombatReset]
+1015:     EX_False
+1017: EX_PopExecutionFlow
+
+=== Block @ 1078 ===
+    Successors: 1093 (JumpFalse), 1092 (JumpTrue)
+
+1078: EX_JumpIfNot 1093
+1083:     EX_InstanceVariable [HoldingContainmentTarget]
+
+=== Block @ 1054 ===
+    Successors: 1049 (JumpTrue)
+
+1054: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ReceiveTick
+1063:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+1073: EX_Jump 1018
+1018: EX_LetBool
+1019:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1028:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1037:         EX_Self
+1039: EX_PopExecutionFlowIfNot
+1040:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 936 ===
+    Successors: 374 (JumpTrue)
+
+936: EX_Let
+945:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+954:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+963:         EX_Self
+965: EX_Let
+974:     EX_InstanceVariable [GrabTimestamp]
+983:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue_1]
+992: EX_Jump 911
+911: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+920:     EX_InstanceVariable [CombatReset]
+929:     EX_False
+931: EX_Jump 335
+335: EX_LetBool
+336:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+345:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+354:         EX_InstanceVariable [HoldingCharacter]
+364: EX_PopExecutionFlowIfNot
+365:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 518 ===
+    Successors: 703 (JumpTrue)
+
+518: EX_Let
+527:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+536:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+545:         EX_InstanceVariable [GrabTimestamp]
+554:         EX_DoubleConst 30
+564: EX_Let
+573:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+582:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+591:         EX_Self
+593: EX_LetBool
+594:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+603:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+612:         EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+621:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+631: EX_LocalVirtualFunction IsDeadOrDBNO?
+644:     EX_False
+645:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+655: EX_LetBool
+656:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+665:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+674:         EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+683:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+693: EX_PopExecutionFlowIfNot
+694:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 906 ===
+    Successors: 161 (JumpTrue)
+
+906: EX_Jump 122
+122: EX_LetBool
+123:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+132:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+141:         EX_InstanceVariable [TargetContianmentCell]
+151: EX_PopExecutionFlowIfNot
+152:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport FailedGrab_CheckForAnimEnd
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Robot_Containment:997 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Robot_Containment
+9:     EX_IntConst 997
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Local_DoHitReaction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Robot_Containment:1078 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Robot_Containment
+9:     EX_IntConst 1078
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Robot_Containment:1054 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Robot_Containment
+27:     EX_IntConst 1054
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_PerformDeathSequence
+10: EX_LocalVirtualFunction DropHoldingCharacter
+24: EX_Return
+25:     EX_Nothing
+
+FunctionExport Server_PerformGrabHoldSequence
+=== Block @ 0 ===
+    Successors: 563 (Push), 5
+
+0: EX_PushExecutionFlow 563
+
+=== Block @ 563 ===
+    Successors: 
+
+563: EX_Return
+564:     EX_Nothing
+
+=== Block @ 485 ===
+    Successors: 524 (JumpTrue)
+
+485: EX_LetBool
+486:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+495:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+504:         EX_InstanceVariable [NPC_Controller]
+514: EX_PopExecutionFlowIfNot
+515:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 383 ===
+    Successors: 
+
+383: EX_LetBool
+384:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+393:     EX_Context
+394:         EX_Context
+395:             EX_LocalVariable [CharacterToSeize]
+416:             EX_InstanceVariable [BuffDebuffComponent]
+437:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+446:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+459:                 EX_NameConst Debuff_LegBroken
+473:             EX_False
+474:             EX_FloatConst 10
+479:             EX_ByteConst 8
+481:             EX_NoObject
+482:             EX_False
+484: EX_PopExecutionFlow
+
+=== Block @ 524 ===
+    Successors: 
+
+524: EX_Context
+525:     EX_InstanceVariable [NPC_Controller]
+546:     EX_LocalVirtualFunction TryDialogQuip
+559:         EX_ByteConst 20
+562: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 485 (Push), 29
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C->Server_PerformGrabHoldSequence
+14:     EX_LocalVariable [CharacterToSeize]
+24: EX_PushExecutionFlow 485
+
+=== Block @ 29 ===
+    Successors: 383 (JumpTrue)
+
+29: EX_Let
+38:     EX_LocalVariable [CallFunc_HasBuff_ReturnValue_1]
+47:     EX_Context
+48:         EX_Context
+49:             EX_LocalVariable [CharacterToSeize]
+70:             EX_InstanceVariable [BuffDebuffComponent]
+91:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuff
+100:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+113:                 EX_NameConst Debuff_LegBroken
+127:             EX_False
+128:             EX_ByteConst 0
+131: EX_Let
+140:     EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+149:     EX_Context
+150:         EX_Context
+151:             EX_LocalVariable [CharacterToSeize]
+172:             EX_InstanceVariable [BuffDebuffComponent]
+193:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuff
+202:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+215:                 EX_NameConst Debuff_BrokenLegs
+229:             EX_False
+230:             EX_ByteConst 0
+233: EX_LetBool
+234:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+243:     EX_Context
+244:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+265:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+274:             EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+284: EX_LetBool
+285:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue_1]
+294:     EX_Context
+295:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+316:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+325:             EX_LocalVariable [CallFunc_HasBuff_ReturnValue_1]
+335: EX_LetBool
+336:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+345:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+354:         EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue_1]
+363:         EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+373: EX_PopExecutionFlowIfNot
+374:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+FunctionExport SuccessfulGrab_CheckForAnimEnd
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Robot_Containment:936 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Robot_Containment
+9:     EX_IntConst 936
+15: EX_Return
+16:     EX_Nothing
+

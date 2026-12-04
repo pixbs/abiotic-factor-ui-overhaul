@@ -1,0 +1,125 @@
+FunctionExport CheckForWorldFlagChanges
+=== Block @ 0 ===
+    Successors: 113 (JumpFalse), 108 (JumpTrue)
+
+0: EX_BindDelegate CheckForNewWorldFlagChanges
+13:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+22:     EX_Self
+23: EX_LetObj
+24:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+33:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+42:         EX_Self
+43:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+53: EX_RemoveMulticastDelegate
+54:     EX_Context
+55:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+76:         EX_InstanceVariable [OnWorldFlagUpdated]
+85:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+94: EX_JumpIfNot 113
+99:     EX_InstanceVariable [AppearFriendlyToPlayers]
+
+=== Block @ 113 ===
+    Successors: 424 (JumpFalse), 341 (JumpTrue)
+
+113: EX_BindDelegate CheckForNewWorldFlagChanges
+126:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+135:     EX_Self
+136: EX_LetObj
+137:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+146:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+155:         EX_Self
+156:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+166: EX_AddMulticastDelegate
+167:     EX_Context
+168:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+189:         EX_InstanceVariable [OnWorldFlagUpdated]
+198:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+207: EX_LetObj
+208:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+217:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+226:         EX_Self
+227:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+237: EX_LetBool
+238:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+247:     EX_Context
+248:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+269:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+278:             EX_Self
+279:             EX_InstanceVariable [ActivateWorldFlag]
+289: EX_LetBool
+290:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+299:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+308:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+317:         EX_InstanceVariable [AppearFriendlyToPlayers]
+327: EX_JumpIfNot 424
+332:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 108 ===
+    Successors: 424
+
+108: EX_Jump 424
+
+=== Block @ 424 ===
+    Successors: 
+
+424: EX_Return
+425:     EX_Nothing
+
+=== Block @ 341 ===
+    Successors: 424
+
+341: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+351: EX_LetBool
+352:     EX_InstanceVariable [AppearFriendlyToPlayers]
+361:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+370: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+379:     EX_Self
+380:     EX_IntConst 32
+385:     EX_NameConst AppearFriendlyToPlayers
+399: EX_LocalVirtualFunction OnRep_AppearFriendlyToPlayers
+413: EX_LetBool
+414:     EX_LocalOutVariable [FactionChanged]
+423:     EX_False
+
+FunctionExport IsPowered
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [PowerOn]
+10:     EX_InstanceVariable [AppearFriendlyToPlayers]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport UpdateFactionAppearance
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Misc/Deployed_MountedLMG_ParentBP->Deployed_MountedLMG_ParentBP_C->UpdateFactionAppearance
+10: EX_LetObj
+11:     EX_LocalVariable [Temp_object_Variable]
+20:     EX_ObjectConst import /Game/Models/FX/M_EV_Lightbeam_Blue->M_EV_Lightbeam_Blue
+29: EX_LetObj
+30:     EX_LocalVariable [Temp_object_Variable_1]
+39:     EX_ObjectConst import /Game/Models/FX/M_EV_Lightbeam_Red->M_EV_Lightbeam_Red
+48: EX_LetBool
+49:     EX_LocalVariable [Temp_bool_Variable]
+58:     EX_InstanceVariable [AppearFriendlyToPlayers]
+67: EX_Context
+68:     EX_InstanceVariable [LightBeam]
+89:     EX_VirtualFunction SetMaterial
+102:         EX_IntConst 0
+107:         EX_SwitchValue
+114:             EX_LocalVariable [Temp_bool_Variable]
+107:             case 0:
+123:                 EX_False
+128:                 EX_LocalVariable [Temp_object_Variable_1]
+107:             case 1:
+137:                 EX_True
+142:                 EX_LocalVariable [Temp_object_Variable]
+107:             default:
+151:                 EX_LocalVariable [K2Node_Select_Default]
+161: EX_LocalVirtualFunction TogglePowerFX
+175: EX_Return
+176:     EX_Nothing
+

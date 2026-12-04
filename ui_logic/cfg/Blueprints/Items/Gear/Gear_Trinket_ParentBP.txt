@@ -1,0 +1,506 @@
+FunctionExport Check for Similar Gear Item in Slot
+=== Block @ 0 ===
+    Successors: 391 (Push), 5
+
+0: EX_PushExecutionFlow 391
+
+=== Block @ 391 ===
+    Successors: 
+
+391: EX_Return
+392:     EX_Nothing
+
+=== Block @ 328 ===
+    Successors: 391
+
+328: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Item_Gear_ParentBP->Item_Gear_ParentBP_C->Check for Similar Gear Item in Slot
+337:     EX_LocalVariable [Slot Type To Check]
+346:     EX_LocalVariable [CallFunc_Check_for_Similar_Gear_Item_in_Slot_Same]
+356: EX_LetBool
+357:     EX_LocalOutVariable [Same]
+366:     EX_LocalVariable [CallFunc_Check_for_Similar_Gear_Item_in_Slot_Same]
+375: EX_Jump 391
+
+=== Block @ 85 ===
+    Successors: 380 (JumpFalse), 257 (JumpTrue)
+
+85: EX_Let
+94:     EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+103:     EX_Context
+104:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+125:         EX_LocalVirtualFunction SlotTypeToIndex
+138:             EX_LocalVariable [Slot Type To Check]
+147:             EX_Self
+149: EX_Context
+150:     EX_Context
+151:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+172:         EX_InstanceVariable [CharacterEquipSlotInventory]
+193:     EX_LocalVirtualFunction GetItemInSlot
+206:         EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+215:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+224:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+233:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+243: EX_JumpIfNot 380
+248:     EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+
+=== Block @ 380 ===
+    Successors: 391
+
+380: EX_LetBool
+381:     EX_LocalOutVariable [Same]
+390:     EX_False
+
+=== Block @ 257 ===
+    Successors: 391
+
+257: EX_LetBool
+258:     EX_LocalVariable [CallFunc_Equal_GlobalItemRowHandle_ReturnValue]
+267:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->Equal_GlobalItemRowHandle
+276:         EX_InstanceVariable [ItemDataRow]
+285:         EX_StructMemberContext [ItemDataTable]
+294:             EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+304: EX_LetBool
+305:     EX_LocalOutVariable [Same]
+314:     EX_LocalVariable [CallFunc_Equal_GlobalItemRowHandle_ReturnValue]
+323: EX_Jump 391
+
+=== Block @ 5 ===
+    Successors: 328 (Push), 10
+
+5: EX_PushExecutionFlow 328
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+37:         EX_InstanceVariable [Instigator]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ExecuteUbergraph_Gear_Trinket_ParentBP
+=== Block @ 0 ===
+    Successors: 2873 (Push), 5
+
+0: EX_PushExecutionFlow 2873
+
+=== Block @ 2873 ===
+    Successors: 
+
+2873: EX_Return
+2874:     EX_Nothing
+
+=== Block @ 989 ===
+    Successors: 
+
+989: EX_LetBool
+990:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+999:     EX_Context
+1000:         EX_InstanceVariable [TrinketMesh]
+1021:         EX_VirtualFunction SetStaticMesh
+1034:             EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh]
+1044: EX_Jump 509
+509: EX_Context
+510:     EX_InstanceVariable [TrinketMesh]
+531:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetReceivesDecals
+540:         EX_False
+542: EX_Context
+543:     EX_InstanceVariable [TrinketMesh]
+564:     EX_VirtualFunction SetCollisionProfileName
+577:         EX_NameConst VehicleWorld
+590:         EX_True
+592: EX_Context
+593:     EX_InstanceVariable [TrinketMesh]
+614:     EX_VirtualFunction SetCollisionEnabled
+627:         EX_ByteConst 0
+630: EX_Jump 15
+15: EX_Context
+16:     EX_InstanceVariable [TrinketMesh]
+37:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetGenerateOverlapEvents
+46:         EX_False
+48: EX_Context
+49:     EX_Context
+50:         EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+71:         EX_InstanceVariable [TrinketSwingConstraint]
+92:     EX_FinalFunction import /Script/Engine->PhysicsConstraintComponent->SetConstrainedComponents
+101:         EX_Context
+102:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+123:             EX_InstanceVariable [Mesh]
+132:         EX_NameConst None
+145:         EX_InstanceVariable [TrinketMesh]
+154:         EX_NameConst None
+168: EX_Context
+169:     EX_InstanceVariable [TrinketMesh]
+190:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetOwnerNoSee
+199:         EX_True
+201: EX_Context
+202:     EX_InstanceVariable [TrinketMesh]
+223:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetCastHiddenShadow
+232:         EX_False
+234: EX_Context
+235:     EX_InstanceVariable [TrinketMesh]
+256:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+265:         EX_True
+266:         EX_False
+268: EX_Context
+269:     EX_Context
+270:         EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+291:         EX_InstanceVariable [CharacterPane_RenderTarget]
+312:     EX_FinalFunction import /Script/Engine->SceneCaptureComponent->ShowOnlyComponent
+321:         EX_InstanceVariable [TrinketMesh]
+331: EX_Let
+340:     EX_StructMemberContext [ItemDataTable]
+349:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+358:     EX_Context
+359:         EX_Self
+372:         EX_InstanceVariable [ItemDataRow]
+381: EX_Let
+390:     EX_StructMemberContext [ChangeableData]
+399:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+408:     EX_Context
+409:         EX_Self
+422:         EX_InstanceVariable [ChangeableData]
+431: EX_Context
+432:     EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+453:     EX_LocalVirtualFunction SetAttachedTextureOverride
+466:         EX_InstanceVariable [TrinketMesh]
+475:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryItemSlot]
+484:         EX_LocalVariable [CallFunc_SetAttachedTextureOverride_Success]
+494: EX_LocalVirtualFunction OnTrinketAttachComplete
+508: EX_PopExecutionFlow
+
+=== Block @ 2172 ===
+    Successors: 
+
+2172: EX_Let
+2181:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue_1]
+2190:     EX_Context
+2191:         EX_Context
+2192:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+2213:             EX_InstanceVariable [Mesh]
+2234:         EX_VirtualFunction GetSocketTransform
+2247:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+2256:             EX_ByteConst 0
+2259: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+2268:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue_1]
+2277:     EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+2286:     EX_LocalVariable [CallFunc_BreakTransform_Rotation_1]
+2295:     EX_LocalVariable [CallFunc_BreakTransform_Scale_1]
+2305: EX_Let
+2314:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue_2]
+2323:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2332:         EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+2341:         EX_LocalVariable [CallFunc_BreakTransform_Rotation_1]
+2350:         EX_VectorConst 1,1,1
+2376: EX_LetObj
+2377:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue_2]
+2386:     EX_FinalFunction import /Script/Engine->Actor->AddComponent
+2395:         EX_NameConst NODE_AddPhysicsConstraintComponent-1
+2408:         EX_True
+2409:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue_2]
+2418:         EX_Self
+2419:         EX_False
+2421: EX_LetBool
+2422:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue_1]
+2431:     EX_Context
+2432:         EX_LocalVariable [CallFunc_AddComponent_ReturnValue_2]
+2453:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_AttachToComponent
+2462:             EX_Context
+2463:                 EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+2484:                 EX_InstanceVariable [Mesh]
+2493:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+2502:             EX_ByteConst 2
+2504:             EX_ByteConst 2
+2506:             EX_ByteConst 1
+2508:             EX_True
+2510: EX_Let
+2519:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue_1]
+2528:     EX_Context
+2529:         EX_Context
+2530:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+2551:             EX_InstanceVariable [Mesh]
+2572:         EX_VirtualFunction GetSocketTransform
+2585:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+2594:             EX_ByteConst 0
+2597: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+2606:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue_1]
+2615:     EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+2624:     EX_LocalVariable [CallFunc_BreakTransform_Rotation_1]
+2633:     EX_LocalVariable [CallFunc_BreakTransform_Scale_1]
+2643: EX_Let
+2652:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue_1]
+2661:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2670:         EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+2679:         EX_LocalVariable [CallFunc_BreakTransform_Rotation_1]
+2688:         EX_VectorConst 1,1,1
+2714: EX_LetObj
+2715:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue_1]
+2724:     EX_Context
+2725:         EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+2746:         EX_FinalFunction import /Script/Engine->Actor->AddComponent
+2755:             EX_NameConst NODE_AddStaticMeshComponent-1
+2768:             EX_True
+2769:             EX_LocalVariable [CallFunc_MakeTransform_ReturnValue_1]
+2778:             EX_Self
+2779:             EX_False
+2781: EX_LetObj
+2782:     EX_InstanceVariable [TrinketMesh]
+2791:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue_1]
+2800: EX_LetBool
+2801:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue_2]
+2810:     EX_Context
+2811:         EX_InstanceVariable [TrinketMesh]
+2832:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_AttachToComponent
+2841:             EX_LocalVariable [CallFunc_AddComponent_ReturnValue_2]
+2850:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+2859:             EX_ByteConst 2
+2861:             EX_ByteConst 2
+2863:             EX_ByteConst 1
+2865:             EX_True
+2867: EX_Jump 1932
+1932: EX_LetBool
+1933:     EX_LocalVariable [Temp_bool_Variable_1]
+1942:     EX_LocalVariable [K2Node_CustomEvent_SecondaryTrinket_]
+1951: EX_Let
+1960:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_1]
+1969:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+1978:         EX_NameConst trinket2
+1992: EX_Let
+2001:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_2]
+2010:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+2019:         EX_NameConst trinket1
+2033: EX_Let
+2042:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue_1]
+2051:     EX_Context
+2052:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2073:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+2082:             EX_Context
+2083:                 EX_InstanceVariable [TrinketMesh]
+2104:                 EX_InstanceVariable [ComponentTags]
+2113:             EX_SwitchValue
+2120:                 EX_LocalVariable [Temp_bool_Variable_1]
+2113:                 case 0:
+2129:                     EX_False
+2134:                     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_2]
+2113:                 case 1:
+2143:                     EX_True
+2148:                     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_1]
+2113:                 default:
+2157:                     EX_LocalVariable [K2Node_Select_Default]
+2167: EX_Jump 769
+769: EX_Let
+778:     EX_LocalVariable [Temp_name_Variable]
+787:     EX_NameConst trinket
+800: EX_Let
+809:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue]
+818:     EX_Context
+819:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+840:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+849:             EX_Context
+850:                 EX_InstanceVariable [TrinketMesh]
+871:                 EX_InstanceVariable [ComponentTags]
+880:             EX_LocalVariable [Temp_name_Variable]
+890: EX_Jump 635
+635: EX_Context
+636:     EX_InstanceVariable [TrinketMesh]
+657:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+666:         EX_False
+667:         EX_False
+669: EX_BindDelegate OnLoaded_D6F1497949B17F15A4FB5B8472A51F4E
+682:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+691:     EX_Self
+692: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset
+701:     EX_Self
+702:     EX_StructMemberContext [WorldStaticMesh]
+711:         EX_InstanceVariable [ItemData]
+720:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+729:     EX_StructConst import /Script/Engine->LatentActionInfo
+742:         EX_IntConst -1
+747:         EX_IntConst -1569660764
+752:         EX_NameConst ExecuteUbergraph_Gear_Trinket_ParentBP
+765:         EX_Self
+768: EX_PopExecutionFlow
+
+=== Block @ 1346 ===
+    Successors: 1932
+
+1346: EX_Let
+1355:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+1364:     EX_Context
+1365:         EX_Context
+1366:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1387:             EX_InstanceVariable [BackpackMesh]
+1408:         EX_VirtualFunction GetSocketTransform
+1421:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+1430:             EX_ByteConst 0
+1433: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+1442:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+1451:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+1460:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+1469:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+1479: EX_Let
+1488:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1497:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1506:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+1515:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+1524:         EX_VectorConst 1,1,1
+1550: EX_LetObj
+1551:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+1560:     EX_Context
+1561:         EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1582:         EX_FinalFunction import /Script/Engine->Actor->AddComponent
+1591:             EX_NameConst NODE_AddStaticMeshComponent-0
+1604:             EX_True
+1605:             EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1614:             EX_Self
+1615:             EX_False
+1617: EX_LetObj
+1618:     EX_InstanceVariable [TrinketMesh]
+1627:     EX_LocalVariable [CallFunc_AddComponent_ReturnValue]
+1636: EX_LetBool
+1637:     EX_LocalVariable [CallFunc_K2_AttachToComponent_ReturnValue]
+1646:     EX_Context
+1647:         EX_InstanceVariable [TrinketMesh]
+1668:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_AttachToComponent
+1677:             EX_Context
+1678:                 EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1699:                 EX_InstanceVariable [BackpackMesh]
+1708:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+1717:             EX_ByteConst 2
+1719:             EX_ByteConst 2
+1721:             EX_ByteConst 1
+1723:             EX_False
+1725: EX_Let
+1734:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+1743:     EX_Context
+1744:         EX_Context
+1745:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1766:             EX_InstanceVariable [BackpackMesh]
+1787:         EX_VirtualFunction GetSocketTransform
+1800:             EX_LocalVariable [K2Node_CustomEvent_TrinketSlot]
+1809:             EX_ByteConst 0
+1812: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+1821:     EX_LocalVariable [CallFunc_GetSocketTransform_ReturnValue]
+1830:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+1839:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+1848:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+1858: EX_Context
+1859:     EX_Context
+1860:         EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1881:         EX_InstanceVariable [TrinketSwingConstraint]
+1902:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetWorldLocation
+1911:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+1920:         EX_False
+1921:         EX_LocalVariable [CallFunc_K2_SetWorldLocation_SweepHitResult]
+1930:         EX_False
+
+=== Block @ 895 ===
+    Successors: 989 (JumpTrue)
+
+895: EX_LetObj
+896:     EX_LocalVariable [Temp_object_Variable]
+905:     EX_LocalVariable [K2Node_CustomEvent_Loaded]
+914: EX_Let
+923:     EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh]
+932:     EX_DynamicCast import /Script/Engine->StaticMesh
+941:         EX_LocalVariable [Temp_object_Variable]
+950: EX_Let
+959:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+968:     EX_PrimitiveCast 1
+970:         EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh]
+979: EX_PopExecutionFlowIfNot
+980:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2872 ===
+    Successors: 
+
+2872: EX_PopExecutionFlow
+
+=== Block @ 1049 ===
+    Successors: 2172 (JumpFalse), 1346 (JumpTrue)
+
+1049: EX_Let
+1058:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+1067:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+1076:         EX_NameConst trinket1
+1090: EX_LetBool
+1091:     EX_LocalVariable [Temp_bool_Variable]
+1100:     EX_LocalVariable [K2Node_CustomEvent_SecondaryTrinket_]
+1109: EX_Let
+1118:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_3]
+1127:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+1136:         EX_NameConst trinket2
+1150: EX_Context
+1151:     EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1172:     EX_LocalVirtualFunction Local Destroy Child Component
+1185:         EX_Context
+1186:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1207:             EX_InstanceVariable [Mesh]
+1216:         EX_SwitchValue
+1223:             EX_LocalVariable [Temp_bool_Variable]
+1216:             case 0:
+1232:                 EX_False
+1237:                 EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+1216:             case 1:
+1246:                 EX_True
+1251:                 EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue_3]
+1216:             default:
+1260:                 EX_LocalVariable [K2Node_Select_Default_1]
+1269:         EX_True
+1270:         EX_True
+1271:         EX_LocalVariable [CallFunc_Local_Destroy_Child_Component_Destroyed]
+1281: EX_LetBool
+1282:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1291:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1300:         EX_Context
+1301:             EX_LocalVariable [K2Node_CustomEvent_AttachedCharacter]
+1322:             EX_InstanceVariable [Gear_BackpackBP]
+1332: EX_JumpIfNot 2172
+1337:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+FunctionExport OnLoaded_D6F1497949B17F15A4FB5B8472A51F4E
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_ParentBP:895 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_ParentBP
+27:     EX_IntConst 895
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnTrinketAttachComplete
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_ParentBP:2872 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_ParentBP
+9:     EX_IntConst 2872
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartAttachTrinket
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Gear_Trinket_ParentBP:1049 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_AttachedCharacter]
+9:     EX_LocalVariable [AttachedCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_TrinketSlot]
+27:     EX_LocalVariable [TrinketSlot]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SecondaryTrinket_]
+45:     EX_LocalVariable [SecondaryTrinket?]
+54: EX_LocalFinalFunction ExecuteUbergraph_Gear_Trinket_ParentBP
+63:     EX_IntConst 1049
+69: EX_Return
+70:     EX_Nothing
+

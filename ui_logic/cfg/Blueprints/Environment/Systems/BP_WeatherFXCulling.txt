@@ -1,0 +1,166 @@
+FunctionExport ExecuteUbergraph_BP_WeatherFXCulling
+=== Block @ 0 ===
+    Successors: 745 (Push), 5
+
+0: EX_PushExecutionFlow 745
+
+=== Block @ 745 ===
+    Successors: 
+
+745: EX_Return
+746:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+25:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+34:         EX_Self
+35:         EX_IntConst 0
+41: EX_Context
+42:     EX_InstanceVariable [SceneCaptureComponent2D]
+63:     EX_FinalFunction import /Script/Engine->SceneCaptureComponent->HideActorComponents
+72:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+81:         EX_True
+83: EX_BindDelegate WeatherSettingUpdated
+96:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+105:     EX_Self
+106: EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->AddVideoSettingCallback_Int
+115:     EX_StructConst import /Script/AbioticFactor->VideoSettingRowHandle
+128:         EX_NameConst WeatherDistance
+142:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+151:     EX_True
+153: EX_PopExecutionFlow
+
+=== Block @ 154 ===
+    Successors: ExecuteUbergraph_BP_WeatherFXCulling:15 (Latent), 208
+
+154: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+163:     EX_Self
+164:     EX_FloatConst 1
+169:     EX_StructConst import /Script/Engine->LatentActionInfo
+182:         EX_SkipOffsetConst 15
+187:         EX_IntConst 1641619535
+192:         EX_NameConst ExecuteUbergraph_BP_WeatherFXCulling
+205:         EX_Self
+
+=== Block @ 209 ===
+    Successors: 
+
+209: EX_LetObj
+210:     EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+219:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerCameraManager
+228:         EX_Self
+229:         EX_IntConst 0
+235: EX_Let
+244:     EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+253:     EX_Context
+254:         EX_LocalVariable [CallFunc_GetPlayerCameraManager_ReturnValue]
+275:         EX_VirtualFunction GetCameraLocation
+289: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+298:     EX_LocalVariable [CallFunc_GetCameraLocation_ReturnValue]
+307:     EX_LocalVariable [CallFunc_BreakVector_X]
+316:     EX_LocalVariable [CallFunc_BreakVector_Y]
+325:     EX_LocalVariable [CallFunc_BreakVector_Z]
+335: EX_Let
+344:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+353:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+362:         EX_LocalVariable [CallFunc_BreakVector_Z]
+371:         EX_DoubleConst 8192
+381: EX_Let
+390:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+399:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+408:         EX_LocalVariable [CallFunc_BreakVector_X]
+417:         EX_LocalVariable [CallFunc_BreakVector_Y]
+426:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+436: EX_LetBool
+437:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+446:     EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+455:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+464:         EX_False
+465:         EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+474:         EX_True
+476: EX_PopExecutionFlow
+
+=== Block @ 477 ===
+    Successors: 
+
+477: EX_Let
+486:     EX_LocalVariable [Temp_real_Variable]
+495:     EX_FloatConst 4096
+500: EX_Let
+509:     EX_LocalVariable [Temp_real_Variable_1]
+518:     EX_FloatConst 2048
+523: EX_Let
+532:     EX_LocalVariable [Temp_int_Variable]
+541:     EX_LocalVariable [K2Node_CustomEvent_NewValue]
+550: EX_CallMath import /Script/Engine->KismetMaterialLibrary->SetScalarParameterValue
+559:     EX_Self
+560:     EX_ObjectConst import /Game/Materials/MPC_Weather->MPC_Weather
+569:     EX_NameConst WeatherCullDistance
+582:     EX_SwitchValue
+589:         EX_LocalVariable [Temp_int_Variable]
+582:         case 0:
+598:             EX_IntConst 0
+607:             EX_LocalVariable [Temp_real_Variable_1]
+582:         case 1:
+616:             EX_IntConst 1
+625:             EX_LocalVariable [Temp_real_Variable]
+582:         default:
+634:             EX_LocalVariable [K2Node_Select_Default]
+644: EX_Let
+653:     EX_LocalVariable [CallFunc_GetScalarParameterValue_ReturnValue]
+662:     EX_CallMath import /Script/Engine->KismetMaterialLibrary->GetScalarParameterValue
+671:         EX_Self
+672:         EX_ObjectConst import /Game/Materials/MPC_Weather->MPC_Weather
+681:         EX_NameConst WeatherCullDistance
+695: EX_Let
+704:     EX_Context
+705:         EX_InstanceVariable [SceneCaptureComponent2D]
+726:         EX_InstanceVariable [OrthoWidth]
+735:     EX_LocalVariable [CallFunc_GetScalarParameterValue_ReturnValue]
+744: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 208 ===
+    Successors: 
+
+208: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_WeatherFXCulling:154 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BP_WeatherFXCulling
+9:     EX_IntConst 154
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_WeatherFXCulling:209 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_BP_WeatherFXCulling
+27:     EX_IntConst 209
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport WeatherSettingUpdated
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BP_WeatherFXCulling:477 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_NewValue]
+9:     EX_LocalVariable [NewValue]
+18: EX_LocalFinalFunction ExecuteUbergraph_BP_WeatherFXCulling
+27:     EX_IntConst 477
+33: EX_Return
+34:     EX_Nothing
+

@@ -1,0 +1,153 @@
+FunctionExport ApplyBuff
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_NightThrone:309 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SeatIndex]
+9:     EX_LocalVariable [SeatIndex]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Sitting]
+27:     EX_LocalVariable [Sitting]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_NightThrone
+45:     EX_IntConst 309
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_Furniture_NightThrone
+=== Block @ 0 ===
+    Successors: 448 (Push), 5
+
+0: EX_PushExecutionFlow 448
+
+=== Block @ 448 ===
+    Successors: 
+
+448: EX_Return
+449:     EX_Nothing
+
+=== Block @ 84 ===
+    Successors: 209 (JumpTrue)
+
+84: EX_Let
+93:     EX_LocalVariable [CallFunc_BreakWeatherEventRowHandle_ReturnValue]
+102:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->BreakWeatherEventRowHandle
+111:         EX_StructConst import /Script/AbioticFactor->WeatherEventRowHandle
+124:             EX_NameConst BlackFog
+139: EX_LetBool
+140:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+149:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_NameName
+158:         EX_Context
+159:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+180:             EX_InstanceVariable [CurrentWeatherEvent]
+189:         EX_LocalVariable [CallFunc_BreakWeatherEventRowHandle_ReturnValue]
+199: EX_PopExecutionFlowIfNot
+200:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+
+=== Block @ 209 ===
+    Successors: 
+
+209: EX_Context
+210:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+231:     EX_LocalVirtualFunction TriggerWeatherEvent
+244:         EX_StructConst import /Script/AbioticFactor->WeatherEventRowHandle
+257:             EX_NameConst None
+272: EX_Context
+273:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+294:     EX_LocalVirtualFunction VentWeatherFXToAllPlayers
+308: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 84 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+25:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+34:         EX_Self
+35:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+64:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+74: EX_PopExecutionFlowIfNot
+75:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 400 ===
+    Successors: 
+
+400: EX_BindDelegate ApplyBuff
+413:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+422:     EX_Self
+423: EX_AddMulticastDelegate
+424:     EX_InstanceVariable [OccupantSittingStateChanged]
+433:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+442: EX_PopExecutionFlow
+
+=== Block @ 309 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_NightThrone:15 (Latent), 358
+
+309: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+318:     EX_Self
+319:     EX_StructConst import /Script/Engine->LatentActionInfo
+332:         EX_SkipOffsetConst 15
+337:         EX_IntConst 2115189251
+342:         EX_NameConst ExecuteUbergraph_Deployed_Furniture_NightThrone
+355:         EX_Self
+
+=== Block @ 443 ===
+    Successors: 400 (JumpTrue)
+
+443: EX_Jump 359
+359: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveBeginPlay
+369: EX_LetBool
+370:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+379:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+388:         EX_Self
+390: EX_PopExecutionFlowIfNot
+391:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 358 ===
+    Successors: 
+
+358: EX_PopExecutionFlow
+
+FunctionExport HasSitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [IsSittable]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport PlayerExitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [ExitPoint]
+40:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+50: EX_SetArray
+51:     EX_LocalVariable [K2Node_MakeArray_Array]
+60:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+70: EX_Let
+79:     EX_LocalOutVariable [Locations]
+88:     EX_LocalVariable [K2Node_MakeArray_Array]
+97: EX_Return
+98:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_NightThrone:443 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_NightThrone
+9:     EX_IntConst 443
+15: EX_Return
+16:     EX_Nothing
+

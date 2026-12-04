@@ -1,0 +1,81 @@
+FunctionExport ExecuteUbergraph_Cutscene_LocalSound
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 151 ===
+    Successors: 
+
+151: EX_Context
+152:     EX_InstanceVariable [Audio]
+173:     EX_VirtualFunction Stop
+187: EX_Return
+188:     EX_Nothing
+
+=== Block @ 94 ===
+    Successors: 187
+
+94: EX_Context
+95:     EX_InstanceVariable [Audio]
+116:     EX_VirtualFunction FadeOut
+129:         EX_InstanceVariable [Fade Out Duration]
+138:         EX_FloatConst 0
+143:         EX_ByteConst 0
+146: EX_Jump 187
+
+=== Block @ 34 ===
+    Successors: 187
+
+34: EX_Context
+35:     EX_InstanceVariable [Audio]
+56:     EX_VirtualFunction Play
+69:         EX_FloatConst 0
+75: EX_Jump 10
+10: EX_CallMulticastDelegate SoundTriggered__DelegateSignature
+19:     EX_InstanceVariable [SoundTriggered]
+29: EX_Jump 187
+
+=== Block @ 80 ===
+    Successors: 151 (JumpFalse), 94 (JumpTrue)
+
+80: EX_JumpIfNot 151
+85:     EX_InstanceVariable [FadeOut]
+
+FunctionExport PlayLocalSound
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Cutscene_LocalSound:34 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Cutscene_LocalSound
+9:     EX_IntConst 34
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SoundTriggered__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport StopLocalSound
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Cutscene_LocalSound:80 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Cutscene_LocalSound
+9:     EX_IntConst 80
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [Audio]
+22:     EX_FinalFunction import /Script/Engine->AudioComponent->SetSound
+31:         EX_InstanceVariable [Sound]
+41: EX_Return
+42:     EX_Nothing
+

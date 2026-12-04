@@ -1,0 +1,95 @@
+FunctionExport ExecuteUbergraph_BTS_UpdateStationaryTarget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 444 ===
+    Successors: 
+
+444: EX_Return
+445:     EX_Nothing
+
+=== Block @ 89 ===
+    Successors: 444 (JumpFalse), 168 (JumpTrue)
+
+89: EX_Let
+98:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+107:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+116:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+125: EX_Let
+134:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+143:     EX_PrimitiveCast 1
+145:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+154: EX_JumpIfNot 444
+159:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 168 ===
+    Successors: 444 (JumpFalse), 288 (JumpTrue)
+
+168: EX_LetObj
+169:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+178:     EX_Context
+179:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+200:         EX_LocalVirtualFunction GetCurrentCombatTarget
+214: EX_LetBool
+215:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+224:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+233:         EX_Context
+234:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+255:             EX_InstanceVariable [StationaryTarget]
+264:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+274: EX_JumpIfNot 444
+279:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 288 ===
+    Successors: 444
+
+288: EX_Context
+289:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+310:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+320: EX_LetObj
+321:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+330:     EX_Context
+331:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+352:         EX_LocalVirtualFunction GetCurrentCombatTarget
+366: EX_LetObj
+367:     EX_Context
+368:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+389:         EX_InstanceVariable [StationaryTarget]
+398:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+407: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+416:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+425:     EX_IntConst 112
+430:     EX_NameConst StationaryTarget
+
+=== Block @ 10 ===
+    Successors: 444 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+37:         EX_LocalVariable [K2Node_Event_OwnerController]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+75: EX_JumpIfNot 444
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveTickAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTS_UpdateStationaryTarget:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+45:     EX_LocalVariable [DeltaSeconds]
+54: EX_LocalFinalFunction ExecuteUbergraph_BTS_UpdateStationaryTarget
+63:     EX_IntConst 10
+69: EX_Return
+70:     EX_Nothing
+

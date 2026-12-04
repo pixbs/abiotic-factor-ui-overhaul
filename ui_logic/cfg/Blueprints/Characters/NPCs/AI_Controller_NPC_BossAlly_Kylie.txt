@@ -1,0 +1,155 @@
+FunctionExport AttackTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie:354 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie
+27:     EX_IntConst 354
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport BossFightActiveUpdated_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie:359 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Active]
+9:     EX_LocalVariable [Active]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie
+27:     EX_IntConst 359
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie
+=== Block @ 0 ===
+    Successors: 711 (Push), 5
+
+0: EX_PushExecutionFlow 711
+
+=== Block @ 711 ===
+    Successors: 
+
+711: EX_Return
+712:     EX_Nothing
+
+=== Block @ 141 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie:15 (Latent), 353
+
+141: EX_Context
+142:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Kylie]
+163:     EX_LocalVirtualFunction Server_DoRangedAttack
+176:         EX_LocalVariable [K2Node_Event_Target]
+185:         EX_VectorConst 0,0,0
+210:         EX_IntConst 0
+215:         EX_True
+217: EX_Context
+218:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Kylie]
+239:     EX_LocalVirtualFunction Launch_Grenade
+252:         EX_InstanceVariable [ProjectileRocket]
+261:         EX_DoubleConst 100
+270:         EX_FloatConst 0.99
+276: EX_LocalVirtualFunction SetAttackOnCooldown
+289:     EX_InstanceVariable [RocketCooldown]
+299: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+308:     EX_Self
+309:     EX_FloatConst 0.5
+314:     EX_StructConst import /Script/Engine->LatentActionInfo
+327:         EX_SkipOffsetConst 15
+332:         EX_IntConst -1012480162
+337:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_BossAlly_Kylie
+350:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_FinalFunction import /Script/AIModule->AIController->K2_SetFocus
+24:     EX_NoObject
+26: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly->AI_Controller_NPC_BossAlly_C->AttackReset__DelegateSignature
+35:     EX_InstanceVariable [AttackReset]
+45: EX_PopExecutionFlow
+
+=== Block @ 469 ===
+    Successors: 564 (JumpTrue)
+
+469: EX_LetObj
+470:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue_1]
+479:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+489: EX_Let
+498:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+507:     EX_DynamicCast import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C
+516:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue_1]
+525: EX_Let
+534:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+543:     EX_PrimitiveCast 1
+545:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+554: EX_PopExecutionFlowIfNot
+555:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 564 ===
+    Successors: 
+
+564: EX_Context
+565:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+586:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+596: EX_LetBool
+597:     EX_Context
+598:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+619:         EX_InstanceVariable [CombatActive]
+628:     EX_LocalVariable [K2Node_Event_Active]
+637: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+646:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+655:     EX_IntConst 108
+660:     EX_NameConst CombatActive
+674: EX_Context
+675:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+696:     EX_LocalVirtualFunction OnRep_CombatActive
+710: EX_PopExecutionFlow
+
+=== Block @ 354 ===
+    Successors: 141 (JumpTrue)
+
+354: EX_Jump 46
+46: EX_LetObj
+47:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+56:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+66: EX_Let
+75:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Kylie]
+84:     EX_DynamicCast import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly_Kylie->NarrativeNPC_BossAlly_Kylie_C
+93:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+102: EX_Let
+111:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+120:     EX_PrimitiveCast 1
+122:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Kylie]
+131: EX_PopExecutionFlowIfNot
+132:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 359 ===
+    Successors: 469 (JumpTrue)
+
+359: EX_LetObj
+360:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+369:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+378:         EX_Self
+379:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+389: EX_LetBool
+390:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+399:     EX_Context
+400:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+421:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+430:             EX_Self
+431:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+444:                 EX_NameConst Residence_Kylie_Robot
+459: EX_PopExecutionFlowIfNot
+460:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 353 ===
+    Successors: 
+
+353: EX_PopExecutionFlow
+

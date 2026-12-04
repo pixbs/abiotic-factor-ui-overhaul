@@ -1,0 +1,355 @@
+FunctionExport AddPlayer
+=== Block @ 0 ===
+    Successors: 398 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_LocalVariable [PlayerState]
+29: EX_JumpIfNot 398
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 398 ===
+    Successors: 
+
+398: EX_Return
+399:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 398 (JumpFalse), 251 (JumpTrue)
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+53:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+62:         EX_Self
+63:         EX_IntConst 0
+69: EX_LetObj
+70:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+79:     EX_Context
+80:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+101:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+110:             EX_Self
+111:             EX_ObjectConst import /Game/Blueprints/Widgets/W_VoiceChat_Player->W_VoiceChat_Player_C
+120:             EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+130: EX_Let
+139:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+148:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+157:         EX_LocalVariable [PlayerState]
+167: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetSoftObjectPropertyByName
+176:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+185:     EX_NameConst PlayerState
+198:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+208: EX_LetBool
+209:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+218:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+227:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+237: EX_JumpIfNot 398
+242:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 251 ===
+    Successors: 398
+
+251: EX_Let
+260:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+269:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+278:         EX_LocalVariable [PlayerState]
+288: EX_Context
+289:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+310:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Add
+319:         EX_InstanceVariable [WidgetList]
+328:         EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+337:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+347: EX_LetObj
+348:     EX_LocalVariable [CallFunc_AddChild_ReturnValue]
+357:     EX_Context
+358:         EX_InstanceVariable [PlayerBox]
+379:         EX_FinalFunction import /Script/UMG->PanelWidget->AddChild
+388:             EX_LocalVariable [CallFunc_Create_ReturnValue]
+
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_VoiceChat_PlayerList:859 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_VoiceChat_PlayerList
+9:     EX_IntConst 859
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_VoiceChat_PlayerList
+=== Block @ 0 ===
+    Successors: 983 (Push), 5
+
+0: EX_PushExecutionFlow 983
+
+=== Block @ 983 ===
+    Successors: 
+
+983: EX_Return
+984:     EX_Nothing
+
+=== Block @ 730 ===
+    Successors: ExecuteUbergraph_W_VoiceChat_PlayerList:142 (Latent), 784
+
+730: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+739:     EX_Self
+740:     EX_FloatConst 0.2
+745:     EX_StructConst import /Script/Engine->LatentActionInfo
+758:         EX_SkipOffsetConst 142
+763:         EX_IntConst 1249201960
+768:         EX_NameConst ExecuteUbergraph_W_VoiceChat_PlayerList
+781:         EX_Self
+
+=== Block @ 206 ===
+    Successors: 572 (JumpTrue)
+
+206: EX_LetObj
+207:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+216:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+225:         EX_Self
+227: EX_BindDelegate AddPlayer
+240:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+249:     EX_Self
+250: EX_AddMulticastDelegate
+251:     EX_Context
+252:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+273:         EX_InstanceVariable [OnPlayerAdded]
+282:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+291: EX_LetObj
+292:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+301:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+310:         EX_Self
+312: EX_BindDelegate RemovePlayer
+325:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+334:     EX_Self
+335: EX_AddMulticastDelegate
+336:     EX_Context
+337:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+358:         EX_InstanceVariable [OnPlayerRemoved]
+367:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+376: EX_Let
+385:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+394:     EX_IntConst 0
+399: EX_Let
+408:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+417:     EX_IntConst 0
+422: EX_LetObj
+423:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+432:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+441:         EX_Self
+443: EX_Let
+452:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+461:     EX_Context
+462:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+483:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+492:             EX_Context
+493:                 EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+514:                 EX_InstanceVariable [PlayerArray]
+524: EX_LetBool
+525:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+534:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+543:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+552:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+562: EX_PopExecutionFlowIfNot
+563:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 572 ===
+    Successors: 785 (Push), 604
+
+572: EX_Let
+581:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+590:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+599: EX_PushExecutionFlow 785
+
+=== Block @ 785 ===
+    Successors: 422
+
+785: EX_Let
+794:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+803:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+812:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+821:         EX_IntConst 1
+827: EX_Let
+836:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+845:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+854: EX_Jump 422
+
+=== Block @ 142 ===
+    Successors: 730 (JumpFalse), 206 (JumpTrue)
+
+142: EX_LetObj
+143:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue_1]
+152:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+161:         EX_Self
+163: EX_LetBool
+164:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+173:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+182:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue_1]
+192: EX_JumpIfNot 730
+197:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 912 ===
+    Successors: 
+
+912: EX_BindDelegate ShowHideList
+925:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+934:     EX_Self
+935: EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->AddGameplaySettingCallback_Bool
+944:     EX_StructConst import /Script/AbioticFactor->GameplaySettingRowHandle
+957:         EX_NameConst VOIPSpeakerOnHUD
+971:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+980:     EX_True
+982: EX_PopExecutionFlow
+
+=== Block @ 907 ===
+    Successors: 142
+
+907: EX_Jump 142
+
+=== Block @ 859 ===
+    Successors: 912 (Push), 874
+
+859: EX_FinalFunction import /Script/UMG->UserWidget->Construct
+869: EX_PushExecutionFlow 912
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Let
+24:     EX_LocalVariable [Temp_byte_Variable]
+33:     EX_ByteConst 2
+35: EX_Let
+44:     EX_LocalVariable [Temp_byte_Variable_1]
+53:     EX_ByteConst 4
+55: EX_LetBool
+56:     EX_LocalVariable [Temp_bool_Variable]
+65:     EX_LocalVariable [K2Node_CustomEvent_NewValue]
+74: EX_VirtualFunction SetVisibility
+87:     EX_SwitchValue
+94:         EX_LocalVariable [Temp_bool_Variable]
+87:         case 0:
+103:             EX_False
+108:             EX_LocalVariable [Temp_byte_Variable]
+87:         case 1:
+117:             EX_True
+122:             EX_LocalVariable [Temp_byte_Variable_1]
+87:         default:
+131:             EX_LocalVariable [K2Node_Select_Default]
+141: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 784 ===
+    Successors: 
+
+784: EX_PopExecutionFlow
+
+=== Block @ 604 ===
+    Successors: 
+
+604: EX_LetObj
+605:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+614:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+623:         EX_Self
+625: EX_Context
+626:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+647:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+656:         EX_Context
+657:             EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+678:             EX_InstanceVariable [PlayerArray]
+687:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+696:         EX_LocalVariable [CallFunc_Array_Get_Item]
+706: EX_LocalVirtualFunction AddPlayer
+719:     EX_LocalVariable [CallFunc_Array_Get_Item]
+729: EX_PopExecutionFlow
+
+=== Block @ 874 ===
+    Successors: 907 (JumpTrue)
+
+874: EX_LocalVirtualFunction ShouldShowVoiceChatList
+887:     EX_LocalVariable [CallFunc_ShouldShowVoiceChatList_bShowList]
+897: EX_PopExecutionFlowIfNot
+898:     EX_LocalVariable [CallFunc_ShouldShowVoiceChatList_bShowList]
+
+FunctionExport RemovePlayer
+=== Block @ 0 ===
+    Successors: 374 (JumpFalse), 120 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+27:         EX_LocalVariable [PlayerState]
+37: EX_LetBool
+38:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+47:     EX_Context
+48:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+69:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+78:             EX_InstanceVariable [WidgetList]
+87:             EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+96:             EX_LocalVariable [CallFunc_Map_Find_Value]
+106: EX_JumpIfNot 374
+111:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+
+=== Block @ 374 ===
+    Successors: 
+
+374: EX_Return
+375:     EX_Nothing
+
+=== Block @ 120 ===
+    Successors: 374
+
+120: EX_Let
+129:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+138:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+147:         EX_LocalVariable [PlayerState]
+157: EX_LetBool
+158:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+167:     EX_Context
+168:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+189:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+198:             EX_InstanceVariable [WidgetList]
+207:             EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+216:             EX_LocalVariable [CallFunc_Map_Find_Value]
+226: EX_LetBool
+227:     EX_LocalVariable [CallFunc_RemoveChild_ReturnValue]
+236:     EX_Context
+237:         EX_InstanceVariable [PlayerBox]
+258:         EX_FinalFunction import /Script/UMG->PanelWidget->RemoveChild
+267:             EX_LocalVariable [CallFunc_Map_Find_Value]
+277: EX_Let
+286:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+295:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+304:         EX_LocalVariable [PlayerState]
+314: EX_LetBool
+315:     EX_LocalVariable [CallFunc_Map_Remove_ReturnValue]
+324:     EX_Context
+325:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+346:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Remove
+355:             EX_InstanceVariable [WidgetList]
+364:             EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+
+FunctionExport ShouldShowVoiceChatList
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [bShowList]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport ShowHideList
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_VoiceChat_PlayerList:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_NewValue]
+9:     EX_LocalVariable [NewValue]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_VoiceChat_PlayerList
+27:     EX_IntConst 15
+33: EX_Return
+34:     EX_Nothing
+

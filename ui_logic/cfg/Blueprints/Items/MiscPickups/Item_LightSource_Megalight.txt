@@ -1,0 +1,171 @@
+FunctionExport ExecuteUbergraph_Item_LightSource_Megalight
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 362 ===
+    Successors: 
+
+362: EX_Return
+363:     EX_Nothing
+
+=== Block @ 273 ===
+    Successors: 362
+
+273: EX_Jump 82
+82: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+92: EX_LetBool
+93:     EX_InstanceVariable [PowerOn]
+102:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+111: EX_Jump 48
+48: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+57:     EX_Self
+58:     EX_IntConst 19
+63:     EX_NameConst PowerOn
+77: EX_Jump 29
+29: EX_LocalVirtualFunction OnRep_PowerOn
+43: EX_Jump 362
+
+=== Block @ 116 ===
+    Successors: 362
+
+116: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_Held->Abiotic_Item_Held_C->ReceiveBeginPlay
+126: EX_Jump 362
+
+=== Block @ 131 ===
+    Successors: 362
+
+131: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->ReceiveTick
+140:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+150: EX_Jump 10
+10: EX_LocalVirtualFunction UpdateDebug
+24: EX_Jump 362
+
+=== Block @ 338 ===
+    Successors: 362
+
+338: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->SetMaterialProperties
+348: EX_LocalVirtualFunction ToggleLightFX
+
+=== Block @ 278 ===
+    Successors: 362
+
+278: EX_LocalFinalFunction import /Game/Blueprints/Items/MiscPickups/Item_LightSource_ParentBP->Item_LightSource_ParentBP_C->ToggleLightFX
+288: EX_Context
+289:     EX_InstanceVariable [MegalightComponent]
+310:     EX_LocalVirtualFunction ToggleHeldMegalightFX
+323:         EX_InstanceVariable [PowerOn]
+333: EX_Jump 362
+
+=== Block @ 155 ===
+    Successors: 362 (JumpFalse), 273 (JumpTrue)
+
+155: EX_LocalFinalFunction import /Game/Blueprints/Items/MiscPickups/Item_LightSource_ParentBP->Item_LightSource_ParentBP_C->Update Current Item Data
+165: EX_Context
+166:     EX_InstanceVariable [RechargeableComponent]
+187:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+200:         EX_ByteConst 0
+202:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+211:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+221: EX_LetBool
+222:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+231:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+240:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+249:         EX_InstanceVariable [PowerOn]
+259: EX_JumpIfNot 362
+264:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_LightSource_Megalight:116 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_LightSource_Megalight
+9:     EX_IntConst 116
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_LightSource_Megalight:131 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_LightSource_Megalight
+27:     EX_IntConst 131
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetMaterialProperties
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_LightSource_Megalight:338 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_LightSource_Megalight
+9:     EX_IntConst 338
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Should Override Sprint Action
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Override]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport ToggleLightFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_LightSource_Megalight:278 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_LightSource_Megalight
+9:     EX_IntConst 278
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Update Current Item Data
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_LightSource_Megalight:155 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_LightSource_Megalight
+9:     EX_IntConst 155
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdateDebug
+=== Block @ 0 ===
+    Successors: 162 (JumpFalse), 99 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+10:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+20: EX_Let
+29:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+38:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+47:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+74:     EX_PrimitiveCast 1
+76:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+85: EX_JumpIfNot 162
+90:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 162 ===
+    Successors: 
+
+162: EX_Return
+163:     EX_Nothing
+
+=== Block @ 99 ===
+    Successors: 162
+
+99: EX_LetBool
+100:     EX_Context
+101:         EX_InstanceVariable [MegalightComponent]
+122:         EX_InstanceVariable [Debug]
+131:     EX_Context
+132:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+153:         EX_InstanceVariable [DebugMeleeSwings]
+

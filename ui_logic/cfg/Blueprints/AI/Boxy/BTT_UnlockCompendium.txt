@@ -1,0 +1,127 @@
+FunctionExport ExecuteUbergraph_BTT_UnlockCompendium
+=== Block @ 0 ===
+    Successors: 649 (Push), 5
+
+0: EX_PushExecutionFlow 649
+
+=== Block @ 649 ===
+    Successors: 
+
+649: EX_Return
+650:     EX_Nothing
+
+=== Block @ 202 ===
+    Successors: 414 (JumpFalse), 382 (JumpTrue)
+
+202: EX_Let
+211:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+220:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+229:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+238:         EX_IntConst 1
+244: EX_Let
+253:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+262:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+271: EX_Let
+280:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+289:     EX_Context
+290:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+311:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+320:             EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+330: EX_LetBool
+331:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+340:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+349:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+358:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+368: EX_JumpIfNot 414
+373:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 414 ===
+    Successors: 
+
+414: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+423:     EX_True
+425: EX_PopExecutionFlow
+
+=== Block @ 382 ===
+    Successors: 202 (Push), 20
+
+382: EX_Let
+391:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+400:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+409: EX_Jump 15
+15: EX_PushExecutionFlow 202
+
+=== Block @ 454 ===
+    Successors: 271
+
+454: EX_LetObj
+455:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+464:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+473:         EX_Self
+474:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+484: EX_Let
+493:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+502:     EX_Context
+503:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+524:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+534: EX_Let
+543:     EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+552:     EX_Context
+553:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+574:         EX_FinalFunction import /Script/AbioticFactor->LevelManagerSubsystem->GetNearbyCharacters
+583:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+592:             EX_InstanceVariable [UnlockRange]
+601:             EX_False
+602:             EX_LocalVariable [Temp_object_Variable]
+611:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+621: EX_Let
+630:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+639:     EX_IntConst 0
+644: EX_Jump 426
+426: EX_Let
+435:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+444:     EX_IntConst 0
+449: EX_Jump 271
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 
+
+20: EX_Let
+29:     EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue]
+38:     EX_CallMath import /Script/AbioticFactor->CompendiumEntryHandleFunctionLibrary->BreakCompendiumEntryRowHandle
+47:         EX_InstanceVariable [CompendiumRow]
+57: EX_Context
+58:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+79:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+88:         EX_LocalVariable [CallFunc_GetNearbyCharacters_ReturnValue]
+97:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+106:         EX_LocalVariable [CallFunc_Array_Get_Item]
+116: EX_Context
+117:     EX_Context
+118:         EX_LocalVariable [CallFunc_Array_Get_Item]
+139:         EX_InstanceVariable [CharacterProgressionComponent]
+160:     EX_LocalVirtualFunction Server Try Unlock Compendium Section
+173:         EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue]
+182:         EX_InstanceVariable [UnlockType]
+191:         EX_LocalVariable [CallFunc_Server_Try_Unlock_Compendium_Section_AddedSuccessfully]
+201: EX_PopExecutionFlow
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_UnlockCompendium:454 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_UnlockCompendium
+45:     EX_IntConst 454
+51: EX_Return
+52:     EX_Nothing
+

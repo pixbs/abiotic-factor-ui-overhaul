@@ -1,0 +1,193 @@
+FunctionExport ApplyNewTemperature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_TemperatureZone_ParentBP:305 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewTemperature]
+9:     EX_LocalVariable [NewTemperature]
+18: EX_LocalFinalFunction ExecuteUbergraph_TemperatureZone_ParentBP
+27:     EX_IntConst 305
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport DayNightChange
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_TemperatureZone_ParentBP:343 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_TemperatureZone_ParentBP
+9:     EX_IntConst 343
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_TemperatureZone_ParentBP
+=== Block @ 0 ===
+    Successors: 470 (Push), 5
+
+0: EX_PushExecutionFlow 470
+
+=== Block @ 470 ===
+    Successors: 
+
+470: EX_Return
+471:     EX_Nothing
+
+=== Block @ 250 ===
+    Successors: ExecuteUbergraph_TemperatureZone_ParentBP:15 (Latent), 304
+
+250: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+259:     EX_Self
+260:     EX_FloatConst 0.2
+265:     EX_StructConst import /Script/Engine->LatentActionInfo
+278:         EX_SkipOffsetConst 15
+283:         EX_IntConst 326988110
+288:         EX_NameConst ExecuteUbergraph_TemperatureZone_ParentBP
+301:         EX_Self
+
+=== Block @ 88 ===
+    Successors: 
+
+88: EX_LetObj
+89:     EX_InstanceVariable [DayNightManager]
+98:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+107: EX_BindDelegate DayNightChange
+120:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+129:     EX_Self
+130: EX_AddMulticastDelegate
+131:     EX_Context
+132:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+153:         EX_InstanceVariable [Morning]
+162:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+171: EX_BindDelegate DayNightChange
+184:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+193:     EX_Self
+194: EX_AddMulticastDelegate
+195:     EX_Context
+196:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+217:         EX_InstanceVariable [Nightfall]
+226:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+235: EX_LocalVirtualFunction DayNightChange
+249: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 250 (JumpFalse), 88 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+25:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+34:         EX_Self
+35:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+64:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+74: EX_JumpIfNot 250
+79:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 338 ===
+    Successors: 15
+
+338: EX_Jump 15
+
+=== Block @ 305 ===
+    Successors: 
+
+305: EX_PopExecutionFlow
+
+=== Block @ 343 ===
+    Successors: 
+
+343: EX_Let
+352:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+361:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectInt
+370:         EX_InstanceVariable [Night_ZoneTemperature]
+379:         EX_InstanceVariable [Day_ZoneTemperature]
+388:         EX_Context
+389:             EX_InstanceVariable [DayNightManager]
+410:             EX_InstanceVariable [IsNight]
+420: EX_Let
+429:     EX_Context
+430:         EX_InstanceVariable [ThermalEmitter]
+451:         EX_InstanceVariable [ThermalTemperature]
+460:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+469: EX_PopExecutionFlow
+
+=== Block @ 307 ===
+    Successors: 338 (JumpTrue)
+
+307: EX_LetBool
+308:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+317:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+326:         EX_Self
+328: EX_PopExecutionFlowIfNot
+329:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 306 ===
+    Successors: 
+
+306: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 304 ===
+    Successors: 
+
+304: EX_PopExecutionFlow
+
+FunctionExport GetAmbientTemperature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_FloatConst 0
+23: EX_Return
+24:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetThermalOverlapPrimitives
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [TemperatureVolume]
+20: EX_Let
+29:     EX_LocalOutVariable [OutPrimitives]
+38:     EX_LocalVariable [K2Node_MakeArray_Array]
+47: EX_Return
+48:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_TemperatureZone_ParentBP:307 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_TemperatureZone_ParentBP
+9:     EX_IntConst 307
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ThermalEmitterActiveUpdated
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_TemperatureZone_ParentBP:306 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bActive]
+9:     EX_LocalVariable [bActive]
+18: EX_LocalFinalFunction ExecuteUbergraph_TemperatureZone_ParentBP
+27:     EX_IntConst 306
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [TemperatureVolume]
+22:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+31:         EX_InstanceVariable [VolumeExtent]
+40:         EX_True
+42: EX_Return
+43:     EX_Nothing
+

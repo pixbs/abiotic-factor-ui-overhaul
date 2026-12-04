@@ -1,0 +1,527 @@
+FunctionExport CheckForGarbageHUD
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_HUD_GadgetBar_Companion:190 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_HUD_GadgetBar_Companion
+9:     EX_IntConst 190
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_HUD_GadgetBar_Companion:106 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_HUD_GadgetBar_Companion
+9:     EX_IntConst 106
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_HUD_GadgetBar_Companion
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 169 ===
+    Successors: 
+
+169: EX_LocalVirtualFunction SetOwningBuffActor
+182:     EX_NoObject
+183:     EX_True
+185: EX_Jump 195
+195: EX_Return
+196:     EX_Nothing
+
+=== Block @ 164 ===
+    Successors: 195
+
+164: EX_Jump 195
+
+=== Block @ 190 ===
+    Successors: 169 (JumpFalse), 164 (JumpTrue)
+
+190: EX_Jump 121
+121: EX_LetBool
+122:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+131:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+140:         EX_InstanceVariable [TamedBuff]
+150: EX_JumpIfNot 169
+155:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 106 ===
+    Successors: 195
+
+106: EX_FinalFunction import /Script/UMG->UserWidget->Construct
+116: EX_Jump 10
+10: EX_LocalVirtualFunction ResetExistingTamedBuff
+24: EX_BindDelegate CheckForGarbageHUD
+37:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+46:     EX_Self
+47: EX_Let
+56:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+65:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+74:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+83:         EX_FloatConst 5
+88:         EX_True
+89:         EX_False
+90:         EX_FloatConst 0
+95:         EX_FloatConst 0
+101: EX_Jump 195
+
+FunctionExport OnOwnerInventoryUpdated
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateHealthInfo
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ResetExistingTamedBuff
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction SetOwningBuffActor
+13:     EX_InstanceVariable [TamedBuff]
+22:     EX_True
+24: EX_Return
+25:     EX_Nothing
+
+FunctionExport SetOwningBuffActor
+=== Block @ 0 ===
+    Successors: 781 (Push), 5
+
+0: EX_PushExecutionFlow 781
+
+=== Block @ 781 ===
+    Successors: 
+
+781: EX_Return
+782:     EX_Nothing
+
+=== Block @ 91 ===
+    Successors: 372 (JumpFalse), 134 (JumpTrue)
+
+91: EX_LetBool
+92:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+101:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+110:         EX_LocalVariable [NewTamedBuff]
+120: EX_JumpIfNot 372
+125:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 372 ===
+    Successors: 515 (Push), 377
+
+372: EX_PushExecutionFlow 515
+
+=== Block @ 134 ===
+    Successors: 565 (JumpFalse), 254 (JumpTrue)
+
+134: EX_LetObj
+135:     EX_InstanceVariable [TamedBuff]
+144:     EX_LocalVariable [NewTamedBuff]
+153: EX_Let
+162:     EX_InstanceVariable [SelectedSlot]
+171:     EX_Context
+172:         EX_InstanceVariable [TamedBuff]
+193:         EX_InstanceVariable [CompanionInventoryTarget]
+202: EX_LetBool
+203:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+212:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+221:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+230:             EX_InstanceVariable [SelectedSlot]
+240: EX_JumpIfNot 565
+245:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 565 ===
+    Successors: 
+
+565: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+574:     EX_Self
+575:     EX_StringConst ERROR: We set a tamed buff but we don't have a companion inventory? This assumes a companion inventory, so this should never happen.
+709:     EX_True
+710:     EX_True
+711:     EX_StructConst import /Script/CoreUObject->LinearColor
+724:         EX_FloatConst 1
+729:         EX_FloatConst 0
+734:         EX_FloatConst 0
+739:         EX_FloatConst 1
+745:     EX_FloatConst 10
+750:     EX_NameConst None
+764: EX_VirtualFunction SetVisibility
+777:     EX_ByteConst 1
+780: EX_PopExecutionFlow
+
+=== Block @ 254 ===
+    Successors: 
+
+254: EX_BindDelegate OnOwnerInventoryupdated
+267:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+276:     EX_Self
+277: EX_AddMulticastDelegate
+278:     EX_Context
+279:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+288:             EX_InstanceVariable [SelectedSlot]
+309:         EX_InstanceVariable [InventoryUpdated]
+318:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+327: EX_LocalVirtualFunction UpdateHealthInfo
+341: EX_LocalVirtualFunction TryBindOnHealthUpdated
+355: EX_VirtualFunction SetVisibility
+368:     EX_ByteConst 0
+371: EX_PopExecutionFlow
+
+=== Block @ 515 ===
+    Successors: 
+
+515: EX_Let
+524:     EX_InstanceVariable [SelectedSlot]
+533:     EX_StructConst import /Game/Blueprints/Data/InventorySlotSelected_Struct->InventorySlotSelected_Struct
+546:         EX_NoObject
+547:         EX_IntConst -1
+553: EX_LetObj
+554:     EX_InstanceVariable [TamedBuff]
+563:     EX_NoObject
+564: EX_PopExecutionFlow
+
+=== Block @ 425 ===
+    Successors: 
+
+425: EX_BindDelegate OnOwnerInventoryUpdated
+438:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+447:     EX_Self
+448: EX_RemoveMulticastDelegate
+449:     EX_Context
+450:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+459:             EX_InstanceVariable [SelectedSlot]
+480:         EX_InstanceVariable [InventoryUpdated]
+489:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+498: EX_VirtualFunction SetVisibility
+511:     EX_ByteConst 1
+514: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 91 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+24:         EX_InstanceVariable [TamedBuff]
+33:         EX_LocalVariable [NewTamedBuff]
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+53:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+62:         EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+71:         EX_LocalVariable [ForceUpdate]
+81: EX_PopExecutionFlowIfNot
+82:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 377 ===
+    Successors: 425 (JumpTrue)
+
+377: EX_LetBool
+378:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+387:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+396:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+405:             EX_InstanceVariable [SelectedSlot]
+415: EX_PopExecutionFlowIfNot
+416:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+FunctionExport TryBindOnHealthUpdated
+=== Block @ 0 ===
+    Successors: 138 (JumpFalse), 69 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_GetCharacterNpcSafe_ReturnValue]
+10:     EX_Context
+11:         EX_InstanceVariable [TamedBuff]
+32:         EX_LocalVirtualFunction GetCharacterNpcSafe
+45:             EX_LocalVariable [CallFunc_GetCharacterNpcSafe_CharacterNPC]
+55: EX_JumpIfNot 138
+60:     EX_LocalVariable [CallFunc_GetCharacterNpcSafe_ReturnValue]
+
+=== Block @ 138 ===
+    Successors: 258 (JumpFalse), 181 (JumpTrue)
+
+138: EX_LetBool
+139:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+148:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+157:         EX_InstanceVariable [TamedBuff]
+167: EX_JumpIfNot 258
+172:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 69 ===
+    Successors: 258
+
+69: EX_BindDelegate UpdateHealthInfo
+82:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+91:     EX_Self
+92: EX_AddMulticastDelegate
+93:     EX_Context
+94:         EX_LocalVariable [CallFunc_GetCharacterNpcSafe_CharacterNPC]
+115:         EX_InstanceVariable [OnHealthChanged]
+124:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+133: EX_Jump 258
+
+=== Block @ 258 ===
+    Successors: 
+
+258: EX_Return
+259:     EX_Nothing
+
+=== Block @ 181 ===
+    Successors: 258
+
+181: EX_BindDelegate TryBindOnHealthUpdated
+194:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+203:     EX_Self
+204: EX_Let
+213:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+222:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+231:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+240:         EX_FloatConst 0.2
+245:         EX_False
+246:         EX_False
+247:         EX_FloatConst 0
+252:         EX_FloatConst 0
+
+FunctionExport UpdateHealthInfo
+=== Block @ 0 ===
+    Successors: 1138 (Push), 5
+
+0: EX_PushExecutionFlow 1138
+
+=== Block @ 1138 ===
+    Successors: 
+
+1138: EX_Return
+1139:     EX_Nothing
+
+=== Block @ 318 ===
+    Successors: 833 (JumpFalse), 370 (JumpTrue)
+
+318: EX_LetBool
+319:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+328:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+337:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+346:             EX_InstanceVariable [SelectedSlot]
+356: EX_JumpIfNot 833
+361:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 48 ===
+    Successors: 318 (JumpFalse), 125 (JumpTrue)
+
+48: EX_Let
+57:     EX_LocalVariable [CallFunc_GetHealthbarRatio_ReturnValue]
+66:     EX_Context
+67:         EX_InstanceVariable [TamedBuff]
+88:         EX_LocalVirtualFunction GetHealthbarRatio
+101:             EX_LocalVariable [CallFunc_GetHealthbarRatio_ValidCharacter]
+111: EX_JumpIfNot 318
+116:     EX_LocalVariable [CallFunc_GetHealthbarRatio_ValidCharacter]
+
+=== Block @ 125 ===
+    Successors: 850 (JumpFalse), 274 (JumpTrue)
+
+125: EX_Let
+134:     EX_LocalVariable [MinHealthRatio]
+143:     EX_LocalVariable [CallFunc_GetHealthbarRatio_ReturnValue]
+152: EX_Let
+161:     EX_LocalVariable [CallFunc_SetPercent_InPercent_ImplicitCast]
+170:     EX_PrimitiveCast 3
+172:         EX_LocalVariable [MinHealthRatio]
+181: EX_Context
+182:     EX_InstanceVariable [GadgetProgressBar_Extra]
+203:     EX_FinalFunction import /Script/UMG->ProgressBar->SetPercent
+212:         EX_LocalVariable [CallFunc_SetPercent_InPercent_ImplicitCast]
+222: EX_LetBool
+223:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue_1]
+232:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+241:         EX_LocalVariable [MinHealthRatio]
+250:         EX_DoubleConst 0.1
+260: EX_JumpIfNot 850
+265:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue_1]
+
+=== Block @ 850 ===
+    Successors: 889 (JumpTrue)
+
+850: EX_LetBool
+851:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+860:     EX_FinalFunction import /Script/UMG->UserWidget->IsAnimationPlaying
+869:         EX_InstanceVariable [PulseRed]
+879: EX_PopExecutionFlowIfNot
+880:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+
+=== Block @ 274 ===
+    Successors: 909 (JumpFalse), 317 (JumpTrue)
+
+274: EX_LetBool
+275:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+284:     EX_FinalFunction import /Script/UMG->UserWidget->IsAnimationPlaying
+293:         EX_InstanceVariable [PulseRed]
+303: EX_JumpIfNot 909
+308:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+
+=== Block @ 909 ===
+    Successors: 
+
+909: EX_LetObj
+910:     EX_LocalVariable [CallFunc_PlayAnimation_ReturnValue]
+919:     EX_FinalFunction import /Script/UMG->UserWidget->PlayAnimation
+928:         EX_InstanceVariable [PulseRed]
+937:         EX_FloatConst 0
+942:         EX_IntConst 0
+947:         EX_ByteConst 0
+949:         EX_FloatConst 1
+954:         EX_True
+956: EX_PopExecutionFlow
+
+=== Block @ 317 ===
+    Successors: 
+
+317: EX_PopExecutionFlow
+
+=== Block @ 833 ===
+    Successors: 
+
+833: EX_LocalVirtualFunction SetOwningBuffActor
+846:     EX_NoObject
+847:     EX_False
+849: EX_PopExecutionFlow
+
+=== Block @ 370 ===
+    Successors: 957 (JumpFalse), 427 (JumpTrue)
+
+370: EX_LetBool
+371:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+380:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_IntInt
+389:         EX_StructMemberContext [Index_5_6BDC7B3944A5DE0B319F9FA20720872F]
+398:             EX_InstanceVariable [SelectedSlot]
+407:         EX_IntConst 0
+413: EX_JumpIfNot 957
+418:     EX_LocalVariable [CallFunc_GreaterEqual_IntInt_ReturnValue]
+
+=== Block @ 957 ===
+    Successors: 
+
+957: EX_BindDelegate UpdateHealthInfo
+970:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+979:     EX_Self
+980: EX_Let
+989:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+998:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+1007:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1016:         EX_InstanceVariable [ReplicationCheckDelay]
+1025:         EX_False
+1026:         EX_False
+1027:         EX_FloatConst 0
+1032:         EX_FloatConst 0
+1038: EX_PopExecutionFlow
+
+=== Block @ 427 ===
+    Successors: 1039 (JumpFalse), 569 (JumpTrue)
+
+427: EX_Let
+436:     EX_LocalVariable [ChangeableData]
+445:     EX_StructMemberContext [ChangeableData]
+454:         EX_ArrayGetByRef
+455:             EX_Context
+456:                 EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+465:                     EX_InstanceVariable [SelectedSlot]
+486:                 EX_InstanceVariable [CurrentInventory]
+495:             EX_StructMemberContext [Index_5_6BDC7B3944A5DE0B319F9FA20720872F]
+504:                 EX_InstanceVariable [SelectedSlot]
+513: EX_LetBool
+514:     EX_LocalVariable [CallFunc_NotEqual_StrStr_ReturnValue]
+523:     EX_CallMath import /Script/Engine->KismetStringLibrary->NotEqual_StrStr
+532:         EX_StructMemberContext [AssetID]
+541:             EX_LocalVariable [ChangeableData]
+550:         EX_StringConst -1
+555: EX_JumpIfNot 1039
+560:     EX_LocalVariable [CallFunc_NotEqual_StrStr_ReturnValue]
+
+=== Block @ 1039 ===
+    Successors: 
+
+1039: EX_LocalVirtualFunction SetOwningBuffActor
+1052:     EX_NoObject
+1053:     EX_False
+1055: EX_PopExecutionFlow
+
+=== Block @ 569 ===
+    Successors: 1056 (Push), 574
+
+569: EX_PushExecutionFlow 1056
+
+=== Block @ 1056 ===
+    Successors: 
+
+1056: EX_BindDelegate UpdateHealthInfo
+1069:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1078:     EX_Self
+1079: EX_Let
+1088:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue_1]
+1097:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+1106:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1115:         EX_InstanceVariable [ReplicationCheckDelay]
+1124:         EX_False
+1125:         EX_False
+1126:         EX_FloatConst 0
+1131:         EX_FloatConst 0
+1137: EX_PopExecutionFlow
+
+=== Block @ 737 ===
+    Successors: 152
+
+737: EX_Let
+746:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+755:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+764:         EX_StructMemberContext [CurrentItemDurability]
+773:             EX_LocalVariable [ChangeableData]
+782:         EX_StructMemberContext [MaxItemDurability]
+791:             EX_LocalVariable [ChangeableData]
+801: EX_Let
+810:     EX_LocalVariable [MinHealthRatio]
+819:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+828: EX_Jump 152
+
+=== Block @ 889 ===
+    Successors: 
+
+889: EX_FinalFunction import /Script/UMG->UserWidget->StopAnimation
+898:     EX_InstanceVariable [PulseRed]
+908: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 318 (JumpFalse), 48 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+24:         EX_InstanceVariable [TamedBuff]
+34: EX_JumpIfNot 318
+39:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 574 ===
+    Successors: 737 (JumpTrue)
+
+574: EX_Let
+583:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+592:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+601:         EX_StructMemberContext [CurrentItemDurability]
+610:             EX_LocalVariable [ChangeableData]
+619:         EX_StructMemberContext [MaxItemDurability]
+628:             EX_LocalVariable [ChangeableData]
+638: EX_Let
+647:     EX_LocalVariable [CallFunc_Less_DoubleDouble_B_ImplicitCast]
+656:     EX_PrimitiveCast 4
+658:         EX_Context
+659:             EX_InstanceVariable [GadgetProgressBar_Extra]
+680:             EX_InstanceVariable [Percent]
+689: EX_LetBool
+690:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+699:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+708:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+717:         EX_LocalVariable [CallFunc_Less_DoubleDouble_B_ImplicitCast]
+727: EX_PopExecutionFlowIfNot
+728:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+

@@ -1,0 +1,217 @@
+FunctionExport All_PerformDeathSequence
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C->All_PerformDeathSequence
+10: EX_Context
+11:     EX_InstanceVariable [Shield]
+32:     EX_VirtualFunction SetCollisionEnabled
+45:         EX_ByteConst 0
+48: EX_Context
+49:     EX_InstanceVariable [Shield]
+70:     EX_FinalFunction import /Script/Engine->ActorComponent->K2_DestroyComponent
+79:         EX_Self
+81: EX_Return
+82:     EX_Nothing
+
+FunctionExport BuffTagsUpdated
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->BuffTagsUpdated
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+20:     EX_Context
+21:         EX_InstanceVariable [BuffDebuffComponent]
+42:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+51:             EX_StructConst import /Script/GameplayTags->GameplayTag
+64:                 EX_NameConst AI.TurtleMode
+79: EX_LetBool
+80:     EX_InstanceVariable [AltCombatBlendspaceActive]
+89:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+98: EX_Return
+99:     EX_Nothing
+
+FunctionExport CheckForTurtleMode
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Groupe_Shield:398 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Groupe_Shield
+9:     EX_IntConst 398
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Groupe_Shield
+=== Block @ 0 ===
+    Successors: 403 (Push), 5
+
+0: EX_PushExecutionFlow 403
+
+=== Block @ 403 ===
+    Successors: 
+
+403: EX_Return
+404:     EX_Nothing
+
+=== Block @ 46 ===
+    Successors: 263 (JumpTrue)
+
+46: EX_Let
+55:     EX_LocalVariable [CallFunc_GetTotalHealth_ReturnValue]
+64:     EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetTotalHealth
+74: EX_Let
+83:     EX_LocalVariable [CallFunc_GetMaxTotalHealth_ReturnValue]
+92:     EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetMaxTotalHealth
+102: EX_Let
+111:     EX_LocalVariable [CallFunc_NormalizeToRange_Value_ImplicitCast]
+120:     EX_PrimitiveCast 4
+122:         EX_LocalVariable [CallFunc_GetTotalHealth_ReturnValue]
+131: EX_Let
+140:     EX_LocalVariable [CallFunc_NormalizeToRange_RangeMax_ImplicitCast]
+149:     EX_PrimitiveCast 4
+151:         EX_LocalVariable [CallFunc_GetMaxTotalHealth_ReturnValue]
+160: EX_Let
+169:     EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+178:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizeToRange
+187:         EX_LocalVariable [CallFunc_NormalizeToRange_Value_ImplicitCast]
+196:         EX_DoubleConst 0
+205:         EX_LocalVariable [CallFunc_NormalizeToRange_RangeMax_ImplicitCast]
+215: EX_LetBool
+216:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+225:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+234:         EX_LocalVariable [CallFunc_NormalizeToRange_ReturnValue]
+243:         EX_DoubleConst 0.6
+253: EX_PopExecutionFlowIfNot
+254:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 263 ===
+    Successors: 
+
+263: EX_LetBool
+264:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+273:     EX_Context
+274:         EX_InstanceVariable [BuffDebuffComponent]
+295:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+304:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+317:                 EX_NameConst AI_TurtleMode
+331:             EX_True
+332:             EX_FloatConst 20
+337:             EX_ByteConst 0
+339:             EX_NoObject
+340:             EX_False
+342: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 46 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+34:         EX_Self
+36: EX_PopExecutionFlowIfNot
+37:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 398 ===
+    Successors: ExecuteUbergraph_NPC_Groupe_Shield:15 (Latent), 397
+
+398: EX_Jump 343
+343: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+352:     EX_Self
+353:     EX_FloatConst 0.1
+358:     EX_StructConst import /Script/Engine->LatentActionInfo
+371:         EX_SkipOffsetConst 15
+376:         EX_IntConst -687374024
+381:         EX_NameConst ExecuteUbergraph_NPC_Groupe_Shield
+394:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 397 ===
+    Successors: 
+
+397: EX_PopExecutionFlow
+
+FunctionExport FindBestMeleeAttack
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [Temp_byte_Variable]
+18:     EX_ByteConst 2
+20: EX_Let
+29:     EX_LocalVariable [Temp_byte_Variable_1]
+38:     EX_ByteConst 1
+40: EX_LetBool
+41:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+50:     EX_Context
+51:         EX_InstanceVariable [BuffDebuffComponent]
+72:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+81:             EX_StructConst import /Script/GameplayTags->GameplayTag
+94:                 EX_NameConst AI.TurtleMode
+109: EX_LetBool
+110:     EX_LocalVariable [Temp_bool_Variable]
+119:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+128: EX_Let
+137:     EX_InstanceVariable [LastMeleeAttackType]
+146:     EX_SwitchValue
+153:         EX_LocalVariable [Temp_bool_Variable]
+146:         case 0:
+162:             EX_False
+167:             EX_LocalVariable [Temp_byte_Variable_1]
+146:         case 1:
+176:             EX_True
+181:             EX_LocalVariable [Temp_byte_Variable]
+146:         default:
+190:             EX_LocalVariable [K2Node_Select_Default]
+199: EX_LetBool
+200:     EX_LocalOutVariable [TurnToFaceTarget]
+209:     EX_True
+210: EX_Return
+211:     EX_Nothing
+
+FunctionExport ProcessDamage
+=== Block @ 0 ===
+    Successors: 117 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ObjectObject
+19:         EX_LocalVariable [HitComponent]
+28:         EX_InstanceVariable [Shield]
+38: EX_JumpIfNot 117
+43:     EX_LocalVariable [CallFunc_EqualEqual_ObjectObject_ReturnValue]
+
+=== Block @ 117 ===
+    Successors: 
+
+117: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Soldier_Grunt->NPC_Soldier_Grunt_C->ProcessDamage
+126:     EX_LocalVariable [Damage]
+135:     EX_LocalVariable [DamageType]
+144:     EX_LocalVariable [HitLocation]
+153:     EX_LocalVariable [HitNormal]
+162:     EX_LocalVariable [HitComponent]
+171:     EX_LocalVariable [BoneHitName]
+180:     EX_LocalVariable [DirectionOfSource]
+189:     EX_LocalVariable [Instigator]
+198:     EX_LocalVariable [DamageCauser]
+207:     EX_LocalVariable [HitInfo]
+217: EX_LocalVirtualFunction CheckForTurtleMode
+231: EX_Return
+232:     EX_Nothing
+
+=== Block @ 52 ===
+    Successors: 231
+
+52: EX_LocalVirtualFunction BlockDamage_Event
+65:     EX_LocalVariable [Damage]
+74:     EX_DoubleConst 0
+83:     EX_LocalVariable [HitNormal]
+92:     EX_LocalVariable [HitInfo]
+101:     EX_LocalVariable [Instigator]
+110:     EX_NoObject
+112: EX_Jump 231
+

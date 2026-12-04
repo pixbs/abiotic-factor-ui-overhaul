@@ -1,0 +1,158 @@
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_VOIPIndicator:369 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_VOIPIndicator
+9:     EX_IntConst 369
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_VOIPIndicator
+=== Block @ 0 ===
+    Successors: 570 (Push), 5
+
+0: EX_PushExecutionFlow 570
+
+=== Block @ 570 ===
+    Successors: 
+
+570: EX_Return
+571:     EX_Nothing
+
+=== Block @ 270 ===
+    Successors: ExecuteUbergraph_W_VOIPIndicator:15 (Latent), 324
+
+270: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+279:     EX_Self
+280:     EX_FloatConst 0.2
+285:     EX_StructConst import /Script/Engine->LatentActionInfo
+298:         EX_SkipOffsetConst 15
+303:         EX_IntConst -1556127848
+308:         EX_NameConst ExecuteUbergraph_W_VOIPIndicator
+321:         EX_Self
+
+=== Block @ 84 ===
+    Successors: 270 (JumpFalse), 183 (JumpTrue)
+
+84: EX_LetObj
+85:     EX_LocalVariable [CallFunc_GetPlayerState_ReturnValue]
+94:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerState
+103:         EX_Self
+104:         EX_IntConst 0
+110: EX_LetObj
+111:     EX_LocalVariable [CallFunc_VoiceChatGetActorFromPlayerState_ReturnValue]
+120:     EX_CallMath import /Script/UniversalVoiceChatPro->UniversalVoiceChat->VoiceChatGetActorFromPlayerState
+129:         EX_Self
+130:         EX_LocalVariable [CallFunc_GetPlayerState_ReturnValue]
+140: EX_LetBool
+141:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+150:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+159:         EX_LocalVariable [CallFunc_VoiceChatGetActorFromPlayerState_ReturnValue]
+169: EX_JumpIfNot 270
+174:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 183 ===
+    Successors: 
+
+183: EX_BindDelegate MicrophoneDataReceived
+196:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+205:     EX_Self
+206: EX_AddMulticastDelegate
+207:     EX_Context
+208:         EX_Context
+209:             EX_LocalVariable [CallFunc_VoiceChatGetActorFromPlayerState_ReturnValue]
+230:             EX_InstanceVariable [microphoneSpeakComponent]
+251:         EX_InstanceVariable [OnDataMicrophoneReceived]
+260:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+269: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 270 (JumpFalse), 84 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetPlayerState_ReturnValue]
+25:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerState
+34:         EX_Self
+35:         EX_IntConst 0
+41: EX_LetBool
+42:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+51:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+60:         EX_LocalVariable [CallFunc_GetPlayerState_ReturnValue]
+70: EX_JumpIfNot 270
+75:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 477 ===
+    Successors: ExecuteUbergraph_W_VOIPIndicator:364 (Latent), 569
+
+477: EX_Context
+478:     EX_InstanceVariable [Image_19]
+499:     EX_VirtualFunction SetVisibility
+512:         EX_ByteConst 4
+515: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+524:     EX_Self
+525:     EX_FloatConst 0.5
+530:     EX_StructConst import /Script/Engine->LatentActionInfo
+543:         EX_SkipOffsetConst 364
+548:         EX_IntConst -278177135
+553:         EX_NameConst ExecuteUbergraph_W_VOIPIndicator
+566:         EX_Self
+
+=== Block @ 364 ===
+    Successors: 
+
+364: EX_Jump 325
+325: EX_Context
+326:     EX_InstanceVariable [Image_19]
+347:     EX_VirtualFunction SetVisibility
+360:         EX_ByteConst 1
+363: EX_PopExecutionFlow
+
+=== Block @ 369 ===
+    Successors: 15
+
+369: EX_Jump 15
+
+=== Block @ 374 ===
+    Successors: 477 (JumpTrue)
+
+374: EX_Let
+383:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+392:     EX_Context
+393:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+414:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+423:             EX_LocalVariable [K2Node_CustomEvent_data]
+433: EX_LetBool
+434:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+443:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+452:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+461:         EX_IntConst 20
+467: EX_PopExecutionFlowIfNot
+468:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 324 ===
+    Successors: 
+
+324: EX_PopExecutionFlow
+
+=== Block @ 569 ===
+    Successors: 
+
+569: EX_PopExecutionFlow
+
+FunctionExport MicrophoneDataReceived
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_VOIPIndicator:374 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_data]
+9:     EX_LocalOutVariable [data]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_VOIPIndicator
+27:     EX_IntConst 374
+33: EX_Return
+34:     EX_Nothing
+

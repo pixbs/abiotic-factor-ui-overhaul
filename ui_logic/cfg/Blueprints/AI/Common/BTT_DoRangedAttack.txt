@@ -1,0 +1,493 @@
+FunctionExport ClearTimers
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+9:     EX_Self
+10:     EX_InstanceVariable [AbortTimer]
+20: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+29:     EX_Self
+30:     EX_InstanceVariable [WaitTimer]
+40: EX_Return
+41:     EX_Nothing
+
+FunctionExport CombatReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoRangedAttack:1621 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Success]
+9:     EX_LocalVariable [Success]
+18: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoRangedAttack
+27:     EX_IntConst 1621
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_DoRangedAttack
+=== Block @ 0 ===
+    Successors: 2042 (Push), 5
+
+0: EX_PushExecutionFlow 2042
+
+=== Block @ 2042 ===
+    Successors: 
+
+2042: EX_Return
+2043:     EX_Nothing
+
+=== Block @ 702 ===
+    Successors: 
+
+702: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+711:     EX_False
+713: EX_LetObj
+714:     EX_LocalVariable [CallFunc_GetOwnersBlackboard_ReturnValue]
+723:     EX_CallMath import /Script/AIModule->BTFunctionLibrary->GetOwnersBlackboard
+732:         EX_Self
+734: EX_Let
+743:     EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+752:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralName
+761:         EX_NameConst TargetLocked
+775: EX_Context
+776:     EX_LocalVariable [CallFunc_GetOwnersBlackboard_ReturnValue]
+797:     EX_FinalFunction import /Script/AIModule->BlackboardComponent->SetValueAsBool
+806:         EX_LocalVariable [CallFunc_MakeLiteralName_ReturnValue]
+815:         EX_False
+817: EX_LocalVirtualFunction ClearTimers
+831: EX_PopExecutionFlow
+
+=== Block @ 94 ===
+    Successors: 158
+
+94: EX_BindDelegate CombatReset_Event
+107:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+116:     EX_Self
+117: EX_AddMulticastDelegate
+118:     EX_Context
+119:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+140:         EX_InstanceVariable [CombatReset]
+149:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+
+=== Block @ 322 ===
+    Successors: 832 (JumpFalse), 425 (JumpTrue)
+
+322: EX_LetBool
+323:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+341:         EX_Context
+342:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+363:             EX_InstanceVariable [RangedAttack_OnCooldown]
+373: EX_LetBool
+374:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+383:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+392:         EX_InstanceVariable [SkipCooldown]
+401:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+411: EX_JumpIfNot 832
+416:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 832 ===
+    Successors: 702 (JumpFalse), 939 (JumpTrue)
+
+832: EX_Context
+833:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+854:     EX_LocalVirtualFunction TryRangedAttackCheck
+867:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+876:         EX_VectorConst 0,0,0
+901:         EX_IntConst 1
+906:         EX_InstanceVariable [SkipCooldown]
+915:         EX_LocalVariable [CallFunc_TryRangedAttackCheck_Success]
+925: EX_JumpIfNot 702
+930:     EX_LocalVariable [CallFunc_TryRangedAttackCheck_Success]
+
+=== Block @ 425 ===
+    Successors: 832 (JumpFalse), 518 (JumpTrue)
+
+425: EX_Context
+426:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+447:     EX_LocalVirtualFunction WarnAlliesOfRangedAttack
+460:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+469:         EX_VectorConst 0,0,0
+494:         EX_LocalVariable [CallFunc_WarnAlliesOfRangedAttack_BlockedByAllies]
+504: EX_JumpIfNot 832
+509:     EX_LocalVariable [CallFunc_WarnAlliesOfRangedAttack_BlockedByAllies]
+
+=== Block @ 518 ===
+    Successors: 
+
+518: EX_BindDelegate TryShoot
+531:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+540:     EX_Self
+541: EX_Let
+550:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+559:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+568:         EX_DoubleConst 0.5
+577:         EX_DoubleConst 1
+587: EX_Let
+596:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+605:     EX_PrimitiveCast 3
+607:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+616: EX_Let
+625:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+634:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+643:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+652:         EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast]
+661:         EX_False
+662:         EX_False
+663:         EX_FloatConst 0
+668:         EX_FloatConst 0
+674: EX_Let
+683:     EX_InstanceVariable [WaitTimer]
+692:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+701: EX_PopExecutionFlow
+
+=== Block @ 939 ===
+    Successors: 
+
+939: EX_Context
+940:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+961:     EX_LocalVirtualFunction SetRangedAttackOnCooldown
+975: EX_LetObj
+976:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+985:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+994:         EX_LocalVariable [K2Node_Event_OwnerController]
+1004: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsInt
+1013:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+1022:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+1035:         EX_NameConst MeleeCounter
+1049:     EX_IntConst 0
+1055: EX_LocalVirtualFunction ClearTimers
+1069: EX_PopExecutionFlow
+
+=== Block @ 1166 ===
+    Successors: 15 (JumpFalse), 1180 (JumpTrue)
+
+1166: EX_JumpIfNot 15
+1171:     EX_InstanceVariable [TurnBeforeFiring]
+
+=== Block @ 1085 ===
+    Successors: 
+
+1085: EX_LetObj
+1086:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1095:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1104:         EX_LocalVariable [K2Node_Event_OwnerController]
+1114: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsInt
+1123:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+1132:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+1145:         EX_NameConst FailedHits
+1159:     EX_IntConst 0
+1165: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 702 (JumpFalse), 94 (JumpTrue)
+
+15: EX_Let
+24:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+33:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+42:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+51: EX_Let
+60:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+69:     EX_PrimitiveCast 1
+71:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+80: EX_JumpIfNot 702
+85:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1180 ===
+    Successors: 15 (JumpFalse), 1308 (JumpTrue)
+
+1180: EX_LetObj
+1181:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_1]
+1190:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1199:         EX_LocalVariable [K2Node_Event_OwnerController]
+1209: EX_LetObj
+1210:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+1219:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsObject
+1228:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_1]
+1237:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+1250:             EX_NameConst TargetActor
+1265: EX_LetBool
+1266:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1275:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1284:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+1294: EX_JumpIfNot 15
+1299:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1308 ===
+    Successors: ExecuteUbergraph_BTT_DoRangedAttack:15 (Latent), 1518
+
+1308: EX_Let
+1317:     EX_LocalVariable [CallFunc_GetTargetDotProduct_ReturnValue]
+1326:     EX_LocalVirtualFunction GetTargetDotProduct
+1339:         EX_LocalVariable [K2Node_Event_OwnerController]
+1348:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+1358: EX_Let
+1367:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+1376:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+1385:         EX_LocalVariable [CallFunc_GetTargetDotProduct_ReturnValue]
+1394:         EX_DoubleConst 0.5
+1403:         EX_DoubleConst -1
+1412:         EX_DoubleConst 0
+1421:         EX_DoubleConst 0.75
+1431: EX_Let
+1440:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1449:     EX_PrimitiveCast 3
+1451:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+1460: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1469:     EX_Self
+1470:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1479:     EX_StructConst import /Script/Engine->LatentActionInfo
+1492:         EX_SkipOffsetConst 15
+1497:         EX_IntConst 1045805848
+1502:         EX_NameConst ExecuteUbergraph_BTT_DoRangedAttack
+1515:         EX_Self
+
+=== Block @ 158 ===
+    Successors: 702 (JumpFalse), 322 (JumpTrue)
+
+158: EX_LetObj
+159:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+168:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+177:         EX_LocalVariable [K2Node_Event_OwnerController]
+187: EX_LetObj
+188:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue_1]
+197:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsObject
+206:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+215:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+228:             EX_NameConst TargetActor
+243: EX_Let
+252:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+261:     EX_DynamicCast import /Script/Engine->Actor
+270:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue_1]
+279: EX_Let
+288:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+297:     EX_PrimitiveCast 1
+299:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+308: EX_JumpIfNot 702
+313:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 1764 ===
+    Successors: 
+
+1764: EX_BindDelegate FinishedAbortTimer
+1777:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1786:     EX_Self
+1787: EX_Let
+1796:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1805:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1814:         EX_DoubleConst 5
+1823:         EX_DoubleConst 8
+1833: EX_Let
+1842:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast_1]
+1851:     EX_PrimitiveCast 3
+1853:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1862: EX_Let
+1871:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue_1]
+1880:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+1889:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+1898:         EX_LocalVariable [CallFunc_K2_SetTimerDelegate_Time_ImplicitCast_1]
+1907:         EX_False
+1908:         EX_False
+1909:         EX_FloatConst 0
+1914:         EX_FloatConst 0
+1920: EX_Let
+1929:     EX_InstanceVariable [AbortTimer]
+1938:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue_1]
+1947: EX_PopExecutionFlow
+
+=== Block @ 1621 ===
+    Successors: 
+
+1621: EX_BindDelegate CombatReset_Event
+1634:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1643:     EX_Self
+1644: EX_RemoveMulticastDelegate
+1645:     EX_Context
+1646:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+1667:         EX_InstanceVariable [CombatReset]
+1676:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+1685: EX_Jump 1519
+1519: EX_LetObj
+1520:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+1529:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+1538:         EX_LocalVariable [K2Node_Event_OwnerController]
+1548: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+1557:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue_2]
+1566:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+1579:         EX_NameConst TargetLocked
+1593:     EX_False
+1595: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+1604:     EX_True
+1606: EX_LocalVirtualFunction ClearTimers
+1620: EX_PopExecutionFlow
+
+=== Block @ 1948 ===
+    Successors: 
+
+1948: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+1957:     EX_False
+1959: EX_LetObj
+1960:     EX_LocalVariable [CallFunc_GetOwnersBlackboard_ReturnValue_1]
+1969:     EX_CallMath import /Script/AIModule->BTFunctionLibrary->GetOwnersBlackboard
+1978:         EX_Self
+1980: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+1989:     EX_LocalVariable [CallFunc_GetOwnersBlackboard_ReturnValue_1]
+1998:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+2011:         EX_NameConst TargetLocked
+2025:     EX_False
+2027: EX_LocalVirtualFunction ClearTimers
+2041: EX_PopExecutionFlow
+
+=== Block @ 1070 ===
+    Successors: 1166 (Push), 1075
+
+1070: EX_PushExecutionFlow 1166
+
+=== Block @ 1690 ===
+    Successors: 158 (Push), 1695
+
+1690: EX_PushExecutionFlow 158
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1518 ===
+    Successors: 
+
+1518: EX_PopExecutionFlow
+
+=== Block @ 1075 ===
+    Successors: 1085 (JumpTrue)
+
+1075: EX_PopExecutionFlowIfNot
+1076:     EX_InstanceVariable [ResetCounter]
+
+=== Block @ 1695 ===
+    Successors: 1764 (JumpTrue)
+
+1695: EX_LetBool
+1696:     EX_LocalVariable [CallFunc_K2_IsTimerActiveHandle_ReturnValue]
+1705:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_IsTimerActiveHandle
+1714:         EX_Self
+1715:         EX_InstanceVariable [AbortTimer]
+1725: EX_LetBool
+1726:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+1735:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1744:         EX_LocalVariable [CallFunc_K2_IsTimerActiveHandle_ReturnValue]
+1754: EX_PopExecutionFlowIfNot
+1755:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+
+FunctionExport FinishedAbortTimer
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoRangedAttack:1948 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoRangedAttack
+9:     EX_IntConst 1948
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport GetTargetDotProduct
+=== Block @ 0 ===
+    Successors: 568 (JumpFalse), 164 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+19:         EX_LocalVariable [OwnerController]
+29: EX_LetObj
+30:     EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+39:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsObject
+48:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+57:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+70:             EX_NameConst TargetActor
+85: EX_Let
+94:     EX_LocalVariable [K2Node_DynamicCast_AsActor]
+103:     EX_DynamicCast import /Script/Engine->Actor
+112:         EX_LocalVariable [CallFunc_GetValueAsObject_ReturnValue]
+121: EX_Let
+130:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+139:     EX_PrimitiveCast 1
+141:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+150: EX_JumpIfNot 568
+155:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 568 ===
+    Successors: 
+
+568: EX_Let
+577:     EX_LocalOutVariable [ReturnValue]
+586:     EX_DoubleConst 0
+595: EX_Return
+596:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 164 ===
+    Successors: 595
+
+164: EX_Let
+173:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+182:     EX_Context
+183:         EX_LocalVariable [ControlledPawn]
+204:         EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+214: EX_Let
+223:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+232:     EX_Context
+233:         EX_LocalVariable [ControlledPawn]
+254:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+264: EX_Let
+273:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+282:     EX_Context
+283:         EX_LocalVariable [K2Node_DynamicCast_AsActor]
+304:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+314: EX_Let
+323:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+341:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+350:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+360: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+369:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+378:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+387:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+396:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+406: EX_Let
+415:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+424:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+433:         EX_FloatConst 0
+438:         EX_FloatConst 0
+443:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+453: EX_Let
+462:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+471:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+480:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+490: EX_Let
+499:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+508:     EX_CallMath import /Script/Engine->KismetMathLibrary->Dot_VectorVector
+517:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+526:         EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+536: EX_Let
+545:     EX_LocalOutVariable [ReturnValue]
+554:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+563: EX_Jump 595
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoRangedAttack:1070 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoRangedAttack
+45:     EX_IntConst 1070
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport TryShoot
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_DoRangedAttack:1690 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BTT_DoRangedAttack
+9:     EX_IntConst 1690
+15: EX_Return
+16:     EX_Nothing
+

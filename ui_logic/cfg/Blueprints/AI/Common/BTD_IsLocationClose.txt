@@ -1,0 +1,80 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 204 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 204
+5:     EX_InstanceVariable [OverrideForAssault]
+
+=== Block @ 204 ===
+    Successors: 
+
+204: EX_Let
+213:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+222:     EX_Context
+223:         EX_LocalVariable [ControlledPawn]
+244:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+254: EX_LetObj
+255:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+264:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+273:         EX_LocalVariable [OwnerController]
+283: EX_Let
+292:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+301:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+310:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+319:         EX_InstanceVariable [VectorKey]
+329: EX_Let
+338:     EX_LocalVariable [CallFunc_GetPathLength_ReturnValue]
+347:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->GetPathLength
+356:         EX_Self
+357:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+366:         EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+375:         EX_LocalVariable [CallFunc_GetPathLength_PathLength]
+384:         EX_NoObject
+385:         EX_NoObject
+387: EX_LetBool
+388:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+397:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+406:         EX_LocalVariable [CallFunc_GetPathLength_PathLength]
+415:         EX_InstanceVariable [MaxPathLength]
+425: EX_LetBool
+426:     EX_LocalOutVariable [ReturnValue]
+435:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+444: EX_Return
+445:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 14 ===
+    Successors: 204 (JumpFalse), 93 (JumpTrue)
+
+14: EX_Let
+23:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+32:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+41:         EX_LocalVariable [ControlledPawn]
+50: EX_Let
+59:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+68:     EX_PrimitiveCast 1
+70:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+79: EX_JumpIfNot 204
+84:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 93 ===
+    Successors: 204 (JumpFalse), 188 (JumpTrue)
+
+93: EX_LetBool
+94:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+112:         EX_Context
+113:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+134:             EX_InstanceVariable [LocationOfInterest]
+143:         EX_VectorConst 0,0,0
+168:         EX_FloatConst 0
+174: EX_JumpIfNot 204
+179:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 188 ===
+    Successors: 444
+
+188: EX_LetBool
+189:     EX_LocalOutVariable [ReturnValue]
+198:     EX_True
+199: EX_Jump 444
+

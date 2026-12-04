@@ -1,0 +1,124 @@
+FunctionExport ExecuteUbergraph_BuffObject_SetBonus
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 348 ===
+    Successors: 
+
+348: EX_Return
+349:     EX_Nothing
+
+=== Block @ 108 ===
+    Successors: 348
+
+108: EX_BindDelegate UpdateSetBonusesState
+121:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+130:     EX_Self
+131: EX_AddMulticastDelegate
+132:     EX_Context
+133:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+154:         EX_InstanceVariable [OnCurrentSetBonusesUpdated]
+163:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+172: EX_Jump 348
+
+=== Block @ 284 ===
+    Successors: 348
+
+284: EX_BindDelegate UpdateSetBonusesState
+297:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+306:     EX_Self
+307: EX_RemoveMulticastDelegate
+308:     EX_Context
+309:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+330:         EX_InstanceVariable [OnCurrentSetBonusesUpdated]
+339:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+
+=== Block @ 10 ===
+    Successors: 348 (JumpFalse), 108 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffApply
+19:     EX_LocalVariable [K2Node_Event_Character_1]
+29: EX_Let
+38:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+47:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+56:         EX_LocalVariable [K2Node_Event_Character_1]
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+83:     EX_PrimitiveCast 1
+85:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+94: EX_JumpIfNot 348
+99:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 177 ===
+    Successors: 348 (JumpFalse), 284 (JumpTrue)
+
+177: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffRemove
+186:     EX_LocalVariable [K2Node_Event_Character]
+195:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+205: EX_Let
+214:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+223:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+232:         EX_LocalVariable [K2Node_Event_Character]
+241: EX_Let
+250:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+259:     EX_PrimitiveCast 1
+261:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+270: EX_JumpIfNot 348
+275:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_SetBonus:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_SetBonus
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_SetBonus:177 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_SetBonus
+45:     EX_IntConst 177
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport UpdateSetBonusesState
+=== Block @ 0 ===
+    Successors: 101 (JumpFalse), 96 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+10:     EX_Context
+11:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+32:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+41:             EX_Context
+42:                 EX_LocalVariable [OwningCharacter]
+63:                 EX_InstanceVariable [CurrentSetBonuses]
+72:             EX_InstanceVariable [BuffRow]
+82: EX_JumpIfNot 101
+87:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+
+=== Block @ 101 ===
+    Successors: 96
+
+101: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+111: EX_Jump 96
+
+=== Block @ 96 ===
+    Successors: 
+
+96: EX_Jump 116
+116: EX_Return
+117:     EX_Nothing
+

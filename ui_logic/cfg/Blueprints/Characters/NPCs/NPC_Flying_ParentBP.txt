@@ -1,0 +1,162 @@
+FunctionExport ExecuteUbergraph_NPC_Flying_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 784 ===
+    Successors: 
+
+784: EX_Return
+785:     EX_Nothing
+
+=== Block @ 72 ===
+    Successors: 784 (JumpFalse), 162 (JumpTrue)
+
+72: EX_LetBool
+73:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+82:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqualExactly_VectorVector
+91:         EX_Context
+92:             EX_InstanceVariable [NPC_Controller]
+113:             EX_InstanceVariable [TargetFlightLocation]
+122:         EX_VectorConst 0,0,0
+148: EX_JumpIfNot 784
+153:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+
+=== Block @ 162 ===
+    Successors: 500 (JumpFalse), 495 (JumpTrue)
+
+162: EX_CallMath import /Script/Engine->KismetSystemLibrary->DrawDebugSphere
+171:     EX_Self
+172:     EX_Context
+173:         EX_InstanceVariable [NPC_Controller]
+194:         EX_InstanceVariable [TargetFlightLocation]
+203:     EX_FloatConst 50
+208:     EX_IntConst 8
+213:     EX_StructConst import /Script/CoreUObject->LinearColor
+226:         EX_FloatConst 0
+231:         EX_FloatConst 1
+236:         EX_FloatConst 0.636643
+241:         EX_FloatConst 1
+247:     EX_FloatConst 0
+252:     EX_FloatConst 1
+258: EX_Let
+267:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+276:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+286: EX_Let
+295:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+304:     EX_PrimitiveCast 4
+306:         EX_Context
+307:             EX_InstanceVariable [CapsuleComponent]
+328:             EX_InstanceVariable [CapsuleHalfHeight]
+337: EX_Let
+346:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+355:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+364:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+373:         EX_DoubleConst 2
+383: EX_Let
+392:     EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ErrorTolerance_ImplicitCast]
+401:     EX_PrimitiveCast 3
+403:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+412: EX_LetBool
+413:     EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ReturnValue]
+422:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_VectorVector
+431:         EX_Context
+432:             EX_InstanceVariable [NPC_Controller]
+453:             EX_InstanceVariable [TargetFlightLocation]
+462:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+471:         EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ErrorTolerance_ImplicitCast]
+481: EX_JumpIfNot 500
+486:     EX_LocalVariable [CallFunc_EqualEqual_VectorVector_ReturnValue]
+
+=== Block @ 500 ===
+    Successors: 784
+
+500: EX_Let
+509:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+518:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+528: EX_Let
+537:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+546:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+555:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+564:         EX_Context
+565:             EX_InstanceVariable [NPC_Controller]
+586:             EX_InstanceVariable [TargetFlightLocation]
+596: EX_Let
+605:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+614:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+623:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+633: EX_VirtualFunction AddMovementInput
+646:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+655:     EX_FloatConst 0.25
+660:     EX_False
+662: EX_Jump 784
+
+=== Block @ 495 ===
+    Successors: 784
+
+495: EX_Jump 784
+
+=== Block @ 667 ===
+    Successors: 784
+
+667: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->LocalUpdateWalkSpeed
+677: EX_Let
+686:     EX_LocalVariable [K2Node_VariableSet_MaxFlySpeed_ImplicitCast]
+695:     EX_PrimitiveCast 3
+697:         EX_InstanceVariable [WalkSpeed]
+706: EX_Let
+715:     EX_Context
+716:         EX_InstanceVariable [CharacterMovement]
+737:         EX_InstanceVariable [MaxFlySpeed]
+746:     EX_LocalVariable [K2Node_VariableSet_MaxFlySpeed_ImplicitCast]
+755: EX_Jump 784
+
+=== Block @ 760 ===
+    Successors: 784
+
+760: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ReceiveBeginPlay
+770: EX_LocalVirtualFunction LocalUpdateWalkSpeed
+
+=== Block @ 10 ===
+    Successors: 784 (JumpFalse), 72 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ReceiveTick
+19:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+39:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+48:         EX_InstanceVariable [NPC_Controller]
+58: EX_JumpIfNot 784
+63:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport LocalUpdateWalkSpeed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Flying_ParentBP:667 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Flying_ParentBP
+9:     EX_IntConst 667
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Flying_ParentBP:760 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Flying_ParentBP
+9:     EX_IntConst 760
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Flying_ParentBP:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_Flying_ParentBP
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

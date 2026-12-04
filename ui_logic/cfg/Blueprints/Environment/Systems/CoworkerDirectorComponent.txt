@@ -1,0 +1,191 @@
+FunctionExport CanSpawn
+=== Block @ 0 ===
+    Successors: 400 (JumpFalse), 34 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->CanSpawn
+20: EX_JumpIfNot 400
+25:     EX_LocalVariable [CallFunc_CanSpawn_ReturnValue]
+
+=== Block @ 400 ===
+    Successors: 
+
+400: EX_LetBool
+401:     EX_LocalOutVariable [ReturnValue]
+410:     EX_False
+411: EX_Jump 459
+459: EX_Return
+460:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 34 ===
+    Successors: 416 (JumpFalse), 77 (JumpTrue)
+
+34: EX_LetBool
+35:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+44:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+53:         EX_InstanceVariable [DayNightManager]
+63: EX_JumpIfNot 416
+68:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 416 ===
+    Successors: 459
+
+416: EX_LetBool
+417:     EX_LocalOutVariable [ReturnValue]
+426:     EX_False
+427: EX_Jump 459
+
+=== Block @ 77 ===
+    Successors: 432 (JumpFalse), 299 (JumpTrue)
+
+77: EX_Let
+86:     EX_LocalVariable [CallFunc_Conv_NameToWeatherEvent_ReturnValue]
+95:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->Conv_NameToWeatherEvent
+104:         EX_Context
+105:             EX_InstanceVariable [DayNightManager]
+126:             EX_InstanceVariable [CurrentWeatherEvent]
+136: EX_LetBool
+137:     EX_LocalVariable [CallFunc_Set_Contains_ReturnValue]
+146:     EX_Context
+147:         EX_ObjectConst import /Script/Engine->Default__BlueprintSetLibrary
+168:         EX_FinalFunction import /Script/Engine->BlueprintSetLibrary->Set_Contains
+177:             EX_InstanceVariable [WeatherToAvoid]
+186:             EX_LocalVariable [CallFunc_Conv_NameToWeatherEvent_ReturnValue]
+196: EX_LetBool
+197:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+206:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+215:         EX_LocalVariable [CallFunc_Set_Contains_ReturnValue]
+225: EX_LetBool
+226:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+235:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+244:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+253:         EX_Context
+254:             EX_InstanceVariable [DayNightManager]
+275:             EX_InstanceVariable [IsNight]
+285: EX_JumpIfNot 432
+290:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 432 ===
+    Successors: 459
+
+432: EX_LetBool
+433:     EX_LocalOutVariable [ReturnValue]
+442:     EX_False
+443: EX_Jump 459
+
+=== Block @ 299 ===
+    Successors: 448 (JumpFalse), 384 (JumpTrue)
+
+299: EX_LetBool
+300:     EX_LocalVariable [CallFunc_IsTodayAssaultDay_ReturnValue]
+309:     EX_LocalVirtualFunction IsTodayAssaultDay
+322:         EX_LocalVariable [CallFunc_IsTodayAssaultDay_LateArrival]
+332: EX_LetBool
+333:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+342:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+351:         EX_LocalVariable [CallFunc_IsTodayAssaultDay_ReturnValue]
+360:         EX_LocalVariable [CallFunc_IsTodayAssaultDay_LateArrival]
+370: EX_JumpIfNot 448
+375:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 448 ===
+    Successors: 459
+
+448: EX_LetBool
+449:     EX_LocalOutVariable [ReturnValue]
+458:     EX_True
+
+=== Block @ 384 ===
+    Successors: 459
+
+384: EX_LetBool
+385:     EX_LocalOutVariable [ReturnValue]
+394:     EX_False
+395: EX_Jump 459
+
+FunctionExport ExecuteUbergraph_CoworkerDirectorComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 64 ===
+    Successors: 
+
+64: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->ReceiveBeginPlay
+74: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+20:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+29:         EX_Self
+30:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+40: EX_LetObj
+41:     EX_InstanceVariable [DayNightManager]
+50:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+59: EX_Jump 79
+79: EX_Return
+80:     EX_Nothing
+
+FunctionExport IsTodayAssaultDay
+=== Block @ 0 ===
+    Successors: 250 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [DayNightManager]
+29: EX_JumpIfNot 250
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 250 ===
+    Successors: 
+
+250: EX_LetBool
+251:     EX_LocalOutVariable [ReturnValue]
+260:     EX_False
+261: EX_LetBool
+262:     EX_LocalOutVariable [LateArrival]
+271:     EX_False
+272: EX_Return
+273:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 43 ===
+    Successors: 272
+
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+53:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+62:         EX_Context
+63:             EX_InstanceVariable [DayNightManager]
+84:             EX_InstanceVariable [CurrentDay]
+93:         EX_Context
+94:             EX_InstanceVariable [DayNightManager]
+115:             EX_InstanceVariable [LastAssaultDay]
+125: EX_LetBool
+126:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+135:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+144:         EX_Context
+145:             EX_InstanceVariable [DayNightManager]
+166:             EX_InstanceVariable [IsAssaultDay]
+175:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+185: EX_LetBool
+186:     EX_LocalOutVariable [ReturnValue]
+195:     EX_Context
+196:         EX_InstanceVariable [DayNightManager]
+217:         EX_InstanceVariable [IsAssaultDay]
+226: EX_LetBool
+227:     EX_LocalOutVariable [LateArrival]
+236:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+245: EX_Jump 272
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CoworkerDirectorComponent:64 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_CoworkerDirectorComponent
+9:     EX_IntConst 64
+15: EX_Return
+16:     EX_Nothing
+

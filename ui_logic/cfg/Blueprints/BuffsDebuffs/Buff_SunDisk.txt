@@ -1,0 +1,113 @@
+FunctionExport ExecuteUbergraph_Buff_SunDisk
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 531 ===
+    Successors: 
+
+531: EX_Return
+532:     EX_Nothing
+
+=== Block @ 117 ===
+    Successors: 531
+
+117: EX_LetBool
+118:     EX_LocalVariable [CallFunc_Array_RemoveItem_ReturnValue]
+127:     EX_Context
+128:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+149:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_RemoveItem
+158:             EX_Context
+159:                 EX_Context
+160:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+181:                     EX_InstanceVariable [BuffDebuffComponent]
+202:                 EX_InstanceVariable [ImmuneToBuffs]
+211:             EX_InstanceVariable [ResidencesFrozenCoreDebuff]
+221: EX_Jump 531
+
+=== Block @ 324 ===
+    Successors: 531
+
+324: EX_Let
+333:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue]
+342:     EX_Context
+343:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+364:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+373:             EX_Context
+374:                 EX_Context
+375:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+396:                     EX_InstanceVariable [BuffDebuffComponent]
+417:                 EX_InstanceVariable [ImmuneToBuffs]
+426:             EX_InstanceVariable [ResidencesFrozenCoreDebuff]
+436: EX_LetBool
+437:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+446:     EX_Context
+447:         EX_Context
+448:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+469:             EX_InstanceVariable [BuffDebuffComponent]
+490:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+499:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+512:                 EX_NameConst Debuff_Residence_Cold
+526:             EX_True
+527:             EX_ByteConst 0
+529:             EX_False
+
+=== Block @ 226 ===
+    Successors: 531 (JumpFalse), 324 (JumpTrue)
+
+226: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffApply
+235:     EX_LocalVariable [K2Node_Event_Character_1]
+245: EX_Let
+254:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+263:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+272:         EX_LocalVariable [K2Node_Event_Character_1]
+281: EX_Let
+290:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+299:     EX_PrimitiveCast 1
+301:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP_1]
+310: EX_JumpIfNot 531
+315:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 10 ===
+    Successors: 531 (JumpFalse), 117 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffRemove
+19:     EX_LocalVariable [K2Node_Event_Character]
+28:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+38: EX_Let
+47:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+56:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+65:         EX_LocalVariable [K2Node_Event_Character]
+74: EX_Let
+83:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+92:     EX_PrimitiveCast 1
+94:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+103: EX_JumpIfNot 531
+108:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_SunDisk:226 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_SunDisk
+27:     EX_IntConst 226
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_SunDisk:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_SunDisk
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

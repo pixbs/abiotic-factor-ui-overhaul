@@ -1,0 +1,140 @@
+FunctionExport Broadcast_MeleeAttackImpact
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_LabRat_Garage:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit]
+9:     EX_LocalVariable [Hit]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_DamageHitType]
+27:     EX_LocalVariable [DamageHitType]
+36: EX_LocalFinalFunction ExecuteUbergraph_NPC_LabRat_Garage
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_LabRat_Garage
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 898 ===
+    Successors: 
+
+898: EX_Return
+899:     EX_Nothing
+
+=== Block @ 73 ===
+    Successors: 898 (JumpFalse), 333 (JumpTrue)
+
+73: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+82:     EX_LocalVariable [K2Node_Event_Hit]
+91:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+100:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+109:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+118:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+127:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+136:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+145:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+154:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+163:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+172:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+181:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+190:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+199:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+208:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+217:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+226:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+235:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+244:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+254: EX_Let
+263:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+272:     EX_DynamicCast import /Script/AbioticFactor->AbioticCharacter
+281:         EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+290: EX_Let
+299:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+308:     EX_PrimitiveCast 1
+310:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+319: EX_JumpIfNot 898
+324:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 333 ===
+    Successors: 898
+
+333: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+342:     EX_LocalVariable [K2Node_Event_Hit]
+351:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+360:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+369:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+378:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+387:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+396:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+405:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+414:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+423:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+432:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+441:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+450:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+459:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+468:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+477:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+486:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+495:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+504:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+514: EX_Let
+523:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+532:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+542: EX_Let
+551:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+560:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+569:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+578:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+588: EX_Let
+597:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+606:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+615:         EX_DoubleConst 1000
+625: EX_Let
+634:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+643:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+652:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+662: EX_Let
+671:     EX_LocalVariable [CallFunc_Normal_ReturnValue]
+680:     EX_CallMath import /Script/Engine->KismetMathLibrary->Normal
+689:         EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+698:         EX_FloatConst 0.0001
+704: EX_Let
+713:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+722:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+731:         EX_LocalVariable [CallFunc_Normal_ReturnValue]
+740:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+750: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+759:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+768:     EX_LocalVariable [CallFunc_BreakVector_X]
+777:     EX_LocalVariable [CallFunc_BreakVector_Y]
+786:     EX_LocalVariable [CallFunc_BreakVector_Z]
+796: EX_Let
+805:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+814:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+823:         EX_LocalVariable [CallFunc_BreakVector_X]
+832:         EX_LocalVariable [CallFunc_BreakVector_Y]
+841:         EX_DoubleConst 200
+851: EX_Context
+852:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character]
+873:     EX_VirtualFunction ScaledLaunchCharacter
+886:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+895:         EX_False
+896:         EX_True
+
+=== Block @ 10 ===
+    Successors: 898 (JumpFalse), 73 (JumpTrue)
+
+10: EX_FinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Broadcast_MeleeAttackImpact
+19:     EX_LocalVariable [K2Node_Event_Hit]
+28:     EX_LocalVariable [K2Node_Event_DamageHitType]
+38: EX_LetBool
+39:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+48:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+57:         EX_Self
+59: EX_JumpIfNot 898
+64:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+

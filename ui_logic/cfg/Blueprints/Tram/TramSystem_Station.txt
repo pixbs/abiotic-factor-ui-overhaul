@@ -1,0 +1,326 @@
+FunctionExport IsStationLocked
+=== Block @ 0 ===
+    Successors: 178 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+19:         EX_InstanceVariable [WorldFlagToTrigger]
+29: EX_JumpIfNot 178
+34:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 178 ===
+    Successors: 
+
+178: EX_LetBool
+179:     EX_LocalOutVariable [Locked]
+188:     EX_False
+189: EX_Return
+190:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 189
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+53:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+62:         EX_Self
+63:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+73: EX_LetBool
+74:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+83:     EX_Context
+84:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+105:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+114:             EX_Self
+115:             EX_InstanceVariable [WorldFlagToTrigger]
+125: EX_LetBool
+126:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+135:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+144:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+154: EX_LetBool
+155:     EX_LocalOutVariable [Locked]
+164:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+173: EX_Jump 189
+
+FunctionExport TramReachedLocation
+=== Block @ 0 ===
+    Successors: 529 (Push), 5
+
+0: EX_PushExecutionFlow 529
+
+=== Block @ 529 ===
+    Successors: 
+
+529: EX_Return
+530:     EX_Nothing
+
+=== Block @ 518 ===
+    Successors: 529
+
+518: EX_LetBool
+519:     EX_LocalOutVariable [ContinueMoving]
+528:     EX_False
+
+=== Block @ 5 ===
+    Successors: 518 (Push), 29
+
+5: EX_CallMulticastDelegate TramReachedStation__DelegateSignature
+14:     EX_InstanceVariable [TramReachedStation]
+24: EX_PushExecutionFlow 518
+
+=== Block @ 29 ===
+    Successors: 
+
+29: EX_Context
+30:     EX_LocalVariable [Tram]
+51:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+61: EX_LetObj
+62:     EX_Context
+63:         EX_LocalVariable [Tram]
+84:         EX_InstanceVariable [PreviousStation]
+93:     EX_Self
+94: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+103:     EX_LocalVariable [Tram]
+112:     EX_IntConst 16
+117:     EX_NameConst PreviousStation
+131: EX_Context
+132:     EX_LocalVariable [Tram]
+153:     EX_LocalVirtualFunction OnRep_PreviousStation
+167: EX_Context
+168:     EX_LocalVariable [Tram]
+189:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+199: EX_LetBool
+200:     EX_Context
+201:         EX_LocalVariable [Tram]
+222:         EX_InstanceVariable [IsAtStation]
+231:     EX_True
+232: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+241:     EX_LocalVariable [Tram]
+250:     EX_IntConst 17
+255:     EX_NameConst IsAtStation
+269: EX_Context
+270:     EX_LocalVariable [Tram]
+291:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+301: EX_Let
+310:     EX_Context
+311:         EX_LocalVariable [Tram]
+332:         EX_InstanceVariable [TramDoorState]
+341:     EX_Context
+342:         EX_Context
+343:             EX_LocalVariable [Tram]
+364:             EX_InstanceVariable [PreviousStation]
+385:         EX_InstanceVariable [Station_TramDoorState]
+394: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+403:     EX_LocalVariable [Tram]
+412:     EX_IntConst 19
+417:     EX_NameConst TramDoorState
+431: EX_Context
+432:     EX_LocalVariable [Tram]
+453:     EX_LocalVirtualFunction OnRep_TramDoorState
+467: EX_Context
+468:     EX_LocalVariable [Tram]
+489:     EX_LocalVirtualFunction SaveTram
+503: EX_LocalVirtualFunction TriggerStationFlag
+517: EX_PopExecutionFlow
+
+FunctionExport TramReachedStation__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport TriggerStationFlag
+=== Block @ 0 ===
+    Successors: 116 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+10:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+19:         EX_InstanceVariable [WorldFlagToTrigger]
+29: EX_JumpIfNot 116
+34:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 116 ===
+    Successors: 
+
+116: EX_Return
+117:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 116
+
+43: EX_LetObj
+44:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+53:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+62:         EX_Self
+63:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+73: EX_Context
+74:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+95:     EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->SetWorldFlag
+104:         EX_InstanceVariable [WorldFlagToTrigger]
+113:         EX_True
+114:         EX_Self
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [Temp_struct_Variable_4]
+18:     EX_StructConst import /Script/CoreUObject->LinearColor
+31:         EX_FloatConst 1
+36:         EX_FloatConst 0
+41:         EX_FloatConst 0
+46:         EX_FloatConst 1
+52: EX_Let
+61:     EX_LocalVariable [Temp_struct_Variable_5]
+70:     EX_StructConst import /Script/CoreUObject->LinearColor
+83:         EX_FloatConst 0
+88:         EX_FloatConst 1
+93:         EX_FloatConst 0.015279
+98:         EX_FloatConst 1
+104: EX_Let
+113:     EX_LocalVariable [Temp_struct_Variable_6]
+122:     EX_StructConst import /Script/CoreUObject->LinearColor
+135:         EX_FloatConst 0
+140:         EX_FloatConst 1
+145:         EX_FloatConst 0.015279
+150:         EX_FloatConst 1
+156: EX_Let
+165:     EX_LocalVariable [Temp_struct_Variable_7]
+174:     EX_StructConst import /Script/CoreUObject->LinearColor
+187:         EX_FloatConst 1
+192:         EX_FloatConst 0
+197:         EX_FloatConst 0
+202:         EX_FloatConst 1
+208: EX_Let
+217:     EX_LocalVariable [Temp_byte_Variable_1]
+226:     EX_InstanceVariable [Station_TramDoorState]
+235: EX_Let
+244:     EX_LocalVariable [CallFunc_Conv_LinearColorToColor_ReturnValue_1]
+253:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_LinearColorToColor
+262:         EX_SwitchValue
+269:             EX_LocalVariable [Temp_byte_Variable_1]
+262:             case 0:
+278:                 EX_ByteConst 0
+284:                 EX_LocalVariable [Temp_struct_Variable_7]
+262:             case 1:
+293:                 EX_ByteConst 1
+299:                 EX_LocalVariable [Temp_struct_Variable_6]
+262:             case 2:
+308:                 EX_ByteConst 2
+314:                 EX_LocalVariable [Temp_struct_Variable_5]
+262:             case 3:
+323:                 EX_ByteConst 3
+329:                 EX_LocalVariable [Temp_struct_Variable_4]
+262:             default:
+338:                 EX_LocalVariable [K2Node_Select_Default_1]
+347:         EX_True
+349: EX_Context
+350:     EX_InstanceVariable [PortText]
+371:     EX_FinalFunction import /Script/Engine->TextRenderComponent->SetTextRenderColor
+380:         EX_LocalVariable [CallFunc_Conv_LinearColorToColor_ReturnValue_1]
+390: EX_Let
+399:     EX_LocalVariable [Temp_struct_Variable]
+408:     EX_StructConst import /Script/CoreUObject->LinearColor
+421:         EX_FloatConst 0
+426:         EX_FloatConst 1
+431:         EX_FloatConst 0.015279
+436:         EX_FloatConst 1
+442: EX_Let
+451:     EX_LocalVariable [Temp_struct_Variable_1]
+460:     EX_StructConst import /Script/CoreUObject->LinearColor
+473:         EX_FloatConst 1
+478:         EX_FloatConst 0
+483:         EX_FloatConst 0
+488:         EX_FloatConst 1
+494: EX_Let
+503:     EX_LocalVariable [Temp_struct_Variable_2]
+512:     EX_StructConst import /Script/CoreUObject->LinearColor
+525:         EX_FloatConst 0
+530:         EX_FloatConst 1
+535:         EX_FloatConst 0.015279
+540:         EX_FloatConst 1
+546: EX_Let
+555:     EX_LocalVariable [Temp_struct_Variable_3]
+564:     EX_StructConst import /Script/CoreUObject->LinearColor
+577:         EX_FloatConst 1
+582:         EX_FloatConst 0
+587:         EX_FloatConst 0
+592:         EX_FloatConst 1
+598: EX_Let
+607:     EX_LocalVariable [Temp_byte_Variable]
+616:     EX_InstanceVariable [Station_TramDoorState]
+625: EX_Let
+634:     EX_LocalVariable [CallFunc_Conv_LinearColorToColor_ReturnValue]
+643:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_LinearColorToColor
+652:         EX_SwitchValue
+659:             EX_LocalVariable [Temp_byte_Variable]
+652:             case 0:
+668:                 EX_ByteConst 0
+674:                 EX_LocalVariable [Temp_struct_Variable_3]
+652:             case 1:
+683:                 EX_ByteConst 1
+689:                 EX_LocalVariable [Temp_struct_Variable_2]
+652:             case 2:
+698:                 EX_ByteConst 2
+704:                 EX_LocalVariable [Temp_struct_Variable_1]
+652:             case 3:
+713:                 EX_ByteConst 3
+719:                 EX_LocalVariable [Temp_struct_Variable]
+652:             default:
+728:                 EX_LocalVariable [K2Node_Select_Default]
+737:         EX_True
+739: EX_Context
+740:     EX_InstanceVariable [StarboardText]
+761:     EX_FinalFunction import /Script/Engine->TextRenderComponent->SetTextRenderColor
+770:         EX_LocalVariable [CallFunc_Conv_LinearColorToColor_ReturnValue]
+780: EX_Let
+789:     EX_LocalVariable [CallFunc_TextToUpper_ReturnValue]
+798:     EX_CallMath import /Script/Engine->KismetTextLibrary->TextToUpper
+807:         EX_InstanceVariable [StationName]
+817: EX_Let
+826:     EX_StructMemberContext [ArgumentName]
+835:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+844:     EX_StringConst 0
+847: EX_Let
+856:     EX_StructMemberContext [ArgumentValueType]
+865:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+874:     EX_ByteConst 4
+876: EX_Let
+885:     EX_StructMemberContext [ArgumentValue]
+894:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+903:     EX_LocalVariable [CallFunc_TextToUpper_ReturnValue]
+912: EX_Let
+921:     EX_StructMemberContext [ArgumentValueInt]
+930:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+939:     EX_Int64Const 0
+948: EX_Let
+957:     EX_StructMemberContext [ArgumentValueFloat]
+966:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+975:     EX_FloatConst 0
+980: EX_Let
+989:     EX_StructMemberContext [ArgumentValueDouble]
+998:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1007:     EX_DoubleConst 0
+1016: EX_Let
+1025:     EX_StructMemberContext [ArgumentValueGender]
+1034:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1043:     EX_ByteConst 0
+1045: EX_SetArray
+1046:     EX_LocalVariable [K2Node_MakeArray_Array]
+1055:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1065: EX_Let
+1074:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+1083:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+1092:         EX_TextConst
+            SourceString             = STATION: {0}
+1108:         EX_LocalVariable [K2Node_MakeArray_Array]
+1118: EX_Context
+1119:     EX_InstanceVariable [StationText]
+1140:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+1149:         EX_LocalVariable [CallFunc_Format_ReturnValue]
+1159: EX_Return
+1160:     EX_Nothing
+

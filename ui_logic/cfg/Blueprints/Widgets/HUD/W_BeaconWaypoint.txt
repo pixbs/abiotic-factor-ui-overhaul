@@ -1,0 +1,502 @@
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_BeaconWaypoint:1151 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_BeaconWaypoint
+9:     EX_IntConst 1151
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_BeaconWaypoint
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 390 ===
+    Successors: 623 (JumpFalse), 618 (JumpTrue)
+
+390: EX_Context
+391:     EX_InstanceVariable [WaypointText]
+412:     EX_VirtualFunction SetText
+425:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Objects.StringTable_Objects
+            TableKey             = beacon_default_name
+517: EX_LetBool
+518:     EX_LocalVariable [CallFunc_Split_ReturnValue]
+527:     EX_CallMath import /Script/Engine->KismetStringLibrary->Split
+536:         EX_InstanceVariable [BeaconStringData]
+545:         EX_StringConst }|!|{
+552:         EX_LocalVariable [CallFunc_Split_LeftS]
+561:         EX_LocalVariable [CallFunc_Split_RightS]
+570:         EX_ByteConst 1
+572:         EX_ByteConst 0
+575: EX_LetBool
+576:     EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue]
+585:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->StringIsEmpty
+594:         EX_LocalVariable [CallFunc_Split_RightS]
+604: EX_JumpIfNot 623
+609:     EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue]
+
+=== Block @ 70 ===
+    Successors: 1365 (JumpFalse), 221 (JumpTrue)
+
+70: EX_LetBool
+71:     EX_LocalVariable [CallFunc_Split_ReturnValue]
+80:     EX_CallMath import /Script/Engine->KismetStringLibrary->Split
+89:         EX_InstanceVariable [BeaconStringData]
+98:         EX_StringConst }|!|{
+105:         EX_LocalVariable [CallFunc_Split_LeftS]
+114:         EX_LocalVariable [CallFunc_Split_RightS]
+123:         EX_ByteConst 1
+125:         EX_ByteConst 0
+128: EX_SetArray
+129:     EX_LocalVariable [K2Node_MakeArray_Array]
+138:     EX_LocalVariable [CallFunc_Split_LeftS]
+148: EX_LetObj
+149:     EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+158:     EX_CallMath import /Script/AdvancedSessions->ProfanityFilterCallbackProxy->ProfanityFilterDisplayNames
+167:         EX_Self
+168:         EX_LocalVariable [K2Node_MakeArray_Array]
+178: EX_LetBool
+179:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+188:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+197:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+207: EX_JumpIfNot 1365
+212:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1365 ===
+    Successors: 
+
+1365: EX_Return
+1366:     EX_Nothing
+
+=== Block @ 221 ===
+    Successors: 1365
+
+221: EX_BindDelegate OnSuccess_D26D26F4456DADB9F8B0FFB121B1B968
+234:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+243:     EX_Self
+244: EX_AddMulticastDelegate
+245:     EX_Context
+246:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+267:         EX_InstanceVariable [OnSuccess]
+276:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+285: EX_BindDelegate OnFailure_D26D26F4456DADB9F8B0FFB121B1B968
+298:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+307:     EX_Self
+308: EX_AddMulticastDelegate
+309:     EX_Context
+310:         EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+331:         EX_InstanceVariable [OnFailure]
+340:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+349: EX_Context
+350:     EX_LocalVariable [CallFunc_ProfanityFilterDisplayNames_ReturnValue]
+371:     EX_VirtualFunction Activate
+385: EX_Jump 1365
+
+=== Block @ 623 ===
+    Successors: 842 (JumpFalse), 837 (JumpTrue)
+
+623: EX_LetBool
+624:     EX_LocalVariable [CallFunc_Split_ReturnValue]
+633:     EX_CallMath import /Script/Engine->KismetStringLibrary->Split
+642:         EX_InstanceVariable [BeaconStringData]
+651:         EX_StringConst }|!|{
+658:         EX_LocalVariable [CallFunc_Split_LeftS]
+667:         EX_LocalVariable [CallFunc_Split_RightS]
+676:         EX_ByteConst 1
+678:         EX_ByteConst 0
+681: EX_Let
+690:     EX_LocalVariable [CallFunc_Conv_StringToName_ReturnValue]
+699:     EX_CallMath import /Script/Engine->KismetStringLibrary->Conv_StringToName
+708:         EX_LocalVariable [CallFunc_Split_RightS]
+718: EX_Let
+727:     EX_LocalVariable [CallFunc_Conv_NameToBeaconIcon_ReturnValue]
+736:     EX_CallMath import /Script/AbioticFactor->BeaconIconHandleFunctionLibrary->Conv_NameToBeaconIcon
+745:         EX_LocalVariable [CallFunc_Conv_StringToName_ReturnValue]
+755: EX_CallMath import /Script/AbioticFactor->BeaconIconHandleFunctionLibrary->GetBeaconIconRow
+764:     EX_LocalVariable [CallFunc_Conv_NameToBeaconIcon_ReturnValue]
+773:     EX_LocalVariable [CallFunc_GetBeaconIconRow_Data]
+782:     EX_LocalVariable [CallFunc_GetBeaconIconRow_ReturnPath]
+792: EX_LetBool
+793:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+802:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+811:         EX_LocalVariable [CallFunc_GetBeaconIconRow_ReturnPath]
+820:         EX_ByteConst 0
+823: EX_JumpIfNot 842
+828:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 618 ===
+    Successors: 1365
+
+618: EX_Jump 1365
+
+=== Block @ 842 ===
+    Successors: 1365
+
+842: EX_LocalVirtualFunction UpdateIcon
+855:     EX_StructMemberContext [Icon]
+864:         EX_LocalVariable [CallFunc_GetBeaconIconRow_Data]
+874: EX_Jump 1365
+
+=== Block @ 837 ===
+    Successors: 1365
+
+837: EX_Jump 1365
+
+=== Block @ 1238 ===
+    Successors: 1365
+
+1238: EX_Context
+1239:     EX_InstanceVariable [WaypointText]
+1260:     EX_VirtualFunction SetText
+1273:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Objects.StringTable_Objects
+            TableKey             = beacon_default_name
+
+=== Block @ 1233 ===
+    Successors: 390 (JumpFalse), 70 (JumpTrue)
+
+1233: EX_Jump 10
+10: EX_Context
+11:     EX_ObjectConst import /Game/Blueprints/Libraries/PlatformFunctionLibrary->Default__PlatformFunctionLibrary_C
+32:     EX_LocalVirtualFunction IsUGCAllowed
+45:         EX_Self
+46:         EX_LocalVariable [CallFunc_IsUGCAllowed_Allowed]
+56: EX_JumpIfNot 390
+61:     EX_LocalVariable [CallFunc_IsUGCAllowed_Allowed]
+
+=== Block @ 1151 ===
+    Successors: 1238 (JumpFalse), 1233 (JumpTrue)
+
+1151: EX_FinalFunction import /Game/Blueprints/Widgets/HUD/W_Waypoint_ParentBP->W_Waypoint_ParentBP_C->Construct
+1161: EX_LetBool
+1162:     EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue_1]
+1171:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->StringIsEmpty
+1180:         EX_InstanceVariable [BeaconStringData]
+1190: EX_LetBool
+1191:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1200:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1209:         EX_LocalVariable [CallFunc_StringIsEmpty_ReturnValue_1]
+1219: EX_JumpIfNot 1238
+1224:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 879 ===
+    Successors: 1365
+
+879: EX_LetBool
+880:     EX_LocalVariable [Temp_bool_Variable]
+889:     EX_LocalVariable [K2Node_CustomEvent_bSuccess_1]
+898: EX_Let
+907:     EX_LocalVariable [Temp_string_Variable]
+916:     EX_LocalVariable [K2Node_CustomEvent_SanitizedMessages_1]
+925: EX_Jump 1365
+
+=== Block @ 930 ===
+    Successors: 517
+
+930: EX_LetBool
+931:     EX_LocalVariable [Temp_bool_Variable]
+940:     EX_LocalVariable [K2Node_CustomEvent_bSuccess]
+949: EX_Let
+958:     EX_LocalVariable [Temp_string_Variable]
+967:     EX_LocalVariable [K2Node_CustomEvent_SanitizedMessages]
+976: EX_Context
+977:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+998:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1007:         EX_LocalVariable [Temp_string_Variable]
+1016:         EX_IntConst 0
+1021:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1031: EX_Let
+1040:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+1049:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+1058:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1068: EX_Context
+1069:     EX_InstanceVariable [WaypointText]
+1090:     EX_VirtualFunction SetText
+1103:         EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+1113: EX_Jump 517
+
+=== Block @ 1118 ===
+    Successors: 1365
+
+1118: EX_FinalFunction import /Script/UMG->UserWidget->Tick
+1127:     EX_LocalVariable [K2Node_Event_MyGeometry]
+1136:     EX_LocalVariable [K2Node_Event_InDeltaTime]
+1146: EX_Jump 1365
+
+FunctionExport GetWaypointLocation
+=== Block @ 0 ===
+    Successors: 242 (JumpFalse), 62 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Widgets/HUD/W_Waypoint_ParentBP->W_Waypoint_ParentBP_C->GetWaypointLocation
+9:     EX_LocalVariable [CallFunc_GetWaypointLocation_Location]
+19: EX_LetBool
+20:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+29:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+38:         EX_InstanceVariable [LinkedActor]
+48: EX_JumpIfNot 242
+53:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 242 ===
+    Successors: 
+
+242: EX_Let
+251:     EX_LocalOutVariable [Location]
+260:     EX_LocalVariable [CallFunc_GetWaypointLocation_Location]
+269: EX_Jump 964
+964: EX_Return
+965:     EX_Nothing
+
+=== Block @ 62 ===
+    Successors: 274 (JumpFalse), 141 (JumpTrue)
+
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_AsI_Waypoint]
+80:     EX_ObjToInterfaceCast import /Game/Blueprints/Interfaces/I_Waypoint->I_Waypoint_C
+89:         EX_InstanceVariable [LinkedActor]
+98: EX_Let
+107:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+116:     EX_PrimitiveCast 2
+118:         EX_LocalVariable [K2Node_DynamicCast_AsI_Waypoint]
+127: EX_JumpIfNot 274
+132:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 274 ===
+    Successors: 333 (JumpFalse), 210 (JumpTrue)
+
+274: EX_LetBool
+275:     EX_LocalVariable [CallFunc_GetWaypointLocation_Implemented]
+284:     EX_False
+285: EX_Let
+294:     EX_LocalVariable [CallFunc_GetWaypointLocation_Location_1]
+303:     EX_VectorConst 0,0,0
+328: EX_Jump 196
+196: EX_JumpIfNot 333
+201:     EX_LocalVariable [CallFunc_GetWaypointLocation_Implemented]
+
+=== Block @ 141 ===
+    Successors: 196
+
+141: EX_Context
+142:     EX_InterfaceContext
+143:         EX_LocalVariable [K2Node_DynamicCast_AsI_Waypoint]
+164:     EX_LocalVirtualFunction GetWaypointLocation
+177:         EX_LocalVariable [CallFunc_GetWaypointLocation_Implemented]
+186:         EX_LocalVariable [CallFunc_GetWaypointLocation_Location_1]
+
+=== Block @ 333 ===
+    Successors: 845 (JumpFalse), 427 (JumpTrue)
+
+333: EX_LetObj
+334:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+343:     EX_Context
+344:         EX_InstanceVariable [LinkedActor]
+365:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+374:             EX_ObjectConst import /Script/Engine->MeshComponent
+384: EX_LetBool
+385:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+394:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+403:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+413: EX_JumpIfNot 845
+418:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 210 ===
+    Successors: 964
+
+210: EX_Let
+219:     EX_LocalOutVariable [Location]
+228:     EX_LocalVariable [CallFunc_GetWaypointLocation_Location_1]
+237: EX_Jump 964
+
+=== Block @ 845 ===
+    Successors: 964
+
+845: EX_LetObj
+846:     EX_LocalVariable [CallFunc_K2_GetRootComponent_ReturnValue]
+855:     EX_Context
+856:         EX_InstanceVariable [LinkedActor]
+877:         EX_FinalFunction import /Script/Engine->Actor->K2_GetRootComponent
+887: EX_Let
+896:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+905:     EX_Context
+906:         EX_LocalVariable [CallFunc_K2_GetRootComponent_ReturnValue]
+927:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+937: EX_Let
+946:     EX_LocalOutVariable [Location]
+955:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+
+=== Block @ 427 ===
+    Successors: 845 (JumpFalse), 557 (JumpTrue)
+
+427: EX_LetObj
+428:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+437:     EX_Context
+438:         EX_InstanceVariable [LinkedActor]
+459:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+468:             EX_ObjectConst import /Script/Engine->MeshComponent
+478: EX_Let
+487:     EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+496:     EX_DynamicCast import /Script/Engine->StaticMeshComponent
+505:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+514: EX_Let
+523:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+532:     EX_PrimitiveCast 1
+534:         EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+543: EX_JumpIfNot 845
+548:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 557 ===
+    Successors: 964
+
+557: EX_LetObj
+558:     EX_LocalVariable [CallFunc_K2_GetRootComponent_ReturnValue]
+567:     EX_Context
+568:         EX_InstanceVariable [LinkedActor]
+589:         EX_FinalFunction import /Script/Engine->Actor->K2_GetRootComponent
+599: EX_Let
+608:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+617:     EX_Context
+618:         EX_LocalVariable [CallFunc_K2_GetRootComponent_ReturnValue]
+639:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+649: EX_Let
+658:     EX_LocalVariable [CallFunc_GetBounds_ReturnValue]
+667:     EX_Context
+668:         EX_Context
+669:             EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+690:             EX_InstanceVariable [StaticMesh]
+711:         EX_FinalFunction import /Script/Engine->StaticMesh->GetBounds
+721: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakBoxSphereBounds
+730:     EX_LocalVariable [CallFunc_GetBounds_ReturnValue]
+739:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_Origin]
+748:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_BoxExtent]
+757:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_SphereRadius]
+767: EX_Let
+776:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+785:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+794:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+803:         EX_LocalVariable [CallFunc_BreakBoxSphereBounds_BoxExtent]
+813: EX_Let
+822:     EX_LocalOutVariable [Location]
+831:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+840: EX_Jump 964
+
+FunctionExport OnFailure_D26D26F4456DADB9F8B0FFB121B1B968
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_BeaconWaypoint:879 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bSuccess_1]
+9:     EX_LocalVariable [bSuccess]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SanitizedMessages_1]
+27:     EX_LocalOutVariable [SanitizedMessages]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_BeaconWaypoint
+45:     EX_IntConst 879
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport OnSuccess_D26D26F4456DADB9F8B0FFB121B1B968
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_BeaconWaypoint:930 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bSuccess]
+9:     EX_LocalVariable [bSuccess]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SanitizedMessages]
+27:     EX_LocalOutVariable [SanitizedMessages]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_BeaconWaypoint
+45:     EX_IntConst 930
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ShouldBeVisible
+=== Block @ 0 ===
+    Successors: 409 (JumpFalse), 101 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_ShouldBeVisible_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Widgets/HUD/W_Waypoint_ParentBP->W_Waypoint_ParentBP_C->ShouldBeVisible
+20: EX_LetBool
+21:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+30:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+39:         EX_InstanceVariable [LinkedActor]
+49: EX_LetBool
+50:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+59:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+68:         EX_LocalVariable [CallFunc_ShouldBeVisible_ReturnValue]
+77:         EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+87: EX_JumpIfNot 409
+92:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 409 ===
+    Successors: 420
+
+409: EX_LetBool
+410:     EX_LocalOutVariable [ReturnValue]
+419:     EX_False
+
+=== Block @ 101 ===
+    Successors: 420 (JumpFalse), 206 (JumpTrue)
+
+101: EX_LetObj
+102:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+111:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+120:         EX_Self
+121:         EX_IntConst 0
+127: EX_Let
+136:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+145:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+154:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+163: EX_Let
+172:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+181:     EX_PrimitiveCast 1
+183:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+192: EX_JumpIfNot 420
+197:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 420 ===
+    Successors: 
+
+420: EX_Return
+421:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 206 ===
+    Successors: 420
+
+206: EX_LocalVirtualFunction GetWaypointLocation
+219:     EX_LocalVariable [CallFunc_GetWaypointLocation_Location]
+229: EX_Let
+238:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+247:     EX_Context
+248:         EX_Context
+249:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+270:             EX_InstanceVariable [MyPlayerCharacter]
+291:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+301: EX_Let
+310:     EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+319:     EX_CallMath import /Script/Engine->KismetMathLibrary->Vector_Distance
+328:         EX_LocalVariable [CallFunc_GetWaypointLocation_Location]
+337:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+347: EX_LetBool
+348:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+357:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+366:         EX_LocalVariable [CallFunc_Vector_Distance_ReturnValue]
+375:         EX_DoubleConst 30000
+385: EX_LetBool
+386:     EX_LocalOutVariable [ReturnValue]
+395:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+404: EX_Jump 420
+
+FunctionExport Tick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_BeaconWaypoint:1118 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MyGeometry]
+9:     EX_LocalVariable [MyGeometry]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_InDeltaTime]
+27:     EX_LocalVariable [InDeltaTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_BeaconWaypoint
+45:     EX_IntConst 1118
+51: EX_Return
+52:     EX_Nothing
+

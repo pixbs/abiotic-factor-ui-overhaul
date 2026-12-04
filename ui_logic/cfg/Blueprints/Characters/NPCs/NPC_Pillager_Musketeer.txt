@@ -1,0 +1,246 @@
+FunctionExport Broadcast_DoRangedAttackFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:654 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Musketeer
+9:     EX_IntConst 654
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Pillager_Musketeer
+=== Block @ 0 ===
+    Successors: 754 (Push), 5
+
+0: EX_PushExecutionFlow 754
+
+=== Block @ 754 ===
+    Successors: 
+
+754: EX_Return
+755:     EX_Nothing
+
+=== Block @ 97 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:197 (Latent), 196
+
+97: EX_LocalVirtualFunction FireRanged_Projectile
+110:     EX_InstanceVariable [CrossbowProjectile]
+119:     EX_StructMemberContext [RangedAttackDamagePerHit]
+128:         EX_InstanceVariable [NPCData]
+138: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+147:     EX_Self
+148:     EX_InstanceVariable [DelayAfterFire]
+157:     EX_StructConst import /Script/Engine->LatentActionInfo
+170:         EX_SkipOffsetConst 197
+175:         EX_IntConst -1260586775
+180:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Musketeer
+193:         EX_Self
+
+=== Block @ 96 ===
+    Successors: 
+
+96: EX_PopExecutionFlow
+
+=== Block @ 197 ===
+    Successors: 
+
+197: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->CombatReset__DelegateSignature
+206:     EX_InstanceVariable [CombatReset]
+215:     EX_True
+217: EX_PopExecutionFlow
+
+=== Block @ 257 ===
+    Successors: 
+
+257: EX_Let
+266:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+275:     EX_Context
+276:         EX_InstanceVariable [Weapon_Right]
+297:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+307: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+316:     EX_Self
+317:     EX_ObjectConst import /Game/Audio/Guns/Crossbow/s_bow_fire->s_bow_fire
+326:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+335:     EX_RotationConst 0,0,0
+360:     EX_FloatConst 1
+365:     EX_FloatConst 1
+370:     EX_FloatConst 0
+375:     EX_NoObject
+376:     EX_NoObject
+377:     EX_NoObject
+378:     EX_NoObject
+380: EX_PopExecutionFlow
+
+=== Block @ 256 ===
+    Successors: 
+
+256: EX_PopExecutionFlow
+
+=== Block @ 425 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:15 (Latent), 552
+
+425: EX_Context
+426:     EX_InstanceVariable [NPC_Controller]
+447:     EX_LocalVirtualFunction TryDialogQuip
+460:         EX_ByteConst 2
+463: EX_VirtualFunction PlayThirdPersonMontage
+476:     EX_True
+477:     EX_InstanceVariable [GuardMontage]
+486:     EX_False
+487:     EX_FloatConst 1
+492:     EX_False
+494: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+503:     EX_Self
+504:     EX_InstanceVariable [GuardQuipLength]
+513:     EX_StructConst import /Script/Engine->LatentActionInfo
+526:         EX_SkipOffsetConst 15
+531:         EX_IntConst 1325762723
+536:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Musketeer
+549:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->UniqueIdleReset__DelegateSignature
+24:     EX_Context
+25:         EX_InstanceVariable [NPC_Controller]
+46:         EX_InstanceVariable [UniqueIdleReset]
+55:     EX_True
+57: EX_PopExecutionFlow
+
+=== Block @ 381 ===
+    Successors: 97 (JumpFalse), 96 (JumpTrue)
+
+381: EX_Jump 58
+58: EX_LocalVirtualFunction IsDeadOrDBNO?
+71:     EX_False
+72:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+82: EX_JumpIfNot 97
+87:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 218 ===
+    Successors: 257 (JumpFalse), 256 (JumpTrue)
+
+218: EX_LocalVirtualFunction IsDeadOrDBNO?
+231:     EX_False
+232:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+242: EX_JumpIfNot 257
+247:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+
+=== Block @ 654 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:218 (Latent), 753
+
+654: EX_FinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Broadcast_DoRangedAttackFX
+664: EX_VirtualFunction PlayThirdPersonMontage
+677:     EX_False
+678:     EX_ObjectConst import /Game/Animations/Characters/Pillager/Anim_Pillager_Crossbow_Fire_Montage->Anim_Pillager_Crossbow_Fire_Montage
+687:     EX_False
+688:     EX_FloatConst 1
+693:     EX_False
+695: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+704:     EX_Self
+705:     EX_InstanceVariable [AnimFireDelay]
+714:     EX_StructConst import /Script/Engine->LatentActionInfo
+727:         EX_SkipOffsetConst 218
+732:         EX_IntConst 2069022638
+737:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Musketeer
+750:         EX_Self
+
+=== Block @ 553 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:381 (Latent), 648
+
+553: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->Server_DoRangedAttack
+562:     EX_LocalVariable [K2Node_Event_ShootAtTarget]
+571:     EX_LocalVariable [K2Node_Event_ShootAtLocation]
+580:     EX_LocalVariable [K2Node_Event_BurstCount]
+590: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+599:     EX_Self
+600:     EX_InstanceVariable [AnimFireDelay]
+609:     EX_StructConst import /Script/Engine->LatentActionInfo
+622:         EX_SkipOffsetConst 381
+627:         EX_IntConst -668505070
+632:         EX_NameConst ExecuteUbergraph_NPC_Pillager_Musketeer
+645:         EX_Self
+
+=== Block @ 649 ===
+    Successors: 425 (JumpTrue)
+
+649: EX_Jump 386
+386: EX_LetBool
+387:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+396:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+405:         EX_InstanceVariable [NPC_Controller]
+415: EX_PopExecutionFlowIfNot
+416:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 196 ===
+    Successors: 
+
+196: EX_PopExecutionFlow
+
+=== Block @ 552 ===
+    Successors: 
+
+552: EX_PopExecutionFlow
+
+=== Block @ 753 ===
+    Successors: 
+
+753: EX_PopExecutionFlow
+
+=== Block @ 648 ===
+    Successors: 
+
+648: EX_PopExecutionFlow
+
+FunctionExport Server_DoRangedAttack
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:553 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_ShootAtTarget]
+9:     EX_LocalVariable [ShootAtTarget]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ShootAtLocation]
+27:     EX_LocalVariable [ShootAtLocation]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_BurstCount]
+45:     EX_LocalVariable [BurstCount]
+54: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Musketeer
+63:     EX_IntConst 553
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport Server_PerformGuardSequence
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Pillager_Musketeer:649 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Pillager_Musketeer
+9:     EX_IntConst 649
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ToggleCombatStateFX
+=== Block @ 0 ===
+    Successors: 44 (JumpFalse), 33 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C->ToggleCombatStateFX
+9:     EX_LocalVariable [IsInCombat]
+19: EX_JumpIfNot 44
+24:     EX_LocalVariable [IsInCombat]
+
+=== Block @ 44 ===
+    Successors: 
+
+44: EX_Return
+45:     EX_Nothing
+
+=== Block @ 33 ===
+    Successors: 44
+
+33: EX_LetBool
+34:     EX_InstanceVariable [IsGuard]
+43:     EX_False
+

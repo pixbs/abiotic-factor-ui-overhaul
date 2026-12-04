@@ -1,0 +1,229 @@
+FunctionExport CombatReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ReloadWeapon:1033 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Success]
+9:     EX_LocalVariable [Success]
+18: EX_LocalFinalFunction ExecuteUbergraph_BTT_ReloadWeapon
+27:     EX_IntConst 1033
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_ReloadWeapon
+=== Block @ 0 ===
+    Successors: 1082 (Push), 5
+
+0: EX_PushExecutionFlow 1082
+
+=== Block @ 1082 ===
+    Successors: 
+
+1082: EX_Return
+1083:     EX_Nothing
+
+=== Block @ 70 ===
+    Successors: 
+
+70: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+79:     EX_False
+81: EX_PopExecutionFlow
+
+=== Block @ 157 ===
+    Successors: 244 (JumpFalse), 239 (JumpTrue)
+
+157: EX_LetBool
+158:     EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+167:     EX_Context
+168:         EX_Context
+169:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+190:             EX_InstanceVariable [CharacterMovement]
+211:         EX_VirtualFunction IsFalling
+225: EX_JumpIfNot 244
+230:     EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+
+=== Block @ 244 ===
+    Successors: 759 (Push), 249
+
+244: EX_PushExecutionFlow 759
+
+=== Block @ 239 ===
+    Successors: ExecuteUbergraph_BTT_ReloadWeapon:70 (Latent), 69
+
+239: EX_Jump 15
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+24:     EX_Self
+25:     EX_FloatConst 0.25
+30:     EX_StructConst import /Script/Engine->LatentActionInfo
+43:         EX_SkipOffsetConst 70
+48:         EX_IntConst 1505811802
+53:         EX_NameConst ExecuteUbergraph_BTT_ReloadWeapon
+66:         EX_Self
+
+=== Block @ 759 ===
+    Successors: 972 (JumpTrue)
+
+759: EX_BindDelegate CombatReset_Event
+772:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+781:     EX_Self
+782: EX_AddMulticastDelegate
+783:     EX_Context
+784:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+805:         EX_InstanceVariable [CombatReset]
+814:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+823: EX_Context
+824:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+845:     EX_VirtualFunction Broadcast_ReloadWeapon
+859: EX_LetObj
+860:     EX_LocalVariable [CallFunc_Find_Closest_Characters_ReturnValue]
+869:     EX_Context
+870:         EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+891:         EX_LocalVirtualFunction Find Closest Characters
+904:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+913:             EX_ObjectConst import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+922:             EX_DoubleConst 2000
+931:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+940:             EX_True
+941:             EX_True
+942:             EX_Self
+943:             EX_LocalVariable [CallFunc_Find_Closest_Characters_IsValid]
+952:             EX_LocalVariable [CallFunc_Find_Closest_Characters_FoundActorsWithinArea]
+962: EX_PopExecutionFlowIfNot
+963:     EX_LocalVariable [CallFunc_Find_Closest_Characters_IsValid]
+
+=== Block @ 259 ===
+    Successors: 721 (JumpTrue)
+
+259: EX_SetArray
+260:     EX_LocalVariable [K2Node_MakeArray_Array]
+269:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+279: EX_Let
+288:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+297:     EX_Context
+298:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+319:         EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+329: EX_Let
+338:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+347:     EX_Context
+348:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+369:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+379: EX_Let
+388:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+397:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+406:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+415:         EX_VectorConst 0,0,20
+441: EX_Let
+450:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+459:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+468:         EX_DoubleConst 100
+478: EX_Let
+487:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+496:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+505:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+514:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+524: EX_Let
+533:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+542:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+551:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+560:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+570: EX_LetBool
+571:     EX_LocalVariable [CallFunc_SphereTraceSingle_ReturnValue]
+580:     EX_CallMath import /Script/Engine->KismetSystemLibrary->SphereTraceSingle
+589:         EX_Self
+590:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+599:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+608:         EX_FloatConst 5
+613:         EX_ByteConst 3
+615:         EX_False
+616:         EX_LocalVariable [K2Node_MakeArray_Array]
+625:         EX_ByteConst 0
+627:         EX_LocalVariable [CallFunc_SphereTraceSingle_OutHit]
+636:         EX_True
+637:         EX_StructConst import /Script/CoreUObject->LinearColor
+650:             EX_FloatConst 1
+655:             EX_FloatConst 0
+660:             EX_FloatConst 0
+665:             EX_FloatConst 1
+671:         EX_StructConst import /Script/CoreUObject->LinearColor
+684:             EX_FloatConst 0
+689:             EX_FloatConst 1
+694:             EX_FloatConst 0
+699:             EX_FloatConst 1
+705:         EX_FloatConst 5
+711: EX_PopExecutionFlowIfNot
+712:     EX_LocalVariable [CallFunc_SphereTraceSingle_ReturnValue]
+
+=== Block @ 721 ===
+    Successors: 
+
+721: EX_Context
+722:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+743:     EX_VirtualFunction Crouch
+756:         EX_False
+758: EX_PopExecutionFlow
+
+=== Block @ 972 ===
+    Successors: 
+
+972: EX_Context
+973:     EX_Context
+974:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+995:         EX_InstanceVariable [NPC_Controller]
+1016:     EX_LocalVirtualFunction TryDialogQuip
+1029:         EX_ByteConst 9
+1032: EX_PopExecutionFlow
+
+=== Block @ 1033 ===
+    Successors: 
+
+1033: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+1042:     EX_True
+1044: EX_Context
+1045:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+1066:     EX_VirtualFunction UnCrouch
+1079:         EX_False
+1081: EX_PopExecutionFlow
+
+=== Block @ 82 ===
+    Successors: 157 (JumpTrue)
+
+82: EX_Let
+91:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+100:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+109:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+118: EX_Let
+127:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+136:     EX_PrimitiveCast 1
+138:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+147: EX_PopExecutionFlowIfNot
+148:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 249 ===
+    Successors: 259 (JumpTrue)
+
+249: EX_PopExecutionFlowIfNot
+250:     EX_InstanceVariable [TryCrouchIfInCover]
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_PopExecutionFlow
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ReloadWeapon:82 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_ReloadWeapon
+45:     EX_IntConst 82
+51: EX_Return
+52:     EX_Nothing
+

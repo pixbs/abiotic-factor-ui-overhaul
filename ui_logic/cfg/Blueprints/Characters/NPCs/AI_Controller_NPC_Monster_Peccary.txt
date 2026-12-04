@@ -1,0 +1,129 @@
+FunctionExport AdditionalFocusTurnOverride
+=== Block @ 0 ===
+    Successors: 257 (JumpFalse), 43 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_InstanceVariable [MyPeccaryPawn]
+29: EX_JumpIfNot 257
+34:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 257 ===
+    Successors: 
+
+257: EX_Return
+258:     EX_Nothing
+
+=== Block @ 43 ===
+    Successors: 257
+
+43: EX_LetBool
+44:     EX_LocalVariable [CallFunc_IsStunned_ReturnValue]
+53:     EX_Context
+54:         EX_InstanceVariable [MyPawn]
+75:         EX_LocalVirtualFunction IsStunned
+89: EX_LetBool
+90:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+99:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+108:         EX_LocalVariable [CallFunc_IsStunned_ReturnValue]
+118: EX_LetBool
+119:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+128:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+137:         EX_Context
+138:             EX_InstanceVariable [MyPeccaryPawn]
+159:             EX_InstanceVariable [TurnWhileStampeding]
+168:         EX_Context
+169:             EX_InstanceVariable [MyPeccaryPawn]
+190:             EX_InstanceVariable [IsStampeding]
+200: EX_LetBool
+201:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+210:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+219:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+228:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+238: EX_LetBool
+239:     EX_LocalOutVariable [Override]
+248:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Monster_Peccary
+=== Block @ 0 ===
+    Successors: 223 (Push), 5
+
+0: EX_PushExecutionFlow 223
+
+=== Block @ 223 ===
+    Successors: 
+
+223: EX_Return
+224:     EX_Nothing
+
+=== Block @ 70 ===
+    Successors: 15 (JumpFalse), 113 (JumpTrue)
+
+70: EX_LetBool
+71:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+80:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+89:         EX_InstanceVariable [MyPawn]
+99: EX_JumpIfNot 15
+104:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 15 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Monster_Peccary:70 (Latent), 69
+
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+24:     EX_Self
+25:     EX_FloatConst 0.2
+30:     EX_StructConst import /Script/Engine->LatentActionInfo
+43:         EX_SkipOffsetConst 70
+48:         EX_IntConst -2049907231
+53:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_Monster_Peccary
+66:         EX_Self
+
+=== Block @ 113 ===
+    Successors: 188 (JumpTrue)
+
+113: EX_Let
+122:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Peccary]
+131:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Peccary->NPC_Monster_Peccary_C
+140:         EX_InstanceVariable [MyPawn]
+149: EX_Let
+158:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+167:     EX_PrimitiveCast 1
+169:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Peccary]
+178: EX_PopExecutionFlowIfNot
+179:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 188 ===
+    Successors: 
+
+188: EX_LetObj
+189:     EX_InstanceVariable [MyPeccaryPawn]
+198:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Peccary]
+207: EX_PopExecutionFlow
+
+=== Block @ 208 ===
+    Successors: 70
+
+208: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+218: EX_Jump 70
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Monster_Peccary:208 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Monster_Peccary
+9:     EX_IntConst 208
+15: EX_Return
+16:     EX_Nothing
+

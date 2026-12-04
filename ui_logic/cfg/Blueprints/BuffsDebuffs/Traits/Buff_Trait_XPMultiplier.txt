@@ -1,0 +1,129 @@
+FunctionExport ExecuteUbergraph_Buff_Trait_XPMultiplier
+=== Block @ 0 ===
+    Successors: 690 (Push), 5
+
+0: EX_PushExecutionFlow 690
+
+=== Block @ 690 ===
+    Successors: 
+
+690: EX_Return
+691:     EX_Nothing
+
+=== Block @ 224 ===
+    Successors: 400 (JumpTrue)
+
+224: EX_Let
+233:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+242:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+251:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+260:         EX_IntConst 1
+266: EX_Let
+275:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+284:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+293: EX_Let
+302:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+311:     EX_Context
+312:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+333:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+342:             EX_LocalVariable [CallFunc_Map_Keys_Keys]
+352: EX_LetBool
+353:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+362:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+371:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+380:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+390: EX_PopExecutionFlowIfNot
+391:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 400 ===
+    Successors: 224 (Push), 20
+
+400: EX_Let
+409:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+418:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+427: EX_Jump 15
+15: EX_PushExecutionFlow 224
+
+=== Block @ 685 ===
+    Successors: 293
+
+685: EX_Jump 544
+544: EX_SetArray
+545:     EX_LocalVariable [CallFunc_Map_Keys_Keys]
+555: EX_Context
+556:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+577:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Keys
+586:         EX_InstanceVariable [SkillsToModify]
+595:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+605: EX_Jump 432
+432: EX_SetArray
+433:     EX_LocalVariable [CallFunc_Map_Values_Values]
+443: EX_Context
+444:     EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+465:     EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Values
+474:         EX_InstanceVariable [SkillsToModify]
+483:         EX_LocalVariable [CallFunc_Map_Values_Values]
+493: EX_Let
+502:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+511:     EX_IntConst 0
+516: EX_Let
+525:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+534:     EX_IntConst 0
+539: EX_Jump 293
+
+=== Block @ 610 ===
+    Successors: 685 (JumpTrue)
+
+610: EX_Let
+619:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+628:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+637:         EX_LocalVariable [K2Node_Event_Character]
+646: EX_Let
+655:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+664:     EX_PrimitiveCast 1
+666:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+675: EX_PopExecutionFlowIfNot
+676:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 
+
+20: EX_Context
+21:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+42:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+51:         EX_LocalVariable [CallFunc_Map_Keys_Keys]
+60:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+69:         EX_LocalVariable [CallFunc_Array_Get_Item]
+79: EX_Context
+80:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+101:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+110:         EX_LocalVariable [CallFunc_Map_Values_Values]
+119:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+128:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+138: EX_Context
+139:     EX_Context
+140:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+161:         EX_InstanceVariable [CharacterProgressionComponent]
+182:     EX_LocalVirtualFunction ModifySkillXPMultiplier
+195:         EX_LocalVariable [CallFunc_Array_Get_Item]
+204:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+213:         EX_LocalVariable [CallFunc_ModifySkillXPMultiplier_Success]
+223: EX_PopExecutionFlow
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_Trait_XPMultiplier:610 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_Trait_XPMultiplier
+27:     EX_IntConst 610
+33: EX_Return
+34:     EX_Nothing
+

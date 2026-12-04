@@ -1,0 +1,68 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 402 (JumpFalse), 109 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetBlackboardValueAsActor_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->BTFunctionLibrary->GetBlackboardValueAsActor
+19:         EX_Self
+20:         EX_InstanceVariable [Key]
+30: EX_Let
+39:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+48:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+57:         EX_LocalVariable [CallFunc_GetBlackboardValueAsActor_ReturnValue]
+66: EX_Let
+75:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+84:     EX_PrimitiveCast 1
+86:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+95: EX_JumpIfNot 402
+100:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 402 ===
+    Successors: 
+
+402: EX_LetBool
+403:     EX_LocalOutVariable [ReturnValue]
+412:     EX_False
+413: EX_Return
+414:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 109 ===
+    Successors: 413
+
+109: EX_Let
+118:     EX_LocalVariable [CallFunc_GetMaxTotalHealth_ReturnValue]
+127:     EX_Context
+128:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+149:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetMaxTotalHealth
+159: EX_Let
+168:     EX_LocalVariable [CallFunc_GetTotalHealth_ReturnValue]
+177:     EX_Context
+178:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+199:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetTotalHealth
+209: EX_Let
+218:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_A_ImplicitCast]
+227:     EX_PrimitiveCast 4
+229:         EX_LocalVariable [CallFunc_GetTotalHealth_ReturnValue]
+238: EX_Let
+247:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_B_ImplicitCast]
+256:     EX_PrimitiveCast 4
+258:         EX_LocalVariable [CallFunc_GetMaxTotalHealth_ReturnValue]
+267: EX_Let
+276:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+285:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+294:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_A_ImplicitCast]
+303:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_B_ImplicitCast]
+313: EX_Let
+322:     EX_LocalVariable [CurrentHealthRatio]
+331:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+340: EX_LetBool
+341:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+350:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+359:         EX_LocalVariable [CurrentHealthRatio]
+368:         EX_InstanceVariable [HealthRatio]
+378: EX_LetBool
+379:     EX_LocalOutVariable [ReturnValue]
+388:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+397: EX_Jump 413
+

@@ -1,0 +1,107 @@
+FunctionExport ExecuteUbergraph_Trigger_WeatherBlocker
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 558 ===
+    Successors: 
+
+558: EX_Return
+559:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 268 (JumpFalse), 263 (JumpTrue)
+
+93: EX_Let
+102:     EX_LocalVariable [CallFunc_MakeWeatherEventRowHandle_ReturnValue]
+111:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->MakeWeatherEventRowHandle
+120:         EX_Context
+121:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+142:             EX_InstanceVariable [CurrentWeatherEvent]
+152: EX_Let
+161:     EX_LocalVariable [CallFunc_MakeLiteralWeatherEventRowHandle_ReturnValue]
+170:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->MakeLiteralWeatherEventRowHandle
+179:         EX_LocalVariable [CallFunc_MakeWeatherEventRowHandle_ReturnValue]
+189: EX_LetBool
+190:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+199:     EX_Context
+200:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+221:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+230:             EX_InstanceVariable [WeatherAllowList]
+239:             EX_LocalVariable [CallFunc_MakeLiteralWeatherEventRowHandle_ReturnValue]
+249: EX_JumpIfNot 268
+254:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+
+=== Block @ 268 ===
+    Successors: 382 (JumpFalse), 346 (JumpTrue)
+
+268: EX_LetBool
+269:     EX_LocalVariable [CallFunc_NotEqual_NameName_ReturnValue]
+278:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_NameName
+287:         EX_Context
+288:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+309:             EX_InstanceVariable [CurrentWeatherEvent]
+318:         EX_NameConst None
+332: EX_JumpIfNot 382
+337:     EX_LocalVariable [CallFunc_NotEqual_NameName_ReturnValue]
+
+=== Block @ 263 ===
+    Successors: 558
+
+263: EX_Jump 558
+
+=== Block @ 382 ===
+    Successors: 558
+
+382: EX_Context
+383:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+404:     EX_LocalVirtualFunction TriggerWeatherEvent
+417:         EX_StructConst import /Script/AbioticFactor->WeatherEventRowHandle
+430:             EX_NameConst None
+445: EX_Let
+454:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+463:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+472:         EX_Context
+473:             EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+494:             EX_InstanceVariable [CurrentDay]
+503:         EX_IntConst 1
+509: EX_Let
+518:     EX_Context
+519:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+540:         EX_InstanceVariable [LastWeatherDay]
+549:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+
+=== Block @ 346 ===
+    Successors: 382
+
+346: EX_Context
+347:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+368:     EX_LocalVirtualFunction VentWeatherFXToAllPlayers
+
+=== Block @ 10 ===
+    Successors: 558 (JumpFalse), 93 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Environment/Triggers/Abiotic_TriggerVolume_ParentBP->Abiotic_TriggerVolume_ParentBP_C->OnTrigger
+20: EX_LetObj
+21:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+30:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+39:         EX_Self
+40:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+50: EX_LetBool
+51:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+60:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+69:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+79: EX_JumpIfNot 558
+84:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport OnTrigger
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Trigger_WeatherBlocker:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Trigger_WeatherBlocker
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+

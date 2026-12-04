@@ -1,0 +1,50 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 203 (JumpFalse), 113 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+10:     EX_Context
+11:         EX_LocalVariable [ControlledPawn]
+32:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+41:             EX_ObjectConst import /Game/Blueprints/Characters/Components/BodyShieldComponent->BodyShieldComponent_C
+51: EX_LetObj
+52:     EX_LocalVariable [BodyShield]
+61:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+70: EX_LetBool
+71:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+80:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+89:         EX_LocalVariable [BodyShield]
+99: EX_JumpIfNot 203
+104:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 203 ===
+    Successors: 
+
+203: EX_LetBool
+204:     EX_LocalOutVariable [ReturnValue]
+213:     EX_False
+214: EX_Return
+215:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 113 ===
+    Successors: 203 (JumpFalse), 187 (JumpTrue)
+
+113: EX_LetBool
+114:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+123:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+132:         EX_Context
+133:             EX_LocalVariable [BodyShield]
+154:             EX_InstanceVariable [CurrentShieldHitPoints]
+163:         EX_DoubleConst 0
+173: EX_JumpIfNot 203
+178:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 187 ===
+    Successors: 214
+
+187: EX_LetBool
+188:     EX_LocalOutVariable [ReturnValue]
+197:     EX_True
+198: EX_Jump 214
+

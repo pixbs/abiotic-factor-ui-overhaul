@@ -1,0 +1,146 @@
+FunctionExport ExecuteUbergraph_BuffActor_MageSet
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 647 ===
+    Successors: 
+
+647: EX_Return
+648:     EX_Nothing
+
+=== Block @ 109 ===
+    Successors: 647
+
+109: EX_Let
+118:     EX_LocalVariable [Temp_name_Variable_1]
+127:     EX_NameConst Debuff_Ignited_Plasma
+140: EX_LetBool
+141:     EX_LocalVariable [CallFunc_Array_RemoveItem_ReturnValue]
+150:     EX_Context
+151:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+172:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_RemoveItem
+181:             EX_Context
+182:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+203:                 EX_InstanceVariable [DebuffsImmune]
+212:             EX_LocalVariable [Temp_name_Variable_1]
+222: EX_Jump 647
+
+=== Block @ 270 ===
+    Successors: 647
+
+270: EX_LetObj
+271:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+280:     EX_Context
+281:         EX_InstanceVariable [SpawnedPet]
+302:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+311:             EX_ObjectConst import /Game/Blueprints/Lasers/LaserComponent->LaserComponent_C
+321: EX_LetBool
+322:     EX_Context
+323:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+344:         EX_InstanceVariable [FriendlyFireEnabled]
+353:     EX_False
+354: EX_Jump 647
+
+=== Block @ 458 ===
+    Successors: 647
+
+458: EX_Let
+467:     EX_LocalVariable [Temp_name_Variable]
+476:     EX_NameConst Debuff_Ignited_Plasma
+489: EX_Let
+498:     EX_LocalVariable [CallFunc_Array_AddUnique_ReturnValue]
+507:     EX_Context
+508:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+529:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_AddUnique
+538:             EX_Context
+539:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+560:                 EX_InstanceVariable [DebuffsImmune]
+569:             EX_LocalVariable [Temp_name_Variable]
+579: EX_Jump 647
+
+=== Block @ 584 ===
+    Successors: 647 (JumpFalse), 270 (JumpTrue)
+
+584: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/Actors/BuffActor_SpawnPet_ParentBP->BuffActor_SpawnPet_ParentBP_C->PostSpawnPet
+594: EX_Jump 227
+227: EX_LetBool
+228:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+237:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+246:         EX_InstanceVariable [SpawnedPet]
+256: EX_JumpIfNot 647
+261:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 599 ===
+    Successors: 647 (JumpFalse), 458 (JumpTrue)
+
+599: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/Actors/BuffActor_SpawnPet_ParentBP->BuffActor_SpawnPet_ParentBP_C->Server_OnBuffBeginPlay
+608:     EX_LocalVariable [K2Node_Event_BuffRow_1]
+618: EX_Jump 359
+359: EX_LetObj
+360:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+369:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+379: EX_Let
+388:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+397:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+406:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+415: EX_Let
+424:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+433:     EX_PrimitiveCast 1
+435:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+444: EX_JumpIfNot 647
+449:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 623 ===
+    Successors: 647 (JumpFalse), 109 (JumpTrue)
+
+623: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/Actors/BuffActor_SpawnPet_ParentBP->BuffActor_SpawnPet_ParentBP_C->Server_OnBuffEndPlay
+632:     EX_LocalVariable [K2Node_Event_BuffRow]
+642: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+20:     EX_FinalFunction import /Script/Engine->Actor->GetOwner
+30: EX_Let
+39:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+48:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+57:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+66: EX_Let
+75:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+84:     EX_PrimitiveCast 1
+86:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+95: EX_JumpIfNot 647
+100:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport PostSpawnPet
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffActor_MageSet:584 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BuffActor_MageSet
+9:     EX_IntConst 584
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_OnBuffBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffActor_MageSet:599 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_BuffRow_1]
+9:     EX_LocalVariable [BuffRow]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffActor_MageSet
+27:     EX_IntConst 599
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffActor_MageSet:623 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_BuffRow]
+9:     EX_LocalVariable [BuffRow]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffActor_MageSet
+27:     EX_IntConst 623
+33: EX_Return
+34:     EX_Nothing
+

@@ -1,0 +1,379 @@
+FunctionExport ExecuteUbergraph_BuffObject_ActiveCamo
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 132 ===
+    Successors: 438
+
+132: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+142: EX_Jump 438
+
+=== Block @ 108 ===
+    Successors: 438
+
+108: EX_LetObj
+109:     EX_InstanceVariable [BuffOwner]
+118:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+127: EX_Jump 438
+
+=== Block @ 438 ===
+    Successors: 
+
+438: EX_Return
+439:     EX_Nothing
+
+=== Block @ 190 ===
+    Successors: 438
+
+190: EX_Context
+191:     EX_InstanceVariable [ActiveCamoStacker]
+212:     EX_LocalVirtualFunction Server_UnregisterBuff
+225:         EX_InstanceVariable [BuffRow]
+235: EX_Jump 438
+
+=== Block @ 315 ===
+    Successors: 438
+
+315: EX_LetBool
+316:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+325:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+334:         EX_InstanceVariable [LastEnabledState]
+344: EX_LocalVirtualFunction SetActiveCamoEnabled
+357:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+367: EX_Jump 438
+
+=== Block @ 10 ===
+    Successors: 132 (JumpFalse), 108 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/BuffObject_SetBonus->BuffObject_SetBonus_C->Server_OnBuffApply
+19:     EX_LocalVariable [K2Node_Event_Character_2]
+29: EX_Let
+38:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+47:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+56:         EX_LocalVariable [K2Node_Event_Character_2]
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+83:     EX_PrimitiveCast 1
+85:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+94: EX_JumpIfNot 132
+99:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 405 ===
+    Successors: 438 (JumpFalse), 190 (JumpTrue)
+
+405: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/BuffObject_SetBonus->BuffObject_SetBonus_C->Server_OnBuffRemove
+414:     EX_LocalVariable [K2Node_Event_Character]
+423:     EX_LocalVariable [K2Node_Event_bExpiredByTime]
+433: EX_Jump 147
+147: EX_LetBool
+148:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+157:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+166:         EX_InstanceVariable [ActiveCamoStacker]
+176: EX_JumpIfNot 438
+181:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 372 ===
+    Successors: 438 (JumpFalse), 315 (JumpTrue)
+
+372: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+381:     EX_LocalVariable [K2Node_Event_Character_1]
+390:     EX_LocalVariable [K2Node_Event_Stack]
+400: EX_Jump 240
+240: EX_LocalVirtualFunction ShouldRemoveActiveCamo
+253:     EX_LocalVariable [CallFunc_ShouldRemoveActiveCamo_ShouldRemove]
+263: EX_LetBool
+264:     EX_LocalVariable [CallFunc_EqualEqual_BoolBool_ReturnValue]
+273:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_BoolBool
+282:         EX_LocalVariable [CallFunc_ShouldRemoveActiveCamo_ShouldRemove]
+291:         EX_InstanceVariable [LastEnabledState]
+301: EX_JumpIfNot 438
+306:     EX_LocalVariable [CallFunc_EqualEqual_BoolBool_ReturnValue]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_ActiveCamo:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_2]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_ActiveCamo
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_ActiveCamo:405 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_ActiveCamo
+45:     EX_IntConst 405
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_ActiveCamo:372 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_ActiveCamo
+45:     EX_IntConst 372
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport SetActiveCamoEnabled
+=== Block @ 0 ===
+    Successors: 121 (JumpFalse), 62 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_InstanceVariable [LastEnabledState]
+10:     EX_LocalVariable [Enabled]
+19: EX_LetBool
+20:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+29:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+38:         EX_InstanceVariable [ActiveCamoStacker]
+48: EX_JumpIfNot 121
+53:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 121 ===
+    Successors: 62
+
+121: EX_LocalVirtualFunction TryCacheActiveCamoActor
+135: EX_Jump 62
+
+=== Block @ 62 ===
+    Successors: 
+
+62: EX_Context
+63:     EX_InstanceVariable [ActiveCamoStacker]
+84:     EX_LocalVirtualFunction Server_SetActiveCamoEnabled
+97:         EX_InstanceVariable [LastEnabledState]
+106:         EX_InstanceVariable [BuffRow]
+116: EX_Jump 140
+140: EX_Return
+141:     EX_Nothing
+
+FunctionExport ShouldRemoveActiveCamo
+=== Block @ 0 ===
+    Successors: 617 (Push), 5
+
+0: EX_PushExecutionFlow 617
+
+=== Block @ 617 ===
+    Successors: 
+
+617: EX_Return
+618:     EX_Nothing
+
+=== Block @ 284 ===
+    Successors: 617
+
+284: EX_LetBool
+285:     EX_LocalOutVariable [ShouldRemove]
+294:     EX_False
+295: EX_Jump 617
+
+=== Block @ 49 ===
+    Successors: 300 (JumpFalse), 268 (JumpTrue)
+
+49: EX_LetBool
+50:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+59:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+68:         EX_InstanceVariable [ActiveCamoSpeedLimit]
+77:         EX_DoubleConst 0
+87: EX_Let
+96:     EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+105:     EX_Context
+106:         EX_InstanceVariable [BuffOwner]
+127:         EX_VirtualFunction GetVelocity
+141: EX_Let
+150:     EX_LocalVariable [CallFunc_VSize_ReturnValue]
+159:     EX_CallMath import /Script/Engine->KismetMathLibrary->VSize
+168:         EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+178: EX_LetBool
+179:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+188:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+197:         EX_LocalVariable [CallFunc_VSize_ReturnValue]
+206:         EX_InstanceVariable [ActiveCamoSpeedLimit]
+216: EX_LetBool
+217:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+226:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+235:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue_1]
+244:         EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+254: EX_JumpIfNot 300
+259:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 300 ===
+    Successors: 511 (JumpFalse), 495 (JumpTrue)
+
+300: EX_LetObj
+301:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+310:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+319:         EX_Self
+321: EX_Let
+330:     EX_LocalVariable [CallFunc_GetServerWorldTimeSeconds_ReturnValue]
+339:     EX_Context
+340:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+361:         EX_VirtualFunction GetServerWorldTimeSeconds
+375: EX_Let
+384:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+393:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+402:         EX_Context
+403:             EX_InstanceVariable [BuffOwner]
+424:             EX_InstanceVariable [LastActiveCamoCooldown]
+433:         EX_InstanceVariable [ActiveCamoCooldownTime]
+443: EX_LetBool
+444:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+453:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+462:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+471:         EX_LocalVariable [CallFunc_GetServerWorldTimeSeconds_ReturnValue]
+481: EX_JumpIfNot 511
+486:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 268 ===
+    Successors: 617
+
+268: EX_LetBool
+269:     EX_LocalOutVariable [ShouldRemove]
+278:     EX_True
+279: EX_Jump 617
+
+=== Block @ 511 ===
+    Successors: 612 (JumpTrue)
+
+511: EX_LetBool
+512:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+521:     EX_Context
+522:         EX_Context
+523:             EX_InstanceVariable [BuffOwner]
+544:             EX_InstanceVariable [BuffDebuffComponent]
+565:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+574:             EX_StructConst import /Script/GameplayTags->GameplayTag
+587:                 EX_NameConst Resting
+602: EX_PopExecutionFlowIfNot
+603:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 495 ===
+    Successors: 617
+
+495: EX_LetBool
+496:     EX_LocalOutVariable [ShouldRemove]
+505:     EX_True
+506: EX_Jump 617
+
+=== Block @ 612 ===
+    Successors: 495
+
+612: EX_Jump 495
+
+=== Block @ 5 ===
+    Successors: 284 (Push), 10
+
+5: EX_PushExecutionFlow 284
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [BuffOwner]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport TryCacheActiveCamoActor
+=== Block @ 0 ===
+    Successors: 261 (JumpFalse), 192 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+10:     EX_Context
+11:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+32:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+41:             EX_Context
+42:                 EX_Context
+43:                     EX_InstanceVariable [BuffOwner]
+64:                     EX_InstanceVariable [BuffDebuffComponent]
+85:                 EX_InstanceVariable [BuffActorMap]
+94:             EX_InstanceVariable [ActiveCamoActorRow]
+103:             EX_LocalVariable [CallFunc_Map_Find_Value]
+113: EX_Let
+122:     EX_LocalVariable [K2Node_DynamicCast_AsBuff_Actor_Active_Camo]
+131:     EX_DynamicCast import /Game/Blueprints/BuffsDebuffs/Actors/BuffActor_ActiveCamo->BuffActor_ActiveCamo_C
+140:         EX_LocalVariable [CallFunc_Map_Find_Value]
+149: EX_Let
+158:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+167:     EX_PrimitiveCast 1
+169:         EX_LocalVariable [K2Node_DynamicCast_AsBuff_Actor_Active_Camo]
+178: EX_JumpIfNot 261
+183:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 261 ===
+    Successors: 372 (JumpFalse), 358 (JumpTrue)
+
+261: EX_LetBool
+262:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+271:     EX_Context
+272:         EX_Context
+273:             EX_InstanceVariable [BuffOwner]
+294:             EX_InstanceVariable [BuffDebuffComponent]
+315:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+324:             EX_InstanceVariable [ActiveCamoActorRow]
+333:             EX_False
+334:             EX_FloatConst 10
+339:             EX_ByteConst 0
+341:             EX_NoObject
+342:             EX_False
+344: EX_JumpIfNot 372
+349:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+
+=== Block @ 192 ===
+    Successors: 372
+
+192: EX_LetObj
+193:     EX_InstanceVariable [ActiveCamoStacker]
+202:     EX_LocalVariable [K2Node_DynamicCast_AsBuff_Actor_Active_Camo]
+211: EX_Context
+212:     EX_InstanceVariable [ActiveCamoStacker]
+233:     EX_LocalVirtualFunction Server_RegisterBuff
+246:         EX_InstanceVariable [BuffRow]
+256: EX_Jump 372
+
+=== Block @ 372 ===
+    Successors: 
+
+372: EX_Return
+373:     EX_Nothing
+
+=== Block @ 358 ===
+    Successors: 372
+
+358: EX_LocalVirtualFunction TryCacheActiveCamoActor
+
+FunctionExport UpdateSetBonusesState
+=== Block @ 0 ===
+    Successors: 33 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 33
+5:     EX_InstanceVariable [SetBonus]
+
+=== Block @ 33 ===
+    Successors: 
+
+33: EX_Return
+34:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 33
+
+14: EX_LocalFinalFunction import /Game/Blueprints/BuffsDebuffs/BuffObject_SetBonus->BuffObject_SetBonus_C->UpdateSetBonusesState
+23:     EX_LocalVariable [OwningCharacter]
+

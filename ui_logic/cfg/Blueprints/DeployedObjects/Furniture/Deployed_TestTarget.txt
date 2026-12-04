@@ -1,0 +1,237 @@
+FunctionExport Broadcast_MeasureDamage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_TestTarget:953 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_HitLocation]
+9:     EX_LocalVariable [HitLocation]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_HitDirection]
+27:     EX_LocalVariable [HitDirection]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_HitBone]
+45:     EX_LocalVariable [HitBone]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_Damage]
+63:     EX_LocalVariable [Damage]
+72: EX_LocalFinalFunction ExecuteUbergraph_Deployed_TestTarget
+81:     EX_IntConst 953
+87: EX_Return
+88:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_TestTarget
+=== Block @ 0 ===
+    Successors: 1268 (Push), 5
+
+0: EX_PushExecutionFlow 1268
+
+=== Block @ 1268 ===
+    Successors: 
+
+1268: EX_Return
+1269:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Context
+16:     EX_InstanceVariable [FurnitureMesh]
+37:     EX_VirtualFunction SetMaterial
+50:         EX_IntConst 0
+55:         EX_ObjectConst import /Game/Models/Items/Deployable/M_TestTarget_OFF->M_TestTarget_OFF
+65: EX_Context
+66:     EX_InstanceVariable [Target]
+87:     EX_VirtualFunction SetMaterial
+100:         EX_IntConst 0
+105:         EX_ObjectConst import /Game/Models/Items/Deployable/M_TestTarget_OFF->M_TestTarget_OFF
+115: EX_PopExecutionFlow
+
+=== Block @ 1044 ===
+    Successors: 
+
+1044: EX_Context
+1045:     EX_InstanceVariable [Target]
+1066:     EX_VirtualFunction SetCollisionProfileName
+1079:         EX_NameConst ResourceNode
+1092:         EX_False
+1094: EX_Jump 983
+983: EX_Context
+984:     EX_InstanceVariable [Target]
+1005:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->PutRigidBodyToSleep
+1014:         EX_NameConst None
+1028: EX_PopExecutionFlow
+
+=== Block @ 1043 ===
+    Successors: 
+
+1043: EX_PopExecutionFlow
+
+=== Block @ 953 ===
+    Successors: ExecuteUbergraph_Deployed_TestTarget:15 (Latent), 952
+
+953: EX_Jump 116
+116: EX_Context
+117:     EX_InstanceVariable [Target]
+138:     EX_VirtualFunction WakeRigidBody
+151:         EX_NameConst None
+165: EX_Let
+174:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+183:     EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+193: EX_Let
+202:     EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+211:     EX_CallMath import /Script/Engine->KismetMathLibrary->Dot_VectorVector
+220:         EX_LocalVariable [K2Node_Event_HitDirection]
+229:         EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+239: EX_Let
+248:     EX_LocalVariable [CallFunc_SignOfFloat_ReturnValue]
+257:     EX_CallMath import /Script/Engine->KismetMathLibrary->SignOfFloat
+266:         EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+276: EX_Let
+285:     EX_LocalVariable [CallFunc_Abs_ReturnValue]
+294:     EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+303:         EX_LocalVariable [CallFunc_Dot_VectorVector_ReturnValue]
+313: EX_Let
+322:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+331:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+340:         EX_LocalVariable [CallFunc_Abs_ReturnValue]
+349:         EX_LocalVariable [K2Node_Event_Damage]
+359: EX_Let
+368:     EX_LocalVariable [CallFunc_GetRuntimeFloatCurveValue_InTime_ImplicitCast]
+377:     EX_PrimitiveCast 3
+379:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+388: EX_Let
+397:     EX_LocalVariable [CallFunc_GetRuntimeFloatCurveValue_ReturnValue]
+406:     EX_CallMath import /Script/Engine->KismetMathLibrary->GetRuntimeFloatCurveValue
+415:         EX_InstanceVariable [ForceCurve]
+424:         EX_LocalVariable [CallFunc_GetRuntimeFloatCurveValue_InTime_ImplicitCast]
+433:         EX_FloatConst 0
+439: EX_Let
+448:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+457:     EX_PrimitiveCast 4
+459:         EX_LocalVariable [CallFunc_GetRuntimeFloatCurveValue_ReturnValue]
+468: EX_Let
+477:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+486:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+495:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+504:         EX_LocalVariable [CallFunc_SignOfFloat_ReturnValue]
+514: EX_Let
+523:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_2]
+532:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+541:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_1]
+550:         EX_DoubleConst -1
+560: EX_Let
+569:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+578:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+587:         EX_DoubleConst 0
+596:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue_2]
+605:         EX_DoubleConst 0
+615: EX_Context
+616:     EX_InstanceVariable [Target]
+637:     EX_VirtualFunction AddAngularImpulseInRadians
+650:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+659:         EX_NameConst None
+672:         EX_True
+674: EX_LocalVirtualFunction PlayHitSound
+687:     EX_LocalVariable [K2Node_Event_HitLocation]
+697: EX_Context
+698:     EX_InstanceVariable [FurnitureMesh]
+719:     EX_VirtualFunction SetMaterial
+732:         EX_IntConst 0
+737:         EX_ObjectConst import /Game/Models/Items/Deployable/M_TestTarget_ON->M_TestTarget_ON
+747: EX_Context
+748:     EX_InstanceVariable [Target]
+769:     EX_VirtualFunction SetMaterial
+782:         EX_IntConst 0
+787:         EX_ObjectConst import /Game/Models/Items/Deployable/M_TestTarget_ON->M_TestTarget_ON
+797: EX_Let
+806:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+815:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+825: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+834:     EX_Self
+835:     EX_ObjectConst import /Game/Audio/Deployables/TestTarget/SC_TestDummy_Hit_Beep->SC_TestDummy_Hit_Beep
+844:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+853:     EX_RotationConst 0,0,0
+878:     EX_FloatConst 1
+883:     EX_FloatConst 1
+888:     EX_FloatConst 0
+893:     EX_NoObject
+894:     EX_NoObject
+895:     EX_NoObject
+896:     EX_NoObject
+898: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+907:     EX_Self
+908:     EX_FloatConst 0.5
+913:     EX_StructConst import /Script/Engine->LatentActionInfo
+926:         EX_SkipOffsetConst 15
+931:         EX_IntConst -1547685711
+936:         EX_NameConst ExecuteUbergraph_Deployed_TestTarget
+949:         EX_Self
+
+=== Block @ 958 ===
+    Successors: 
+
+958: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_DamageTest_Parent->Deployed_DamageTest_Parent_C->ReceiveBeginPlay
+968: EX_LocalVirtualFunction RefreshConstructionModeStateFX
+982: EX_PopExecutionFlow
+
+=== Block @ 1099 ===
+    Successors: 1044 (JumpFalse), 1043 (JumpTrue)
+
+1099: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->RefreshConstructionModeStateFX
+1109: EX_Context
+1110:     EX_InstanceVariable [FurnitureMesh]
+1131:     EX_VirtualFunction SetCollisionResponseToChannel
+1144:         EX_ByteConst 17
+1146:         EX_ByteConst 0
+1149: EX_Context
+1150:     EX_InstanceVariable [Target]
+1171:     EX_VirtualFunction SetCollisionResponseToChannel
+1184:         EX_ByteConst 17
+1186:         EX_ByteConst 0
+1189: EX_LetBool
+1190:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1199:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+1208:         EX_InstanceVariable [ConstructionModeActive]
+1218: EX_Context
+1219:     EX_InstanceVariable [Target]
+1240:     EX_VirtualFunction SetSimulatePhysics
+1253:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1263: EX_Jump 1029
+1029: EX_JumpIfNot 1044
+1034:     EX_InstanceVariable [ConstructionModeActive]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 952 ===
+    Successors: 
+
+952: EX_PopExecutionFlow
+
+FunctionExport GetDamageTargetComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [FurnitureMesh]
+10:     EX_InstanceVariable [Target]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_TestTarget:958 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_TestTarget
+9:     EX_IntConst 958
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RefreshConstructionModeStateFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_TestTarget:1099 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_TestTarget
+9:     EX_IntConst 1099
+15: EX_Return
+16:     EX_Nothing
+

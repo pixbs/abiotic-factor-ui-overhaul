@@ -1,0 +1,136 @@
+FunctionExport ExecuteUbergraph_Resource_MicroNode_Money
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 699 ===
+    Successors: 
+
+699: EX_Return
+700:     EX_Nothing
+
+=== Block @ 259 ===
+    Successors: 278 (JumpFalse), 273 (JumpTrue)
+
+259: EX_JumpIfNot 278
+264:     EX_InstanceVariable [IsDepleted]
+
+=== Block @ 278 ===
+    Successors: 328 (JumpFalse), 323 (JumpTrue)
+
+278: EX_LetBool
+279:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+288:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+297:         EX_InstanceVariable [ObtainmentMethod]
+306:         EX_ByteConst 2
+309: EX_JumpIfNot 328
+314:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 273 ===
+    Successors: 699
+
+273: EX_Jump 699
+
+=== Block @ 328 ===
+    Successors: 699 (JumpFalse), 407 (JumpTrue)
+
+328: EX_Let
+337:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+346:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+355:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+364: EX_Let
+373:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+382:     EX_PrimitiveCast 1
+384:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+393: EX_JumpIfNot 699
+398:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 323 ===
+    Successors: 699
+
+323: EX_Jump 699
+
+=== Block @ 407 ===
+    Successors: 699
+
+407: EX_Let
+416:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+425:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+434:         EX_IntConst 2
+439:         EX_IntConst 3
+445: EX_Let
+454:     EX_InstanceVariable [GainedAmount]
+463:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+472: EX_Context
+473:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+494:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+504: EX_Let
+513:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+522:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+531:         EX_Context
+532:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+553:             EX_InstanceVariable [CurrentMoney]
+562:         EX_InstanceVariable [GainedAmount]
+572: EX_Let
+581:     EX_Context
+582:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+603:         EX_InstanceVariable [CurrentMoney]
+612:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+621: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+630:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+639:     EX_IntConst 108
+644:     EX_NameConst CurrentMoney
+658: EX_Context
+659:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+680:     EX_LocalVirtualFunction OnRep_CurrentMoney
+694: EX_Jump 190
+190: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+200: EX_LetBool
+201:     EX_InstanceVariable [IsDepleted]
+210:     EX_True
+211: EX_Jump 156
+156: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+165:     EX_Self
+166:     EX_IntConst 10
+171:     EX_NameConst IsDepleted
+185: EX_Jump 29
+29: EX_LocalVirtualFunction OnRep_IsDepleted
+43: EX_Let
+52:     EX_StructMemberContext [CurrentStack]
+61:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryChangeableData]
+70:     EX_InstanceVariable [GainedAmount]
+79: EX_Context
+80:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+101:     EX_VirtualFunction Client_DisplayNewItemPickup
+114:         EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+127:             EX_NameConst money
+141:         EX_LocalVariable [K2Node_MakeStruct_AbioticInventoryChangeableData]
+151: EX_Jump 10
+10: EX_LocalVirtualFunction SaveNodeToWorldSave
+24: EX_Jump 699
+
+=== Block @ 216 ===
+    Successors: 699 (JumpFalse), 259 (JumpTrue)
+
+216: EX_LetBool
+217:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+226:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+235:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+245: EX_JumpIfNot 699
+250:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Resource_MicroNode_Money:216 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Resource_MicroNode_Money
+45:     EX_IntConst 216
+51: EX_Return
+52:     EX_Nothing
+

@@ -1,0 +1,121 @@
+FunctionExport ExecuteUbergraph_BuffObject_Wadding
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 107 ===
+    Successors: 581 (JumpFalse), 186 (JumpTrue)
+
+107: EX_Let
+116:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+125:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+134:         EX_LocalVariable [K2Node_Event_Character]
+143: EX_Let
+152:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+161:     EX_PrimitiveCast 1
+163:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+172: EX_JumpIfNot 581
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 92 ===
+    Successors: 581
+
+92: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+102: EX_Jump 581
+
+=== Block @ 581 ===
+    Successors: 
+
+581: EX_Return
+582:     EX_Nothing
+
+=== Block @ 186 ===
+    Successors: 581 (JumpFalse), 287 (JumpTrue)
+
+186: EX_Let
+195:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+204:     EX_DynamicCast import /Script/AbioticFactor->AbioticCharacterMovementComponent
+213:         EX_Context
+214:             EX_LocalVariable [K2Node_Event_Character]
+235:             EX_InstanceVariable [CharacterMovement]
+244: EX_Let
+253:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+262:     EX_PrimitiveCast 1
+264:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+273: EX_JumpIfNot 581
+278:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 287 ===
+    Successors: 581 (JumpFalse), 571 (JumpTrue)
+
+287: EX_Let
+296:     EX_LocalVariable [CallFunc_GetWaddingImmersionDepth_ReturnValue]
+305:     EX_Context
+306:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+327:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacterMovementComponent->GetWaddingImmersionDepth
+337: EX_LetBool
+338:     EX_LocalVariable [CallFunc_IsCrouching_ReturnValue]
+347:     EX_Context
+348:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Movement_Component]
+369:         EX_VirtualFunction IsCrouching
+383: EX_LetBool
+384:     EX_LocalVariable [Temp_bool_Variable]
+393:     EX_LocalVariable [CallFunc_IsCrouching_ReturnValue]
+402: EX_Let
+411:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+420:     EX_PrimitiveCast 4
+422:         EX_LocalVariable [CallFunc_GetWaddingImmersionDepth_ReturnValue]
+431: EX_LetBool
+432:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+441:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+450:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+459:         EX_SwitchValue
+466:             EX_LocalVariable [Temp_bool_Variable]
+459:             case 0:
+475:                 EX_False
+480:                 EX_Context
+481:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+502:                     EX_InstanceVariable [WaddingImmersionDepth]
+459:             case 1:
+511:                 EX_True
+516:                 EX_Context
+517:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+538:                     EX_InstanceVariable [CrouchedWaddingImmersionDepth]
+459:             default:
+547:                 EX_LocalVariable [K2Node_Select_Default]
+557: EX_JumpIfNot 581
+562:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 571 ===
+    Successors: 581
+
+571: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+
+=== Block @ 10 ===
+    Successors: 107 (JumpFalse), 92 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsSwimming_ReturnValue]
+20:     EX_Context
+21:         EX_Context
+22:             EX_LocalVariable [K2Node_Event_Character]
+43:             EX_InstanceVariable [CharacterMovement]
+64:         EX_VirtualFunction IsSwimming
+78: EX_JumpIfNot 107
+83:     EX_LocalVariable [CallFunc_IsSwimming_ReturnValue]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_Wadding:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_Wadding
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

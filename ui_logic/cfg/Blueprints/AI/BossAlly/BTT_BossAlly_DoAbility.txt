@@ -1,0 +1,119 @@
+FunctionExport AbilityReset_Event
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_BossAlly_DoAbility:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_BTT_BossAlly_DoAbility
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_BTT_BossAlly_DoAbility
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 385 ===
+    Successors: 
+
+385: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+394:     EX_False
+396: EX_LetObj
+397:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+406:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+415:         EX_LocalVariable [K2Node_Event_OwnerController]
+425: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+434:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+443:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+456:         EX_NameConst TargetLocked
+470:     EX_False
+472: EX_Jump 488
+488: EX_Return
+489:     EX_Nothing
+
+=== Block @ 105 ===
+    Successors: 385 (JumpFalse), 267 (JumpTrue)
+
+105: EX_LetObj
+106:     EX_InstanceVariable [NPCPawn]
+115:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+124: EX_BindDelegate AbilityReset_Event
+137:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+146:     EX_Self
+147: EX_AddMulticastDelegate
+148:     EX_Context
+149:         EX_InstanceVariable [NPCPawn]
+170:         EX_InstanceVariable [AbilityReset]
+179:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+188: EX_Let
+197:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+206:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly->AI_Controller_NPC_BossAlly_C
+215:         EX_LocalVariable [K2Node_Event_OwnerController]
+224: EX_Let
+233:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+242:     EX_PrimitiveCast 1
+244:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+253: EX_JumpIfNot 385
+258:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 267 ===
+    Successors: 477 (JumpFalse), 335 (JumpTrue)
+
+267: EX_Context
+268:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally]
+289:     EX_LocalVirtualFunction AdditionalAbilityCheck
+302:         EX_InstanceVariable [Ability]
+311:         EX_LocalVariable [CallFunc_AdditionalAbilityCheck_Result]
+321: EX_JumpIfNot 477
+326:     EX_LocalVariable [CallFunc_AdditionalAbilityCheck_Result]
+
+=== Block @ 477 ===
+    Successors: 488
+
+477: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+486:     EX_False
+
+=== Block @ 335 ===
+    Successors: 488
+
+335: EX_Context
+336:     EX_InstanceVariable [NPCPawn]
+357:     EX_VirtualFunction Broadcast_Ability
+370:         EX_InstanceVariable [Ability]
+380: EX_Jump 488
+
+=== Block @ 10 ===
+    Successors: 488
+
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 488
+
+=== Block @ 26 ===
+    Successors: 385 (JumpFalse), 105 (JumpTrue)
+
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C
+53:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally]
+91: EX_JumpIfNot 385
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_BossAlly_DoAbility:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_BossAlly_DoAbility
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

@@ -1,0 +1,145 @@
+FunctionExport ExecuteUbergraph_Buff_RiposteDamage
+=== Block @ 0 ===
+    Successors: 366 (Push), 5
+
+0: EX_PushExecutionFlow 366
+
+=== Block @ 366 ===
+    Successors: 
+
+366: EX_Return
+367:     EX_Nothing
+
+=== Block @ 101 ===
+    Successors: 
+
+101: EX_BindDelegate OnDamageApplied
+114:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+123:     EX_Self
+124: EX_RemoveMulticastDelegate
+125:     EX_Context
+126:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+147:         EX_InstanceVariable [OnDamageApplied]
+156:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+165: EX_PopExecutionFlow
+
+=== Block @ 241 ===
+    Successors: 
+
+241: EX_BindDelegate OnDamageApplied
+254:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+263:     EX_Self
+264: EX_AddMulticastDelegate
+265:     EX_Context
+266:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+287:         EX_InstanceVariable [OnDamageApplied]
+296:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+305: EX_PopExecutionFlow
+
+=== Block @ 316 ===
+    Successors: ExecuteUbergraph_Buff_RiposteDamage:15 (Latent), 365
+
+316: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+325:     EX_Self
+326:     EX_StructConst import /Script/Engine->LatentActionInfo
+339:         EX_SkipOffsetConst 15
+344:         EX_IntConst 1063238093
+349:         EX_NameConst ExecuteUbergraph_Buff_RiposteDamage
+362:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+25: EX_PopExecutionFlow
+
+=== Block @ 306 ===
+    Successors: 316 (JumpTrue)
+
+306: EX_PopExecutionFlowIfNot
+307:     EX_LocalVariable [K2Node_CustomEvent_IsMelee]
+
+=== Block @ 166 ===
+    Successors: 241 (JumpTrue)
+
+166: EX_Let
+175:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+184:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+193:         EX_LocalVariable [K2Node_Event_Character_1]
+202: EX_Let
+211:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+220:     EX_PrimitiveCast 1
+222:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+231: EX_PopExecutionFlowIfNot
+232:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 26 ===
+    Successors: 101 (JumpTrue)
+
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+53:         EX_LocalVariable [K2Node_Event_Character]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+91: EX_PopExecutionFlowIfNot
+92:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 365 ===
+    Successors: 
+
+365: EX_PopExecutionFlow
+
+FunctionExport OnDamageApplied
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_RiposteDamage:306 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamagedActor]
+9:     EX_LocalVariable [DamagedActor]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_RawDamage]
+27:     EX_LocalVariable [RawDamage]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamageType]
+45:     EX_LocalVariable [DamageType]
+54: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_HitResult]
+63:     EX_LocalVariable [HitResult]
+72: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_IsMelee]
+81:     EX_LocalVariable [IsMelee]
+90: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamageCauser]
+99:     EX_LocalVariable [DamageCauser]
+108: EX_LocalFinalFunction ExecuteUbergraph_Buff_RiposteDamage
+117:     EX_IntConst 306
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_RiposteDamage:166 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_RiposteDamage
+27:     EX_IntConst 166
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_RiposteDamage:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_RiposteDamage
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

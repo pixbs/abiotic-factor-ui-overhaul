@@ -1,0 +1,136 @@
+FunctionExport ExecuteUbergraph_Buff_Pheromone
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 494 ===
+    Successors: 679 (JumpFalse), 573 (JumpTrue)
+
+494: EX_Let
+503:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Peccary]
+512:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Peccary->NPC_Monster_Peccary_C
+521:         EX_LocalVariable [K2Node_Event_Character]
+530: EX_Let
+539:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+548:     EX_PrimitiveCast 1
+550:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Peccary]
+559: EX_JumpIfNot 679
+564:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 89 ===
+    Successors: 679 (JumpFalse), 168 (JumpTrue)
+
+89: EX_Let
+98:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+107:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+116:         EX_LocalVariable [K2Node_Event_Character]
+125: EX_Let
+134:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+143:     EX_PrimitiveCast 1
+145:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+154: EX_JumpIfNot 679
+159:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 679 ===
+    Successors: 
+
+679: EX_Return
+680:     EX_Nothing
+
+=== Block @ 168 ===
+    Successors: 679 (JumpFalse), 302 (JumpTrue)
+
+168: EX_LetBool
+169:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+178:     EX_Context
+179:         EX_Context
+180:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+201:             EX_InstanceVariable [BuffDebuffComponent]
+222:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+231:             EX_StructConst import /Script/GameplayTags->GameplayTag
+244:                 EX_NameConst Buff.Follower.Tamed
+259: EX_LetBool
+260:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+269:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+278:         EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+288: EX_JumpIfNot 679
+293:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 302 ===
+    Successors: 578 (JumpFalse), 407 (JumpTrue)
+
+302: EX_LetBool
+303:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue_1]
+312:     EX_Context
+313:         EX_Context
+314:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+335:             EX_InstanceVariable [BuffDebuffComponent]
+356:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+365:             EX_StructConst import /Script/GameplayTags->GameplayTag
+378:                 EX_NameConst Buff.Follower.Passive
+393: EX_JumpIfNot 578
+398:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue_1]
+
+=== Block @ 578 ===
+    Successors: 679
+
+578: EX_LetBool
+579:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+588:     EX_Context
+589:         EX_Context
+590:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+611:             EX_InstanceVariable [BuffDebuffComponent]
+632:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+641:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+654:                 EX_NameConst Buff_Passive
+668:             EX_False
+669:             EX_FloatConst 10
+674:             EX_ByteConst 0
+676:             EX_NoObject
+677:             EX_False
+
+=== Block @ 407 ===
+    Successors: 679
+
+407: EX_Context
+408:     EX_Context
+409:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+430:         EX_InstanceVariable [BuffDebuffComponent]
+451:     EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->ResetBuffExpireTime
+460:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+473:             EX_NameConst Buff_Passive
+487:         EX_True
+489: EX_Jump 679
+
+=== Block @ 573 ===
+    Successors: 89
+
+573: EX_Jump 89
+
+=== Block @ 10 ===
+    Successors: 494 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C
+37:         EX_LocalVariable [K2Node_Event_Character]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+75: EX_JumpIfNot 494
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_Pheromone:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_Pheromone
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

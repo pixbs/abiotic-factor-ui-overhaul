@@ -1,0 +1,112 @@
+FunctionExport Server_Consumed_Trigger
+=== Block @ 0 ===
+    Successors: 203 (JumpFalse), 107 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Items/Consumables/Item_Consumable_ParentBP->Item_Consumable_ParentBP_C->Server_Consumed_Trigger
+9:     EX_LocalVariable [AffectedCharacter]
+18:     EX_LocalVariable [CallFunc_Server_Consumed_Trigger_Success]
+28: EX_Let
+37:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+46:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+55:         EX_LocalVariable [AffectedCharacter]
+64: EX_Let
+73:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+82:     EX_PrimitiveCast 1
+84:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+93: EX_JumpIfNot 203
+98:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 203 ===
+    Successors: 
+
+203: EX_LetBool
+204:     EX_LocalOutVariable [Success]
+213:     EX_LocalVariable [CallFunc_Server_Consumed_Trigger_Success]
+222: EX_Jump 778
+778: EX_Return
+779:     EX_Nothing
+
+=== Block @ 107 ===
+    Successors: 227 (JumpFalse), 203 (JumpTrue)
+
+107: EX_LetBool
+108:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+117:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+126:         EX_Context
+127:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+148:             EX_InstanceVariable [IsSittingInSeat]
+157:         EX_Context
+158:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+179:             EX_InstanceVariable [ClimbingLadder]
+189: EX_JumpIfNot 227
+194:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 227 ===
+    Successors: 778
+
+227: EX_LetObj
+228:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+237:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+246:         EX_Self
+248: EX_Let
+257:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+266:     EX_Context
+267:         EX_LocalVariable [AffectedCharacter]
+288:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+298: EX_Let
+307:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+316:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameState->Abiotic_Survival_GameState_C
+325:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+334: EX_Let
+343:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+352:     EX_PrimitiveCast 1
+354:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+363: EX_Let
+372:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+381:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+390:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+399:         EX_RotationConst 0,0,0
+424:         EX_VectorConst 1,1,1
+450: EX_Context
+451:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_State]
+472:     EX_VirtualFunction Broadcast_SpawnParticleSystemAtLocation
+485:         EX_ObjectConst import /Game/Particles/Trailer/Niagara_ExorMonk_Blink->Niagara_ExorMonk_Blink
+494:         EX_ObjectConst import /Game/Audio/Monsters/Exor/NPC_Monk_Blink_Cue->NPC_Monk_Blink_Cue
+503:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+513: EX_Context
+514:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+535:     EX_VirtualFunction Client_TeleportFX
+548:         EX_StructConst import /Script/CoreUObject->LinearColor
+561:             EX_FloatConst 0.287673
+566:             EX_FloatConst 0
+571:             EX_FloatConst 1
+576:             EX_FloatConst 1
+582:         EX_DoubleConst 3
+591:         EX_False
+592:         EX_False
+593:         EX_False
+595: EX_Let
+604:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+613:     EX_Context
+614:         EX_LocalVariable [AffectedCharacter]
+635:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+645: EX_LetBool
+646:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_ReturnValue]
+655:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->K2_GetRandomReachablePointInRadius
+664:         EX_Self
+665:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+674:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+683:         EX_FloatConst 2000
+688:         EX_NoObject
+689:         EX_NoObject
+691: EX_LetBool
+692:     EX_LocalVariable [CallFunc_K2_TeleportTo_ReturnValue]
+701:     EX_Context
+702:         EX_LocalVariable [AffectedCharacter]
+723:         EX_FinalFunction import /Script/Engine->Actor->K2_TeleportTo
+732:             EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+741:             EX_RotationConst 0,0,0
+767: EX_LetBool
+768:     EX_LocalOutVariable [Success]
+777:     EX_True
+

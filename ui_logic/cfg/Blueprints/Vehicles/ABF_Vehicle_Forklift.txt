@@ -1,0 +1,61 @@
+FunctionExport ExecuteUbergraph_ABF_Vehicle_Forklift
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 223 ===
+    Successors: 
+
+223: EX_Return
+224:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 223 (JumpFalse), 114 (JumpTrue)
+
+35: EX_Let
+44:     EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+53:     EX_DynamicCast import /Script/ChaosVehicles->ChaosWheeledVehicleMovementComponent
+62:         EX_InstanceVariable [VehicleMovementComponent]
+71: EX_Let
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+89:     EX_PrimitiveCast 1
+91:         EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+100: EX_JumpIfNot 223
+105:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 114 ===
+    Successors: 223
+
+114: EX_Let
+123:     EX_LocalVariable [CallFunc_GetEngineRotationSpeed_ReturnValue]
+132:     EX_Context
+133:         EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+154:         EX_FinalFunction import /Script/ChaosVehicles->ChaosWheeledVehicleMovementComponent->GetEngineRotationSpeed
+164: EX_Context
+165:     EX_InterfaceContext
+166:         EX_InstanceVariable [EngineSound]
+187:     EX_VirtualFunction SetFloatParameter
+200:         EX_NameConst RPM
+213:         EX_LocalVariable [CallFunc_GetEngineRotationSpeed_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 223 (JumpFalse), 35 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C->ReceiveTick
+19:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+29: EX_JumpIfNot 223
+34:     EX_True
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ABF_Vehicle_Forklift:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_ABF_Vehicle_Forklift
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+

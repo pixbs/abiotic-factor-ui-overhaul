@@ -1,0 +1,353 @@
+FunctionExport ExecuteUbergraph_W_DigitalClock
+=== Block @ 0 ===
+    Successors: 258 (Push), 5
+
+0: EX_PushExecutionFlow 258
+
+=== Block @ 258 ===
+    Successors: 
+
+258: EX_Return
+259:     EX_Nothing
+
+=== Block @ 70 ===
+    Successors: 15 (JumpFalse), 113 (JumpTrue)
+
+70: EX_LetBool
+71:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+80:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+89:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+99: EX_JumpIfNot 15
+104:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 15 ===
+    Successors: ExecuteUbergraph_W_DigitalClock:70 (Latent), 69
+
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+24:     EX_Self
+25:     EX_FloatConst 0.2
+30:     EX_StructConst import /Script/Engine->LatentActionInfo
+43:         EX_SkipOffsetConst 70
+48:         EX_IntConst 790098625
+53:         EX_NameConst ExecuteUbergraph_W_DigitalClock
+66:         EX_Self
+
+=== Block @ 113 ===
+    Successors: 
+
+113: EX_BindDelegate SetTime
+126:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+135:     EX_Self
+136: EX_AddMulticastDelegate
+137:     EX_Context
+138:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+159:         EX_InstanceVariable [TimeChanged]
+168:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+177: EX_LocalVirtualFunction SetTime
+190:     EX_Context
+191:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+212:         EX_InstanceVariable [CurrentTimeInSeconds]
+222: EX_PopExecutionFlow
+
+=== Block @ 223 ===
+    Successors: 70
+
+223: EX_LetObj
+224:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+233:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+242:         EX_Self
+243:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+253: EX_Jump 70
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_PopExecutionFlow
+
+FunctionExport OnInitialized
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_DigitalClock:223 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_DigitalClock
+9:     EX_IntConst 223
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RefreshText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+10:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+19:         EX_Self
+20:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+30: EX_LocalVirtualFunction SetTime
+43:     EX_Context
+44:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+65:         EX_InstanceVariable [CurrentTimeInSeconds]
+75: EX_Return
+76:     EX_Nothing
+
+FunctionExport SetTime
+=== Block @ 0 ===
+    Successors: 504 (JumpFalse), 374 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [Hours]
+18:     EX_IntConst 0
+23: EX_Let
+32:     EX_LocalVariable [Minutes]
+41:     EX_IntConst 0
+46: EX_Let
+55:     EX_LocalVariable [CallFunc_FromSeconds_Seconds_ImplicitCast]
+64:     EX_PrimitiveCast 3
+66:         EX_LocalVariable [TimeInSeconds]
+75: EX_Let
+84:     EX_LocalVariable [CallFunc_FromSeconds_ReturnValue]
+93:     EX_CallMath import /Script/Engine->KismetMathLibrary->FromSeconds
+102:         EX_LocalVariable [CallFunc_FromSeconds_Seconds_ImplicitCast]
+112: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTimespan
+121:     EX_LocalVariable [CallFunc_FromSeconds_ReturnValue]
+130:     EX_LocalVariable [CallFunc_BreakTimespan_Days]
+139:     EX_LocalVariable [CallFunc_BreakTimespan_Hours]
+148:     EX_LocalVariable [CallFunc_BreakTimespan_Minutes]
+157:     EX_LocalVariable [CallFunc_BreakTimespan_Seconds]
+166:     EX_LocalVariable [CallFunc_BreakTimespan_Milliseconds]
+176: EX_Let
+185:     EX_LocalVariable [Hours]
+194:     EX_LocalVariable [CallFunc_BreakTimespan_Hours]
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_FromSeconds_Seconds_ImplicitCast]
+221:     EX_PrimitiveCast 3
+223:         EX_LocalVariable [TimeInSeconds]
+232: EX_Let
+241:     EX_LocalVariable [CallFunc_FromSeconds_ReturnValue]
+250:     EX_CallMath import /Script/Engine->KismetMathLibrary->FromSeconds
+259:         EX_LocalVariable [CallFunc_FromSeconds_Seconds_ImplicitCast]
+269: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTimespan
+278:     EX_LocalVariable [CallFunc_FromSeconds_ReturnValue]
+287:     EX_LocalVariable [CallFunc_BreakTimespan_Days]
+296:     EX_LocalVariable [CallFunc_BreakTimespan_Hours]
+305:     EX_LocalVariable [CallFunc_BreakTimespan_Minutes]
+314:     EX_LocalVariable [CallFunc_BreakTimespan_Seconds]
+323:     EX_LocalVariable [CallFunc_BreakTimespan_Milliseconds]
+333: EX_Let
+342:     EX_LocalVariable [Minutes]
+351:     EX_LocalVariable [CallFunc_BreakTimespan_Minutes]
+360: EX_JumpIfNot 504
+365:     EX_InstanceVariable [TimeScrambled]
+
+=== Block @ 504 ===
+    Successors: 1688 (JumpFalse), 571 (JumpTrue)
+
+504: EX_LetBool
+505:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+514:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+523:         EX_LocalVariable [Hours]
+532:         EX_IntConst 12
+538: EX_LetBool
+539:     EX_LocalVariable [Morning]
+548:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+557: EX_JumpIfNot 1688
+562:     EX_InstanceVariable [Use24Hour]
+
+=== Block @ 374 ===
+    Successors: 504
+
+374: EX_Let
+383:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue_1]
+392:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+401:         EX_IntConst 1
+406:         EX_IntConst 24
+412: EX_Let
+421:     EX_LocalVariable [Hours]
+430:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue_1]
+439: EX_Let
+448:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+457:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+466:         EX_IntConst 1
+471:         EX_IntConst 60
+477: EX_Let
+486:     EX_LocalVariable [Minutes]
+495:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+
+=== Block @ 1688 ===
+    Successors: 571
+
+1688: EX_Let
+1697:     EX_LocalVariable [Temp_int_Variable]
+1706:     EX_IntConst 12
+1711: EX_Let
+1720:     EX_LocalVariable [CallFunc_Percent_IntInt_ReturnValue]
+1729:     EX_CallMath import /Script/Engine->KismetMathLibrary->Percent_IntInt
+1738:         EX_LocalVariable [Hours]
+1747:         EX_IntConst 12
+1753: EX_LetBool
+1754:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+1763:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+1772:         EX_LocalVariable [CallFunc_Percent_IntInt_ReturnValue]
+1781:         EX_IntConst 0
+1787: EX_LetBool
+1788:     EX_LocalVariable [Temp_bool_Variable]
+1797:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+1806: EX_Let
+1815:     EX_LocalVariable [Hours]
+1824:     EX_SwitchValue
+1831:         EX_LocalVariable [Temp_bool_Variable]
+1824:         case 0:
+1840:             EX_False
+1845:             EX_LocalVariable [CallFunc_Percent_IntInt_ReturnValue]
+1824:         case 1:
+1854:             EX_True
+1859:             EX_LocalVariable [Temp_int_Variable]
+1824:         default:
+1868:             EX_LocalVariable [K2Node_Select_Default]
+1877: EX_Jump 571
+
+=== Block @ 571 ===
+    Successors: 
+
+571: EX_Let
+580:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+589:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+598:         EX_TextConst
+            SourceString             = AM
+            LocalizedKey             = DF5EA00E44C7455A1E6089ADB13D70FF
+            LocalizedNamespace             = 
+640:         EX_TextConst
+            SourceString             = PM
+            LocalizedKey             = 4B05B4264DB7E647D9F961BD73E4F564
+            LocalizedNamespace             = 
+682:         EX_LocalVariable [Morning]
+692: EX_Let
+701:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue]
+710:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_IntToText
+719:         EX_LocalVariable [Minutes]
+728:         EX_False
+729:         EX_True
+730:         EX_IntConst 2
+735:         EX_IntConst 2
+741: EX_Let
+750:     EX_StructMemberContext [ArgumentName]
+759:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+768:     EX_StringConst minutes
+777: EX_Let
+786:     EX_StructMemberContext [ArgumentValueType]
+795:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+804:     EX_ByteConst 4
+806: EX_Let
+815:     EX_StructMemberContext [ArgumentValue]
+824:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+833:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue]
+842: EX_Let
+851:     EX_StructMemberContext [ArgumentValueInt]
+860:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+869:     EX_Int64Const 0
+878: EX_Let
+887:     EX_StructMemberContext [ArgumentValueFloat]
+896:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+905:     EX_FloatConst 0
+910: EX_Let
+919:     EX_StructMemberContext [ArgumentValueDouble]
+928:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+937:     EX_DoubleConst 0
+946: EX_Let
+955:     EX_StructMemberContext [ArgumentValueGender]
+964:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+973:     EX_ByteConst 0
+975: EX_Let
+984:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue_1]
+993:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_IntToText
+1002:         EX_LocalVariable [Hours]
+1011:         EX_False
+1012:         EX_True
+1013:         EX_IntConst 2
+1018:         EX_IntConst 2
+1024: EX_Let
+1033:     EX_StructMemberContext [ArgumentName]
+1042:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1051:     EX_StringConst hours
+1058: EX_Let
+1067:     EX_StructMemberContext [ArgumentValueType]
+1076:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1085:     EX_ByteConst 4
+1087: EX_Let
+1096:     EX_StructMemberContext [ArgumentValue]
+1105:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1114:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue_1]
+1123: EX_Let
+1132:     EX_StructMemberContext [ArgumentValueInt]
+1141:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1150:     EX_Int64Const 0
+1159: EX_Let
+1168:     EX_StructMemberContext [ArgumentValueFloat]
+1177:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1186:     EX_FloatConst 0
+1191: EX_Let
+1200:     EX_StructMemberContext [ArgumentValueDouble]
+1209:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1218:     EX_DoubleConst 0
+1227: EX_Let
+1236:     EX_StructMemberContext [ArgumentValueGender]
+1245:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1254:     EX_ByteConst 0
+1256: EX_Let
+1265:     EX_LocalVariable [CallFunc_SelectText_ReturnValue_1]
+1274:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+1283:         EX_TextConst
+1285:         EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+1294:         EX_InstanceVariable [Use24Hour]
+1304: EX_Let
+1313:     EX_StructMemberContext [ArgumentName]
+1322:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1331:     EX_StringConst ampm
+1337: EX_Let
+1346:     EX_StructMemberContext [ArgumentValueType]
+1355:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1364:     EX_ByteConst 4
+1366: EX_Let
+1375:     EX_StructMemberContext [ArgumentValue]
+1384:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1393:     EX_LocalVariable [CallFunc_SelectText_ReturnValue_1]
+1402: EX_Let
+1411:     EX_StructMemberContext [ArgumentValueInt]
+1420:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1429:     EX_Int64Const 0
+1438: EX_Let
+1447:     EX_StructMemberContext [ArgumentValueFloat]
+1456:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1465:     EX_FloatConst 0
+1470: EX_Let
+1479:     EX_StructMemberContext [ArgumentValueDouble]
+1488:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1497:     EX_DoubleConst 0
+1506: EX_Let
+1515:     EX_StructMemberContext [ArgumentValueGender]
+1524:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1533:     EX_ByteConst 0
+1535: EX_SetArray
+1536:     EX_LocalVariable [K2Node_MakeArray_Array]
+1545:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1554:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1563:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_2]
+1573: EX_Let
+1582:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+1591:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+1600:         EX_TextConst
+            SourceString             = {hours}:{minutes} {ampm}
+1628:         EX_LocalVariable [K2Node_MakeArray_Array]
+1638: EX_Context
+1639:     EX_InstanceVariable [TextBlock_Time]
+1660:     EX_VirtualFunction SetText
+1673:         EX_LocalVariable [CallFunc_Format_ReturnValue]
+1683: EX_Jump 1882
+1882: EX_Return
+1883:     EX_Nothing
+

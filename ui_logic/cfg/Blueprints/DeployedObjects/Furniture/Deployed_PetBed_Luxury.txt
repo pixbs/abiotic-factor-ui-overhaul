@@ -1,0 +1,127 @@
+FunctionExport ExecuteUbergraph_Deployed_PetBed_Luxury
+=== Block @ 0 ===
+    Successors: 311 (Push), 5
+
+0: EX_PushExecutionFlow 311
+
+=== Block @ 311 ===
+    Successors: 
+
+311: EX_Return
+312:     EX_Nothing
+
+=== Block @ 93 ===
+    Successors: 121 (JumpTrue)
+
+93: EX_PopExecutionFlowIfNot
+94:     EX_StructMemberContext [DynamicState]
+103:         EX_StructMemberContext [ChangeableData]
+112:             EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+
+=== Block @ 121 ===
+    Successors: 
+
+121: EX_CallMath import /Script/GameplayTags->BlueprintGameplayTagLibrary->AddGameplayTag
+130:     EX_StructMemberContext [GameplayTags]
+139:         EX_StructMemberContext [ChangeableData]
+148:             EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+157:     EX_StructConst import /Script/GameplayTags->GameplayTag
+170:         EX_NameConst Buff.Pet.Spoiled
+185: EX_Context
+186:     EX_InstanceVariable [ContainerInventory]
+207:     EX_LocalVirtualFunction UpdateInventorySlot
+220:         EX_IntConst 0
+225:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+235: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 93 (JumpTrue)
+
+15: EX_Context
+16:     EX_InstanceVariable [ContainerInventory]
+37:     EX_LocalVirtualFunction GetItemInSlot
+50:         EX_IntConst 0
+55:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+64:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+73:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+83: EX_PopExecutionFlowIfNot
+84:     EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+
+=== Block @ 306 ===
+    Successors: ExecuteUbergraph_Deployed_PetBed_Luxury:15 (Latent), 290
+
+306: EX_Jump 291
+291: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_PetContainer_ParentBP->Deployed_PetContainer_ParentBP_C->StartTrapPet
+301: EX_Jump 236
+236: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+245:     EX_Self
+246:     EX_FloatConst 10
+251:     EX_StructConst import /Script/Engine->LatentActionInfo
+264:         EX_SkipOffsetConst 15
+269:         EX_IntConst -1566494728
+274:         EX_NameConst ExecuteUbergraph_Deployed_PetBed_Luxury
+287:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 290 ===
+    Successors: 
+
+290: EX_PopExecutionFlow
+
+FunctionExport NewSeatOccupyStatus
+=== Block @ 0 ===
+    Successors: 212 (JumpFalse), 51 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_PetBed_ParentBP->Deployed_PetBed_ParentBP_C->NewSeatOccupyStatus
+9:     EX_LocalVariable [Occupied]
+18:     EX_LocalVariable [Index]
+27:     EX_LocalVariable [Character]
+37: EX_JumpIfNot 212
+42:     EX_LocalVariable [Occupied]
+
+=== Block @ 212 ===
+    Successors: 
+
+212: EX_Return
+213:     EX_Nothing
+
+=== Block @ 51 ===
+    Successors: 212 (JumpFalse), 130 (JumpTrue)
+
+51: EX_Let
+60:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boxy]
+69:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Boxy->NPC_Boxy_C
+78:         EX_LocalVariable [Character]
+87: EX_Let
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+105:     EX_PrimitiveCast 1
+107:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boxy]
+116: EX_JumpIfNot 212
+121:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 130 ===
+    Successors: 212
+
+130: EX_Let
+139:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+148:     EX_Context
+149:         EX_InstanceVariable [BoxySitSpot]
+170:         EX_FinalFunction import /Script/Engine->SceneComponent->GetRelativeTransform
+180: EX_LocalVirtualFunction OverrideSeatTransform
+193:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boxy]
+202:     EX_LocalVariable [CallFunc_GetRelativeTransform_ReturnValue]
+
+FunctionExport StartTrapPet
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_PetBed_Luxury:306 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_PetBed_Luxury
+9:     EX_IntConst 306
+15: EX_Return
+16:     EX_Nothing
+

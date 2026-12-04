@@ -1,0 +1,189 @@
+FunctionExport CheckForDisabledState
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_UFO:445 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_VOTV_UFO
+9:     EX_IntConst 445
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DestroyUFOAfterTime
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_UFO:466 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Time]
+9:     EX_LocalVariable [Time]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_VOTV_UFO
+27:     EX_IntConst 466
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_VOTV_UFO
+=== Block @ 0 ===
+    Successors: 554 (Push), 5
+
+0: EX_PushExecutionFlow 554
+
+=== Block @ 554 ===
+    Successors: 
+
+554: EX_Return
+555:     EX_Nothing
+
+=== Block @ 54 ===
+    Successors: 
+
+54: EX_Context
+55:     EX_InstanceVariable [NPC_Controller]
+76:     EX_LocalVirtualFunction Despawn
+90: EX_PopExecutionFlow
+
+=== Block @ 344 ===
+    Successors: 354 (JumpTrue)
+
+344: EX_PopExecutionFlowIfNot
+345:     EX_InstanceVariable [SpawnedFromEvent]
+
+=== Block @ 354 ===
+    Successors: 
+
+354: EX_Let
+363:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+372:     EX_FinalFunction import /Script/Engine->Actor->GetActorForwardVector
+382: EX_VirtualFunction AddMovementInput
+395:     EX_LocalVariable [CallFunc_GetActorForwardVector_ReturnValue]
+404:     EX_FloatConst 1
+409:     EX_True
+411: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 54 (JumpTrue)
+
+15: EX_LetBool
+16:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+25:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+34:         EX_InstanceVariable [NPC_Controller]
+44: EX_PopExecutionFlowIfNot
+45:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 445 ===
+    Successors: 
+
+445: EX_PopExecutionFlow
+
+=== Block @ 466 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_UFO:15 (Latent), 553
+
+466: EX_Let
+475:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+484:     EX_PrimitiveCast 3
+486:         EX_LocalVariable [K2Node_CustomEvent_Time]
+495: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+504:     EX_Self
+505:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+514:     EX_StructConst import /Script/Engine->LatentActionInfo
+527:         EX_SkipOffsetConst 15
+532:         EX_IntConst -455209054
+537:         EX_NameConst ExecuteUbergraph_NPC_VOTV_UFO
+550:         EX_Self
+
+=== Block @ 461 ===
+    Successors: 
+
+461: EX_Jump 446
+446: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Flying_ParentBP->NPC_Flying_ParentBP_C->ReceiveBeginPlay
+456: EX_Jump 412
+412: EX_Context
+413:     EX_InstanceVariable [OptimizationProxy]
+434:     EX_FinalFunction import /Script/NPC_Optimizator->OptimizationProxyComponent->DisableAllOptimizations
+444: EX_PopExecutionFlow
+
+=== Block @ 91 ===
+    Successors: 344 (JumpTrue)
+
+91: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Flying_ParentBP->NPC_Flying_ParentBP_C->ReceiveTick
+100:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+110: EX_Let
+119:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+128:     EX_PrimitiveCast 4
+130:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+139: EX_Let
+148:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+157:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+166:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+175:         EX_InstanceVariable [UFORotateSpeed]
+185: EX_Let
+194:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+203:     EX_PrimitiveCast 3
+205:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+214: EX_Let
+223:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+232:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+241:         EX_FloatConst 0
+246:         EX_FloatConst 0
+251:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+261: EX_Context
+262:     EX_InstanceVariable [StaticMesh]
+283:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+292:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+301:         EX_False
+302:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+311:         EX_False
+313: EX_LetBool
+314:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+323:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+332:         EX_Self
+334: EX_PopExecutionFlowIfNot
+335:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 553 ===
+    Successors: 
+
+553: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_UFO:461 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_VOTV_UFO
+9:     EX_IntConst 461
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_VOTV_UFO:91 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_NPC_VOTV_UFO
+27:     EX_IntConst 91
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TargetableByNPCs
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Targetable]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport TargetableByTurrets
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Targetable]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+

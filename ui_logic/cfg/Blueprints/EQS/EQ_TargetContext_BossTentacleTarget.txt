@@ -1,0 +1,70 @@
+FunctionExport ProvideSingleActor
+=== Block @ 0 ===
+    Successors: 255 (JumpFalse), 108 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+19:         EX_LocalVariable [QuerierActor]
+29: EX_Let
+38:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+47:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+56:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+83:     EX_PrimitiveCast 1
+85:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+94: EX_JumpIfNot 255
+99:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 255 ===
+    Successors: 369
+
+255: EX_SetArray
+256:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+266: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+275:     EX_Self
+276:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+285:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+295: EX_Context
+296:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+317:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+326:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+335:         EX_IntConst 0
+340:         EX_LocalVariable [CallFunc_Array_Get_Item]
+350: EX_LetObj
+351:     EX_LocalOutVariable [ResultingActor]
+360:     EX_LocalVariable [CallFunc_Array_Get_Item]
+
+=== Block @ 108 ===
+    Successors: 369 (JumpFalse), 209 (JumpTrue)
+
+108: EX_Let
+117:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boss_Tentacle]
+126:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Boss_Tentacle->NPC_Boss_Tentacle_C
+135:         EX_Context
+136:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+157:             EX_InstanceVariable [MyPawn]
+166: EX_Let
+175:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+184:     EX_PrimitiveCast 1
+186:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boss_Tentacle]
+195: EX_JumpIfNot 369
+200:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 369 ===
+    Successors: 
+
+369: EX_Return
+370:     EX_Nothing
+
+=== Block @ 209 ===
+    Successors: 369
+
+209: EX_LetObj
+210:     EX_LocalOutVariable [ResultingActor]
+219:     EX_Context
+220:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Boss_Tentacle]
+241:         EX_InstanceVariable [TentacleTeleportTarget]
+250: EX_Jump 369
+

@@ -1,0 +1,79 @@
+FunctionExport BT_SetTargetActor
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->BT_SetTargetActor
+9:     EX_LocalVariable [TargetActor]
+19: EX_LocalVirtualFunction SetReplicatedTargetCharacter
+32:     EX_LocalVariable [TargetActor]
+42: EX_Return
+43:     EX_Nothing
+
+FunctionExport SetCurrentCombatTarget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->SetCurrentCombatTarget
+9:     EX_LocalVariable [CombatTarget]
+19: EX_LocalVirtualFunction SetReplicatedTargetCharacter
+32:     EX_LocalVariable [CombatTarget]
+42: EX_Return
+43:     EX_Nothing
+
+FunctionExport SetReplicatedTargetCharacter
+=== Block @ 0 ===
+    Successors: 324 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+27:         EX_LocalVariable [Object]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+65: EX_JumpIfNot 324
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 324 ===
+    Successors: 
+
+324: EX_Return
+325:     EX_Nothing
+
+=== Block @ 79 ===
+    Successors: 324 (JumpFalse), 178 (JumpTrue)
+
+79: EX_LetObj
+80:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+89:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+99: EX_Let
+108:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+117:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest_Leyak->NPC_Monster_Pest_Leyak_C
+126:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+135: EX_Let
+144:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+153:     EX_PrimitiveCast 1
+155:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+164: EX_JumpIfNot 324
+169:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 178 ===
+    Successors: 324
+
+178: EX_Context
+179:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+200:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+210: EX_LetObj
+211:     EX_Context
+212:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+233:         EX_InstanceVariable [TargetCharacter]
+242:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+251: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+260:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+269:     EX_IntConst 120
+274:     EX_NameConst TargetCharacter
+288: EX_Context
+289:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_Leyak]
+310:     EX_LocalVirtualFunction OnRep_TargetCharacter
+

@@ -1,0 +1,332 @@
+FunctionExport CanLongInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_SlidingDoor_BP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+19:     EX_InstanceVariable [ClosedRotation]
+28:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+37:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+46:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+56: EX_Let
+65:     EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+74:     EX_PrimitiveCast 4
+76:         EX_LocalVariable [CallFunc_BreakRotator_Roll]
+85: EX_Let
+94:     EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+103:     EX_PrimitiveCast 4
+105:         EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+114: EX_Let
+123:     EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+132:     EX_PrimitiveCast 4
+134:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+143: EX_Let
+152:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+161:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+170:         EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+179:         EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+188:         EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+198: EX_LetBool
+199:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+208:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+217:         EX_InstanceVariable [DoorYawRot]
+226:         EX_DoubleConst 0
+236: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+245:     EX_InstanceVariable [OpenInwardRotation]
+254:     EX_LocalVariable [CallFunc_BreakRotator_Roll_1]
+263:     EX_LocalVariable [CallFunc_BreakRotator_Pitch_1]
+272:     EX_LocalVariable [CallFunc_BreakRotator_Yaw_1]
+282: EX_Let
+291:     EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast_1]
+300:     EX_PrimitiveCast 4
+302:         EX_LocalVariable [CallFunc_BreakRotator_Roll_1]
+311: EX_Let
+320:     EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast_1]
+329:     EX_PrimitiveCast 4
+331:         EX_LocalVariable [CallFunc_BreakRotator_Pitch_1]
+340: EX_Let
+349:     EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast_1]
+358:     EX_PrimitiveCast 4
+360:         EX_LocalVariable [CallFunc_BreakRotator_Yaw_1]
+369: EX_Let
+378:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+387:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+396:         EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast_1]
+405:         EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast_1]
+414:         EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast_1]
+424: EX_Let
+433:     EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+442:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectVector
+451:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue_1]
+460:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+469:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+479: EX_Context
+480:     EX_InstanceVariable [DoorRotationRoot]
+501:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+510:         EX_LocalVariable [CallFunc_SelectVector_ReturnValue]
+519:         EX_False
+520:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+529:         EX_False
+531: EX_Context
+532:     EX_InstanceVariable [ChangeDoorState]
+553:     EX_FinalFunction import /Script/Engine->TimelineComponent->Stop
+563: EX_Context
+564:     EX_InstanceVariable [DoorMesh]
+585:     EX_VirtualFunction SetCollisionResponseToChannel
+598:         EX_ByteConst 15
+600:         EX_ByteConst 2
+603: EX_Return
+604:     EX_Nothing
+
+FunctionExport GetItemNameText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_InstanceVariable [SlidingDoorName]
+27: EX_Return
+28:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport MoveDoorOneTick
+=== Block @ 0 ===
+    Successors: 459 (JumpFalse), 67 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_HasDoorJustBeenKicked_ReturnValue]
+10:     EX_LocalVirtualFunction HasDoorJustBeenKicked
+24: EX_LetBool
+25:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+34:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+43:         EX_LocalVariable [CallFunc_HasDoorJustBeenKicked_ReturnValue]
+53: EX_JumpIfNot 459
+58:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 459 ===
+    Successors: 
+
+459: EX_Return
+460:     EX_Nothing
+
+=== Block @ 67 ===
+    Successors: 459
+
+67: EX_Context
+68:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+89:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+98:         EX_InstanceVariable [StoppedByActors]
+108: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+117:     EX_LocalVariable [InputPin]
+126:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+135:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+144:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+154: EX_Let
+163:     EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+172:     EX_PrimitiveCast 4
+174:         EX_LocalVariable [CallFunc_BreakRotator_Roll]
+183: EX_Let
+192:     EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+201:     EX_PrimitiveCast 4
+203:         EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+212: EX_Let
+221:     EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+230:     EX_PrimitiveCast 4
+232:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+241: EX_Let
+250:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+259:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+268:         EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+277:         EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+286:         EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+296: EX_Context
+297:     EX_InstanceVariable [DoorRotationRoot]
+318:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+327:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+336:         EX_False
+337:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+346:         EX_False
+348: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+357:     EX_LocalVariable [InputPin]
+366:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+375:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+384:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+394: EX_Let
+403:     EX_LocalVariable [K2Node_SetFieldsInStruct_DoorRotationRootYaw_ImplicitCast]
+412:     EX_PrimitiveCast 4
+414:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+423: EX_Let
+432:     EX_StructMemberContext [DoorRotationRootYaw]
+441:         EX_InstanceVariable [DoorSaveData]
+450:     EX_LocalVariable [K2Node_SetFieldsInStruct_DoorRotationRootYaw_ImplicitCast]
+
+FunctionExport SetBeginTimelineRotation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+9:     EX_Context
+10:         EX_InstanceVariable [DoorRotationRoot]
+31:         EX_InstanceVariable [RelativeLocation]
+40:     EX_LocalVariable [CallFunc_BreakVector_X]
+49:     EX_LocalVariable [CallFunc_BreakVector_Y]
+58:     EX_LocalVariable [CallFunc_BreakVector_Z]
+68: EX_Let
+77:     EX_LocalVariable [CallFunc_MakeRotator_Roll_ImplicitCast]
+86:     EX_PrimitiveCast 3
+88:         EX_LocalVariable [CallFunc_BreakVector_X]
+97: EX_Let
+106:     EX_LocalVariable [CallFunc_MakeRotator_Pitch_ImplicitCast]
+115:     EX_PrimitiveCast 3
+117:         EX_LocalVariable [CallFunc_BreakVector_Y]
+126: EX_Let
+135:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+144:     EX_PrimitiveCast 3
+146:         EX_LocalVariable [CallFunc_BreakVector_Z]
+155: EX_Let
+164:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+173:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+182:         EX_LocalVariable [CallFunc_MakeRotator_Roll_ImplicitCast]
+191:         EX_LocalVariable [CallFunc_MakeRotator_Pitch_ImplicitCast]
+200:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+210: EX_Let
+219:     EX_InstanceVariable [BeginTimelineRotation]
+228:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+237: EX_Return
+238:     EX_Nothing
+
+FunctionExport SetNewDoorYawRotation
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_SlidingDoor_BP:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_SlidingDoor_BP
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetupInwardOutwardDegrees
+=== Block @ 0 ===
+    Successors: 6 (JumpFalse), 6 (JumpTrue)
+
+0: EX_JumpIfNot 6
+5:     EX_True
+
+=== Block @ 6 ===
+    Successors: 
+
+6: EX_Return
+7:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 645 (JumpFalse), 449 (JumpTrue)
+
+0: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+9:     EX_InstanceVariable [OpenInwardRotation]
+18:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+27:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+36:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+46: EX_Let
+55:     EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+64:     EX_PrimitiveCast 4
+66:         EX_LocalVariable [CallFunc_BreakRotator_Roll]
+75: EX_Let
+84:     EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+93:     EX_PrimitiveCast 4
+95:         EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+104: EX_Let
+113:     EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+122:     EX_PrimitiveCast 4
+124:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+133: EX_Let
+142:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+151:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+160:         EX_LocalVariable [CallFunc_MakeVector_X_ImplicitCast]
+169:         EX_LocalVariable [CallFunc_MakeVector_Y_ImplicitCast]
+178:         EX_LocalVariable [CallFunc_MakeVector_Z_ImplicitCast]
+188: EX_Context
+189:     EX_InstanceVariable [EditorInwardRoot]
+210:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeLocation
+219:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+228:         EX_False
+229:         EX_LocalVariable [CallFunc_K2_SetRelativeLocation_SweepHitResult]
+238:         EX_False
+240: EX_LetBool
+241:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+250:     EX_Context
+251:         EX_InstanceVariable [EditorInwardDoorMesh]
+272:         EX_VirtualFunction SetStaticMesh
+285:             EX_Context
+286:                 EX_InstanceVariable [DoorMesh]
+307:                 EX_InstanceVariable [StaticMesh]
+317: EX_LetBool
+318:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+327:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+336:         EX_InstanceVariable [OneWayDoor]
+345:         EX_InstanceVariable [FakeDoor]
+355: EX_Context
+356:     EX_InstanceVariable [EditorTextLockedSide]
+377:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+386:         EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+395:         EX_False
+397: EX_LetBool
+398:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+407:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+416:         EX_InstanceVariable [OneWayDoor]
+425:         EX_InstanceVariable [FakeDoor]
+435: EX_JumpIfNot 645
+440:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 645 ===
+    Successors: 
+
+645: EX_Return
+646:     EX_Nothing
+
+=== Block @ 449 ===
+    Successors: 645
+
+449: EX_Let
+458:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+467:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+476:         EX_TextConst
+            SourceString             = LOCKED
+THIS
+SIDE
+499: EX_LetBool
+500:     EX_LocalVariable [Temp_bool_Variable]
+509:     EX_InstanceVariable [FakeDoor]
+518: EX_Let
+527:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+536:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+545:         EX_TextConst
+            SourceString             = FAKE
+DOOR
+560: EX_Context
+561:     EX_InstanceVariable [EditorTextLockedSide]
+582:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+591:         EX_SwitchValue
+598:             EX_LocalVariable [Temp_bool_Variable]
+591:             case 0:
+607:                 EX_False
+612:                 EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+591:             case 1:
+621:                 EX_True
+626:                 EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+591:             default:
+635:                 EX_LocalVariable [K2Node_Select_Default]
+

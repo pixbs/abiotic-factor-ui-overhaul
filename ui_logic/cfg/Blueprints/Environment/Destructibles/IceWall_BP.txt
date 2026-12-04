@@ -1,0 +1,201 @@
+FunctionExport ExecuteUbergraph_IceWall_BP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 42 ===
+    Successors: 
+
+42: EX_LocalFinalFunction import /Game/Blueprints/Environment/Destructibles/Abiotic_GenericDestructible_BP->Abiotic_GenericDestructible_BP_C->ReceiveBeginPlay
+52: EX_Jump 10
+10: EX_Let
+19:     EX_InstanceVariable [MaxHealth]
+28:     EX_InstanceVariable [Health]
+37: EX_Jump 57
+57: EX_Return
+58:     EX_Nothing
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 767 (JumpFalse), 105 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetPlayerPawn_ReturnValue]
+10:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerPawn
+19:         EX_Self
+20:         EX_IntConst 0
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+53:         EX_LocalVariable [CallFunc_GetPlayerPawn_ReturnValue]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+91: EX_JumpIfNot 767
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 767 ===
+    Successors: 
+
+767: EX_Return
+768:     EX_Nothing
+
+=== Block @ 105 ===
+    Successors: 687 (JumpFalse), 191 (JumpTrue)
+
+105: EX_Context
+106:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+127:     EX_LocalVirtualFunction GetCurrentHeldItem
+140:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+149:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+158:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemData]
+167:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Blueprint]
+177: EX_JumpIfNot 687
+182:     EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+
+=== Block @ 687 ===
+    Successors: 767
+
+687: EX_Let
+696:     EX_LocalOutVariable [InteractText]
+705:     EX_TextConst
+707: EX_Let
+716:     EX_LocalOutVariable [LongInteractText]
+725:     EX_TextConst
+727: EX_Let
+736:     EX_LocalOutVariable [PackageText]
+745:     EX_TextConst
+747: EX_Let
+756:     EX_LocalOutVariable [LongPackageText]
+765:     EX_TextConst
+
+=== Block @ 191 ===
+    Successors: 767
+
+191: EX_Let
+200:     EX_StructMemberContext [ArgumentName]
+209:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+218:     EX_StringConst objectname
+230: EX_Let
+239:     EX_StructMemberContext [ArgumentValueType]
+248:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+257:     EX_ByteConst 4
+259: EX_Let
+268:     EX_StructMemberContext [ArgumentValue]
+277:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+286:     EX_StructMemberContext [ItemName]
+295:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemData]
+304: EX_Let
+313:     EX_StructMemberContext [ArgumentValueInt]
+322:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+331:     EX_Int64Const 0
+340: EX_Let
+349:     EX_StructMemberContext [ArgumentValueFloat]
+358:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+367:     EX_FloatConst 0
+372: EX_Let
+381:     EX_StructMemberContext [ArgumentValueDouble]
+390:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+399:     EX_DoubleConst 0
+408: EX_Let
+417:     EX_StructMemberContext [ArgumentValueGender]
+426:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+435:     EX_ByteConst 0
+437: EX_SetArray
+438:     EX_LocalVariable [K2Node_MakeArray_Array]
+447:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+457: EX_Let
+466:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+475:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+484:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+            TableKey             = interact_place_item
+585:         EX_LocalVariable [K2Node_MakeArray_Array]
+595: EX_Let
+604:     EX_LocalOutVariable [InteractText]
+613:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+622: EX_Let
+631:     EX_LocalOutVariable [LongInteractText]
+640:     EX_TextConst
+642: EX_Let
+651:     EX_LocalOutVariable [PackageText]
+660:     EX_TextConst
+662: EX_Let
+671:     EX_LocalOutVariable [LongPackageText]
+680:     EX_TextConst
+682: EX_Jump 767
+
+FunctionExport GetItemNameText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_InstanceVariable [ObjectName]
+27: EX_Return
+28:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport HealthUpdated
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Environment/Destructibles/Abiotic_GenericDestructible_BP->Abiotic_GenericDestructible_BP_C->HealthUpdated
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+20:     EX_Context
+21:         EX_InstanceVariable [StaticMesh]
+42:         EX_VirtualFunction GetMaterial
+55:             EX_IntConst 0
+61: EX_LetObj
+62:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+71:     EX_Context
+72:         EX_InstanceVariable [StaticMesh]
+93:         EX_VirtualFunction CreateDynamicMaterialInstance
+106:             EX_IntConst 0
+111:             EX_LocalVariable [CallFunc_GetMaterial_ReturnValue]
+120:             EX_NameConst None
+134: EX_Let
+143:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+152:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+161:         EX_InstanceVariable [Health]
+170:         EX_InstanceVariable [MaxHealth]
+180: EX_Let
+189:     EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+198:     EX_CallMath import /Script/Engine->KismetMathLibrary->Lerp
+207:         EX_DoubleConst 0.75
+216:         EX_DoubleConst 1.5
+225:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+235: EX_Let
+244:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+253:     EX_PrimitiveCast 3
+255:         EX_LocalVariable [CallFunc_Lerp_ReturnValue]
+264: EX_Context
+265:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+286:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+295:         EX_NameConst Dissolve
+308:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+318: EX_Return
+319:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_IceWall_BP:42 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_IceWall_BP
+9:     EX_IntConst 42
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ShowPotentialInteraction
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Show]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+

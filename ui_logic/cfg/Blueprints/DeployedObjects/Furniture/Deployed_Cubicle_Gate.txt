@@ -1,0 +1,265 @@
+FunctionExport CanInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+10:     EX_Context
+11:         EX_InstanceVariable [DoorOpenCloseTimeline]
+32:         EX_FinalFunction import /Script/Engine->TimelineComponent->IsPlaying
+42: EX_LetBool
+43:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+52:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+61:         EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+71: EX_LetBool
+72:     EX_LocalOutVariable [Success]
+81:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+90: EX_LetObj
+91:     EX_LocalOutVariable [OptionalCrosshairIcon]
+100:     EX_ObjectConst import /Game/Textures/GUI/Crosshairs/crosshair_door_open->crosshair_door_open
+109: EX_Let
+118:     EX_LocalOutVariable [OptionalTextLines]
+127:     EX_ArrayConst
+        [OptionalTextLines,OptionalTextLines]
+141: EX_Return
+142:     EX_Nothing
+
+FunctionExport DoorOpenCloseTimeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Cubicle_Gate:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Cubicle_Gate
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport DoorOpenCloseTimeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Cubicle_Gate:808 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Cubicle_Gate
+9:     EX_IntConst 808
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_Cubicle_Gate
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 270 ===
+    Successors: 
+
+270: EX_Context
+271:     EX_InstanceVariable [DoorOpenCloseTimeline]
+292:     EX_FinalFunction import /Script/Engine->TimelineComponent->Reverse
+302: EX_Jump 813
+813: EX_Return
+814:     EX_Nothing
+
+=== Block @ 543 ===
+    Successors: 813
+
+543: EX_Jump 307
+307: EX_Context
+308:     EX_InstanceVariable [DoorOpenCloseTimeline]
+329:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+339: EX_Jump 813
+
+=== Block @ 10 ===
+    Successors: 813
+
+10: EX_Jump 813
+
+=== Block @ 808 ===
+    Successors: 813
+
+808: EX_Jump 553
+553: EX_Let
+562:     EX_LocalVariable [CallFunc_TLerp_ReturnValue]
+571:     EX_CallMath import /Script/Engine->KismetMathLibrary->TLerp
+580:         EX_InstanceVariable [DoorClosedPosition]
+589:         EX_InstanceVariable [DoorOpenPosition]
+598:         EX_InstanceVariable [DoorOpenCloseTimeline_Alpha_C188B8D8492C3D2B4535FB9F9D7BE347]
+607:         EX_ByteConst 0
+610: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+619:     EX_LocalVariable [CallFunc_TLerp_ReturnValue]
+628:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+637:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+646:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+656: EX_Let
+665:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+674:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+683:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+692:         EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+701:         EX_VectorConst 1,1,1
+727: EX_Context
+728:     EX_InstanceVariable [DoorMesh]
+749:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeTransform
+758:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+767:         EX_False
+768:         EX_LocalVariable [CallFunc_K2_SetRelativeTransform_SweepHitResult]
+777:         EX_False
+779: EX_Jump 813
+
+=== Block @ 548 ===
+    Successors: 813
+
+548: EX_Jump 111
+111: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+121: EX_LetBool
+122:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+131:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+140:         EX_InstanceVariable [DoorOpen]
+150: EX_LetBool
+151:     EX_InstanceVariable [DoorOpen]
+160:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+169: EX_Jump 77
+77: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+86:     EX_Self
+87:     EX_IntConst 27
+92:     EX_NameConst DoorOpen
+106: EX_Jump 15
+15: EX_LocalVirtualFunction OnRep_DoorOpen
+29: EX_LetBool
+30:     EX_StructMemberContext [DynamicState]
+39:         EX_InstanceVariable [ChangeableData]
+48:     EX_InstanceVariable [DoorOpen]
+57: EX_LocalVirtualFunction SaveDeployable
+70:     EX_False
+72: EX_Jump 813
+
+=== Block @ 784 ===
+    Successors: 813
+
+784: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->OnLoadedFromSave
+793:     EX_LocalVariable [K2Node_Event_NewLifespan]
+803: EX_Jump 227
+227: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+237: EX_LetBool
+238:     EX_InstanceVariable [DoorOpen]
+247:     EX_StructMemberContext [DynamicState]
+256:         EX_InstanceVariable [ChangeableData]
+265: EX_Jump 193
+193: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+202:     EX_Self
+203:     EX_IntConst 27
+208:     EX_NameConst DoorOpen
+222: EX_Jump 174
+174: EX_LocalVirtualFunction OnRep_DoorOpen
+188: EX_Jump 813
+
+=== Block @ 344 ===
+    Successors: 270 (JumpFalse), 543 (JumpTrue)
+
+344: EX_Let
+353:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+362:     EX_Context
+363:         EX_InstanceVariable [DoorMesh]
+384:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+394: EX_Let
+403:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+412:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+421:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+430:         EX_VectorConst 0,0,30
+456: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+465:     EX_Self
+466:     EX_ObjectConst import /Game/Audio/Environment/Elevators/elevator_door_close->elevator_door_close
+475:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+484:     EX_RotationConst 0,0,0
+509:     EX_FloatConst 0.5
+514:     EX_FloatConst 3
+519:     EX_FloatConst 1
+524:     EX_NoObject
+525:     EX_NoObject
+526:     EX_NoObject
+527:     EX_NoObject
+529: EX_JumpIfNot 270
+534:     EX_InstanceVariable [DoorOpen]
+
+FunctionExport GetInteractText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->GetInteractText
+9:     EX_LocalVariable [CallFunc_GetInteractText_InteractText]
+18:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+27:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+36:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+46: EX_Let
+55:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+64:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectText
+73:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+            TableKey             = interact_close
+169:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_Interactions.StringTable_Interactions
+            TableKey             = interaction_open
+267:         EX_InstanceVariable [DoorOpen]
+277: EX_Let
+286:     EX_LocalOutVariable [InteractText]
+295:     EX_LocalVariable [CallFunc_SelectText_ReturnValue]
+304: EX_Let
+313:     EX_LocalOutVariable [LongInteractText]
+322:     EX_LocalVariable [CallFunc_GetInteractText_LongInteractText]
+331: EX_Let
+340:     EX_LocalOutVariable [PackageText]
+349:     EX_LocalVariable [CallFunc_GetInteractText_PackageText]
+358: EX_Let
+367:     EX_LocalOutVariable [LongPackageText]
+376:     EX_LocalVariable [CallFunc_GetInteractText_LongPackageText]
+385: EX_Return
+386:     EX_Nothing
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Cubicle_Gate:548 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Cubicle_Gate
+45:     EX_IntConst 548
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport OnLoadedFromSave
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Cubicle_Gate:784 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewLifespan]
+9:     EX_LocalVariable [NewLifespan]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Cubicle_Gate
+27:     EX_IntConst 784
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_DoorOpen
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction ToggleDoorState
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport SaveDeployable
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->SaveDeployable
+9:     EX_LocalVariable [RemoveFromSave]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport ToggleDoorState
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Cubicle_Gate:344 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Cubicle_Gate
+9:     EX_IntConst 344
+15: EX_Return
+16:     EX_Nothing
+

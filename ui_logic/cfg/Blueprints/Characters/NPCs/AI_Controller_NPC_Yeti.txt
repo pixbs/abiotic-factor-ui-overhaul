@@ -1,0 +1,47 @@
+FunctionExport CheckForBackstepCondition
+=== Block @ 0 ===
+    Successors: 240 (JumpFalse), 78 (JumpTrue)
+
+0: EX_Context
+1:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+22:     EX_LocalVirtualFunction TimeElapsedSince
+35:         EX_InstanceVariable [LastBackstepTime]
+44:         EX_InstanceVariable [BackstepCooldown]
+53:         EX_Self
+54:         EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+64: EX_JumpIfNot 240
+69:     EX_LocalVariable [CallFunc_TimeElapsedSince_Elapsed]
+
+=== Block @ 240 ===
+    Successors: 
+
+240: EX_Return
+241:     EX_Nothing
+
+=== Block @ 78 ===
+    Successors: 240 (JumpFalse), 177 (JumpTrue)
+
+78: EX_Let
+87:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+96:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+105:         EX_Self
+107: EX_Let
+116:     EX_InstanceVariable [LastBackstepTime]
+125:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+134: EX_LetBool
+135:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+144:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+153:         EX_InstanceVariable [MyPawn]
+163: EX_JumpIfNot 240
+168:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 177 ===
+    Successors: 240
+
+177: EX_Context
+178:     EX_InstanceVariable [MyPawn]
+199:     EX_LocalVirtualFunction AI_PerformBackstep
+212:         EX_VectorConst 0,0,0
+237:         EX_False
+238:         EX_False
+

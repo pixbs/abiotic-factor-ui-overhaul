@@ -1,0 +1,243 @@
+FunctionExport ExecuteUbergraph_BTS_ReserveLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 506 ===
+    Successors: 
+
+506: EX_Return
+507:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 506
+
+53: EX_Context
+54:     EX_InstanceVariable [ReservedLocationActor]
+75:     EX_VirtualFunction K2_DestroyActor
+89: EX_Jump 506
+
+=== Block @ 173 ===
+    Successors: 506
+
+173: EX_LocalVirtualFunction TrySpawnReservingActor
+186:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+195:     EX_LocalVariable [K2Node_Event_ControlledPawn_2]
+205: EX_Jump 506
+
+=== Block @ 289 ===
+    Successors: 474 (JumpFalse), 332 (JumpTrue)
+
+289: EX_LetBool
+290:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+299:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+308:         EX_InstanceVariable [ReservedLocationActor]
+318: EX_JumpIfNot 474
+323:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 474 ===
+    Successors: 506
+
+474: EX_LocalVirtualFunction TrySpawnReservingActor
+487:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP_1]
+496:     EX_LocalVariable [K2Node_Event_ControlledPawn]
+
+=== Block @ 332 ===
+    Successors: 506
+
+332: EX_LetObj
+333:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+342:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+351:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP_1]
+361: EX_Let
+370:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+379:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+388:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+397:         EX_InstanceVariable [TargetKey]
+407: EX_LetBool
+408:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+417:     EX_Context
+418:         EX_InstanceVariable [ReservedLocationActor]
+439:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+448:             EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+457:             EX_False
+458:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+467:             EX_True
+469: EX_Jump 506
+
+=== Block @ 94 ===
+    Successors: 506 (JumpFalse), 173 (JumpTrue)
+
+94: EX_Let
+103:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+112:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+121:         EX_LocalVariable [K2Node_Event_OwnerController_2]
+130: EX_Let
+139:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+148:     EX_PrimitiveCast 1
+150:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+159: EX_JumpIfNot 506
+164:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 10 ===
+    Successors: 506 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [ReservedLocationActor]
+39: EX_JumpIfNot 506
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 210 ===
+    Successors: 506 (JumpFalse), 289 (JumpTrue)
+
+210: EX_Let
+219:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP_1]
+228:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+237:         EX_LocalVariable [K2Node_Event_OwnerController]
+246: EX_Let
+255:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+264:     EX_PrimitiveCast 1
+266:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP_1]
+275: EX_JumpIfNot 506
+280:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+FunctionExport ReceiveActivationAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTS_ReserveLocation:94 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController_2]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn_2]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTS_ReserveLocation
+45:     EX_IntConst 94
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ReceiveDeactivationAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTS_ReserveLocation:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController_1]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn_1]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTS_ReserveLocation
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ReceiveTickAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTS_ReserveLocation:210 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+45:     EX_LocalVariable [DeltaSeconds]
+54: EX_LocalFinalFunction ExecuteUbergraph_BTS_ReserveLocation
+63:     EX_IntConst 210
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport TrySpawnReservingActor
+=== Block @ 0 ===
+    Successors: 619 (JumpFalse), 103 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+19:         EX_LocalVariable [Controller]
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_IsVectorValueSet_ReturnValue]
+39:     EX_Context
+40:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+61:         EX_FinalFunction import /Script/AIModule->BlackboardComponent->IsVectorValueSet
+70:             EX_StructMemberContext [Name]
+79:                 EX_InstanceVariable [TargetKey]
+89: EX_JumpIfNot 619
+94:     EX_LocalVariable [CallFunc_IsVectorValueSet_ReturnValue]
+
+=== Block @ 619 ===
+    Successors: 
+
+619: EX_Return
+620:     EX_Nothing
+
+=== Block @ 103 ===
+    Successors: 151 (JumpFalse), 146 (JumpTrue)
+
+103: EX_LetBool
+104:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+113:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+122:         EX_InstanceVariable [ReservedLocationActor]
+132: EX_JumpIfNot 151
+137:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 151 ===
+    Successors: 619
+
+151: EX_LetObj
+152:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+161:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+170:         EX_LocalVariable [Controller]
+180: EX_Let
+189:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+198:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+207:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+216:         EX_InstanceVariable [TargetKey]
+226: EX_Let
+235:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+244:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+253:         EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+262:         EX_RotationConst 0,0,0
+287:         EX_VectorConst 1,1,1
+313: EX_LetObj
+314:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+323:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+332:         EX_Self
+333:         EX_ObjectConst import /Game/Blueprints/AI/Common/BP_ReservedLocation->BP_ReservedLocation_C
+342:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+351:         EX_ByteConst 1
+353:         EX_NoObject
+354:         EX_ByteConst 1
+357: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+366:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+375:     EX_NameConst Instigator
+388:     EX_LocalVariable [Instigator]
+398: EX_LetObj
+399:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+408:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+417:         EX_LocalVariable [Controller]
+427: EX_Let
+436:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+445:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+454:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+463:         EX_InstanceVariable [TargetKey]
+473: EX_Let
+482:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+491:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+500:         EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+509:         EX_RotationConst 0,0,0
+534:         EX_VectorConst 1,1,1
+560: EX_LetObj
+561:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+570:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+579:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+588:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+597:         EX_ByteConst 1
+600: EX_LetObj
+601:     EX_InstanceVariable [ReservedLocationActor]
+610:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+
+=== Block @ 146 ===
+    Successors: 619
+
+146: EX_Jump 619
+

@@ -1,0 +1,57 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 218 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+27:         EX_LocalVariable [ControlledPawn]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+65: EX_JumpIfNot 218
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 218 ===
+    Successors: 
+
+218: EX_LetBool
+219:     EX_LocalOutVariable [ReturnValue]
+228:     EX_False
+229: EX_Jump 245
+245: EX_Return
+246:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 79 ===
+    Successors: 234 (JumpFalse), 148 (JumpTrue)
+
+79: EX_LetBool
+80:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+89:     EX_Context
+90:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+111:         EX_LocalVirtualFunction GetFollowerBuff
+124:             EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+134: EX_JumpIfNot 234
+139:     EX_LocalVariable [CallFunc_GetFollowerBuff_ReturnValue]
+
+=== Block @ 234 ===
+    Successors: 245
+
+234: EX_LetBool
+235:     EX_LocalOutVariable [ReturnValue]
+244:     EX_False
+
+=== Block @ 148 ===
+    Successors: 245
+
+148: EX_LetBool
+149:     EX_LocalVariable [CallFunc_CanFeed_ReturnValue]
+158:     EX_Context
+159:         EX_LocalVariable [CallFunc_GetFollowerBuff_FollowerBuffActor]
+180:         EX_LocalVirtualFunction CanFeed
+194: EX_LetBool
+195:     EX_LocalOutVariable [ReturnValue]
+204:     EX_LocalVariable [CallFunc_CanFeed_ReturnValue]
+213: EX_Jump 245
+

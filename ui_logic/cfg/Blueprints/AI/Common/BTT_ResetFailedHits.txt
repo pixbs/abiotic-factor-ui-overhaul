@@ -1,0 +1,39 @@
+FunctionExport ExecuteUbergraph_BTT_ResetFailedHits
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 26 ===
+    Successors: 
+
+26: EX_LetObj
+27:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+36:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+45:         EX_LocalVariable [K2Node_Event_OwnerController]
+55: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsInt
+64:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+73:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+86:         EX_NameConst FailedHits
+100:     EX_IntConst 0
+106: EX_Jump 10
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 111
+111: EX_Return
+112:     EX_Nothing
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_ResetFailedHits:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_ResetFailedHits
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

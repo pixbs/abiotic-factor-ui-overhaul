@@ -1,0 +1,112 @@
+FunctionExport ExecuteUbergraph_ABF_Vehicle_SUV
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 556 ===
+    Successors: 
+
+556: EX_Return
+557:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 556 (JumpFalse), 114 (JumpTrue)
+
+35: EX_Let
+44:     EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+53:     EX_DynamicCast import /Script/ChaosVehicles->ChaosWheeledVehicleMovementComponent
+62:         EX_InstanceVariable [VehicleMovementComponent]
+71: EX_Let
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+89:     EX_PrimitiveCast 1
+91:         EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+100: EX_JumpIfNot 556
+105:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 114 ===
+    Successors: 556
+
+114: EX_Let
+123:     EX_LocalVariable [CallFunc_GetEngineRotationSpeed_ReturnValue]
+132:     EX_Context
+133:         EX_LocalVariable [K2Node_DynamicCast_AsChaos_Wheeled_Vehicle_Movement_Component]
+154:         EX_FinalFunction import /Script/ChaosVehicles->ChaosWheeledVehicleMovementComponent->GetEngineRotationSpeed
+164: EX_Let
+173:     EX_LocalVariable [CallFunc_MapRangeClamped_Value_ImplicitCast]
+182:     EX_PrimitiveCast 4
+184:         EX_LocalVariable [CallFunc_GetEngineRotationSpeed_ReturnValue]
+193: EX_Let
+202:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+211:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+220:         EX_LocalVariable [CallFunc_MapRangeClamped_Value_ImplicitCast]
+229:         EX_DoubleConst 0
+238:         EX_DoubleConst 10000
+247:         EX_DoubleConst 0
+256:         EX_DoubleConst 10
+266: EX_Let
+275:     EX_LocalVariable [CallFunc_SetFloatParameter_InFloat_ImplicitCast]
+284:     EX_PrimitiveCast 3
+286:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+295: EX_Context
+296:     EX_InstanceVariable [EngineSound]
+317:     EX_VirtualFunction SetFloatParameter
+330:         EX_NameConst RPM
+343:         EX_LocalVariable [CallFunc_SetFloatParameter_InFloat_ImplicitCast]
+353: EX_Let
+362:     EX_LocalVariable [CallFunc_GetThrottleInput_ReturnValue]
+371:     EX_Context
+372:         EX_InstanceVariable [VehicleMovementComponent]
+393:         EX_FinalFunction import /Script/ChaosVehicles->ChaosVehicleMovementComponent->GetThrottleInput
+403: EX_Let
+412:     EX_LocalVariable [CallFunc_Abs_A_ImplicitCast]
+421:     EX_PrimitiveCast 4
+423:         EX_LocalVariable [CallFunc_GetThrottleInput_ReturnValue]
+432: EX_Let
+441:     EX_LocalVariable [CallFunc_Abs_ReturnValue]
+450:     EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+459:         EX_LocalVariable [CallFunc_Abs_A_ImplicitCast]
+469: EX_Let
+478:     EX_LocalVariable [CallFunc_SetFloatParameter_InFloat_ImplicitCast_1]
+487:     EX_PrimitiveCast 3
+489:         EX_LocalVariable [CallFunc_Abs_ReturnValue]
+498: EX_Context
+499:     EX_InstanceVariable [EngineSound]
+520:     EX_VirtualFunction SetFloatParameter
+533:         EX_NameConst Throttle
+546:         EX_LocalVariable [CallFunc_SetFloatParameter_InFloat_ImplicitCast_1]
+
+=== Block @ 10 ===
+    Successors: 556 (JumpFalse), 35 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C->ReceiveTick
+19:     EX_LocalVariable [K2Node_Event_DeltaSeconds]
+29: EX_JumpIfNot 556
+34:     EX_True
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ABF_Vehicle_SUV:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_ABF_Vehicle_SUV
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ToggleHeadlightsFX
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Vehicles/ABF_Vehicle_ParentBP->ABF_Vehicle_ParentBP_C->ToggleHeadlightsFX
+9:     EX_LocalVariable [On]
+19: EX_Context
+20:     EX_InstanceVariable [DashLight]
+41:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+50:         EX_LocalVariable [On]
+59:         EX_False
+61: EX_Return
+62:     EX_Nothing
+

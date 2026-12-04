@@ -1,0 +1,149 @@
+FunctionExport ExecuteUbergraph_SimpleDoor_CinematicControlled
+=== Block @ 0 ===
+    Successors: 532 (Push), 5
+
+0: EX_PushExecutionFlow 532
+
+=== Block @ 532 ===
+    Successors: 
+
+532: EX_Return
+533:     EX_Nothing
+
+=== Block @ 236 ===
+    Successors: 
+
+236: EX_BindDelegate WF_CheckDoorRot
+249:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+258:     EX_Self
+259: EX_LetObj
+260:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+269:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+278:         EX_Self
+279:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+289: EX_AddMulticastDelegate
+290:     EX_Context
+291:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+312:         EX_InstanceVariable [OnWorldFlagUpdated]
+321:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+330: EX_PopExecutionFlow
+
+=== Block @ 111 ===
+    Successors: 180 (JumpTrue)
+
+111: EX_LetBool
+112:     EX_LocalVariable [CallFunc_K2_SetActorRotation_ReturnValue]
+121:     EX_FinalFunction import /Script/Engine->Actor->K2_SetActorRotation
+130:         EX_InstanceVariable [FinalRemainOpenWorldRotation]
+139:         EX_True
+141: EX_LetBool
+142:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+151:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+160:         EX_InstanceVariable [WorldFlagMeshToSwap]
+170: EX_PopExecutionFlowIfNot
+171:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 180 ===
+    Successors: 
+
+180: EX_LetBool
+181:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+190:     EX_Context
+191:         EX_InstanceVariable [DoorMesh]
+212:         EX_VirtualFunction SetStaticMesh
+225:             EX_InstanceVariable [WorldFlagMeshToSwap]
+235: EX_PopExecutionFlow
+
+=== Block @ 380 ===
+    Successors: ExecuteUbergraph_SimpleDoor_CinematicControlled:15 (Latent), 434
+
+380: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+389:     EX_Self
+390:     EX_FloatConst 0.5
+395:     EX_StructConst import /Script/Engine->LatentActionInfo
+408:         EX_SkipOffsetConst 15
+413:         EX_IntConst -940508595
+418:         EX_NameConst ExecuteUbergraph_SimpleDoor_CinematicControlled
+431:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 236 (JumpFalse), 111 (JumpTrue)
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+25:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+34:         EX_Self
+35:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+55:     EX_Context
+56:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+77:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+86:             EX_Self
+87:             EX_InstanceVariable [WorldFlagToRemainOpen]
+97: EX_JumpIfNot 236
+102:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+
+=== Block @ 527 ===
+    Successors: 111
+
+527: EX_Jump 111
+
+=== Block @ 331 ===
+    Successors: 380 (JumpTrue)
+
+331: EX_LocalFinalFunction import /Game/Blueprints/Doors/SimpleDoor_ParentBP->SimpleDoor_ParentBP_C->ReceiveBeginPlay
+341: EX_LetBool
+342:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+351:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+360:         EX_InstanceVariable [WorldFlagToRemainOpen]
+370: EX_PopExecutionFlowIfNot
+371:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 435 ===
+    Successors: 527 (JumpTrue)
+
+435: EX_LetObj
+436:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+445:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+454:         EX_Self
+455:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+465: EX_LetBool
+466:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+475:     EX_Context
+476:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+497:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+506:             EX_Self
+507:             EX_InstanceVariable [WorldFlagToRemainOpen]
+517: EX_PopExecutionFlowIfNot
+518:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 434 ===
+    Successors: 
+
+434: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_SimpleDoor_CinematicControlled:331 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_SimpleDoor_CinematicControlled
+9:     EX_IntConst 331
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport WF_CheckDoorRot
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_SimpleDoor_CinematicControlled:435 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_SimpleDoor_CinematicControlled
+9:     EX_IntConst 435
+15: EX_Return
+16:     EX_Nothing
+

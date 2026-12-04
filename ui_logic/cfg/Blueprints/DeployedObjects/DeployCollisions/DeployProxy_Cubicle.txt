@@ -1,0 +1,108 @@
+FunctionExport CalculatePlacementOrientation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/DeployCollisions/DeployProxy_ParentBP->DeployProxy_ParentBP_C->CalculatePlacementOrientation
+9:     EX_LocalVariable [PlacementOrienationsAllowed]
+18:     EX_LocalVariable [QueryComponent]
+27:     EX_LocalVariable [TraceChannel]
+36:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_IsHit]
+45:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Location]
+54:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Rotation]
+63:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_TraceEnd]
+72:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_CanBePlaced_]
+81:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Normal]
+91: EX_LetBool
+92:     EX_LocalVariable [CallFunc_IsSnapping_ReturnValue]
+101:     EX_LocalVirtualFunction IsSnapping
+115: EX_Let
+124:     EX_LocalVariable [K2Node_DynamicCast_AsDeployed_Cubicle_Base]
+133:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/Deployed_CubicleBase->Deployed_CubicleBase_C
+142:         EX_InstanceVariable [HitActor]
+151: EX_Let
+160:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+169:     EX_PrimitiveCast 1
+171:         EX_LocalVariable [K2Node_DynamicCast_AsDeployed_Cubicle_Base]
+180: EX_LetBool
+181:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+190:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+199:         EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+208:         EX_LocalVariable [CallFunc_IsSnapping_ReturnValue]
+218: EX_LetBool
+219:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+228:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+237:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+246:         EX_LocalVariable [CallFunc_CalculatePlacementOrientation_CanBePlaced_]
+256: EX_LetBool
+257:     EX_LocalOutVariable [IsHit]
+266:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_IsHit]
+275: EX_Let
+284:     EX_LocalOutVariable [Location]
+293:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Location]
+302: EX_Let
+311:     EX_LocalOutVariable [Rotation]
+320:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Rotation]
+329: EX_Let
+338:     EX_LocalOutVariable [TraceEnd]
+347:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_TraceEnd]
+356: EX_LetBool
+357:     EX_LocalOutVariable [CanBePlaced?]
+366:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+375: EX_Let
+384:     EX_LocalOutVariable [Normal]
+393:     EX_LocalVariable [CallFunc_CalculatePlacementOrientation_Normal]
+402: EX_Return
+403:     EX_Nothing
+
+FunctionExport GetDeployableCollisions
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [NewLocalVar]
+18:     EX_VectorConst 0,0,0
+43: EX_Let
+52:     EX_LocalVariable [CallFunc_GetBounds_ReturnValue]
+61:     EX_Context
+62:         EX_Context
+63:             EX_InstanceVariable [DeployableHologramMesh]
+84:             EX_InstanceVariable [StaticMesh]
+105:         EX_FinalFunction import /Script/Engine->StaticMesh->GetBounds
+115: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakBoxSphereBounds
+124:     EX_LocalVariable [CallFunc_GetBounds_ReturnValue]
+133:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_Origin]
+142:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_BoxExtent]
+151:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_SphereRadius]
+161: EX_Let
+170:     EX_LocalVariable [NewLocalVar]
+179:     EX_LocalVariable [CallFunc_BreakBoxSphereBounds_BoxExtent]
+188: EX_Let
+197:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+206:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+215:         EX_DoubleConst 1
+224:         EX_InstanceVariable [IntersectionAmount]
+233:         EX_DoubleConst 1
+243: EX_Let
+252:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+261:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+270:         EX_LocalVariable [NewLocalVar]
+279:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+289: EX_Let
+298:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+307:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+316:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+325:         EX_VectorConst 0.0001,1,1
+351: EX_Context
+352:     EX_InstanceVariable [DeployableOverlapBox]
+373:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+382:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+391:         EX_True
+393: EX_Let
+402:     EX_LocalVariable [CallFunc_GetDeployableCollisions_ReturnValue]
+411:     EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/DeployCollisions/DeployProxy_ParentBP->DeployProxy_ParentBP_C->GetDeployableCollisions
+421: EX_Let
+430:     EX_LocalOutVariable [ReturnValue]
+439:     EX_LocalVariable [CallFunc_GetDeployableCollisions_ReturnValue]
+448: EX_Return
+449:     EX_LocalOutVariable [ReturnValue]
+

@@ -1,0 +1,492 @@
+FunctionExport BndEvt__ArcadePickup_ParentBP_Box_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ArcadePickup_ParentBP:596 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OverlappedComponent]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherActor]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherComp]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_OtherBodyIndex]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_bFromSweep]
+81:     EX_LocalVariable [bFromSweep]
+90: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_SweepResult]
+99:     EX_LocalOutVariable [SweepResult]
+108: EX_LocalFinalFunction ExecuteUbergraph_ArcadePickup_ParentBP
+117:     EX_IntConst 596
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_ArcadePickup_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 601 ===
+    Successors: 
+
+601: EX_Return
+602:     EX_Nothing
+
+=== Block @ 282 ===
+    Successors: 301 (JumpFalse), 296 (JumpTrue)
+
+282: EX_JumpIfNot 301
+287:     EX_InstanceVariable [IsDepleted]
+
+=== Block @ 301 ===
+    Successors: 601 (JumpFalse), 380 (JumpTrue)
+
+301: EX_Let
+310:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+319:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+328:         EX_LocalVariable [K2Node_ComponentBoundEvent_OtherActor]
+337: EX_Let
+346:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+355:     EX_PrimitiveCast 1
+357:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+366: EX_JumpIfNot 601
+371:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 296 ===
+    Successors: 601
+
+296: EX_Jump 601
+
+=== Block @ 380 ===
+    Successors: 601 (JumpFalse), 469 (JumpTrue)
+
+380: EX_Context
+381:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+402:     EX_LocalVirtualFunction IsDeadOrDBNO?
+415:         EX_False
+416:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+426: EX_LetBool
+427:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+436:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+445:         EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+455: EX_JumpIfNot 601
+460:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+
+=== Block @ 469 ===
+    Successors: 601
+
+469: EX_LocalVirtualFunction OnPickupByCharacter
+482:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+492: EX_Jump 221
+221: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+231: EX_LetBool
+232:     EX_InstanceVariable [IsDepleted]
+241:     EX_True
+242: EX_Jump 10
+10: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+19:     EX_Self
+20:     EX_IntConst 10
+25:     EX_NameConst IsDepleted
+39: EX_LocalVirtualFunction OnRep_IsDepleted
+53: EX_LocalVirtualFunction SaveNodeToWorldSave
+67: EX_Jump 601
+
+=== Block @ 591 ===
+    Successors: 601
+
+591: EX_Jump 72
+72: EX_Let
+81:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+90:     EX_Context
+91:         EX_InstanceVariable [SM_ResourceNode]
+112:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+122: EX_LetObj
+123:     EX_LocalVariable [CallFunc_SpawnSystemAtLocation_ReturnValue]
+132:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAtLocation
+141:         EX_Self
+142:         EX_ObjectConst import /Game/Particles/Niagara_Explosion_VWinterCollect->Niagara_Explosion_VWinterCollect
+151:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+160:         EX_RotationConst 0,0,0
+185:         EX_VectorConst 1,1,1
+210:         EX_True
+211:         EX_True
+212:         EX_ByteConst 1
+214:         EX_True
+216: EX_Jump 601
+
+=== Block @ 596 ===
+    Successors: 601 (JumpFalse), 282 (JumpTrue)
+
+596: EX_Jump 247
+247: EX_LetBool
+248:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+257:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+266:         EX_Self
+268: EX_JumpIfNot 601
+273:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 497 ===
+    Successors: 601 (JumpFalse), 591 (JumpTrue)
+
+497: EX_LocalFinalFunction import /Game/Blueprints/Environment/Nodes/ResourceNode_ParentBP->ResourceNode_ParentBP_C->RefreshDepletedStateFX
+507: EX_LetBool
+508:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+517:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+526:         EX_InstanceVariable [IsDepleted]
+536: EX_Context
+537:     EX_InstanceVariable [PickupOverlapBox]
+558:     EX_FinalFunction import /Script/Engine->PrimitiveComponent->SetGenerateOverlapEvents
+567:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+577: EX_JumpIfNot 601
+582:     EX_InstanceVariable [IsDepleted]
+
+FunctionExport OnPickupByCharacter
+=== Block @ 0 ===
+    Successors: 2160 (Push), 5
+
+0: EX_PushExecutionFlow 2160
+
+=== Block @ 2160 ===
+    Successors: 
+
+2160: EX_Return
+2161:     EX_Nothing
+
+=== Block @ 526 ===
+    Successors: 587 (JumpTrue)
+
+526: EX_LetBool
+527:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+536:     EX_Context
+537:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+558:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+567:             EX_InstanceVariable [ItemsGrantedOnPickup]
+577: EX_PopExecutionFlowIfNot
+578:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+=== Block @ 71 ===
+    Successors: 224 (JumpTrue)
+
+71: EX_Let
+80:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+89:     EX_IntConst 0
+94: EX_Let
+103:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+112:     EX_IntConst 0
+117: EX_Let
+126:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+135:     EX_Context
+136:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+157:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+166:             EX_InstanceVariable [BuffsToGrantOnPickup]
+176: EX_LetBool
+177:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+186:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+195:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+204:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue_1]
+214: EX_PopExecutionFlowIfNot
+215:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue_1]
+
+=== Block @ 224 ===
+    Successors: 1033 (Push), 256
+
+224: EX_Let
+233:     EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+242:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+251: EX_PushExecutionFlow 1033
+
+=== Block @ 1033 ===
+    Successors: 117
+
+1033: EX_Let
+1042:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1051:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1060:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1069:         EX_IntConst 1
+1075: EX_Let
+1084:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1093:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1102: EX_Jump 117
+
+=== Block @ 354 ===
+    Successors: 
+
+354: EX_LetObj
+355:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+364:     EX_Context
+365:         EX_LocalVariable [Character]
+386:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+395:             EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_CharacterBuffComponent->Abiotic_CharacterBuffComponent_C
+405: EX_Context
+406:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+427:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+436:         EX_InstanceVariable [BuffsToGrantOnPickup]
+445:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+454:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+464: EX_LetBool
+465:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+474:     EX_Context
+475:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+496:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+505:             EX_LocalVariable [CallFunc_Array_Get_Item_1]
+514:             EX_False
+515:             EX_FloatConst 10
+520:             EX_ByteConst 0
+522:             EX_NoObject
+523:             EX_False
+525: EX_PopExecutionFlow
+
+=== Block @ 587 ===
+    Successors: 740 (JumpTrue)
+
+587: EX_Let
+596:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+605:     EX_IntConst 0
+610: EX_Let
+619:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+628:     EX_IntConst 0
+633: EX_Let
+642:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+651:     EX_Context
+652:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+673:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+682:             EX_InstanceVariable [ItemsGrantedOnPickup]
+692: EX_LetBool
+693:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+702:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+711:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+720:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+730: EX_PopExecutionFlowIfNot
+731:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 740 ===
+    Successors: 959 (Push), 772
+
+740: EX_Let
+749:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+758:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+767: EX_PushExecutionFlow 959
+
+=== Block @ 959 ===
+    Successors: 633
+
+959: EX_Let
+968:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+977:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+986:         EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+995:         EX_IntConst 1
+1001: EX_Let
+1010:     EX_LocalVariable [Temp_int_Loop_Counter_Variable_1]
+1019:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue_1]
+1028: EX_Jump 633
+
+=== Block @ 1107 ===
+    Successors: 1287 (JumpTrue)
+
+1107: EX_Let
+1116:     EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+1125:     EX_Context
+1126:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+1147:         EX_LocalVirtualFunction CreateDefaultChangeableData
+1160:             EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+1169:             EX_IntConst 1
+1174:             EX_StructConst import /Script/AbioticFactor->TextureVariantRowHandle
+1187:                 EX_NameConst None
+1201:             EX_LocalVariable [Temp_struct_Variable]
+1210:             EX_Self
+1212: EX_Let
+1221:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1230:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1239:         EX_LocalVariable [Character]
+1248: EX_Let
+1257:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1266:     EX_PrimitiveCast 1
+1268:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1277: EX_PopExecutionFlowIfNot
+1278:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 913 ===
+    Successors: 2021 (JumpFalse), 958 (JumpTrue)
+
+913: EX_LetBool
+914:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+923:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+932:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+941:         EX_ByteConst 1
+944: EX_JumpIfNot 2021
+949:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 2021 ===
+    Successors: 
+
+2021: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+2030:     EX_Self
+2031:     EX_StringConst Item Row Not Found - Typo?
+Or is the DT not in Global Composite Table?
+2104:     EX_True
+2105:     EX_True
+2106:     EX_StructConst import /Script/CoreUObject->LinearColor
+2119:         EX_FloatConst 1
+2124:         EX_FloatConst 0.042102
+2129:         EX_FloatConst 0
+2134:         EX_FloatConst 1
+2140:     EX_FloatConst 5
+2145:     EX_NameConst None
+2159: EX_PopExecutionFlow
+
+=== Block @ 958 ===
+    Successors: 
+
+958: EX_PopExecutionFlow
+
+=== Block @ 1287 ===
+    Successors: 1433 (JumpFalse), 1432 (JumpTrue)
+
+1287: EX_Context
+1288:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1309:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1318:         EX_InstanceVariable [ItemsGrantedOnPickup]
+1327:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1336:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1346: EX_Context
+1347:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1368:     EX_LocalVirtualFunction TryPickupItemAndFindBestSlotForIt
+1381:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1390:         EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+1399:         EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_PickedUpEntireStack]
+1408:         EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_NumberOfItemsLeftOver]
+1418: EX_JumpIfNot 1433
+1423:     EX_LocalVariable [CallFunc_TryPickupItemAndFindBestSlotForIt_PickedUpEntireStack]
+
+=== Block @ 1433 ===
+    Successors: 
+
+1433: EX_Let
+1442:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1451:     EX_Context
+1452:         EX_Context
+1453:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1474:             EX_InstanceVariable [ProjectileSpawnLocation]
+1495:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1505: EX_Let
+1514:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1523:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1532:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1541:         EX_RotationConst 0,0,0
+1566:         EX_VectorConst 1,1,1
+1592: EX_LetObj
+1593:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1602:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+1611:         EX_Self
+1612:         EX_ObjectConst import /Game/Blueprints/Items/Abiotic_Item_Dropped->Abiotic_Item_Dropped_C
+1621:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1630:         EX_ByteConst 1
+1632:         EX_NoObject
+1633:         EX_ByteConst 0
+1636: EX_Context
+1637:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1658:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+1667:         EX_InstanceVariable [ItemsGrantedOnPickup]
+1676:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+1685:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1695: EX_Context
+1696:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+1717:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+1726:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1735:         EX_NameConst ItemDataRow
+1748:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1758: EX_Context
+1759:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+1780:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+1789:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1798:         EX_NameConst ChangeableData
+1811:         EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+1821: EX_Let
+1830:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1839:     EX_Context
+1840:         EX_Context
+1841:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1862:             EX_InstanceVariable [ProjectileSpawnLocation]
+1883:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+1893: EX_Let
+1902:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1911:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1920:         EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+1929:         EX_RotationConst 0,0,0
+1954:         EX_VectorConst 1,1,1
+1980: EX_LetObj
+1981:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1990:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+1999:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2008:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2017:         EX_ByteConst 0
+2020: EX_PopExecutionFlow
+
+=== Block @ 1432 ===
+    Successors: 
+
+1432: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 526 (Push), 10
+
+5: EX_PushExecutionFlow 526
+
+=== Block @ 256 ===
+    Successors: 354 (JumpTrue)
+
+256: EX_Context
+257:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+278:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+287:         EX_InstanceVariable [BuffsToGrantOnPickup]
+296:         EX_LocalVariable [Temp_int_Array_Index_Variable_1]
+305:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+315: EX_LetBool
+316:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+325:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+334:         EX_LocalVariable [CallFunc_Array_Get_Item_1]
+344: EX_PopExecutionFlowIfNot
+345:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 772 ===
+    Successors: 1107 (JumpFalse), 913 (JumpTrue)
+
+772: EX_Context
+773:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+794:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+803:         EX_InstanceVariable [ItemsGrantedOnPickup]
+812:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+821:         EX_LocalVariable [CallFunc_Array_Get_Item]
+831: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+840:     EX_LocalVariable [CallFunc_Array_Get_Item]
+849:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+858:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+868: EX_LetBool
+869:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+878:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+887:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+896:         EX_ByteConst 0
+899: EX_JumpIfNot 1107
+904:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 10 ===
+    Successors: 71 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue_1]
+20:     EX_Context
+21:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+42:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+51:             EX_InstanceVariable [BuffsToGrantOnPickup]
+61: EX_PopExecutionFlowIfNot
+62:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue_1]
+
+FunctionExport RefreshDepletedStateFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_ArcadePickup_ParentBP:497 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_ArcadePickup_ParentBP
+9:     EX_IntConst 497
+15: EX_Return
+16:     EX_Nothing
+

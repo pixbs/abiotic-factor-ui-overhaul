@@ -1,0 +1,63 @@
+FunctionExport ProvideSingleLocation
+=== Block @ 0 ===
+    Successors: 233 (JumpFalse), 108 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+10:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+19:         EX_LocalVariable [QuerierActor]
+29: EX_Let
+38:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+47:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+56:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+83:     EX_PrimitiveCast 1
+85:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+94: EX_JumpIfNot 233
+99:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 233 ===
+    Successors: 
+
+233: EX_SetArray
+234:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+244: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+253:     EX_Self
+254:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+263:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+273: EX_Context
+274:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+295:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+304:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+313:         EX_IntConst 0
+318:         EX_LocalVariable [CallFunc_Array_Get_Item]
+328: EX_Let
+337:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+346:     EX_Context
+347:         EX_LocalVariable [CallFunc_Array_Get_Item]
+368:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+378: EX_Let
+387:     EX_LocalOutVariable [ResultingLocation]
+396:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+405: EX_Return
+406:     EX_Nothing
+
+=== Block @ 108 ===
+    Successors: 405
+
+108: EX_LetObj
+109:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+118:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+127:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+137: EX_Let
+146:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+155:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+164:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+173:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+186:             EX_NameConst LastKnownLocation
+201: EX_Let
+210:     EX_LocalOutVariable [ResultingLocation]
+219:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+228: EX_Jump 405
+

@@ -1,0 +1,419 @@
+FunctionExport CanUse
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [CanUse]
+10:     EX_True
+11: EX_LetObj
+12:     EX_LocalOutVariable [TargetActor]
+21:     EX_NoObject
+22: EX_LetBool
+23:     EX_LocalOutVariable [OverrideLogic]
+32:     EX_False
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Item_Held_Pet_Pest
+=== Block @ 0 ===
+    Successors: 227 (Push), 5
+
+0: EX_PushExecutionFlow 227
+
+=== Block @ 227 ===
+    Successors: 
+
+227: EX_Return
+228:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 50 (JumpFalse), 49 (JumpTrue)
+
+35: EX_JumpIfNot 50
+40:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 160 ===
+    Successors: 173 (JumpTrue)
+
+160: EX_LetBool
+161:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+170:     EX_True
+171: EX_PopExecutionFlowIfNot
+172:     EX_False
+
+=== Block @ 34 ===
+    Successors: 
+
+34: EX_PopExecutionFlow
+
+=== Block @ 50 ===
+    Successors: 136 (JumpTrue)
+
+50: EX_LetBool
+51:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+60:     EX_True
+61: EX_Let
+70:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+79:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+88:         EX_LocalVariable [K2Node_Event_UsingCharacter]
+97: EX_Let
+106:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+115:     EX_PrimitiveCast 1
+117:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+126: EX_PopExecutionFlowIfNot
+127:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 49 ===
+    Successors: 
+
+49: EX_PopExecutionFlow
+
+=== Block @ 136 ===
+    Successors: 
+
+136: EX_LocalVirtualFunction ThrowPest
+149:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+159: EX_PopExecutionFlow
+
+=== Block @ 173 ===
+    Successors: 
+
+173: EX_LetBool
+174:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+183:     EX_True
+184: EX_PopExecutionFlow
+
+=== Block @ 185 ===
+    Successors: 35 (Push), 20
+
+185: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->UseItem
+194:     EX_LocalVariable [K2Node_Event_UsingCharacter]
+203:     EX_LocalVariable [K2Node_Event_Transform]
+212:     EX_LocalVariable [K2Node_Event_TargetActor]
+222: EX_Jump 15
+15: EX_PushExecutionFlow 35
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 160 (JumpFalse), 34 (JumpTrue)
+
+20: EX_JumpIfNot 160
+25:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+FunctionExport GetPrimaryItemActionArray
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_StructConst import /Script/AbioticFactor->ItemActionRowHandle
+23:         EX_NameConst ThrowPrimary
+38: EX_Let
+47:     EX_LocalOutVariable [ReturnValue]
+56:     EX_LocalVariable [K2Node_MakeArray_Array]
+65: EX_Return
+66:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ThrowPest
+=== Block @ 0 ===
+    Successors: 2011 (JumpFalse), 154 (JumpTrue)
+
+0: EX_Context
+1:     EX_LocalVariable [Player]
+22:     EX_LocalVirtualFunction FindBestItemDropLocation
+35:         EX_LocalVariable [CallFunc_FindBestItemDropLocation_ItemDropLocation]
+44:         EX_LocalVariable [CallFunc_FindBestItemDropLocation_ItemDropRotation]
+54: EX_LetObj
+55:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+64:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+73:         EX_Self
+75: EX_Let
+84:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+93:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+102:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+111: EX_Let
+120:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+129:     EX_PrimitiveCast 1
+131:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+140: EX_JumpIfNot 2011
+145:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 2011 ===
+    Successors: 
+
+2011: EX_Return
+2012:     EX_Nothing
+
+=== Block @ 154 ===
+    Successors: 2011 (JumpFalse), 240 (JumpTrue)
+
+154: EX_Context
+155:     EX_LocalVariable [Player]
+176:     EX_LocalVirtualFunction GetCurrentHeldItem
+189:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+198:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+207:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemData]
+216:         EX_LocalVariable [CallFunc_GetCurrentHeldItem_Blueprint]
+226: EX_JumpIfNot 2011
+231:     EX_LocalVariable [CallFunc_GetCurrentHeldItem_Success]
+
+=== Block @ 240 ===
+    Successors: 1280 (JumpFalse), 387 (JumpTrue)
+
+240: EX_Let
+249:     EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+258:     EX_Context
+259:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+280:         EX_LocalVirtualFunction SlotTypeToIndex
+293:             EX_ByteConst 15
+295:             EX_Self
+297: EX_Context
+298:     EX_Context
+299:         EX_LocalVariable [Player]
+320:         EX_InstanceVariable [CharacterEquipSlotInventory]
+341:     EX_LocalVirtualFunction IsInventorySlotEmpty
+354:         EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+363:         EX_LocalVariable [CallFunc_IsInventorySlotEmpty_Empty]
+373: EX_JumpIfNot 1280
+378:     EX_LocalVariable [CallFunc_IsInventorySlotEmpty_Empty]
+
+=== Block @ 1280 ===
+    Successors: 2011 (JumpFalse), 1676 (JumpTrue)
+
+1280: EX_Let
+1289:     EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue_2]
+1298:     EX_Context
+1299:         EX_LocalVariable [Player]
+1320:         EX_FinalFunction import /Script/Engine->Pawn->GetControlRotation
+1330: EX_Let
+1339:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1348:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1357:         EX_LocalVariable [CallFunc_FindBestItemDropLocation_ItemDropLocation]
+1366:         EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue_2]
+1375:         EX_VectorConst 1,1,1
+1401: EX_LetObj
+1402:     EX_LocalVariable [CallFunc_SpawnPetFromItem_ReturnValue]
+1411:     EX_Context
+1412:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+1433:         EX_LocalVirtualFunction SpawnPetFromItem
+1446:             EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+1455:             EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1464:             EX_LocalVariable [Player]
+1474: EX_Context
+1475:     EX_LocalVariable [Player]
+1496:     EX_LocalVirtualFunction Server Drop or Destroy Item
+1509:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+1518:             EX_Context
+1519:                 EX_LocalVariable [Player]
+1540:                 EX_InstanceVariable [CurrentHotbarSlotSelected]
+1549:         EX_True
+1550:         EX_IntConst 1
+1555:         EX_StructMemberContext [Index_5_6BDC7B3944A5DE0B319F9FA20720872F]
+1564:             EX_Context
+1565:                 EX_LocalVariable [Player]
+1586:                 EX_InstanceVariable [CurrentHotbarSlotSelected]
+1595:         EX_False
+1597: EX_Let
+1606:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_1]
+1615:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C
+1624:         EX_LocalVariable [CallFunc_SpawnPetFromItem_ReturnValue]
+1633: EX_Let
+1642:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+1651:     EX_PrimitiveCast 1
+1653:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_1]
+1662: EX_JumpIfNot 2011
+1667:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 387 ===
+    Successors: 1280 (JumpFalse), 526 (JumpTrue)
+
+387: EX_Context
+388:     EX_Context
+389:         EX_LocalVariable [Player]
+410:         EX_InstanceVariable [CharacterEquipSlotInventory]
+431:     EX_LocalVirtualFunction Try Place Item in Inventory
+444:         EX_StructMemberContext [ItemDataTable]
+453:             EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+462:         EX_StructMemberContext [ChangeableData]
+471:             EX_LocalVariable [CallFunc_GetCurrentHeldItem_ItemSlotInfo]
+480:         EX_False
+481:         EX_True
+482:         EX_True
+483:         EX_False
+484:         EX_LocalVariable [CallFunc_Try_Place_Item_in_Inventory_Remaining]
+493:         EX_LocalVariable [CallFunc_Try_Place_Item_in_Inventory_Success]
+502:         EX_LocalVariable [CallFunc_Try_Place_Item_in_Inventory_CurrentItem]
+512: EX_JumpIfNot 1280
+517:     EX_LocalVariable [CallFunc_Try_Place_Item_in_Inventory_Success]
+
+=== Block @ 526 ===
+    Successors: 1280 (JumpFalse), 714 (JumpTrue)
+
+526: EX_Context
+527:     EX_LocalVariable [Player]
+548:     EX_LocalVirtualFunction Server Drop or Destroy Item
+561:         EX_StructMemberContext [Inventory_2_B69CD60741EFD551F09ED5AFF44B1E46]
+570:             EX_Context
+571:                 EX_LocalVariable [Player]
+592:                 EX_InstanceVariable [CurrentHotbarSlotSelected]
+601:         EX_True
+602:         EX_IntConst 1
+607:         EX_StructMemberContext [Index_5_6BDC7B3944A5DE0B319F9FA20720872F]
+616:             EX_Context
+617:                 EX_LocalVariable [Player]
+638:                 EX_InstanceVariable [CurrentHotbarSlotSelected]
+647:         EX_False
+649: EX_LetBool
+650:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+659:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+668:         EX_Context
+669:             EX_LocalVariable [Player]
+690:             EX_InstanceVariable [Companion]
+700: EX_JumpIfNot 1280
+705:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 714 ===
+    Successors: 2011 (JumpFalse), 815 (JumpTrue)
+
+714: EX_Let
+723:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+732:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Pest->NPC_Monster_Pest_C
+741:         EX_Context
+742:             EX_LocalVariable [Player]
+763:             EX_InstanceVariable [Companion]
+772: EX_Let
+781:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+790:     EX_PrimitiveCast 1
+792:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+801: EX_JumpIfNot 2011
+806:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 815 ===
+    Successors: 1700 (JumpFalse), 870 (JumpTrue)
+
+815: EX_LetObj
+816:     EX_LocalVariable [Pest]
+825:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest]
+834: EX_JumpIfNot 1700
+839:     EX_Context
+840:         EX_LocalVariable [Pest]
+861:         EX_InstanceVariable [IsDBNO]
+
+=== Block @ 1700 ===
+    Successors: 2011
+
+1700: EX_Let
+1709:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+1718:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+1727:         EX_DoubleConst 10000
+1737: EX_Let
+1746:     EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue]
+1755:     EX_Context
+1756:         EX_LocalVariable [Player]
+1777:         EX_FinalFunction import /Script/Engine->Pawn->GetControlRotation
+1787: EX_Let
+1796:     EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+1805:     EX_CallMath import /Script/Engine->KismetMathLibrary->GetForwardVector
+1814:         EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue]
+1824: EX_Let
+1833:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+1842:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+1851:         EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue]
+1860:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+1870: EX_Let
+1879:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1888:     EX_Context
+1889:         EX_LocalVariable [Pest]
+1910:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1920: EX_Let
+1929:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+1938:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+1947:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+1956:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1966: EX_Context
+1967:     EX_LocalVariable [Pest]
+1988:     EX_LocalVirtualFunction Server_InstantlyLunge
+2001:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+
+=== Block @ 870 ===
+    Successors: 2011 (JumpFalse), 1152 (JumpTrue)
+
+870: EX_Let
+879:     EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue_1]
+888:     EX_Context
+889:         EX_LocalVariable [Player]
+910:         EX_FinalFunction import /Script/Engine->Pawn->GetControlRotation
+920: EX_Let
+929:     EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue_1]
+938:     EX_CallMath import /Script/Engine->KismetMathLibrary->GetForwardVector
+947:         EX_LocalVariable [CallFunc_GetControlRotation_ReturnValue_1]
+957: EX_Let
+966:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+975:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+984:         EX_DoubleConst 1000
+994: EX_Let
+1003:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+1012:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+1021:         EX_LocalVariable [CallFunc_GetForwardVector_ReturnValue_1]
+1030:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue_1]
+1040: EX_Context
+1041:     EX_LocalVariable [Pest]
+1062:     EX_VirtualFunction LaunchCharacter
+1075:         EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue_1]
+1084:         EX_False
+1085:         EX_False
+1087: EX_LetBool
+1088:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+1097:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1106:         EX_Context
+1107:             EX_LocalVariable [Pest]
+1128:             EX_InstanceVariable [NPC_Controller]
+1138: EX_JumpIfNot 2011
+1143:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1152 ===
+    Successors: 2011
+
+1152: EX_LetObj
+1153:     EX_Context
+1154:         EX_Context
+1155:             EX_LocalVariable [Pest]
+1176:             EX_InstanceVariable [NPC_Controller]
+1197:         EX_InstanceVariable [MyPawn]
+1206:     EX_LocalVariable [Pest]
+1215: EX_Context
+1216:     EX_Context
+1217:         EX_LocalVariable [Pest]
+1238:         EX_InstanceVariable [NPC_Controller]
+1259:     EX_LocalVirtualFunction TryDialogQuip
+1272:         EX_ByteConst 8
+1275: EX_Jump 2011
+
+=== Block @ 1676 ===
+    Successors: 834
+
+1676: EX_LetObj
+1677:     EX_LocalVariable [Pest]
+1686:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Pest_1]
+1695: EX_Jump 834
+
+FunctionExport UseItem
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Held_Pet_Pest:185 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Transform]
+27:     EX_LocalVariable [Transform]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor]
+45:     EX_LocalVariable [TargetActor]
+54: EX_LocalFinalFunction ExecuteUbergraph_Item_Held_Pet_Pest
+63:     EX_IntConst 185
+69: EX_Return
+70:     EX_Nothing
+

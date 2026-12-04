@@ -1,0 +1,89 @@
+FunctionExport ExecuteUbergraph_W_SpectatorHUD
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 415 ===
+    Successors: 
+
+415: EX_Return
+416:     EX_Nothing
+
+=== Block @ 115 ===
+    Successors: 415 (JumpFalse), 180 (JumpTrue)
+
+115: EX_LetBool
+116:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+125:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+134:         EX_Context
+135:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+156:             EX_InstanceVariable [ActiveSpectatorActor]
+166: EX_JumpIfNot 415
+171:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 180 ===
+    Successors: 415 (JumpFalse), 267 (JumpTrue)
+
+180: EX_LetBool
+181:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+190:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+199:         EX_Context
+200:             EX_Context
+201:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+222:                 EX_InstanceVariable [ActiveSpectatorActor]
+243:             EX_InstanceVariable [FocusPlayer]
+253: EX_JumpIfNot 415
+258:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 267 ===
+    Successors: 415
+
+267: EX_Let
+276:     EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+285:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_StringToText
+294:         EX_Context
+295:             EX_Context
+296:                 EX_Context
+297:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+318:                     EX_InstanceVariable [ActiveSpectatorActor]
+339:                 EX_InstanceVariable [FocusPlayer]
+360:             EX_InstanceVariable [LocalOverheadName]
+370: EX_Context
+371:     EX_InstanceVariable [TextBlock_0]
+392:     EX_VirtualFunction SetText
+405:         EX_LocalVariable [CallFunc_Conv_StringToText_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 415 (JumpFalse), 115 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+20:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerController
+29:         EX_Self
+30:         EX_IntConst 0
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+54:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+63:         EX_LocalVariable [CallFunc_GetPlayerController_ReturnValue]
+72: EX_Let
+81:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+90:     EX_PrimitiveCast 1
+92:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Controller]
+101: EX_JumpIfNot 415
+106:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Tick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_SpectatorHUD:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MyGeometry]
+9:     EX_LocalVariable [MyGeometry]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_InDeltaTime]
+27:     EX_LocalVariable [InDeltaTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_SpectatorHUD
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

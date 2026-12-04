@@ -1,0 +1,100 @@
+FunctionExport ExecuteUbergraph_Resource_HastaTriaBoots
+=== Block @ 0 ===
+    Successors: 336 (Push), 5
+
+0: EX_PushExecutionFlow 336
+
+=== Block @ 336 ===
+    Successors: 
+
+336: EX_Return
+337:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 
+
+35: EX_LocalFinalFunction import /Game/Blueprints/Environment/Nodes/Resource_MicroNode_ParentBP->Resource_MicroNode_ParentBP_C->ReceiveBeginPlay
+45: EX_PopExecutionFlow
+
+=== Block @ 46 ===
+    Successors: 248 (JumpFalse), 160 (JumpTrue)
+
+46: EX_LetObj
+47:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+56:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+65:         EX_Self
+66:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+76: EX_LetBool
+77:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+86:     EX_Context
+87:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+108:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+117:             EX_Self
+118:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+131:                 EX_NameConst Res_HastaTria_EndCutscene
+146: EX_JumpIfNot 248
+151:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 34 ===
+    Successors: 
+
+34: EX_PopExecutionFlow
+
+=== Block @ 248 ===
+    Successors: 
+
+248: EX_Context
+249:     EX_InstanceVariable [SM_ResourceNode]
+270:     EX_VirtualFunction SetCollisionEnabled
+283:         EX_ByteConst 0
+286: EX_VirtualFunction SetActorHiddenInGame
+299:     EX_True
+301: EX_Context
+302:     EX_InstanceVariable [Niagara]
+323:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+332:         EX_False
+333:         EX_False
+335: EX_PopExecutionFlow
+
+=== Block @ 160 ===
+    Successors: 
+
+160: EX_Context
+161:     EX_InstanceVariable [SM_ResourceNode]
+182:     EX_VirtualFunction SetCollisionEnabled
+195:         EX_ByteConst 3
+198: EX_VirtualFunction SetActorHiddenInGame
+211:     EX_False
+213: EX_Context
+214:     EX_InstanceVariable [Niagara]
+235:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+244:         EX_True
+245:         EX_False
+247: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 35 (Push), 20
+
+15: EX_PushExecutionFlow 35
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 20 ===
+    Successors: 46 (JumpFalse), 34 (JumpTrue)
+
+20: EX_JumpIfNot 46
+25:     EX_InstanceVariable [IsDepleted]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Resource_HastaTriaBoots:15 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Resource_HastaTriaBoots
+9:     EX_IntConst 15
+15: EX_Return
+16:     EX_Nothing
+

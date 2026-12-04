@@ -1,0 +1,138 @@
+FunctionExport Broadcast_PlayDamgeBlocked
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Helmet_Breacher:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_Helmet_Breacher
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Item_Helmet_Breacher
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 391 ===
+    Successors: 
+
+391: EX_Return
+392:     EX_Nothing
+
+=== Block @ 209 ===
+    Successors: 391
+
+209: EX_Let
+218:     EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+227:     EX_Context
+228:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+249:         EX_LocalVirtualFunction SlotTypeToIndex
+262:             EX_ByteConst 4
+264:             EX_Self
+266: EX_LetBool
+267:     EX_LocalVariable [CallFunc_Server_TryReduceItemDurability_ReturnValue]
+276:     EX_Context
+277:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+298:         EX_LocalVirtualFunction Server_TryReduceItemDurability
+311:             EX_Context
+312:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+333:                 EX_InstanceVariable [CharacterEquipSlotInventory]
+342:             EX_LocalVariable [CallFunc_SlotTypeToIndex_ReturnValue]
+351:             EX_DoubleConst 2
+360:             EX_True
+362: EX_Jump 391
+
+=== Block @ 381 ===
+    Successors: 391 (JumpFalse), 209 (JumpTrue)
+
+381: EX_Jump 116
+116: EX_VirtualFunction Broadcast_PlayDamgeBlocked
+130: EX_Let
+139:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+148:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+157:         EX_InstanceVariable [Instigator]
+166: EX_Let
+175:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+184:     EX_PrimitiveCast 1
+186:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+195: EX_JumpIfNot 391
+200:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 10 ===
+    Successors: 391
+
+10: EX_Let
+19:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+28:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+38: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+47:     EX_Self
+48:     EX_ObjectConst import /Game/Audio/Impact/Metal/hit_metal_Cue->hit_metal_Cue
+57:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+66:     EX_RotationConst 0,0,0
+91:     EX_FloatConst 1
+96:     EX_FloatConst 1
+101:     EX_FloatConst 0
+106:     EX_NoObject
+107:     EX_NoObject
+108:     EX_NoObject
+109:     EX_NoObject
+111: EX_Jump 391
+
+=== Block @ 386 ===
+    Successors: 391 (JumpFalse), 381 (JumpTrue)
+
+386: EX_Jump 367
+367: EX_JumpIfNot 391
+372:     EX_InstanceVariable [RecentlyBlockedAllDamage]
+
+FunctionExport GetDamageResistance
+=== Block @ 0 ===
+    Successors: 123 (JumpFalse), 80 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_RandomFloat_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloat
+28: EX_LetBool
+29:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+38:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+47:         EX_LocalVariable [CallFunc_RandomFloat_ReturnValue]
+56:         EX_DoubleConst 0.1
+66: EX_JumpIfNot 123
+71:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 123 ===
+    Successors: 
+
+123: EX_LocalFinalFunction import /Game/Blueprints/Items/Gear/Item_Gear_ParentBP->Item_Gear_ParentBP_C->GetDamageResistance
+132:     EX_LocalVariable [DamageType]
+141:     EX_LocalVariable [CallFunc_GetDamageResistance_DamageBlockedByArmor]
+151: EX_LetBool
+152:     EX_InstanceVariable [RecentlyBlockedAllDamage]
+161:     EX_False
+162: EX_Let
+171:     EX_LocalOutVariable [DamageBlockedByArmor]
+180:     EX_LocalVariable [CallFunc_GetDamageResistance_DamageBlockedByArmor]
+189: EX_Return
+190:     EX_Nothing
+
+=== Block @ 80 ===
+    Successors: 189
+
+80: EX_LetBool
+81:     EX_InstanceVariable [RecentlyBlockedAllDamage]
+90:     EX_True
+91: EX_Let
+100:     EX_LocalOutVariable [DamageBlockedByArmor]
+109:     EX_DoubleConst 1
+118: EX_Jump 189
+
+FunctionExport Server_OnDamageBlocked
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Helmet_Breacher:386 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Item_Helmet_Breacher
+9:     EX_IntConst 386
+15: EX_Return
+16:     EX_Nothing
+

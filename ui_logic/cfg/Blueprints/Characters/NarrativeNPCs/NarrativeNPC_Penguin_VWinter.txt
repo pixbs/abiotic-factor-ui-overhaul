@@ -1,0 +1,241 @@
+FunctionExport BlendLookAt
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Penguin_VWinter:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_BlendTo]
+9:     EX_LocalVariable [BlendTo]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Force]
+27:     EX_LocalVariable [Force]
+36: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Penguin_VWinter
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NarrativeNPC_Penguin_VWinter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 457 ===
+    Successors: 
+
+457: EX_Return
+458:     EX_Nothing
+
+=== Block @ 133 ===
+    Successors: 184 (JumpFalse), 147 (JumpTrue)
+
+133: EX_JumpIfNot 184
+138:     EX_LocalVariable [K2Node_Event_BlendTo]
+
+=== Block @ 184 ===
+    Successors: 457
+
+184: EX_Context
+185:     EX_InstanceVariable [Timeline_0]
+206:     EX_FinalFunction import /Script/Engine->TimelineComponent->Reverse
+216: EX_Jump 457
+
+=== Block @ 147 ===
+    Successors: 457
+
+147: EX_Context
+148:     EX_InstanceVariable [Timeline_0]
+169:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+179: EX_Jump 457
+
+=== Block @ 374 ===
+    Successors: 457
+
+374: EX_Let
+383:     EX_LocalVariable [K2Node_VariableSet_HeadLookAlpha_ImplicitCast]
+392:     EX_PrimitiveCast 4
+394:         EX_InstanceVariable [HeadLookAlpha]
+403: EX_Let
+412:     EX_Context
+413:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+434:         EX_InstanceVariable [HeadLookAlpha]
+443:     EX_LocalVariable [K2Node_VariableSet_HeadLookAlpha_ImplicitCast]
+452: EX_Jump 457
+
+=== Block @ 10 ===
+    Successors: 457 (JumpFalse), 133 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+20:     EX_Context
+21:         EX_InstanceVariable [LookAtTimeline]
+42:         EX_FinalFunction import /Script/Engine->TimelineComponent->IsPlaying
+52: EX_LetBool
+53:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+62:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+71:         EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+81: EX_LetBool
+82:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+91:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+100:         EX_LocalVariable [K2Node_Event_Force]
+109:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+119: EX_JumpIfNot 457
+124:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 221 ===
+    Successors: 457
+
+221: EX_Jump 457
+
+=== Block @ 226 ===
+    Successors: 457 (JumpFalse), 374 (JumpTrue)
+
+226: EX_Let
+235:     EX_InstanceVariable [HeadLookAlpha]
+244:     EX_InstanceVariable [Timeline_0_NewTrack_0_064DE0F74CBDA4E4CB724EA24DFAAC8A]
+253: EX_LetObj
+254:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+263:     EX_Context
+264:         EX_InstanceVariable [Mesh]
+285:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+295: EX_Let
+304:     EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+313:     EX_DynamicCast import /Game/Models/Characters/NPCs/Penny/AnimBP_Penny_NarrativeNPC->AnimBP_Penny_NarrativeNPC_C
+322:         EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+331: EX_Let
+340:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+349:     EX_PrimitiveCast 1
+351:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+360: EX_JumpIfNot 457
+365:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport SetHeadLookAtDirection
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 75 (JumpFalse), 54 (JumpTrue)
+
+40: EX_JumpIfNot 75
+45:     EX_LocalVariable [ResetToZero]
+
+=== Block @ 35 ===
+    Successors: 485
+
+35: EX_Jump 485
+
+=== Block @ 75 ===
+    Successors: 94 (JumpFalse), 89 (JumpTrue)
+
+75: EX_JumpIfNot 94
+80:     EX_InstanceVariable [NoHeadLook]
+
+=== Block @ 54 ===
+    Successors: 485
+
+54: EX_LocalVirtualFunction BlendLookAt
+67:     EX_False
+68:     EX_True
+70: EX_Jump 485
+
+=== Block @ 94 ===
+    Successors: 485 (JumpFalse), 215 (JumpTrue)
+
+94: EX_LetObj
+95:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+104:     EX_Context
+105:         EX_InstanceVariable [Mesh]
+126:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+136: EX_Let
+145:     EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+154:     EX_DynamicCast import /Game/Models/Characters/NPCs/Penny/AnimBP_Penny_NarrativeNPC->AnimBP_Penny_NarrativeNPC_C
+163:         EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+172: EX_Let
+181:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+190:     EX_PrimitiveCast 1
+192:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+201: EX_JumpIfNot 485
+206:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 89 ===
+    Successors: 485
+
+89: EX_Jump 485
+
+=== Block @ 485 ===
+    Successors: 
+
+485: EX_Return
+486:     EX_Nothing
+
+=== Block @ 215 ===
+    Successors: 469 (JumpFalse), 284 (JumpTrue)
+
+215: EX_LetObj
+216:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+225:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+234:         EX_Self
+235:         EX_IntConst 0
+241: EX_LetBool
+242:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+251:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+260:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+270: EX_JumpIfNot 469
+275:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 469 ===
+    Successors: 485
+
+469: EX_LocalVirtualFunction BlendLookAt
+482:     EX_False
+483:     EX_False
+
+=== Block @ 284 ===
+    Successors: 485
+
+284: EX_LetObj
+285:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+294:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+303:         EX_Self
+304:         EX_IntConst 0
+310: EX_Let
+319:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+328:     EX_Context
+329:         EX_Context
+330:             EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+351:             EX_InstanceVariable [Mesh]
+372:         EX_VirtualFunction GetSocketLocation
+385:             EX_NameConst backpack
+399: EX_Let
+408:     EX_Context
+409:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Penny_Narrative_NPC]
+430:         EX_InstanceVariable [LookAtLocation]
+439:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+448: EX_LocalVirtualFunction BlendLookAt
+461:     EX_True
+462:     EX_False
+464: EX_Jump 485
+
+FunctionExport Timeline_0__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Penguin_VWinter:221 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Penguin_VWinter
+9:     EX_IntConst 221
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Timeline_0__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_Penguin_VWinter:226 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_Penguin_VWinter
+9:     EX_IntConst 226
+15: EX_Return
+16:     EX_Nothing
+

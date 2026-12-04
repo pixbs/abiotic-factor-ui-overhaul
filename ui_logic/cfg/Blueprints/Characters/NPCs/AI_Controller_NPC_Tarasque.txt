@@ -1,0 +1,89 @@
+FunctionExport AdditionalAbilityCheck
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+10:     EX_LocalVirtualFunction GetCurrentCombatTarget
+24: EX_LetBool
+25:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+34:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+43:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+53: EX_LetBool
+54:     EX_LocalOutVariable [Result]
+63:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+72: EX_Return
+73:     EX_Nothing
+
+FunctionExport BT_SetCombatState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->BT_SetCombatState
+9:     EX_LocalVariable [State]
+18:     EX_False
+19:     EX_LocalVariable [CallFunc_BT_SetCombatState_Success]
+29: EX_LetBool
+30:     EX_LocalOutVariable [Success]
+39:     EX_LocalVariable [CallFunc_BT_SetCombatState_Success]
+48: EX_Return
+49:     EX_Nothing
+
+FunctionExport PerformCombatEngage
+=== Block @ 0 ===
+    Successors: 247 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Tarasque]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Tarasque->NPC_Monster_Tarasque_C
+27:         EX_InstanceVariable [MyPawn]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Tarasque]
+65: EX_JumpIfNot 247
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 247 ===
+    Successors: 257
+
+247: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->PerformCombatEngage
+
+=== Block @ 79 ===
+    Successors: 247 (JumpFalse), 115 (JumpTrue)
+
+79: EX_JumpIfNot 247
+84:     EX_Context
+85:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Tarasque]
+106:         EX_InstanceVariable [SlamOnAggro]
+
+=== Block @ 115 ===
+    Successors: 257 (JumpFalse), 158 (JumpTrue)
+
+115: EX_LetBool
+116:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+125:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+134:         EX_InstanceVariable [MyPawn]
+144: EX_JumpIfNot 257
+149:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 257 ===
+    Successors: 
+
+257: EX_Return
+258:     EX_Nothing
+
+=== Block @ 158 ===
+    Successors: 257
+
+158: EX_Context
+159:     EX_InstanceVariable [MyPawn]
+180:     EX_VirtualFunction Broadcast_CombatAbility3
+194: EX_Context
+195:     EX_InstanceVariable [MyPawn]
+216:     EX_LocalVirtualFunction SetAbilityOnCooldown
+229:         EX_ByteConst 3
+231:         EX_False
+232:         EX_DoubleConst 0
+242: EX_Jump 257
+

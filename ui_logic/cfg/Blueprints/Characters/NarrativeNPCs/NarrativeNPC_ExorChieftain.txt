@@ -1,0 +1,193 @@
+FunctionExport DoHitReaction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_ExorChieftain:15 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_ExorChieftain
+9:     EX_IntConst 15
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NarrativeNPC_ExorChieftain
+=== Block @ 0 ===
+    Successors: 70 (Push), 5
+
+0: EX_PushExecutionFlow 70
+
+=== Block @ 70 ===
+    Successors: 
+
+70: EX_Return
+71:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+24:     EX_Self
+25:     EX_StructConst import /Script/Engine->LatentActionInfo
+38:         EX_IntConst -1
+43:         EX_IntConst 1957403381
+48:         EX_NameConst ExecuteUbergraph_NarrativeNPC_ExorChieftain
+61:         EX_Self
+64: EX_PopExecutionFlow
+
+=== Block @ 65 ===
+    Successors: 15
+
+65: EX_Jump 15
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+FunctionExport Local_DoHitReaction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_ExorChieftain:65 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_ExorChieftain
+9:     EX_IntConst 65
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetHeadLookAtDirection
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 75 (JumpFalse), 54 (JumpTrue)
+
+40: EX_JumpIfNot 75
+45:     EX_LocalVariable [ResetToZero]
+
+=== Block @ 35 ===
+    Successors: 485
+
+35: EX_Jump 485
+
+=== Block @ 75 ===
+    Successors: 94 (JumpFalse), 89 (JumpTrue)
+
+75: EX_JumpIfNot 94
+80:     EX_InstanceVariable [NoHeadLook]
+
+=== Block @ 54 ===
+    Successors: 485
+
+54: EX_LocalVirtualFunction BlendLookAt
+67:     EX_False
+68:     EX_True
+70: EX_Jump 485
+
+=== Block @ 94 ===
+    Successors: 485 (JumpFalse), 215 (JumpTrue)
+
+94: EX_LetObj
+95:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+104:     EX_Context
+105:         EX_InstanceVariable [Mesh]
+126:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+136: EX_Let
+145:     EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Narrative_NPC_Exor]
+154:     EX_DynamicCast import /Game/Models/Characters/NPCs/Exor/AnimBP_NarrativeNPC_Exor->AnimBP_NarrativeNPC_Exor_C
+163:         EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+172: EX_Let
+181:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+190:     EX_PrimitiveCast 1
+192:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Narrative_NPC_Exor]
+201: EX_JumpIfNot 485
+206:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 89 ===
+    Successors: 485
+
+89: EX_Jump 485
+
+=== Block @ 485 ===
+    Successors: 
+
+485: EX_Return
+486:     EX_Nothing
+
+=== Block @ 215 ===
+    Successors: 469 (JumpFalse), 284 (JumpTrue)
+
+215: EX_LetObj
+216:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+225:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+234:         EX_Self
+235:         EX_IntConst 0
+241: EX_LetBool
+242:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+251:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+260:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+270: EX_JumpIfNot 469
+275:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 469 ===
+    Successors: 485
+
+469: EX_LocalVirtualFunction BlendLookAt
+482:     EX_False
+483:     EX_False
+
+=== Block @ 284 ===
+    Successors: 485
+
+284: EX_LetObj
+285:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+294:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+303:         EX_Self
+304:         EX_IntConst 0
+310: EX_Let
+319:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+328:     EX_Context
+329:         EX_Context
+330:             EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+351:             EX_InstanceVariable [Mesh]
+372:         EX_VirtualFunction GetSocketLocation
+385:             EX_NameConst backpack
+399: EX_Let
+408:     EX_Context
+409:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_BP_Narrative_NPC_Exor]
+430:         EX_InstanceVariable [LookAtLocation]
+439:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+448: EX_LocalVirtualFunction BlendLookAt
+461:     EX_True
+462:     EX_False
+464: EX_Jump 485
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->UserConstructionScript
+10: EX_Context
+11:     EX_InstanceVariable [Armor]
+32:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+41:         EX_InstanceVariable [Mesh]
+50:         EX_True
+51:         EX_False
+53: EX_Context
+54:     EX_InstanceVariable [Garb]
+75:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+84:         EX_InstanceVariable [Mesh]
+93:         EX_True
+94:         EX_False
+96: EX_Context
+97:     EX_InstanceVariable [Garb2]
+118:     EX_FinalFunction import /Script/Engine->SkinnedMeshComponent->SetLeaderPoseComponent
+127:         EX_InstanceVariable [Mesh]
+136:         EX_True
+137:         EX_False
+139: EX_Return
+140:     EX_Nothing
+

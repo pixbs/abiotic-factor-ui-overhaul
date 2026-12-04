@@ -1,0 +1,125 @@
+FunctionExport DropPackagedItem
+=== Block @ 0 ===
+    Successors: 757 (Push), 5
+
+0: EX_PushExecutionFlow 757
+
+=== Block @ 757 ===
+    Successors: 
+
+757: EX_Return
+758:     EX_Nothing
+
+=== Block @ 65 ===
+    Successors: 191 (Push), 108
+
+65: EX_Context
+66:     EX_InstanceVariable [FurnitureMesh]
+87:     EX_VirtualFunction SetCollisionEnabled
+100:         EX_ByteConst 0
+103: EX_PushExecutionFlow 191
+
+=== Block @ 64 ===
+    Successors: 
+
+64: EX_PopExecutionFlow
+
+=== Block @ 191 ===
+    Successors: 
+
+191: EX_LetBool
+192:     EX_InstanceVariable [HasBeenPackagedUp]
+201:     EX_True
+202: EX_PopExecutionFlow
+
+=== Block @ 203 ===
+    Successors: 
+
+203: EX_Let
+212:     EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+221:     EX_Context
+222:         EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+243:         EX_LocalVirtualFunction CreateDefaultChangeableData
+256:             EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+265:             EX_IntConst 1
+270:             EX_StructConst import /Script/AbioticFactor->TextureVariantRowHandle
+283:                 EX_NameConst None
+297:             EX_LocalVariable [Temp_struct_Variable]
+306:             EX_Self
+308: EX_Let
+317:     EX_LocalVariable [CallFunc_GetPackageDropLocation_ReturnValue]
+326:     EX_LocalVirtualFunction GetPackageDropLocation
+340: EX_Let
+349:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+358:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+367:         EX_LocalVariable [CallFunc_GetPackageDropLocation_ReturnValue]
+376:         EX_RotationConst 0,0,0
+401:         EX_VectorConst 1,1,1
+427: EX_LetObj
+428:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+437:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+446:         EX_Self
+447:         EX_ObjectConst import /Game/Blueprints/Items/Abiotic_Item_Dropped->Abiotic_Item_Dropped_C
+456:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+465:         EX_ByteConst 2
+467:         EX_NoObject
+468:         EX_ByteConst 0
+471: EX_Context
+472:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+493:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+502:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+511:         EX_NameConst ItemDataRow
+524:         EX_LocalVariable [ScrapItem]
+534: EX_Context
+535:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+556:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+565:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+574:         EX_NameConst ChangeableData
+587:         EX_LocalVariable [CallFunc_CreateDefaultChangeableData_ReturnValue]
+597: EX_Let
+606:     EX_LocalVariable [CallFunc_GetPackageDropLocation_ReturnValue]
+615:     EX_LocalVirtualFunction GetPackageDropLocation
+629: EX_Let
+638:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+647:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+656:         EX_LocalVariable [CallFunc_GetPackageDropLocation_ReturnValue]
+665:         EX_RotationConst 0,0,0
+690:         EX_VectorConst 1,1,1
+716: EX_LetObj
+717:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+726:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+735:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+744:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+753:         EX_ByteConst 0
+756: EX_PopExecutionFlow
+
+=== Block @ 190 ===
+    Successors: 
+
+190: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 65 (JumpFalse), 64 (JumpTrue)
+
+5: EX_Let
+14:     EX_LocalVariable [ScrapItem]
+23:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+36:         EX_NameConst scrap_tech
+50: EX_JumpIfNot 65
+55:     EX_InstanceVariable [HasBeenPackagedUp]
+
+=== Block @ 108 ===
+    Successors: 203 (JumpFalse), 190 (JumpTrue)
+
+108: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+117:     EX_LocalVariable [ScrapItem]
+126:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+135:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+145: EX_LetBool
+146:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+155:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+164:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+173:         EX_ByteConst 0
+176: EX_JumpIfNot 203
+181:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+

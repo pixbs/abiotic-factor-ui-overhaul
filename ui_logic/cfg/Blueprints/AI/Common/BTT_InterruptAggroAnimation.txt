@@ -1,0 +1,110 @@
+FunctionExport ExecuteUbergraph_BTT_InterruptAggroAnimation
+=== Block @ 0 ===
+    Successors: 435 (Push), 5
+
+0: EX_PushExecutionFlow 435
+
+=== Block @ 435 ===
+    Successors: 
+
+435: EX_Return
+436:     EX_Nothing
+
+=== Block @ 109 ===
+    Successors: 
+
+109: EX_LetObj
+110:     EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+119:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_SoftObjectReferenceToObject
+128:         EX_Context
+129:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+150:             EX_InstanceVariable [AggroAnimation]
+160: EX_Let
+169:     EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+178:     EX_DynamicCast import /Script/Engine->AnimMontage
+187:         EX_LocalVariable [CallFunc_Conv_SoftObjectReferenceToObject_ReturnValue]
+196: EX_Let
+205:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+214:     EX_PrimitiveCast 1
+216:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+225: EX_Context
+226:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+247:     EX_VirtualFunction StopAnimMontage
+260:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+270: EX_LetBool
+271:     EX_Context
+272:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+293:         EX_InstanceVariable [LockedInPlaceMontage]
+302:     EX_False
+303: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+312:     EX_True
+314: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+24:     EX_True
+26: EX_PopExecutionFlow
+
+=== Block @ 394 ===
+    Successors: 15 (JumpFalse), 430 (JumpTrue)
+
+394: EX_JumpIfNot 15
+399:     EX_Context
+400:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+421:         EX_InstanceVariable [CanInterruptAggroAnim]
+
+=== Block @ 430 ===
+    Successors: 109 (Push), 32
+
+430: EX_Jump 27
+27: EX_PushExecutionFlow 109
+
+=== Block @ 315 ===
+    Successors: 15 (JumpFalse), 394 (JumpTrue)
+
+315: EX_Let
+324:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+333:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+342:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+351: EX_Let
+360:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+369:     EX_PrimitiveCast 1
+371:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+380: EX_JumpIfNot 15
+385:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 32 ===
+    Successors: 
+
+32: EX_LetObj
+33:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+42:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+51:         EX_LocalVariable [K2Node_Event_OwnerController]
+61: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsBool
+70:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+79:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+92:         EX_NameConst RecentlyTakenDamage
+106:     EX_True
+108: EX_PopExecutionFlow
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_InterruptAggroAnimation:315 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_InterruptAggroAnimation
+45:     EX_IntConst 315
+51: EX_Return
+52:     EX_Nothing
+

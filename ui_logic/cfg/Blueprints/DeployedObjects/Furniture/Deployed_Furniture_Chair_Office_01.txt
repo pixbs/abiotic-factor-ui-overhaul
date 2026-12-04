@@ -1,0 +1,589 @@
+FunctionExport Broadcast_SpinChair
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:15 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+9:     EX_IntConst 15
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CanLongInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport CheckForWorldPlacedChair
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+=== Block @ 0 ===
+    Successors: 1620 (Push), 5
+
+0: EX_PushExecutionFlow 1620
+
+=== Block @ 1620 ===
+    Successors: 
+
+1620: EX_Return
+1621:     EX_Nothing
+
+=== Block @ 365 ===
+    Successors: 428 (JumpTrue)
+
+365: EX_LetObj
+366:     EX_LocalVariable [CallFunc_SpawnReplacementChair_ReturnValue]
+375:     EX_LocalVirtualFunction SpawnReplacementChair
+389: EX_LetBool
+390:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+399:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+408:         EX_LocalVariable [CallFunc_SpawnReplacementChair_ReturnValue]
+418: EX_PopExecutionFlowIfNot
+419:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 240 ===
+    Successors: 301 (JumpTrue)
+
+240: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->InteractWith_A
+249:     EX_LocalVariable [K2Node_Event_InteractingCharacter_1]
+258:     EX_LocalVariable [K2Node_Event_ComponentUsed]
+268: EX_LocalVirtualFunction AreSeatsFull?
+281:     EX_LocalVariable [CallFunc_AreSeatsFull__Full]
+291: EX_PopExecutionFlowIfNot
+292:     EX_LocalVariable [CallFunc_AreSeatsFull__Full]
+
+=== Block @ 301 ===
+    Successors: 499 (JumpFalse), 364 (JumpTrue)
+
+301: EX_LetObj
+302:     EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+311:     EX_FinalFunction import /Script/Engine->Actor->GetAttachParentActor
+321: EX_LetBool
+322:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+331:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+340:         EX_LocalVariable [CallFunc_GetAttachParentActor_ReturnValue]
+350: EX_JumpIfNot 499
+355:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 499 ===
+    Successors: 
+
+499: EX_FinalFunction import /Script/Engine->Actor->SetActorEnableCollision
+508:     EX_False
+510: EX_Let
+519:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+528:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+538: EX_Let
+547:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+556:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+565:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+574:         EX_VectorConst 0,0,100
+600: EX_Let
+609:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+618:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+627:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+636:         EX_RotationConst 0,0,0
+661:         EX_VectorConst 1,1,1
+687: EX_LetObj
+688:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+697:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+706:         EX_Self
+707:         EX_InstanceVariable [ChairPawnClass]
+716:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+725:         EX_ByteConst 1
+727:         EX_LocalVariable [K2Node_Event_InteractingCharacter_1]
+736:         EX_ByteConst 1
+739: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+748:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+757:     EX_NameConst LinkedFurniture
+770:     EX_Self
+772: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+781:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+790:     EX_NameConst Instigator
+803:     EX_LocalVariable [K2Node_Event_InteractingCharacter_1]
+813: EX_Let
+822:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+831:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+841: EX_Let
+850:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+859:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+868:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+877:         EX_VectorConst 0,0,100
+903: EX_Let
+912:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+921:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+930:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+939:         EX_RotationConst 0,0,0
+964:         EX_VectorConst 1,1,1
+990: EX_LetObj
+991:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1000:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+1009:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+1018:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1027:         EX_ByteConst 1
+1030: EX_FinalFunction import /Script/Engine->Actor->SetActorEnableCollision
+1039:     EX_True
+1041: EX_Context
+1042:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+1063:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Clear
+1072:         EX_InstanceVariable [ParentSupports]
+1082: EX_PopExecutionFlow
+
+=== Block @ 364 ===
+    Successors: 
+
+364: EX_PopExecutionFlow
+
+=== Block @ 428 ===
+    Successors: 
+
+428: EX_FinalFunction import /Script/Engine->Actor->SetActorEnableCollision
+437:     EX_False
+439: EX_Context
+440:     EX_InterfaceContext
+441:         EX_LocalVariable [CallFunc_SpawnReplacementChair_ReturnValue]
+462:     EX_LocalVirtualFunction InteractWith_A
+475:         EX_LocalVariable [K2Node_Event_InteractingCharacter_1]
+484:         EX_LocalVariable [K2Node_Event_ComponentUsed]
+494: EX_Jump 48
+48: EX_LetObj
+49:     EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+58:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetGameInstanceSubsystem
+67:         EX_Self
+68:         EX_ObjectConst import /Script/AbioticFactor->AnalyticsSubsystem
+78: EX_Context
+79:     EX_LocalVariable [CallFunc_GetGameInstanceSubsystem_ReturnValue]
+100:     EX_FinalFunction import /Script/AbioticFactor->AnalyticsSubsystem->TriggerGenericEvent
+109:         EX_StringConst PlayerEvent:EnteredChair
+135:         EX_IntConst 1
+141: EX_LocalVirtualFunction DestroyDeployable
+154:     EX_True
+155:     EX_IntConst 0
+160:     EX_False
+161:     EX_VectorConst 0,0,0
+187: EX_PopExecutionFlow
+
+=== Block @ 1398 ===
+    Successors: 
+
+1398: EX_FinalFunction import /Script/Engine->Actor->SetActorEnableCollision
+1407:     EX_False
+1409: EX_LetBool
+1410:     EX_InstanceVariable [NoSave]
+1419:     EX_False
+1420: EX_Jump 1288
+1288: EX_LocalVirtualFunction DestroyDeployable
+1301:     EX_True
+1302:     EX_IntConst 0
+1307:     EX_False
+1308:     EX_VectorConst 0,0,0
+1334: EX_PopExecutionFlow
+
+=== Block @ 1461 ===
+    Successors: 1398 (JumpTrue)
+
+1461: EX_Jump 1335
+1335: EX_LetObj
+1336:     EX_LocalVariable [CallFunc_SpawnReplacementChair_ReturnValue_1]
+1345:     EX_LocalVirtualFunction SpawnReplacementChair
+1359: EX_LetBool
+1360:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+1369:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+1378:         EX_LocalVariable [CallFunc_SpawnReplacementChair_ReturnValue_1]
+1388: EX_PopExecutionFlowIfNot
+1389:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 1609 ===
+    Successors: 
+
+1609: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->ReceiveDestroyed
+1619: EX_PopExecutionFlow
+
+=== Block @ 1597 ===
+    Successors: 
+
+1597: EX_LetBool
+1598:     EX_InstanceVariable [NoSave]
+1607:     EX_False
+1608: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Context
+16:     EX_InstanceVariable [SpinChairTimeline]
+37:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+47: EX_PopExecutionFlow
+
+=== Block @ 188 ===
+    Successors: 365 (JumpFalse), 240 (JumpTrue)
+
+188: EX_LetBool
+189:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+198:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+207:         EX_InstanceVariable [DeployedByPlayer]
+216:         EX_InstanceVariable [bAlwaysRelevant]
+226: EX_JumpIfNot 365
+231:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1083 ===
+    Successors: 
+
+1083: EX_PopExecutionFlow
+
+=== Block @ 1466 ===
+    Successors: 
+
+1466: EX_PopExecutionFlow
+
+=== Block @ 1468 ===
+    Successors: 1609 (Push), 1473
+
+1468: EX_PushExecutionFlow 1609
+
+=== Block @ 1430 ===
+    Successors: 1461 (JumpTrue)
+
+1430: EX_LetBool
+1431:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1440:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1449:         EX_Self
+1451: EX_PopExecutionFlowIfNot
+1452:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 1467 ===
+    Successors: 
+
+1467: EX_PopExecutionFlow
+
+=== Block @ 1425 ===
+    Successors: 
+
+1425: EX_Jump 1084
+1084: EX_Let
+1093:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1102:     EX_PrimitiveCast 4
+1104:         EX_InstanceVariable [SpinChairTimeline_NewTrack_0_5DD43E714E18FDB87F0D12B32F5963E7]
+1113: EX_Let
+1122:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1131:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1140:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1149:         EX_DoubleConst 4
+1159: EX_Let
+1168:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+1177:     EX_PrimitiveCast 3
+1179:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1188: EX_Let
+1197:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1206:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+1215:         EX_FloatConst 0
+1220:         EX_FloatConst 0
+1225:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+1235: EX_Context
+1236:     EX_InstanceVariable [ChairTop]
+1257:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_AddRelativeRotation
+1266:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1275:         EX_False
+1276:         EX_LocalVariable [CallFunc_K2_AddRelativeRotation_SweepHitResult]
+1285:         EX_False
+1287: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1473 ===
+    Successors: 1597 (JumpTrue)
+
+1473: EX_LetBool
+1474:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+1483:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1492:         EX_InstanceVariable [DeployedByPlayer]
+1501:         EX_InstanceVariable [bAlwaysRelevant]
+1511: EX_LetBool
+1512:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_2]
+1521:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1530:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+1539:         EX_InstanceVariable [NoSave]
+1549: EX_LetBool
+1550:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_3]
+1559:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1568:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_2]
+1577:         EX_InstanceVariable [DeployableDestroyed]
+1587: EX_PopExecutionFlowIfNot
+1588:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_3]
+
+FunctionExport GetHighlightComponents
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_SetArray
+1:     EX_LocalVariable [K2Node_MakeArray_Array]
+10:     EX_InstanceVariable [FurnitureMesh]
+19:     EX_InstanceVariable [ChairTop]
+29: EX_Let
+38:     EX_LocalOutVariable [Components]
+47:     EX_LocalVariable [K2Node_MakeArray_Array]
+56: EX_LetBool
+57:     EX_LocalOutVariable [DontHighlightPowerCord]
+66:     EX_False
+67: EX_Return
+68:     EX_Nothing
+
+FunctionExport GetSaveClass
+=== Block @ 0 ===
+    Successors: 81 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 81
+5:     EX_InstanceVariable [bAlwaysRelevant]
+
+=== Block @ 81 ===
+    Successors: 
+
+81: EX_LetObj
+82:     EX_LocalVariable [CallFunc_GetSaveClass_ReturnValue]
+91:     EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->GetSaveClass
+101: EX_LetObj
+102:     EX_LocalOutVariable [ReturnValue]
+111:     EX_LocalVariable [CallFunc_GetSaveClass_ReturnValue]
+120: EX_Return
+121:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 14 ===
+    Successors: 81 (JumpFalse), 57 (JumpTrue)
+
+14: EX_LetBool
+15:     EX_LocalVariable [CallFunc_IsValidClass_ReturnValue]
+24:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValidClass
+33:         EX_InstanceVariable [ReplacementVersion]
+43: EX_JumpIfNot 81
+48:     EX_LocalVariable [CallFunc_IsValidClass_ReturnValue]
+
+=== Block @ 57 ===
+    Successors: 120
+
+57: EX_LetObj
+58:     EX_LocalOutVariable [ReturnValue]
+67:     EX_InstanceVariable [ReplacementVersion]
+76: EX_Jump 120
+
+FunctionExport GetSeatAttachComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_InstanceVariable [ChairTop]
+19: EX_Return
+20:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:188 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter_1]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+45:     EX_IntConst 188
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport LongInteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1083 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+27:     EX_IntConst 1083
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport PushFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1466 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Chair]
+9:     EX_LocalVariable [Chair]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+27:     EX_IntConst 1466
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveDestroyed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1468 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+9:     EX_IntConst 1468
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_RevertChairClass
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1430 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+9:     EX_IntConst 1430
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SitLocationParent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalOutVariable [ParentComponent]
+10:     EX_InstanceVariable [ChairTop]
+19: EX_Return
+20:     EX_Nothing
+
+FunctionExport SpawnReplacementChair
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [TempChangeable]
+18:     EX_InstanceVariable [ChangeableData]
+27: EX_Let
+36:     EX_LocalVariable [CallFunc_NewGuid_ReturnValue]
+45:     EX_CallMath import /Script/Engine->KismetGuidLibrary->NewGuid
+55: EX_Let
+64:     EX_LocalVariable [CallFunc_Conv_GuidToString_ReturnValue]
+73:     EX_CallMath import /Script/Engine->KismetGuidLibrary->Conv_GuidToString
+82:         EX_LocalVariable [CallFunc_NewGuid_ReturnValue]
+92: EX_Let
+101:     EX_StructMemberContext [AssetID]
+110:         EX_LocalVariable [TempChangeable]
+119:     EX_LocalVariable [CallFunc_Conv_GuidToString_ReturnValue]
+128: EX_Let
+137:     EX_LocalVariable [CallFunc_GetActorScale3D_ReturnValue]
+146:     EX_FinalFunction import /Script/Engine->Actor->GetActorScale3D
+156: EX_Let
+165:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+174:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+184: EX_Let
+193:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+202:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+212: EX_Let
+221:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+230:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+239:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+248:         EX_VectorConst 0,0,5
+274: EX_Let
+283:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+292:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+301:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+310:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+319:         EX_LocalVariable [CallFunc_GetActorScale3D_ReturnValue]
+329: EX_LetObj
+330:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+339:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+348:         EX_Self
+349:         EX_InstanceVariable [ReplacementVersion]
+358:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+367:         EX_ByteConst 1
+369:         EX_NoObject
+370:         EX_ByteConst 2
+373: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+382:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+391:     EX_NameConst DefaultBreakChanceOnPackage
+404:     EX_InstanceVariable [DefaultBreakChanceOnPackage]
+414: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetBoolPropertyByName
+423:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+432:     EX_NameConst IgnoreSupports
+445:     EX_InstanceVariable [IgnoreSupports]
+455: EX_Context
+456:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+477:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+486:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+495:         EX_NameConst ChangeableData
+508:         EX_InstanceVariable [ChangeableData]
+518: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetBoolPropertyByName
+527:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+536:     EX_NameConst DeployedByPlayer
+549:     EX_True
+551: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetStringPropertyByName
+560:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+569:     EX_NameConst SpawnedAssetID
+582:     EX_StructMemberContext [AssetID]
+591:         EX_LocalVariable [TempChangeable]
+601: EX_Context
+602:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+623:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->SetArrayPropertyByName
+632:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+641:         EX_NameConst Supports
+654:         EX_InstanceVariable [Supports]
+664: EX_Let
+673:     EX_LocalVariable [CallFunc_GetActorScale3D_ReturnValue]
+682:     EX_FinalFunction import /Script/Engine->Actor->GetActorScale3D
+692: EX_Let
+701:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+710:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+720: EX_Let
+729:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+738:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+748: EX_Let
+757:     EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+766:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_VectorVector
+775:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+784:         EX_VectorConst 0,0,5
+810: EX_Let
+819:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+828:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+837:         EX_LocalVariable [CallFunc_Add_VectorVector_ReturnValue]
+846:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+855:         EX_LocalVariable [CallFunc_GetActorScale3D_ReturnValue]
+865: EX_LetObj
+866:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+875:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+884:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+893:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+902:         EX_ByteConst 2
+905: EX_Context
+906:     EX_Context
+907:         EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+928:         EX_InstanceVariable [ChairTop]
+949:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeRotation
+958:         EX_Context
+959:             EX_InstanceVariable [ChairTop]
+980:             EX_InstanceVariable [RelativeRotation]
+989:         EX_False
+990:         EX_LocalVariable [CallFunc_K2_SetRelativeRotation_SweepHitResult]
+999:         EX_False
+1001: EX_LetObj
+1002:     EX_LocalOutVariable [ReturnValue]
+1011:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1020: EX_Return
+1021:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport SpinChairTimeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1467 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+9:     EX_IntConst 1467
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SpinChairTimeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Furniture_Chair_Office_01:1425 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Furniture_Chair_Office_01
+9:     EX_IntConst 1425
+15: EX_Return
+16:     EX_Nothing
+

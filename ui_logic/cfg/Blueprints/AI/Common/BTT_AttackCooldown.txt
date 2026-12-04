@@ -1,0 +1,111 @@
+FunctionExport ExecuteUbergraph_BTT_AttackCooldown
+=== Block @ 0 ===
+    Successors: 551 (Push), 5
+
+0: EX_PushExecutionFlow 551
+
+=== Block @ 551 ===
+    Successors: 
+
+551: EX_Return
+552:     EX_Nothing
+
+=== Block @ 102 ===
+    Successors: ExecuteUbergraph_BTT_AttackCooldown:15 (Latent), 550
+
+102: EX_Let
+111:     EX_LocalVariable [CallFunc_GetNearbyCombatTargets_ReturnValue]
+120:     EX_Context
+121:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+142:         EX_LocalVirtualFunction GetNearbyCombatTargets
+155:             EX_InstanceVariable [Distance]
+165: EX_Let
+174:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+183:     EX_Context
+184:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+205:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+214:             EX_LocalVariable [CallFunc_GetNearbyCombatTargets_ReturnValue]
+224: EX_Context
+225:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+246:     EX_LocalVirtualFunction GetDifficultyPerceivedPlayers
+259:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+268:         EX_Self
+269:         EX_LocalVariable [CallFunc_GetDifficultyPerceivedPlayers_Players]
+279: EX_Let
+288:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+297:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+306:         EX_InstanceVariable [PlayersA]
+316: EX_Let
+325:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+334:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+343:         EX_InstanceVariable [PlayersB]
+353: EX_Let
+362:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_2]
+371:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+380:         EX_LocalVariable [CallFunc_GetDifficultyPerceivedPlayers_Players]
+390: EX_Let
+399:     EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+408:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+417:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_2]
+426:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+435:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue_1]
+444:         EX_InstanceVariable [DelayA]
+453:         EX_InstanceVariable [DelayB]
+463: EX_Let
+472:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+481:     EX_PrimitiveCast 3
+483:         EX_LocalVariable [CallFunc_MapRangeClamped_ReturnValue]
+492: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+501:     EX_Self
+502:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+511:     EX_StructConst import /Script/Engine->LatentActionInfo
+524:         EX_SkipOffsetConst 15
+529:         EX_IntConst -1708786621
+534:         EX_NameConst ExecuteUbergraph_BTT_AttackCooldown
+547:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+24:     EX_True
+26: EX_PopExecutionFlow
+
+=== Block @ 27 ===
+    Successors: 102 (JumpTrue)
+
+27: EX_Let
+36:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+45:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+54:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+63: EX_Let
+72:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+81:     EX_PrimitiveCast 1
+83:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+92: EX_PopExecutionFlowIfNot
+93:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 550 ===
+    Successors: 
+
+550: EX_PopExecutionFlow
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_AttackCooldown:27 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_AttackCooldown
+45:     EX_IntConst 27
+51: EX_Return
+52:     EX_Nothing
+

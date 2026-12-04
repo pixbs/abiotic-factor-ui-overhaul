@@ -1,0 +1,68 @@
+FunctionExport ExecuteUbergraph_Deployed_Inhibitor_RadioScrambler
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 
+
+10: EX_Context
+11:     EX_InstanceVariable [Audio]
+32:     EX_VirtualFunction Stop
+46: EX_Jump 300
+300: EX_Return
+301:     EX_Nothing
+
+=== Block @ 295 ===
+    Successors: 300
+
+295: EX_Jump 51
+51: EX_Context
+52:     EX_InstanceVariable [Audio]
+73:     EX_VirtualFunction Play
+86:         EX_FloatConst 0
+92: EX_Jump 300
+
+=== Block @ 97 ===
+    Successors: 10 (JumpFalse), 295 (JumpTrue)
+
+97: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_Spawn_Inhibitor_ParentBP->Deployed_Spawn_Inhibitor_ParentBP_C->TogglePowerFX
+107: EX_LocalVirtualFunction IsPowered
+120:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+130: EX_LetObj
+131:     EX_LocalVariable [Temp_object_Variable]
+140:     EX_ObjectConst import /Game/Models/Items/Deployable/M_Inhibitor_RadioScrambler_ON->M_Inhibitor_RadioScrambler_ON
+149: EX_LetObj
+150:     EX_LocalVariable [Temp_object_Variable_1]
+159:     EX_ObjectConst import /Game/Models/Items/Deployable/M_Inhibitor_RadioScrambler->M_Inhibitor_RadioScrambler
+168: EX_LetBool
+169:     EX_LocalVariable [Temp_bool_Variable]
+178:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+187: EX_Context
+188:     EX_InstanceVariable [FurnitureMesh]
+209:     EX_VirtualFunction SetMaterial
+222:         EX_IntConst 0
+227:         EX_SwitchValue
+234:             EX_LocalVariable [Temp_bool_Variable]
+227:             case 0:
+243:                 EX_False
+248:                 EX_LocalVariable [Temp_object_Variable_1]
+227:             case 1:
+257:                 EX_True
+262:                 EX_LocalVariable [Temp_object_Variable]
+227:             default:
+271:                 EX_LocalVariable [K2Node_Select_Default]
+281: EX_JumpIfNot 10
+286:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_Inhibitor_RadioScrambler:97 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_Inhibitor_RadioScrambler
+9:     EX_IntConst 97
+15: EX_Return
+16:     EX_Nothing
+

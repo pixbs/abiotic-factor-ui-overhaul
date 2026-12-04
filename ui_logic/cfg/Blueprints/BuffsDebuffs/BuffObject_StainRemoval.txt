@@ -1,0 +1,121 @@
+FunctionExport ExecuteUbergraph_BuffObject_StainRemoval
+=== Block @ 0 ===
+    Successors: 545 (Push), 5
+
+0: EX_PushExecutionFlow 545
+
+=== Block @ 545 ===
+    Successors: 
+
+545: EX_Return
+546:     EX_Nothing
+
+=== Block @ 118 ===
+    Successors: 382 (Push), 123
+
+118: EX_PushExecutionFlow 382
+
+=== Block @ 382 ===
+    Successors: 534 (JumpTrue)
+
+382: EX_Context
+383:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+404:     EX_LocalVirtualFunction SetNewStainValue
+417:         EX_DoubleConst -20
+426:         EX_StructMemberContext [BloodyType_5_DAF915F04E00A23A4587C18100AC6C13]
+435:             EX_Context
+436:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+457:                 EX_InstanceVariable [BloodStainsData]
+466:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+475:         EX_False
+476:         EX_LocalVariable [CallFunc_SetNewStainValue_New_Stain_Level]
+486: EX_LetBool
+487:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+496:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+505:         EX_LocalVariable [CallFunc_SetNewStainValue_New_Stain_Level]
+514:         EX_DoubleConst 0
+524: EX_PopExecutionFlowIfNot
+525:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 286 ===
+    Successors: 
+
+286: EX_LetBool
+287:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+296:     EX_Context
+297:         EX_Context
+298:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+319:             EX_InstanceVariable [BuffDebuffComponent]
+340:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+349:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+362:                 EX_NameConst Debuff_Stinky
+376:             EX_True
+377:             EX_ByteConst 0
+379:             EX_False
+381: EX_PopExecutionFlow
+
+=== Block @ 534 ===
+    Successors: 
+
+534: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+544: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 118 (JumpTrue)
+
+15: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+24:     EX_LocalVariable [K2Node_Event_Character]
+33:     EX_LocalVariable [K2Node_Event_Stack]
+43: EX_Let
+52:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+61:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+70:         EX_LocalVariable [K2Node_Event_Character]
+79: EX_Let
+88:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+97:     EX_PrimitiveCast 1
+99:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+108: EX_PopExecutionFlowIfNot
+109:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 123 ===
+    Successors: 286 (JumpTrue)
+
+123: EX_Let
+132:     EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+141:     EX_Context
+142:         EX_Context
+143:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+164:             EX_InstanceVariable [BuffDebuffComponent]
+185:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuff
+194:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+207:                 EX_NameConst Debuff_Stinky
+221:             EX_False
+222:             EX_ByteConst 0
+225: EX_LetBool
+226:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+235:     EX_Context
+236:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+257:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+266:             EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+276: EX_PopExecutionFlowIfNot
+277:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_StainRemoval:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_StainRemoval
+45:     EX_IntConst 15
+51: EX_Return
+52:     EX_Nothing
+

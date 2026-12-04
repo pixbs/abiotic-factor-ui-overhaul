@@ -1,0 +1,261 @@
+FunctionExport Can Use_Secondary
+=== Block @ 0 ===
+    Successors: 142 (JumpFalse), 104 (JumpTrue)
+
+0: EX_LocalVirtualFunction IsItemUseOnCooldown
+13:     EX_LocalVariable [CallFunc_IsItemUseOnCooldown_OnCooldown]
+23: EX_LetBool
+24:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+33:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+42:         EX_LocalVariable [CallFunc_IsItemUseOnCooldown_OnCooldown]
+52: EX_LetBool
+53:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+62:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+71:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+80:         EX_InstanceVariable [Equipped]
+90: EX_JumpIfNot 142
+95:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 142 ===
+    Successors: 
+
+142: EX_LocalVirtualFunction TryAutoSecondary
+156: EX_LetBool
+157:     EX_LocalOutVariable [Can Use]
+166:     EX_False
+167: EX_LetObj
+168:     EX_LocalOutVariable [TargetActor]
+177:     EX_NoObject
+178: EX_LetBool
+179:     EX_LocalOutVariable [OverrideLogic]
+188:     EX_False
+189: EX_Return
+190:     EX_Nothing
+
+=== Block @ 104 ===
+    Successors: 189
+
+104: EX_LetBool
+105:     EX_LocalOutVariable [Can Use]
+114:     EX_True
+115: EX_LetObj
+116:     EX_LocalOutVariable [TargetActor]
+125:     EX_NoObject
+126: EX_LetBool
+127:     EX_LocalOutVariable [OverrideLogic]
+136:     EX_False
+137: EX_Jump 189
+
+FunctionExport ExecuteUbergraph_Item_Offhand_ParryKnife
+=== Block @ 0 ===
+    Successors: 918 (Push), 5
+
+0: EX_PushExecutionFlow 918
+
+=== Block @ 918 ===
+    Successors: 
+
+918: EX_Return
+919:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetBool
+16:     EX_Context
+17:         EX_InstanceVariable [CurrentOwner]
+38:         EX_InstanceVariable [Parrying]
+47:     EX_False
+48: EX_PopExecutionFlow
+
+=== Block @ 469 ===
+    Successors: 592 (JumpTrue)
+
+469: EX_LetBool
+470:     EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+479:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+488:         EX_Context
+489:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+510:             EX_InstanceVariable [CharacterSize]
+519:         EX_ByteConst 3
+522: EX_LetBool
+523:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+532:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+541:         EX_LocalVariable [CallFunc_NotEqual_ByteByte_ReturnValue]
+550:         EX_Context
+551:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+572:             EX_InstanceVariable [PerformingMeleeAttack]
+582: EX_PopExecutionFlowIfNot
+583:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 592 ===
+    Successors: 
+
+592: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+601:     EX_LocalVariable [K2Node_Event_Hit]
+610:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+619:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+628:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+637:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+646:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+655:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+664:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+673:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+682:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+691:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+700:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+709:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+718:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+727:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+736:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+745:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+754:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+763:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+773: EX_Context
+774:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+795:     EX_LocalVirtualFunction ApplyParry
+808:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+817:         EX_InstanceVariable [CurrentOwner]
+827: EX_PopExecutionFlow
+
+=== Block @ 141 ===
+    Successors: 
+
+141: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->ReceiveEndPlay
+150:     EX_LocalVariable [K2Node_Event_EndPlayReason]
+160: EX_LetBool
+161:     EX_Context
+162:         EX_InstanceVariable [CurrentOwner]
+183:         EX_InstanceVariable [Parrying]
+192:     EX_False
+193: EX_PopExecutionFlow
+
+=== Block @ 194 ===
+    Successors: 469 (JumpTrue)
+
+194: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Item_Offhand_ParentBP->Item_Offhand_ParentBP_C->Server_OnMeleeHit
+203:     EX_LocalVariable [K2Node_Event_Hit]
+213: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+222:     EX_LocalVariable [K2Node_Event_Hit]
+231:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+240:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+249:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+258:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+267:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+276:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+285:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+294:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+303:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+312:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+321:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+330:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+339:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+348:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+357:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+366:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+375:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+384:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+394: EX_Let
+403:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+412:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+421:         EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+430: EX_Let
+439:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+448:     EX_PrimitiveCast 1
+450:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+459: EX_PopExecutionFlowIfNot
+460:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 876 ===
+    Successors: ExecuteUbergraph_Item_Offhand_ParryKnife:15 (Latent), 140
+
+876: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->Use Item_Secondary
+885:     EX_LocalVariable [K2Node_Event_UsingCharacter_1]
+894:     EX_LocalVariable [K2Node_Event_Transform]
+903:     EX_LocalVariable [K2Node_Event_TargetActor_1]
+913: EX_Jump 49
+49: EX_LetBool
+50:     EX_Context
+51:         EX_InstanceVariable [CurrentOwner]
+72:         EX_InstanceVariable [Parrying]
+81:     EX_True
+82: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+91:     EX_Self
+92:     EX_InstanceVariable [ParryWindow]
+101:     EX_StructConst import /Script/Engine->LatentActionInfo
+114:         EX_SkipOffsetConst 15
+119:         EX_IntConst -657827533
+124:         EX_NameConst ExecuteUbergraph_Item_Offhand_ParryKnife
+137:         EX_Self
+
+=== Block @ 843 ===
+    Successors: 
+
+843: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->UseItemSecondary_LocalFX
+852:     EX_LocalVariable [K2Node_Event_UsingCharacter]
+861:     EX_LocalVariable [K2Node_Event_TargetActor]
+871: EX_Jump 828
+828: EX_LocalVirtualFunction Local_DoMeleeAttack_Event
+842: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 140 ===
+    Successors: 
+
+140: EX_PopExecutionFlow
+
+FunctionExport ReceiveEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Offhand_ParryKnife:141 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_EndPlayReason]
+9:     EX_LocalVariable [EndPlayReason]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Offhand_ParryKnife
+27:     EX_IntConst 141
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnMeleeHit
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Offhand_ParryKnife:194 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit]
+9:     EX_LocalOutVariable [Hit]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Offhand_ParryKnife
+27:     EX_IntConst 194
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Use Item_Secondary
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Offhand_ParryKnife:876 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter_1]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Transform]
+27:     EX_LocalVariable [Transform]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor_1]
+45:     EX_LocalVariable [TargetActor]
+54: EX_LocalFinalFunction ExecuteUbergraph_Item_Offhand_ParryKnife
+63:     EX_IntConst 876
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport UseItemSecondary_LocalFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Offhand_ParryKnife:843 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_UsingCharacter]
+9:     EX_LocalVariable [UsingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_TargetActor]
+27:     EX_LocalVariable [TargetActor]
+36: EX_LocalFinalFunction ExecuteUbergraph_Item_Offhand_ParryKnife
+45:     EX_IntConst 843
+51: EX_Return
+52:     EX_Nothing
+

@@ -1,0 +1,458 @@
+FunctionExport BuffsChanged
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1744 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_BuffDebuffRowHandle]
+9:     EX_LocalVariable [BuffDebuffRowHandle]
+18: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+27:     EX_IntConst 1744
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Colorize
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [Temp_object_Variable]
+10:     EX_ObjectConst import /Game/Models/Items/Food/M_Food_Mushroom_Blue->M_Food_Mushroom_Blue
+19: EX_LetObj
+20:     EX_LocalVariable [Temp_object_Variable_1]
+29:     EX_ObjectConst import /Game/Models/Items/Food/M_Food_Mushroom->M_Food_Mushroom
+38: EX_LetBool
+39:     EX_LocalVariable [Temp_bool_Variable]
+48:     EX_InstanceVariable [Blue]
+57: EX_Context
+58:     EX_InstanceVariable [StaticMush]
+79:     EX_VirtualFunction SetMaterial
+92:         EX_IntConst 0
+97:         EX_SwitchValue
+104:             EX_LocalVariable [Temp_bool_Variable]
+97:             case 0:
+113:                 EX_False
+118:                 EX_LocalVariable [Temp_object_Variable_1]
+97:             case 1:
+127:                 EX_True
+132:                 EX_LocalVariable [Temp_object_Variable]
+97:             default:
+141:                 EX_LocalVariable [K2Node_Select_Default]
+151: EX_Return
+152:     EX_Nothing
+
+FunctionExport EndEarly
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1734 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+9:     EX_IntConst 1734
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_MagicMushroom_BP
+=== Block @ 0 ===
+    Successors: 1749 (Push), 5
+
+0: EX_PushExecutionFlow 1749
+
+=== Block @ 1749 ===
+    Successors: 
+
+1749: EX_Return
+1750:     EX_Nothing
+
+=== Block @ 70 ===
+    Successors: 165 (JumpTrue)
+
+70: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+80: EX_LetBool
+81:     EX_InstanceVariable [FadeAway]
+90:     EX_True
+91: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+100:     EX_Self
+101:     EX_IntConst 10
+106:     EX_NameConst FadeAway
+120: EX_LocalVirtualFunction OnRep_FadeAway
+134: EX_LetBool
+135:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+144:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+153:         EX_Self
+155: EX_PopExecutionFlowIfNot
+156:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+
+=== Block @ 165 ===
+    Successors: 
+
+165: EX_LocalVirtualFunction ReverseGrowth
+179: EX_PopExecutionFlow
+
+=== Block @ 642 ===
+    Successors: 
+
+642: EX_LocalVirtualFunction EndEarly
+656: EX_PopExecutionFlow
+
+=== Block @ 372 ===
+    Successors: 657 (JumpFalse), 641 (JumpTrue)
+
+372: EX_Let
+381:     EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+390:     EX_Context
+391:         EX_Context
+392:             EX_InstanceVariable [OwningCharacter]
+413:             EX_InstanceVariable [BuffDebuffComponent]
+434:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuff
+443:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+456:                 EX_NameConst Buff_FloorResting
+470:             EX_False
+471:             EX_ByteConst 0
+474: EX_Let
+483:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+492:     EX_Context
+493:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+514:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+523:             EX_LocalVariable [CallFunc_HasBuff_ReturnValue]
+533: EX_LetBool
+534:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+543:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+552:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+561:         EX_IntConst 0
+567: EX_LetBool
+568:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+577:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+586:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+595:         EX_Context
+596:             EX_InstanceVariable [OwningCharacter]
+617:             EX_InstanceVariable [IsSittingInSeat]
+627: EX_JumpIfNot 657
+632:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 657 ===
+    Successors: 15 (JumpFalse), 778 (JumpTrue)
+
+657: EX_BindDelegate BuffsChanged
+670:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+679:     EX_Self
+680: EX_RemoveMulticastDelegate
+681:     EX_Context
+682:         EX_Context
+683:             EX_InstanceVariable [OwningCharacter]
+704:             EX_InstanceVariable [BuffDebuffComponent]
+725:         EX_InstanceVariable [ReceivedNewBuff]
+734:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+743: EX_LetBool
+744:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+753:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+762:         EX_Self
+764: EX_JumpIfNot 15
+769:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue_1]
+
+=== Block @ 641 ===
+    Successors: 
+
+641: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:70 (Latent), 69
+
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+24:     EX_Self
+25:     EX_FloatConst 10
+30:     EX_StructConst import /Script/Engine->LatentActionInfo
+43:         EX_SkipOffsetConst 70
+48:         EX_IntConst -843089668
+53:         EX_NameConst ExecuteUbergraph_MagicMushroom_BP
+66:         EX_Self
+
+=== Block @ 778 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:324 (Latent), 832
+
+778: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+787:     EX_Self
+788:     EX_FloatConst 24
+793:     EX_StructConst import /Script/Engine->LatentActionInfo
+806:         EX_SkipOffsetConst 324
+811:         EX_IntConst -547622453
+816:         EX_NameConst ExecuteUbergraph_MagicMushroom_BP
+829:         EX_Self
+
+=== Block @ 324 ===
+    Successors: 
+
+324: EX_Jump 229
+229: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+239: EX_LetBool
+240:     EX_InstanceVariable [FadeAway]
+249:     EX_True
+250: EX_Jump 195
+195: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+204:     EX_Self
+205:     EX_IntConst 10
+210:     EX_NameConst FadeAway
+224: EX_Jump 180
+180: EX_LocalVirtualFunction OnRep_FadeAway
+194: EX_PopExecutionFlow
+
+=== Block @ 876 ===
+    Successors: 
+
+876: EX_BindDelegate BuffsChanged
+889:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+898:     EX_Self
+899: EX_AddMulticastDelegate
+900:     EX_Context
+901:         EX_Context
+902:             EX_InstanceVariable [OwningCharacter]
+923:             EX_InstanceVariable [BuffDebuffComponent]
+944:         EX_InstanceVariable [RemovedBuff]
+953:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+962: EX_PopExecutionFlow
+
+=== Block @ 999 ===
+    Successors: 
+
+999: EX_LocalVirtualFunction Colorize
+1013: EX_Let
+1022:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1031:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1040:         EX_DoubleConst 0.3
+1049:         EX_DoubleConst 1.3
+1059: EX_Let
+1068:     EX_InstanceVariable [Scale]
+1077:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1086: EX_Let
+1095:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1104:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1113:         EX_DoubleConst -180
+1122:         EX_DoubleConst 180
+1132: EX_Let
+1141:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+1150:     EX_PrimitiveCast 3
+1152:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_1]
+1161: EX_Let
+1170:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1179:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+1188:         EX_FloatConst 0
+1193:         EX_FloatConst 0
+1198:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+1208: EX_Context
+1209:     EX_InstanceVariable [StaticMush]
+1230:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeRotation
+1239:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+1248:         EX_False
+1249:         EX_LocalVariable [CallFunc_K2_SetRelativeRotation_SweepHitResult]
+1258:         EX_False
+1260: EX_Context
+1261:     EX_InstanceVariable [GrowShroom]
+1282:     EX_FinalFunction import /Script/Engine->TimelineComponent->PlayFromStart
+1292: EX_PopExecutionFlow
+
+=== Block @ 998 ===
+    Successors: 
+
+998: EX_PopExecutionFlow
+
+=== Block @ 963 ===
+    Successors: 999 (JumpFalse), 998 (JumpTrue)
+
+963: EX_LetBool
+964:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+973:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+982:         EX_Self
+984: EX_JumpIfNot 999
+989:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 1329 ===
+    Successors: 642 (JumpFalse), 876 (JumpTrue)
+
+1329: EX_Jump 833
+833: EX_LetBool
+834:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+843:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+852:         EX_InstanceVariable [OwningCharacter]
+862: EX_JumpIfNot 642
+867:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 255 ===
+    Successors: 
+
+255: EX_Context
+256:     EX_InstanceVariable [Niagara]
+277:     EX_VirtualFunction Deactivate
+291: EX_Context
+292:     EX_InstanceVariable [GrowShroom]
+313:     EX_FinalFunction import /Script/Engine->TimelineComponent->Reverse
+323: EX_PopExecutionFlow
+
+=== Block @ 1724 ===
+    Successors: 
+
+1724: EX_Jump 1640
+1640: EX_VirtualFunction K2_DestroyActor
+1654: EX_PopExecutionFlow
+
+=== Block @ 1744 ===
+    Successors: 642 (JumpFalse), 372 (JumpTrue)
+
+1744: EX_Jump 329
+329: EX_LetBool
+330:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+339:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+348:         EX_InstanceVariable [OwningCharacter]
+358: EX_JumpIfNot 642
+363:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 1734 ===
+    Successors: 778
+
+1734: EX_Jump 778
+
+=== Block @ 1729 ===
+    Successors: 1724 (JumpTrue)
+
+1729: EX_Jump 1655
+1655: EX_LetBool
+1656:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+1665:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1674:         EX_Self
+1676: EX_LetBool
+1677:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+1686:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+1695:         EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+1704:         EX_InstanceVariable [FadeAway]
+1714: EX_PopExecutionFlowIfNot
+1715:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1334 ===
+    Successors: 
+
+1334: EX_Let
+1343:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1352:     EX_PrimitiveCast 4
+1354:         EX_InstanceVariable [GrowShroom_Grow_51D5F47A4C807D7FF282B2B911F011C2]
+1363: EX_Let
+1372:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1381:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+1390:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_A_ImplicitCast]
+1399:         EX_InstanceVariable [Scale]
+1409: EX_Let
+1418:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+1427:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+1436:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1445:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1454:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+1464: EX_Context
+1465:     EX_InstanceVariable [StaticMush]
+1486:     EX_FinalFunction import /Script/Engine->SceneComponent->SetRelativeScale3D
+1495:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+1505: EX_PopExecutionFlow
+
+=== Block @ 1739 ===
+    Successors: 963 (Push), 1298
+
+1739: EX_Jump 1293
+1293: EX_PushExecutionFlow 963
+
+=== Block @ 1506 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:255 (Latent), 1639
+
+1506: EX_Let
+1515:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_2]
+1524:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1533:         EX_DoubleConst 5
+1542:         EX_DoubleConst 7
+1552: EX_Let
+1561:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1570:     EX_PrimitiveCast 3
+1572:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue_2]
+1581: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1590:     EX_Self
+1591:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1600:     EX_StructConst import /Script/Engine->LatentActionInfo
+1613:         EX_SkipOffsetConst 255
+1618:         EX_IntConst 666483504
+1623:         EX_NameConst ExecuteUbergraph_MagicMushroom_BP
+1636:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_PopExecutionFlow
+
+=== Block @ 832 ===
+    Successors: 
+
+832: EX_PopExecutionFlow
+
+=== Block @ 1298 ===
+    Successors: 1329 (JumpTrue)
+
+1298: EX_LetBool
+1299:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+1308:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+1317:         EX_Self
+1319: EX_PopExecutionFlowIfNot
+1320:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 1639 ===
+    Successors: 
+
+1639: EX_PopExecutionFlow
+
+FunctionExport GrowShroom__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1729 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+9:     EX_IntConst 1729
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport GrowShroom__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1334 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+9:     EX_IntConst 1334
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OnRep_Blue
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction Colorize
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport OnRep_FadeAway
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction ReverseGrowth
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1739 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+9:     EX_IntConst 1739
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReverseGrowth
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_MagicMushroom_BP:1506 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_MagicMushroom_BP
+9:     EX_IntConst 1506
+15: EX_Return
+16:     EX_Nothing
+

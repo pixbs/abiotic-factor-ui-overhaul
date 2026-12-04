@@ -1,0 +1,140 @@
+FunctionExport Broadcast_ReachThroughDoor
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Bigfoot:110 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Bigfoot
+9:     EX_IntConst 110
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NPC_Bigfoot
+=== Block @ 0 ===
+    Successors: 267 (Push), 5
+
+0: EX_PushExecutionFlow 267
+
+=== Block @ 267 ===
+    Successors: 
+
+267: EX_Return
+268:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Context
+16:     EX_InstanceVariable [ClubMesh]
+37:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+46:         EX_True
+47:         EX_False
+49: EX_PopExecutionFlow
+
+=== Block @ 110 ===
+    Successors: ExecuteUbergraph_NPC_Bigfoot:15 (Latent), 266
+
+110: EX_FinalFunction import /Game/Blueprints/Characters/NPCs/NPC_Monster_Yeti->NPC_Monster_Yeti_C->Broadcast_ReachThroughDoor
+120: EX_Context
+121:     EX_InstanceVariable [ClubMesh]
+142:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+151:         EX_False
+152:         EX_False
+154: EX_Let
+163:     EX_LocalVariable [CallFunc_GetPlayLength_ReturnValue]
+172:     EX_Context
+173:         EX_InstanceVariable [ReachThroughDoorMontage]
+194:         EX_VirtualFunction GetPlayLength
+208: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+217:     EX_Self
+218:     EX_LocalVariable [CallFunc_GetPlayLength_ReturnValue]
+227:     EX_StructConst import /Script/Engine->LatentActionInfo
+240:         EX_SkipOffsetConst 15
+245:         EX_IntConst -1927170880
+250:         EX_NameConst ExecuteUbergraph_NPC_Bigfoot
+263:         EX_Self
+
+=== Block @ 105 ===
+    Successors: 
+
+105: EX_Jump 50
+50: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+59:     EX_Self
+60:     EX_FloatConst 0
+65:     EX_StructConst import /Script/Engine->LatentActionInfo
+78:         EX_IntConst -1
+83:         EX_IntConst 1356398519
+88:         EX_NameConst ExecuteUbergraph_NPC_Bigfoot
+101:         EX_Self
+104: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 266 ===
+    Successors: 
+
+266: EX_PopExecutionFlow
+
+FunctionExport Local_DoHitReaction
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NPC_Bigfoot:105 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NPC_Bigfoot
+9:     EX_IntConst 105
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport LocalUpdateWalkSpeed
+=== Block @ 0 ===
+    Successors: 310 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 310
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 310 ===
+    Successors: 
+
+310: EX_Return
+311:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 310
+
+35: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+45: EX_Let
+54:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+63:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+72:         EX_StructMemberContext [DefaultSprintSpeed]
+81:             EX_InstanceVariable [NPCData]
+90:         EX_StructMemberContext [DefaultWalkSpeed]
+99:             EX_InstanceVariable [NPCData]
+108:         EX_InstanceVariable [CombatState]
+118: EX_Let
+127:     EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+136:     EX_PrimitiveCast 3
+138:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+147: EX_Let
+156:     EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+165:     EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->GetStatModifierValue
+174:         EX_LocalVariable [CallFunc_GetStatModifierValue_BaseValue_ImplicitCast]
+183:         EX_StructConst import /Script/AbioticFactor->StatModifierRowHandle
+196:             EX_NameConst Speed_Multiply
+211: EX_Let
+220:     EX_LocalVariable [K2Node_VariableSet_WalkSpeed_ImplicitCast]
+229:     EX_PrimitiveCast 4
+231:         EX_LocalVariable [CallFunc_GetStatModifierValue_ReturnValue]
+240: EX_Let
+249:     EX_InstanceVariable [WalkSpeed]
+258:     EX_LocalVariable [K2Node_VariableSet_WalkSpeed_ImplicitCast]
+267: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+276:     EX_Self
+277:     EX_IntConst 108
+282:     EX_NameConst WalkSpeed
+296: EX_LocalVirtualFunction OnRep_WalkSpeed
+

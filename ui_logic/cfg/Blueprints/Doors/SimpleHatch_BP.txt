@@ -1,0 +1,105 @@
+FunctionExport CanLongInteractWith_A
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Success]
+10:     EX_False
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport GetItemNameText
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Objects.StringTable_Objects
+        TableKey         = object_hatch
+102: EX_Return
+103:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport SetupDoor_CheckFlipped
+=== Block @ 0 ===
+    Successors: 6 (JumpFalse), 6 (JumpTrue)
+
+0: EX_JumpIfNot 6
+5:     EX_True
+
+=== Block @ 6 ===
+    Successors: 
+
+6: EX_Return
+7:     EX_Nothing
+
+FunctionExport SetupDoorVisuals
+=== Block @ 0 ===
+    Successors: 419 (JumpFalse), 223 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_SetStaticMesh_ReturnValue]
+10:     EX_Context
+11:         EX_InstanceVariable [EditorOutwardDoorMesh]
+32:         EX_VirtualFunction SetStaticMesh
+45:             EX_Context
+46:                 EX_InstanceVariable [DoorMesh]
+67:                 EX_InstanceVariable [StaticMesh]
+77: EX_LocalVirtualFunction SetDebugHologramState
+91: EX_LetBool
+92:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+101:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+110:         EX_InstanceVariable [OneWayDoor]
+119:         EX_InstanceVariable [FakeDoor]
+129: EX_Context
+130:     EX_InstanceVariable [EditorTextLockedSide]
+151:     EX_FinalFunction import /Script/Engine->SceneComponent->SetVisibility
+160:         EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+169:         EX_False
+171: EX_LetBool
+172:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+181:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+190:         EX_InstanceVariable [OneWayDoor]
+199:         EX_InstanceVariable [FakeDoor]
+209: EX_JumpIfNot 419
+214:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 419 ===
+    Successors: 
+
+419: EX_Return
+420:     EX_Nothing
+
+=== Block @ 223 ===
+    Successors: 419
+
+223: EX_Let
+232:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+241:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+250:         EX_TextConst
+            SourceString             = LOCKED
+THIS
+SIDE
+273: EX_LetBool
+274:     EX_LocalVariable [Temp_bool_Variable]
+283:     EX_InstanceVariable [FakeDoor]
+292: EX_Let
+301:     EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+310:     EX_CallMath import /Script/Engine->KismetSystemLibrary->MakeLiteralText
+319:         EX_TextConst
+            SourceString             = FAKE
+DOOR
+334: EX_Context
+335:     EX_InstanceVariable [EditorTextLockedSide]
+356:     EX_FinalFunction import /Script/Engine->TextRenderComponent->K2_SetText
+365:         EX_SwitchValue
+372:             EX_LocalVariable [Temp_bool_Variable]
+365:             case 0:
+381:                 EX_False
+386:                 EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue]
+365:             case 1:
+395:                 EX_True
+400:                 EX_LocalVariable [CallFunc_MakeLiteralText_ReturnValue_1]
+365:             default:
+409:                 EX_LocalVariable [K2Node_Select_Default]
+

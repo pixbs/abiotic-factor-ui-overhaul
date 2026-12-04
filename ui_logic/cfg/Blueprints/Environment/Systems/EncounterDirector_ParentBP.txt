@@ -1,0 +1,156 @@
+FunctionExport CheckDay
+=== Block @ 0 ===
+    Successors: 184 (JumpFalse), 170 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+19:         EX_InstanceVariable [LastEncounterDay]
+28:         EX_IntConst 0
+34: EX_Let
+43:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+52:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+61:         EX_InstanceVariable [LastEncounterDay]
+70:         EX_InstanceVariable [DaysUntilNextEncounter]
+80: EX_LetBool
+81:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+90:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+99:         EX_LocalVariable [DayNumber]
+108:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+118: EX_LetBool
+119:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+128:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+137:         EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+146:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+156: EX_JumpIfNot 184
+161:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 184 ===
+    Successors: 
+
+184: EX_Return
+185:     EX_Nothing
+
+=== Block @ 170 ===
+    Successors: 184
+
+170: EX_LocalVirtualFunction StartEncounter
+
+FunctionExport ExecuteUbergraph_EncounterDirector_ParentBP
+=== Block @ 0 ===
+    Successors: 386 (Push), 5
+
+0: EX_PushExecutionFlow 386
+
+=== Block @ 386 ===
+    Successors: 
+
+386: EX_Return
+387:     EX_Nothing
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_LetObj
+16:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+25:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+34:         EX_Self
+35:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+45: EX_BindDelegate CheckDay
+58:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+67:     EX_Self
+68: EX_AddMulticastDelegate
+69:     EX_Context
+70:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+91:         EX_InstanceVariable [NewDay]
+100:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+109: EX_LocalVirtualFunction CheckDay
+122:     EX_Context
+123:         EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+144:         EX_InstanceVariable [CurrentDay]
+154: EX_PopExecutionFlow
+
+=== Block @ 340 ===
+    Successors: 
+
+340: EX_Context
+341:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+362:     EX_LocalVirtualFunction UpdateActorToWorldSave
+375:         EX_Self
+376:         EX_False
+377:         EX_ByteConst 18
+380: EX_PopExecutionFlow
+
+=== Block @ 381 ===
+    Successors: ExecuteUbergraph_EncounterDirector_ParentBP:15 (Latent), 209
+
+381: EX_Jump 210
+210: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveBeginPlay
+220: EX_Jump 155
+155: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+164:     EX_Self
+165:     EX_FloatConst 1
+170:     EX_StructConst import /Script/Engine->LatentActionInfo
+183:         EX_SkipOffsetConst 15
+188:         EX_IntConst -1485126095
+193:         EX_NameConst ExecuteUbergraph_EncounterDirector_ParentBP
+206:         EX_Self
+
+=== Block @ 225 ===
+    Successors: 340 (JumpTrue)
+
+225: EX_LocalFinalFunction import /Script/Engine->Actor->ReceiveEndPlay
+234:     EX_LocalVariable [K2Node_Event_EndPlayReason]
+244: EX_LetObj
+245:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+254:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+263:         EX_Self
+265: EX_Let
+274:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+283:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+292:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+301: EX_Let
+310:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+319:     EX_PrimitiveCast 1
+321:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+330: EX_PopExecutionFlowIfNot
+331:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 209 ===
+    Successors: 
+
+209: EX_PopExecutionFlow
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_EncounterDirector_ParentBP:381 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_EncounterDirector_ParentBP
+9:     EX_IntConst 381
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveEndPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_EncounterDirector_ParentBP:225 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_EndPlayReason]
+9:     EX_LocalVariable [EndPlayReason]
+18: EX_LocalFinalFunction ExecuteUbergraph_EncounterDirector_ParentBP
+27:     EX_IntConst 225
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport StartEncounter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+

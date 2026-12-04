@@ -1,0 +1,133 @@
+FunctionExport ExecuteUbergraph_WeaponCoating_ShieldDamage
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 650 ===
+    Successors: 
+
+650: EX_Return
+651:     EX_Nothing
+
+=== Block @ 117 ===
+    Successors: 650 (JumpFalse), 160 (JumpTrue)
+
+117: EX_LetBool
+118:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+127:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+136:         EX_LocalVariable [K2Node_Event_Target]
+146: EX_JumpIfNot 650
+151:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 160 ===
+    Successors: 650 (JumpFalse), 239 (JumpTrue)
+
+160: EX_Let
+169:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+178:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+187:         EX_LocalVariable [K2Node_Event_Target]
+196: EX_Let
+205:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+214:     EX_PrimitiveCast 1
+216:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+225: EX_JumpIfNot 650
+230:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 239 ===
+    Successors: 650 (JumpFalse), 333 (JumpTrue)
+
+239: EX_LetObj
+240:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+249:     EX_Context
+250:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+271:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+280:             EX_ObjectConst import /Game/Blueprints/Characters/Components/BodyShieldComponent->BodyShieldComponent_C
+290: EX_LetBool
+291:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+300:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+309:         EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+319: EX_JumpIfNot 650
+324:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 333 ===
+    Successors: 650 (JumpFalse), 441 (JumpTrue)
+
+333: EX_LetObj
+334:     EX_LocalVariable [CallFunc_GetDamageTypeCDO_ReturnValue]
+343:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetDamageTypeCDO
+352:         EX_LocalVariable [K2Node_Event_DamageType]
+362: EX_Let
+371:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Damage_Type]
+380:     EX_DynamicCast import /Script/AbioticFactor->AbioticDamageType
+389:         EX_LocalVariable [CallFunc_GetDamageTypeCDO_ReturnValue]
+398: EX_Let
+407:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+416:     EX_PrimitiveCast 1
+418:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Damage_Type]
+427: EX_JumpIfNot 650
+432:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 441 ===
+    Successors: 650
+
+441: EX_Let
+450:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+459:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+468:         EX_LocalVariable [K2Node_Event_RawDamage]
+477:         EX_InstanceVariable [ShieldDamageMultiplier]
+487: EX_LetObj
+488:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+497:     EX_Context
+498:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+519:         EX_FinalFunction import /Script/Engine->Actor->GetComponentByClass
+528:             EX_ObjectConst import /Game/Blueprints/Characters/Components/BodyShieldComponent->BodyShieldComponent_C
+538: EX_Context
+539:     EX_LocalVariable [CallFunc_GetComponentByClass_ReturnValue]
+560:     EX_LocalVirtualFunction Server_TryApplyDamageToShield
+573:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+582:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Damage_Type]
+591:         EX_StructMemberContext [LimbHit_37_44C5CB234DFEB5822E7240ACB59BD752]
+600:             EX_Context
+601:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+622:                 EX_InstanceVariable [LastPointDamage]
+631:         EX_LocalVariable [CallFunc_Server_TryApplyDamageToShield_AppliedAnyDamage]
+640:         EX_LocalVariable [CallFunc_Server_TryApplyDamageToShield_LeftoverDamage]
+
+=== Block @ 10 ===
+    Successors: 650 (JumpFalse), 117 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Coatings/WeaponCoating_ParentBP->WeaponCoating_ParentBP_C->Server_OnDamageApplied
+19:     EX_LocalVariable [K2Node_Event_Target]
+28:     EX_LocalVariable [K2Node_Event_RawDamage]
+37:     EX_LocalVariable [K2Node_Event_DamageType]
+46:     EX_LocalVariable [K2Node_Event_HitResult]
+55:     EX_LocalVariable [K2Node_Event_IsMelee]
+65: EX_LetBool
+66:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+75:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_DoubleDouble
+84:         EX_LocalVariable [K2Node_Event_RawDamage]
+93:         EX_DoubleConst 0
+103: EX_JumpIfNot 650
+108:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+
+FunctionExport Server_OnDamageApplied
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WeaponCoating_ShieldDamage:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_RawDamage]
+27:     EX_LocalVariable [RawDamage]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_DamageType]
+45:     EX_LocalVariable [DamageType]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_HitResult]
+63:     EX_LocalVariable [HitResult]
+72: EX_LetValueOnPersistentFrame [K2Node_Event_IsMelee]
+81:     EX_LocalVariable [IsMelee]
+90: EX_LocalFinalFunction ExecuteUbergraph_WeaponCoating_ShieldDamage
+99:     EX_IntConst 10
+105: EX_Return
+106:     EX_Nothing
+

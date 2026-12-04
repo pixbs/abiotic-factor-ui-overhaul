@@ -1,0 +1,65 @@
+FunctionExport IsPowered
+=== Block @ 0 ===
+    Successors: 243 (JumpFalse), 86 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+10:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+19:         EX_Self
+20:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+30: EX_LetBool
+31:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+40:     EX_Context
+41:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+62:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+72: EX_JumpIfNot 243
+77:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+
+=== Block @ 243 ===
+    Successors: 
+
+243: EX_LocalFinalFunction import /Game/Blueprints/Environment/Electrical/PowerSocket_ParentBP->PowerSocket_ParentBP_C->IsPowered
+252:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+262: EX_LetBool
+263:     EX_LocalOutVariable [PowerOn]
+272:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+281: EX_Jump 297
+297: EX_Return
+298:     EX_Nothing
+
+=== Block @ 86 ===
+    Successors: 286 (JumpFalse), 200 (JumpTrue)
+
+86: EX_LetObj
+87:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+96:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+105:         EX_Self
+106:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+116: EX_LetBool
+117:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+126:     EX_Context
+127:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+148:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+157:             EX_Self
+158:             EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+171:                 EX_NameConst MFMines_Mgt_Restored
+186: EX_JumpIfNot 286
+191:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 286 ===
+    Successors: 297
+
+286: EX_LetBool
+287:     EX_LocalOutVariable [PowerOn]
+296:     EX_False
+
+=== Block @ 200 ===
+    Successors: 297
+
+200: EX_LocalFinalFunction import /Game/Blueprints/Environment/Electrical/PowerSocket_ParentBP->PowerSocket_ParentBP_C->IsPowered
+209:     EX_LocalVariable [CallFunc_IsPowered_PowerOn_1]
+219: EX_LetBool
+220:     EX_LocalOutVariable [PowerOn]
+229:     EX_LocalVariable [CallFunc_IsPowered_PowerOn_1]
+238: EX_Jump 297
+

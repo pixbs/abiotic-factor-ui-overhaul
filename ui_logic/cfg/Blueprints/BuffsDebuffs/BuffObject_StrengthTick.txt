@@ -1,0 +1,115 @@
+FunctionExport ExecuteUbergraph_BuffObject_StrengthTick
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 632 ===
+    Successors: 
+
+632: EX_Return
+633:     EX_Nothing
+
+=== Block @ 86 ===
+    Successors: 632 (JumpFalse), 165 (JumpTrue)
+
+86: EX_Let
+95:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+104:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+113:         EX_LocalVariable [K2Node_Event_Character]
+122: EX_Let
+131:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+140:     EX_PrimitiveCast 1
+142:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+151: EX_JumpIfNot 632
+156:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 165 ===
+    Successors: 632 (JumpFalse), 553 (JumpTrue)
+
+165: EX_Context
+166:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+187:     EX_LocalVirtualFunction IsUsingVehicle
+200:         EX_LocalVariable [CallFunc_IsUsingVehicle_True]
+209:         EX_LocalVariable [CallFunc_IsUsingVehicle_Vehicle]
+218:         EX_LocalVariable [CallFunc_IsUsingVehicle_VehicleSeat]
+227:         EX_LocalVariable [CallFunc_IsUsingVehicle_IsDriver]
+237: EX_Let
+246:     EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+255:     EX_Context
+256:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+277:         EX_VirtualFunction GetVelocity
+291: EX_Let
+300:     EX_LocalVariable [CallFunc_VSize_ReturnValue]
+309:     EX_CallMath import /Script/Engine->KismetMathLibrary->VSize
+318:         EX_LocalVariable [CallFunc_GetVelocity_ReturnValue]
+328: EX_LetBool
+329:     EX_LocalVariable [CallFunc_IsMovingOnGround_ReturnValue]
+338:     EX_Context
+339:         EX_Context
+340:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+361:             EX_InstanceVariable [CharacterMovement]
+382:         EX_VirtualFunction IsMovingOnGround
+396: EX_LetBool
+397:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+406:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+415:         EX_LocalVariable [CallFunc_VSize_ReturnValue]
+424:         EX_DoubleConst 50
+434: EX_LetBool
+435:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+444:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+453:         EX_LocalVariable [CallFunc_IsUsingVehicle_True]
+463: EX_LetBool
+464:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+473:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+482:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+491:         EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+501: EX_LetBool
+502:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+511:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+520:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+529:         EX_LocalVariable [CallFunc_IsMovingOnGround_ReturnValue]
+539: EX_JumpIfNot 632
+544:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+=== Block @ 553 ===
+    Successors: 632
+
+553: EX_Context
+554:     EX_Context
+555:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+576:         EX_InstanceVariable [CharacterProgressionComponent]
+597:     EX_LocalVirtualFunction Server_AddXPToSkill
+610:         EX_ByteConst 15
+612:         EX_InstanceVariable [XPGainPerTick]
+621:         EX_False
+622:         EX_LocalVariable [CallFunc_Server_AddXPToSkill_Success]
+
+=== Block @ 10 ===
+    Successors: 632 (JumpFalse), 86 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+19:     EX_LocalVariable [K2Node_Event_Character]
+28:     EX_IntConst 1
+34: EX_LetBool
+35:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+44:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_DoubleDouble
+53:         EX_InstanceVariable [XPGainPerTick]
+62:         EX_DoubleConst 0
+72: EX_JumpIfNot 632
+77:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_StrengthTick:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_StrengthTick
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+

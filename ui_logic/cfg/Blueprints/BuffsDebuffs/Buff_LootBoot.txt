@@ -1,0 +1,146 @@
+FunctionExport ExecuteUbergraph_Buff_LootBoot
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 545 ===
+    Successors: 
+
+545: EX_Return
+546:     EX_Nothing
+
+=== Block @ 89 ===
+    Successors: 545
+
+89: EX_BindDelegate TeleporterUsed
+102:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+111:     EX_Self
+112: EX_RemoveMulticastDelegate
+113:     EX_Context
+114:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+135:         EX_InstanceVariable [OnTeleporterUsed]
+144:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+153: EX_LetBool
+154:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+163:     EX_Context
+164:         EX_Context
+165:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+186:             EX_InstanceVariable [BuffDebuffComponent]
+207:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+216:             EX_InstanceVariable [LootRunBuffRow]
+225:             EX_True
+226:             EX_ByteConst 0
+228:             EX_False
+230: EX_Jump 545
+
+=== Block @ 314 ===
+    Successors: 545
+
+314: EX_LetBool
+315:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+324:     EX_Context
+325:         EX_Context
+326:             EX_LocalVariable [K2Node_CustomEvent_Character]
+347:             EX_InstanceVariable [BuffDebuffComponent]
+368:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+377:             EX_InstanceVariable [LootRunBuffRow]
+386:             EX_False
+387:             EX_FloatConst 10
+392:             EX_ByteConst 0
+394:             EX_NoObject
+395:             EX_False
+397: EX_Jump 545
+
+=== Block @ 481 ===
+    Successors: 545
+
+481: EX_BindDelegate TeleporterUsed
+494:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+503:     EX_Self
+504: EX_AddMulticastDelegate
+505:     EX_Context
+506:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+527:         EX_InstanceVariable [OnTeleporterUsed]
+536:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+
+=== Block @ 402 ===
+    Successors: 545 (JumpFalse), 481 (JumpTrue)
+
+402: EX_Let
+411:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+420:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+429:         EX_LocalVariable [K2Node_Event_Character_1]
+438: EX_Let
+447:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+456:     EX_PrimitiveCast 1
+458:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character_1]
+467: EX_JumpIfNot 545
+472:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 10 ===
+    Successors: 545 (JumpFalse), 89 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+37:         EX_LocalVariable [K2Node_Event_Character]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75: EX_JumpIfNot 545
+80:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 235 ===
+    Successors: 545 (JumpFalse), 314 (JumpTrue)
+
+235: EX_Let
+244:     EX_LocalVariable [K2Node_DynamicCast_AsBP_Teleporter_Parent_BP]
+253:     EX_DynamicCast import /Game/Blueprints/Environment/Teleporters/BP_Teleporter_ParentBP->BP_Teleporter_ParentBP_C
+262:         EX_LocalVariable [K2Node_CustomEvent_TeleportCause]
+271: EX_Let
+280:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+289:     EX_PrimitiveCast 1
+291:         EX_LocalVariable [K2Node_DynamicCast_AsBP_Teleporter_Parent_BP]
+300: EX_JumpIfNot 545
+305:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+FunctionExport Server_OnBuffApply
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_LootBoot:402 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character_1]
+9:     EX_LocalVariable [Character]
+18: EX_LocalFinalFunction ExecuteUbergraph_Buff_LootBoot
+27:     EX_IntConst 402
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_OnBuffRemove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_LootBoot:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_bExpiredByTime]
+27:     EX_LocalVariable [bExpiredByTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_LootBoot
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport TeleporterUsed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_LootBoot:235 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_TeleportCause]
+27:     EX_LocalVariable [TeleportCause]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_LootBoot
+45:     EX_IntConst 235
+51: EX_Return
+52:     EX_Nothing
+

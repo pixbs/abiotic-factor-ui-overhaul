@@ -1,0 +1,684 @@
+[
+	{
+		"Name": "quest_cafeteriadoor",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_cafeteriadoor_QuestText\", \"Open the Cafeteria door\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_cafeteriadoor_QuestDescription\", \"I should probably let Dr. Jager into the Cafeteria.\")",
+		"StartWorldFlag": "(RowName=\"Office_CafeteriaQuestStarted\")",
+		"CompletionWorldFlag": "(RowName=\"Office_CafeteriaUnlocked\")",
+		"WaypointActorTag": "quest_cafeteriadoor"
+	},
+	{
+		"Name": "quest_findofficer",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_findofficer_QuestText\", \"Report to sector Security Officer\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_findofficer_QuestDescription\", \"You need to find the Security Officer for your sector. They\\'ll know what to do.\")",
+		"StartWorldFlag": "(RowName=\"Office_CafeteriaUnlocked\")",
+		"CompletionWorldFlag": "(RowName=\"Office_TalkedToWarren\")",
+		"WaypointActorTag": "quest_findofficer"
+	},
+	{
+		"Name": "quest_evacuateoffices",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_evacuateoffices_QuestText\", \"Evacuate Sector via Manufacturing\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_evacuateoffices_QuestDescription\", \"It seems the main way out of the Office Sector is through Manufacturing West.\")",
+		"StartWorldFlag": "(RowName=\"Office_TalkedToWarren\")",
+		"CompletionWorldFlag": "(RowName=\"Office_ForkliftFound\")",
+		"WaypointActorTag": "quest_evacuateoffices"
+	},
+	{
+		"Name": "quest_officepowercell",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_officepowercell_QuestText\", \"Find someone who knows about Power Cells\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_officepowercell_QuestDescription\", \"I need Power Cells to operate the Forklift supporting the blast door to Manufacturing West. Maybe someone in the Office sector will know where to locate Power Cells.\")",
+		"StartWorldFlag": "(RowName=\"Office_ForkliftFound\")",
+		"CompletionWorldFlag": "(RowName=\"Office_InformationFound\")",
+		"WaypointActorTag": "quest_officepowercell"
+	},
+	{
+		"Name": "quest_opensilo3",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_opensilo3_QuestText\", \"Open Silo 3 to retrieve Power Cells\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_opensilo3_QuestDescription\", \"It seems the energy research team has taken Power Cells into Silo 3 and were using them for experiments.\")",
+		"StartWorldFlag": "(RowName=\"Office_InformationFound\")",
+		"CompletionWorldFlag": "(RowName=\"Office_Silo3Opened\")",
+		"WaypointActorTag": "quest_opensilo3"
+	},
+	{
+		"Name": "quest_flathill",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_flathill_QuestText\", \"Locate Power Cells in Silo 3\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_flathill_QuestDescription\", \"Apparently there\\'s Power Cells somewhere inside Silo 3...\")",
+		"StartWorldFlag": "(RowName=\"Office_Silo3Opened\")",
+		"CompletionWorldFlag": "(RowName=\"Office_Silo3PortalOpened\")",
+		"WaypointActorTag": "quest_flathill"
+	},
+	{
+		"Name": "quest_entersilo3portal",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_entersilo3portal_QuestText\", \"Enter the Portal to recover Power Cells\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_entersilo3portal_QuestDescription\", \"All signs point towards Power Cells being taken through the Silo 3 portal... I suppose I need to enter the portal to retrieve them.\")",
+		"StartWorldFlag": "(RowName=\"Office_Silo3PortalOpened\")",
+		"CompletionWorldFlag": "(RowName=\"Office_PowerCellFound\")"
+	},
+	{
+		"Name": "quest_activateMFforklift",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_activateMFforklift_QuestText\", \"Use Power Cell to access Manufacturing Sector\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_activateMFforklift_QuestDescription\", \"I can get Power Cells in Flathill now. I need to use them to activate the forklift to enter Manufacturing.\")",
+		"StartWorldFlag": "(RowName=\"Office_PowerCellFound\")",
+		"CompletionWorldFlag": "(RowName=\"Office_ForkliftDoorOpened\")",
+		"WaypointActorTag": "quest_activateMFforklift"
+	},
+	{
+		"Name": "tutorial_entershack",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_entershack_QuestText\", \"Enter the Shack\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_entershack_QuestDescription\", \"I just arrived as a new transfer from Springer Facility. They said I should \\'head to the Shack\\'.\")",
+		"WaypointActorTag": "tutorial_entershack"
+	},
+	{
+		"Name": "tutorial_talktoguard",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_talktoguard_QuestText\", \"Talk to the Guard\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_talktoguard_QuestDescription\", \"I need to check in with the Guard at the front desk.\")",
+		"WaypointActorTag": "tutorial_talktoguard"
+	},
+	{
+		"Name": "tutorial_headin",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_headin_QuestText\", \"Head downstairs\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_headin_QuestDescription\", \"The Guard told me to head downstairs to the elevator.\")",
+		"WaypointActorTag": "tutorial_elevator"
+	},
+	{
+		"Name": "tutorial_talktoguard2",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_talktoguard2_QuestText\", \"Talk to the next Guard\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_talktoguard2_QuestDescription\", \"I should talk to the Guard standing by the hat rack.\")",
+		"WaypointActorTag": "tutorial_elevator"
+	},
+	{
+		"Name": "tutorial_equiphardhat",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_equiphardhat_QuestText\", \"Grab and equip hard hat\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_equiphardhat_QuestDescription\", \"I need to put the hard hat on.\")",
+		"WaypointActorTag": "tutorial_elevator"
+	},
+	{
+		"Name": "tutorial_elevator",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_elevator_QuestText\", \"Proceed to Elevator\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_elevator_QuestDescription\", \"I need to go through the gate and get in the elevator. There\\'s a button to activate it.\")",
+		"WaypointActorTag": "tutorial_elevator"
+	},
+	{
+		"Name": "tutorial_gothroughvent",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_gothroughvent_QuestText\", \"Go through the vent\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_gothroughvent_QuestDescription\", \"I\\'m crawling through a vent. Seriously?\")",
+		"WaypointActorTag": "tutorial_gothroughvent"
+	},
+	{
+		"Name": "tutorial_smashcrate",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_smashcrate_QuestText\", \"Smash the crate with a Wrench\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_smashcrate_QuestDescription\", \"I need to find something to smash the crate that\\'s blocking the other end of the vent.\")",
+		"WaypointActorTag": "tutorial_smashcrate"
+	},
+	{
+		"Name": "tutorial_traptarget",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_traptarget_QuestText\", \"Trap the target with a Throw Net\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_traptarget_QuestDescription\", \"I need to craft a net and throw it on the dummy.\")",
+		"WaypointActorTag": "tutorial_traptarget"
+	},
+	{
+		"Name": "tutorial_stomppest",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_stomppest_QuestText\", \"Stomp the target\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_stomppest_QuestDescription\", \"I need to go up to the dummy and stomp on it.\")",
+		"WaypointActorTag": "tutorial_stomppest"
+	},
+	{
+		"Name": "tutorial_nextroom",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_nextroom_QuestText\", \"Go to the next room\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_nextroom_QuestDescription\", \"I\\'m done with this part, and need to head into the next room.\")",
+		"WaypointActorTag": "tutorial_nextroom"
+	},
+	{
+		"Name": "tutorial_redeployheater",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_redeployheater_QuestText\", \"Redeploy Heater and Plug It In\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_redeployheater_QuestDescription\", \"I need to package up this Heater, and then re-deploy it by the power socket, then build it... and then plug it in!\")",
+		"WaypointActorTag": "tutorial_redeployheater"
+	},
+	{
+		"Name": "tutorial_bandage",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_bandage_QuestText\", \"Bandage your wound\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_bandage_QuestDescription\", \"I need to craft some bandages to stop this bleeding.\")",
+		"WaypointActorTag": "tutorial_bandage"
+	},
+	{
+		"Name": "tutorial_end",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"tutorial_end_QuestText\", \"Head to Residences\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"tutorial_end_QuestDescription\", \"The elevator to Residences is now opened up to me. Time to get to work!\")",
+		"WaypointActorTag": "tutorial_end"
+	},
+	{
+		"Name": "quest_enterMF",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_enterMF_QuestText\", \"Access Manufacturing West\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_enterMF_QuestDescription\", \"There\\'s a tunnel out of here located somewhere in Manufacturing Sector.\")",
+		"StartWorldFlag": "(RowName=\"Manufacturing_Arrived\")",
+		"CompletionWorldFlag": "(RowName=\"MF_MetVarsha\")",
+		"WaypointActorTag": "quest_enterMF"
+	},
+	{
+		"Name": "quest_FindtheBlacksmith",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_FindtheBlacksmith_QuestText\", \"Find the Blacksmith\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_FindtheBlacksmith_QuestDescription\", \"Locate the Blacksmith for information about getting out of here.\")",
+		"StartWorldFlag": "(RowName=\"MF_MetVarsha\")",
+		"CompletionWorldFlag": "(RowName=\"MF_MetBlacksmith\")"
+	},
+	{
+		"Name": "quest_surfaceexit",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_surfaceexit_QuestText\", \"Find the Surface Tunnel\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_surfaceexit_QuestDescription\", \"The Surface Tunnel is the main route for heavy traffic in and out of Manufacturing.\")",
+		"StartWorldFlag": "(RowName=\"MF_MetBlacksmith\")",
+		"CompletionWorldFlag": "(RowName=\"MF_MetSoldier\")"
+	},
+	{
+		"Name": "quest_findanotherroute",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_findanotherroute_QuestText\", \"Find Frake\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_findanotherroute_QuestDescription\", \"The Surface Tunnel is blocked, but Frake may know how to get out of here, if I can find her.\")",
+		"StartWorldFlag": "(RowName=\"MF_MetSoldier\")",
+		"CompletionWorldFlag": "(RowName=\"MF_MetFrake\")"
+	},
+	{
+		"Name": "quest_findblacksmith",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_findblacksmith_QuestText\", \"Get the Blacksmith\\'s help\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_findblacksmith_QuestDescription\", \"The Blacksmith can help make parts to fix the electron pumps, and overload the synchrotron.\")",
+		"StartWorldFlag": "(RowName=\"MF_MetFrake\")",
+		"CompletionWorldFlag": "(RowName=\"MF_MetBlacksmith2\")"
+	},
+	{
+		"Name": "subquest_fixthepumps_1",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_fixthepumps_1_QuestText\", \"Fix the Yellow Pump\")",
+		"StartWorldFlag": "(RowName=\"MF_MetBlacksmith2\")",
+		"CompletionWorldFlag": "(RowName=\"MF_YellowPumpFixed\")"
+	},
+	{
+		"Name": "subquest_fixthepumps_2",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_fixthepumps_2_QuestText\", \"Fix the Green Pump\")",
+		"StartWorldFlag": "(RowName=\"MF_MetBlacksmith2\")",
+		"CompletionWorldFlag": "(RowName=\"MF_TealPumpFixed\")"
+	},
+	{
+		"Name": "subquest_fixthepumps_3",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_fixthepumps_3_QuestText\", \"Fix the Red Pump\")",
+		"StartWorldFlag": "(RowName=\"MF_MetBlacksmith2\")",
+		"CompletionWorldFlag": "(RowName=\"MF_RedPumpFixed\")"
+	},
+	{
+		"Name": "quest_fixthepumps",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_fixthepumps_QuestText\", \"Fix the three Electron Pumps\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_fixthepumps_QuestDescription\", \"Find the materials the Blacksmith needs, then fix the three Electron Pumps; yellow, green, red.\")",
+		"StartWorldFlag": "(RowName=\"MF_MetBlacksmith2\")",
+		"CompletionWorldFlag": "(RowName=\"MF_PumpsFixed\")",
+		"SubQuests": [
+			"(RowName=\"subquest_fixthepumps_1\")",
+			"(RowName=\"subquest_fixthepumps_2\")",
+			"(RowName=\"subquest_fixthepumps_3\")"
+		]
+	},
+	{
+		"Name": "quest_overload",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_overload_QuestText\", \"Overload the Synchrotron\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_overload_QuestDescription\", \"Activate the synchrotron to cause an overload that should create an exit into the Labs sector.\")",
+		"StartWorldFlag": "(RowName=\"MF_PumpsFixed\")",
+		"CompletionWorldFlag": "(RowName=\"MF_ExitOpened\")",
+		"WaypointActorTag": "quest_overload"
+	},
+	{
+		"Name": "quest_enterlabs",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_enterlabs_QuestText\", \"Find a way through Labs Sector\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_enterlabs_QuestDescription\", \"Explore Labs Sector, find a way out of here.\")",
+		"StartWorldFlag": "(RowName=\"MF_ExitOpened\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_ExploredLabs\")"
+	},
+	{
+		"Name": "quest_cblock_01",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_cblock_01_QuestText\", \"Access the Inner Wing\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_cblock_01_QuestDescription\", \"I need to access the Inner Wing containment blocks to find something useful towards getting that gunk off the Vacuum Chamber Door.\")",
+		"StartWorldFlag": "(RowName=\"Labs_DiracGoal\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_MetCahn_01\")"
+	},
+	{
+		"Name": "quest_gettothecommandcenter",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_gettothecommandcenter_QuestText\", \"Find a way to the Control Center\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_gettothecommandcenter_QuestDescription\", \"If I can get to the Control Center, I can deactivate the turrets and free Dr. Cahn. Cahn believes Helmholtz Wing has the answer.\")",
+		"StartWorldFlag": "(RowName=\"LABS_MetCahn_01\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_TurretsDeactivated\")"
+	},
+	{
+		"Name": "quest_gothroughwarehouse",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_gothroughwarehouse_QuestText\", \"Make it through the Furniture Store\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_gothroughwarehouse_QuestDescription\", \"If I can get through the Warehouse alive, it may take me to another part of the Labs ... hopefully.\")",
+		"StartWorldFlag": "(RowName=\"LABS_RecorderPortalConnections\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_MetCahn_01\")"
+	},
+	{
+		"Name": "quest_deactivateturrets",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_deactivateturrets_QuestText\", \"Reset the Security System\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_deactivateturrets_QuestDescription\", \"If I can get to the Control Center, I can reset the security system, free Dr. Cahn and deactivate the turrets guarding the Containment Block.\")",
+		"StartWorldFlag": "(RowName=\"LABS_ReachedCommandCenter\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_TurretsDeactivated\")"
+	},
+	{
+		"Name": "quest_talktocahn",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_talktocahn_QuestText\", \"Speak to Dr. Cahn\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_talktocahn_QuestDescription\", \"I don\\'t know how Dr. Cahn got up to the Control Center so fast, but it seems like he wants to talk.\")",
+		"StartWorldFlag": "(RowName=\"LABS_TurretsDeactivated\")"
+	},
+	{
+		"Name": "quest_EnterAnteverseB",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_EnterAnteverseB_QuestText\", \"Find the Mycofields\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_EnterAnteverseB_QuestDescription\", \"Find a way to the Mycofields of Anteverse 2 and retrieve a substance to help open the Vacuum Chamber.\")",
+		"StartWorldFlag": "(RowName=\"LABS_MetCahn_02\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_OpenAnteversePortal\")"
+	},
+	{
+		"Name": "quest_openvacdoor",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_openvacdoor_QuestText\", \"Open the Vacuum Chamber door\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_openvacdoor_QuestDescription\", \"Use chemicals from the \\'Shroom\\' zone of Anteverse 2 to open the Vacuum Chamber door.\")",
+		"StartWorldFlag": "(RowName=\"LABS_OpenAnteversePortal\")",
+		"CompletionWorldFlag": "(RowName=\"LABS_OpenVacuumDoor\")"
+	},
+	{
+		"Name": "quest_entersecurity",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_entersecurity_QuestText\", \"Infiltrate the Security Sector\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_entersecurity_QuestDescription\", \"If I can break into the Security Sector, I should be able to make my way to the Large Surface Elevator.\")",
+		"StartWorldFlag": "(RowName=\"LABS_OpenVacuumDoor\")",
+		"CompletionWorldFlag": "(RowName=\"Security_Gate1Opened\")"
+	},
+	{
+		"Name": "quest_reachsurfaceelevator",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_reachsurfaceelevator_QuestText\", \"Reach the Surface Elevator\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_reachsurfaceelevator_QuestDescription\", \"One of the facility\\'s most secure exits, the Large Surface Elevator, is in the centre of this sector.\")",
+		"StartWorldFlag": "(RowName=\"Security_Gate1Opened\")",
+		"CompletionWorldFlag": "(RowName=\"Security_SurfaceElevatorEvent\")"
+	},
+	{
+		"Name": "subquest_security_lodestone",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_security_lodestone_QuestText\", \"Explore Canaan to Find Ingredients\")",
+		"StartWorldFlag": "(RowName=\"Security_SurfaceElevatorEvent\")",
+		"CompletionWorldFlag": "(RowName=\"Salem_Complete\")"
+	},
+	{
+		"Name": "subquest_security_finalgate",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_security_finalgate_QuestText\", \"Open the Remaining Gates in Security Sector\")",
+		"StartWorldFlag": "(RowName=\"Security_SurfaceElevatorEvent\")",
+		"CompletionWorldFlag": "(RowName=\"Security_ExitOpened\")"
+	},
+	{
+		"Name": "quest_escapesecuritysector",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_escapesecuritysector_QuestText\", \"Escape the Security Sector\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_escapesecuritysector_QuestDescription\", \"The Large Surface Elevator crashed. I need to find a way out of this hellish labyrinth.\")",
+		"StartWorldFlag": "(RowName=\"Security_SurfaceElevatorEvent\")",
+		"CompletionWorldFlag": "(RowName=\"Security_ExitOpened\")",
+		"SubQuests": [
+			"(RowName=\"subquest_security_lodestone\")",
+			"(RowName=\"subquest_security_finalgate\")"
+		]
+	},
+	{
+		"Name": "quest_enterdams",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_enterdams_QuestText\", \"Enter the Hydroplant\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_enterdams_QuestDescription\", \"It looks like there\\'s only one way forward.\")",
+		"StartWorldFlag": "(RowName=\"Security_ExitOpened\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_MetIsaiah\")"
+	},
+	{
+		"Name": "quest_finderwin",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_finderwin_QuestText\", \"Find the Survivors\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_finderwin_QuestDescription\", \"It\\'s a long shot, but the survivors in the Electrical Station may be the best chance of finding a way forward.\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetIsaiah\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_MetElwyn\")"
+	},
+	{
+		"Name": "subquest_dampump1",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_dampump1_QuestText\", \"Reactivate Electrical Station\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetElwyn\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_ActivatedPump1\")"
+	},
+	{
+		"Name": "subquest_dampump2",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_dampump2_QuestText\", \"Reboot Spillway Computer\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetElwyn\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_ActivatedPump2\")"
+	},
+	{
+		"Name": "subquest_dampump3",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_dampump3_QuestText\", \"Open Flow Valves in the Reservoir\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetElwyn\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_ActivatedPump3\")"
+	},
+	{
+		"Name": "subquest_dampump4",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_dampump4_QuestText\", \"Block interference on Transmission Tower\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetElwyn\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_ActivatedPump4\")"
+	},
+	{
+		"Name": "quest_activatewaterway",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_activatewaterway_QuestText\", \"Reactivate the spillway systems\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_activatewaterway_QuestDescription\", \"Reactivate the four control systems and open the spillway to Reactor Sector.\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetElwyn\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_AllPumpsActivated\")",
+		"SubQuests": [
+			"(RowName=\"subquest_dampump1\")",
+			"(RowName=\"subquest_dampump2\")",
+			"(RowName=\"subquest_dampump3\")",
+			"(RowName=\"subquest_dampump4\")"
+		]
+	},
+	{
+		"Name": "quest_openthespillway",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_openthespillway_QuestText\", \"Open the spillway\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_openthespillway_QuestDescription\", \"Now the spillway\\'s back online, it\\'s time to open that sucker up.\")",
+		"StartWorldFlag": "(RowName=\"Dams_AllPumpsActivated\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_SpillwayOpen\")"
+	},
+	{
+		"Name": "quest_enterreactors",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_enterreactors_QuestText\", \"Reach The Reactors\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_enterreactors_QuestDescription\", \"There\\'s only one way out of here, and it\\'s ... wet.\")",
+		"StartWorldFlag": "(RowName=\"Dams_SpillwayOpen\")",
+		"CompletionWorldFlag": "(RowName=\"Plant_EnteredPlant\")"
+	},
+	{
+		"Name": "quest_DestroyMushroom",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DestroyMushroom_QuestText\", \"Clear the Obstruction\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DestroyMushroom_QuestDescription\", \"If there\\'s a way out of this sector, it\\'s through the Reactors, but the path ahead looks blocked by an explosion of fungal growth.\")",
+		"StartWorldFlag": "(RowName=\"Plant_EnteredPlant\")",
+		"CompletionWorldFlag": "(RowName=\"Plant_FungusDestroyed\")"
+	},
+	{
+		"Name": "quest_EnterFusion",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_EnterFusion_QuestText\", \"Explore the Reactors\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_EnterFusion_QuestDescription\", \"I\\'ve opened the way to the Reactors, I hope that was the right thing to do ...\")",
+		"StartWorldFlag": "(RowName=\"Plant_FungusDestroyed\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_FirstContact\")"
+	},
+	{
+		"Name": "quest_DF_Reactor1",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Reactor1_QuestText\", \"Activate Dusk Reactor\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Reactor1_QuestDescription\", \"To activate the Gatekeeper\\'s exit waygate, I need to get four reactors back online first.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_FirstContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_S1Labs_Complete\")"
+	},
+	{
+		"Name": "quest_DF_Reactor1_Complete",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Reactor1_Complete_QuestText\", \"Talk to Dr. Cahn\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Reactor1_Complete_QuestDescription\", \"Dr. Cahn said to find to him once the Dusk Reactor was back online.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_S1Labs_Complete\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SecondContact\")"
+	},
+	{
+		"Name": "quest_DF_ExploreReactor4",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExploreReactor4_QuestText\", \"Explore Cloud Reactor\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExploreReactor4_QuestDescription\", \"Dr. Cahn thinks my next step should be searching Cloud Reactor for any further clues on how to get through this place.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SecondContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_ThirdContact\")"
+	},
+	{
+		"Name": "subquest_DF_Reactor2",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_DF_Reactor2_QuestText\", \"Activate Gale Reactor\")",
+		"StartWorldFlag": "(RowName=\"Reactors_ThirdContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_S2War_Complete\")"
+	},
+	{
+		"Name": "subquest_DF_Reactor3",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_DF_Reactor3_QuestText\", \"Activate Mist Reactor\")",
+		"StartWorldFlag": "(RowName=\"Reactors_ThirdContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_S3Overgrowth_Complete\")"
+	},
+	{
+		"Name": "subquest_DF_Reactor4",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_DF_Reactor4_QuestText\", \"Activate Cloud Reactor\")",
+		"StartWorldFlag": "(RowName=\"Reactors_ThirdContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_S4RadWaste_Complete\")"
+	},
+	{
+		"Name": "quest_DF_ActivateReactors",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ActivateReactors_QuestText\", \"Activate the Reactors\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ActivateReactors_QuestDescription\", \"To access the waygate at the center of this complex, I need to activate all four reactors.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_ThirdContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_AllStations_Complete\")",
+		"SubQuests": [
+			"(RowName=\"subquest_DF_Reactor4\")",
+			"(RowName=\"subquest_DF_Reactor3\")",
+			"(RowName=\"subquest_DF_Reactor2\")"
+		]
+	},
+	{
+		"Name": "quest_DF_Intrados",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Intrados_QuestText\", \"Access the Fusion Generator\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Intrados_QuestDescription\", \"The Fusion Generator powers a waygate, allegedly. I need to find a way inside.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_AllStations_Complete\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_Opened\")"
+	},
+	{
+		"Name": "quest_DF_EnterSG",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_EnterSG_QuestText\", \"Discover what lies beyond\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_EnterSG_QuestDescription\", \"Discover whether the central waygate offers an escape route.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_Opened\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_Entered\")"
+	},
+	{
+		"Name": "quest_DF_ExploreSG",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExploreSG_QuestText\", \"Explore Shadowgate\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExploreSG_QuestDescription\", \"I need to find a way into the Intrados facility.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_Entered\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")"
+	},
+	{
+		"Name": "quest_DF_SG_Cable1",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_SG_Cable1_QuestText\", \"Destroy Containment Device\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_CableBreak1\")"
+	},
+	{
+		"Name": "quest_DF_SG_Cable2",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_SG_Cable2_QuestText\", \"Destroy Containment Device\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_CableBreak2\")"
+	},
+	{
+		"Name": "quest_DF_SG_Cable3",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_SG_Cable3_QuestText\", \"Destroy Containment Device\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_CableBreak3\")"
+	},
+	{
+		"Name": "quest_DF_SG_Cable4",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_SG_Cable4_QuestText\", \"Destroy Containment Device\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_CableBreak4\")"
+	},
+	{
+		"Name": "quest_DF_SG_Cable5",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_SG_Cable5_QuestText\", \"Destroy Containment Device\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_CableBreak5\")"
+	},
+	{
+		"Name": "quest_DF_EndSG",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_EndSG_QuestText\", \"Expel the Entity\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_EndSG_QuestDescription\", \"I need to put an end to the Gatekeepers\\' siphoning of that creature and get the hell out of here.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_InteriorContact\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_ExitOpened\")",
+		"SubQuests": [
+			"(RowName=\"quest_DF_SG_Cable1\")",
+			"(RowName=\"quest_DF_SG_Cable2\")",
+			"(RowName=\"quest_DF_SG_Cable3\")",
+			"(RowName=\"quest_DF_SG_Cable4\")",
+			"(RowName=\"quest_DF_SG_Cable5\")"
+		]
+	},
+	{
+		"Name": "quest_DF_ExitSG",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExitSG_QuestText\", \"Enter the Rift\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_ExitSG_QuestDescription\", \"The creature has fled, leaving a massive rift behind. It looks like the only way out of here ...\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_ExitOpened\")",
+		"CompletionWorldFlag": "(RowName=\"Reactors_SG_End\")"
+	},
+	{
+		"Name": "quest_DF_Intermission",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Intermission_QuestText\", \"Explore the Rift Destination\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_DF_Intermission_QuestDescription\", \"This place feels immense ... and old. Perhaps I can find some guidance up ahead.\")",
+		"StartWorldFlag": "(RowName=\"Reactors_SG_End\")",
+		"CompletionWorldFlag": "(RowName=\"V_INQ_HastaMet\")"
+	},
+	{
+		"Name": "subquest_inquisition_A",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_inquisition_A_QuestText\", \"Enter the Praetorium\")",
+		"StartWorldFlag": "(RowName=\"V_INQ_HastaMet\")",
+		"CompletionWorldFlag": "(RowName=\"V_INQ_Entrance\")"
+	},
+	{
+		"Name": "subquest_inquisition_B",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_inquisition_B_QuestText\", \"IS-0101\")",
+		"StartWorldFlag": "(RowName=\"V_INQ_HastaMet\")",
+		"CompletionWorldFlag": "(RowName=\"V_INQ_SunDiskTouched\")"
+	},
+	{
+		"Name": "quest_inquisition",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_inquisition_QuestText\", \"Locate the Sun Disk\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_inquisition_QuestDescription\", \"I need to find a way to permanently resist the chill of Residence Sector. Hasta Tria claims the Sun Disk held in The Praetorium will do exactly that.\")",
+		"StartWorldFlag": "(RowName=\"V_INQ_HastaMet\")",
+		"CompletionWorldFlag": "(RowName=\"V_INQ_SunDiskTouched\")",
+		"SubQuests": [
+			"(RowName=\"subquest_inquisition_A\")",
+			"(RowName=\"subquest_inquisition_B\")"
+		]
+	},
+	{
+		"Name": "quest_residences",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_residences_QuestText\", \"Access Residence Sector\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_residences_QuestDescription\", \"With whatever this is that the Sun Disk has given me, I can finally enter Residence Sector without succumbing to the effects of the chill.\")",
+		"StartWorldFlag": "(RowName=\"V_INQ_SunDiskTouched\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_AbeJanetMet\")"
+	},
+	{
+		"Name": "quest_res_obj1",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_res_obj1_QuestText\", \"Suppress the Storm\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_res_obj1_QuestDescription\", \"I need to search the upper floor of Residence Sector. First, I\\'ll need to suppress the icey storm.\")",
+		"StartWorldFlag": "(RowName=\"Residence_AbeJanetMet\")",
+		"CompletionWorldFlag": "(RowName=\"Res_Objective1_Complete\")"
+	},
+	{
+		"Name": "quest_mall",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_mall_QuestText\", \"Find a Way into the Ice Wall\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_mall_QuestDescription\", \"Unless I can devise a source of intense heat to get through the frozen ice wall, I\\'m stuck in Residence Sector.\")",
+		"StartWorldFlag": "(RowName=\"Res_Objective1_Complete\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_IceWallRemoved\")"
+	},
+	{
+		"Name": "quest_RES_darklens",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_darklens_QuestText\", \"Access the Dark Lens\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_darklens_QuestDescription\", \"Somewhere up ahead is the Dark Lens, a device that can get us out of here, once and for all.\")",
+		"StartWorldFlag": "(RowName=\"Residence_IceWallRemoved\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_Fracture_Complete\")"
+	},
+	{
+		"Name": "quest_RES_ExitFacility",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ExitFacility_QuestText\", \"Leave the Facility\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ExitFacility_QuestDescription\", \"The way is open at last.\")",
+		"StartWorldFlag": "(RowName=\"Residence_Fracture_Complete\")",
+		"CompletionWorldFlag": "(RowName=\"End_Entered\")"
+	},
+	{
+		"Name": "quest_RES_ExploreSouthIsland",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ExploreSouthIsland_QuestText\", \"Explore the Island\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ExploreSouthIsland_QuestDescription\", \"Wherever I am, I should look around.\")",
+		"StartWorldFlag": "(RowName=\"End_Entered\")",
+		"CompletionWorldFlag": "(RowName=\"End_Contact\")"
+	},
+	{
+		"Name": "quest_RES_ActivateHenge",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ActivateHenge_QuestText\", \"Activate the Altar\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_ActivateHenge_QuestDescription\", \"The island\\'s altar will supposedly bring us anywhere we want to go.\")",
+		"StartWorldFlag": "(RowName=\"End_Contact\")",
+		"CompletionWorldFlag": "(RowName=\"EndBossDefeated\")"
+	},
+	{
+		"Name": "subquest_EndInterlude_C",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_EndInterlude_C_QuestText\", \"Talk to \\\"Dr. Cahn\\\"\")",
+		"StartWorldFlag": "(RowName=\"EndBossDefeated\")",
+		"CompletionWorldFlag": "(RowName=\"End_PostBoss_MetCahn_Island\")"
+	},
+	{
+		"Name": "subquest_EndInterlude_J",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_EndInterlude_J_QuestText\", \"Talk to Janet\")",
+		"StartWorldFlag": "(RowName=\"EndBossDefeated\")",
+		"CompletionWorldFlag": "(RowName=\"End_PostBoss_MetJanet_Island\")"
+	},
+	{
+		"Name": "subquest_EndInterlude_R",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_EndInterlude_R_QuestText\", \"Talk to Dr. Riggs\")",
+		"StartWorldFlag": "(RowName=\"EndBossDefeated\")",
+		"CompletionWorldFlag": "(RowName=\"End_PostBoss_MetRiggs_Island\")"
+	},
+	{
+		"Name": "subquest_EndInterlude_W",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"subquest_EndInterlude_W_QuestText\", \"Talk to the Sister of the Unlost\")",
+		"StartWorldFlag": "(RowName=\"EndBossDefeated\")",
+		"CompletionWorldFlag": "(RowName=\"End_PostBoss_MetWitch_Island\")"
+	},
+	{
+		"Name": "quest_RES_EndInterlude",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_EndInterlude_QuestText\", \"The End?\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_RES_EndInterlude_QuestDescription\", \"I\\'m not sure what just happened, but I suspect I\\'m not going to like the answer, if I can get one at all.\")",
+		"StartWorldFlag": "(RowName=\"EndBossDefeated\")",
+		"CompletionWorldFlag": "(RowName=\"End_MainStoryComplete\")",
+		"SubQuests": [
+			"(RowName=\"subquest_EndInterlude_C\")",
+			"(RowName=\"subquest_EndInterlude_J\")",
+			"(RowName=\"subquest_EndInterlude_W\")",
+			"(RowName=\"subquest_EndInterlude_R\")"
+		]
+	},
+	{
+		"Name": "quest_RES_EndGame",
+		"QuestDescription": "LOCTABLE(\"/Game/StringTables/StringTable_Inventory.StringTable_Inventory\", \"journal_nogoal\")",
+		"StartWorldFlag": "(RowName=\"End_MainStoryComplete\")",
+		"CompletionWorldFlag": "(RowName=\"DemoNeverSet\")"
+	},
+	{
+		"Name": "quest_side_grayson",
+		"ReleaseGroup": "RENO",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_side_grayson_QuestText\", \"Help Grayson\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_side_grayson_QuestDescription\", \"Grayson has a serious wound, but if I can stop the bleeding I think he\\'ll pull through.\")",
+		"StartWorldFlag": "(RowName=\"Office_ForkliftFound\")",
+		"CompletionWorldFlag": "(RowName=\"Grayson_Bandaged\")",
+		"DisplayOrderPriority": 2
+	},
+	{
+		"Name": "quest_Kylie_FirstMeet",
+		"ReleaseGroup": "RENO",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_FirstMeet_QuestText\", \"Help the Brain\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_FirstMeet_QuestDescription\", \"A brain in a jar asked me for help escaping a flooded robotics lab. If I finish Dr. Wakeman\\'s \\'neural bridge\\' and plug it into the console, I should be able to upload Kylie\\'s consciousness to it ... theoretically.\")",
+		"StartWorldFlag": "(RowName=\"Dams_MetKylie\")",
+		"CompletionWorldFlag": "(RowName=\"Dams_KylieUploaded\")",
+		"DisplayOrderPriority": 3
+	},
+	{
+		"Name": "quest_Kylie_FindBody",
+		"ReleaseGroup": "RENO",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_FindBody_QuestText\", \"Find a Body for Kylie\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_FindBody_QuestDescription\", \"Kylie needs a new body, if I ever locate something suitable. I should keep her with me, just in case.\")",
+		"StartWorldFlag": "(RowName=\"Dams_KylieUploaded\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_Kylie_Robot\")",
+		"DisplayOrderPriority": 3
+	},
+	{
+		"Name": "quest_Kylie_UploadToBody",
+		"ReleaseGroup": "RENO",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_UploadToBody_QuestText\", \"Upload Kylie to the Bot\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_Kylie_UploadToBody_QuestDescription\", \"I found a dormant defense bot. It could make a suitable body for Kylie, if I can integrate her into it.\")",
+		"StartWorldFlag": "(RowName=\"Residence_Kylie_FoundLab\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_Kylie_Robot\")",
+		"DisplayOrderPriority": 3
+	},
+	{
+		"Name": "quest_KylieHint_Lab",
+		"ReleaseGroup": "RENO",
+		"QuestText": "NSLOCTEXT(\"DT_Quests\", \"quest_KylieHint_Lab_QuestText\", \"Investigate Stewart\\'s Lab\")",
+		"QuestDescription": "NSLOCTEXT(\"DT_Quests\", \"quest_KylieHint_Lab_QuestDescription\", \"Kylie called out a familiar lab in the Botanical Wing. It\\'s a small detour, but could be worth investigating.\")",
+		"StartWorldFlag": "(RowName=\"Residence_Kylie_LabHintGiven\")",
+		"CompletionWorldFlag": "(RowName=\"Residence_Kylie_FoundLab\")",
+		"DisplayOrderPriority": 4
+	}
+]

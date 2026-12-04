@@ -1,0 +1,225 @@
+FunctionExport ExecuteUbergraph_Item_Shield_Tech
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 1206 ===
+    Successors: 
+
+1206: EX_Return
+1207:     EX_Nothing
+
+=== Block @ 80 ===
+    Successors: 1206
+
+80: EX_VirtualFunction Request_StunTarget
+93:     EX_LocalVariable [K2Node_Event_Target]
+103: EX_Jump 1206
+
+=== Block @ 178 ===
+    Successors: 1206 (JumpFalse), 347 (JumpTrue)
+
+178: EX_Let
+187:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+196:     EX_Context
+197:         EX_InstanceVariable [Instigator]
+218:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+228: EX_VirtualFunction Broadcast_ParticleEffectAndSound
+241:     EX_ObjectConst import /Game/Particles/Niagara_TechSceptre_Impact->Niagara_TechSceptre_Impact
+250:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+259:     EX_ObjectConst import /Game/Audio/Monsters/SecurityBot/Bot_Spark_Cue->Bot_Spark_Cue
+269: EX_Context
+270:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+291:     EX_LocalVirtualFunction CalculatePercentageChance
+304:         EX_InstanceVariable [StunChance]
+313:         EX_Self
+314:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+323:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+333: EX_JumpIfNot 1206
+338:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+
+=== Block @ 347 ===
+    Successors: 1206
+
+347: EX_VirtualFunction Request_StunTarget
+360:     EX_LocalVariable [K2Node_Event_Instigator]
+370: EX_CallMath import /Script/Engine->GameplayStatics->BreakHitResult
+379:     EX_LocalVariable [K2Node_Event_Hit_Result]
+388:     EX_LocalVariable [CallFunc_BreakHitResult_bBlockingHit]
+397:     EX_LocalVariable [CallFunc_BreakHitResult_bInitialOverlap]
+406:     EX_LocalVariable [CallFunc_BreakHitResult_Time]
+415:     EX_LocalVariable [CallFunc_BreakHitResult_Distance]
+424:     EX_LocalVariable [CallFunc_BreakHitResult_Location]
+433:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+442:     EX_LocalVariable [CallFunc_BreakHitResult_Normal]
+451:     EX_LocalVariable [CallFunc_BreakHitResult_ImpactNormal]
+460:     EX_LocalVariable [CallFunc_BreakHitResult_PhysMat]
+469:     EX_LocalVariable [CallFunc_BreakHitResult_HitActor]
+478:     EX_LocalVariable [CallFunc_BreakHitResult_HitComponent]
+487:     EX_LocalVariable [CallFunc_BreakHitResult_HitBoneName]
+496:     EX_LocalVariable [CallFunc_BreakHitResult_BoneName]
+505:     EX_LocalVariable [CallFunc_BreakHitResult_HitItem]
+514:     EX_LocalVariable [CallFunc_BreakHitResult_ElementIndex]
+523:     EX_LocalVariable [CallFunc_BreakHitResult_FaceIndex]
+532:     EX_LocalVariable [CallFunc_BreakHitResult_TraceStart]
+541:     EX_LocalVariable [CallFunc_BreakHitResult_TraceEnd]
+551: EX_Let
+560:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+569:     EX_Context
+570:         EX_InstanceVariable [Instigator]
+591:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+601: EX_Let
+610:     EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+619:     EX_CallMath import /Script/Engine->KismetMathLibrary->FindLookAtRotation
+628:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+637:         EX_LocalVariable [CallFunc_BreakHitResult_ImpactPoint]
+647: EX_Let
+656:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+665:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+674:         EX_LocalVariable [CallFunc_FindLookAtRotation_ReturnValue]
+684: EX_Let
+693:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+702:     EX_Context
+703:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+724:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+733:             EX_LocalVariable [K2Node_Event_Instigator]
+742:             EX_InstanceVariable [ElectricalDamage]
+751:             EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+760:             EX_LocalVariable [K2Node_Event_Hit_Result]
+769:             EX_NoObject
+770:             EX_Self
+771:             EX_InstanceVariable [DamageType]
+781: EX_Jump 1206
+
+=== Block @ 865 ===
+    Successors: 1206 (JumpFalse), 962 (JumpTrue)
+
+865: EX_LetBool
+866:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+875:     EX_Context
+876:         EX_Context
+877:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+898:             EX_InstanceVariable [BuffDebuffComponent]
+919:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+928:             EX_InstanceVariable [AppliedBuffOnBlock]
+937:             EX_False
+938:             EX_FloatConst 10
+943:             EX_ByteConst 0
+945:             EX_NoObject
+946:             EX_False
+948: EX_JumpIfNot 1206
+953:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+
+=== Block @ 962 ===
+    Successors: 1206
+
+962: EX_Context
+963:     EX_InstanceVariable [RechargeableComponent]
+984:     EX_LocalVirtualFunction Server_ModifyBattery
+997:         EX_IntConst -5
+1002:         EX_False
+1004: EX_Jump 1206
+
+=== Block @ 1177 ===
+    Successors: 1206 (JumpFalse), 178 (JumpTrue)
+
+1177: EX_Jump 108
+108: EX_Context
+109:     EX_InstanceVariable [RechargeableComponent]
+130:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+143:         EX_ByteConst 1
+145:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient_1]
+154:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount_1]
+164: EX_JumpIfNot 1206
+169:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient_1]
+
+=== Block @ 1182 ===
+    Successors: 1206 (JumpFalse), 80 (JumpTrue)
+
+1182: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Item_Shield_ParentBP->Item_Shield_ParentBP_C->Local_ApplyCounterAttack
+1191:     EX_LocalVariable [K2Node_Event_Target]
+1201: EX_Jump 10
+10: EX_Context
+11:     EX_InstanceVariable [RechargeableComponent]
+32:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+45:         EX_ByteConst 0
+47:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+56:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+66: EX_JumpIfNot 1206
+71:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+
+=== Block @ 786 ===
+    Successors: 1206 (JumpFalse), 865 (JumpTrue)
+
+786: EX_Let
+795:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+804:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+813:         EX_LocalVariable [K2Node_CustomEvent_Actor]
+822: EX_Let
+831:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+840:     EX_PrimitiveCast 1
+842:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+851: EX_JumpIfNot 1206
+856:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1009 ===
+    Successors: 1206 (JumpFalse), 1177 (JumpTrue)
+
+1009: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Item_Shield_ParentBP->Item_Shield_ParentBP_C->Server_DamageBlockedByWeapon
+1018:     EX_LocalVariable [K2Node_Event_Hit_Result]
+1027:     EX_LocalVariable [K2Node_Event_Instigator]
+1037: EX_Let
+1046:     EX_LocalVariable [CallFunc_GetDistanceTo_ReturnValue]
+1055:     EX_Context
+1056:         EX_LocalVariable [K2Node_Event_Instigator]
+1077:         EX_FinalFunction import /Script/Engine->Actor->GetDistanceTo
+1086:             EX_InstanceVariable [Instigator]
+1096: EX_Let
+1105:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1114:     EX_PrimitiveCast 4
+1116:         EX_LocalVariable [CallFunc_GetDistanceTo_ReturnValue]
+1125: EX_LetBool
+1126:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+1135:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+1144:         EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_A_ImplicitCast]
+1153:         EX_DoubleConst 200
+1163: EX_JumpIfNot 1206
+1168:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+FunctionExport Local_ApplyCounterAttack
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Shield_Tech:1182 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Shield_Tech
+27:     EX_IntConst 1182
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Request_StunTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Shield_Tech:786 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Actor]
+9:     EX_LocalVariable [Actor]
+18: EX_LocalFinalFunction ExecuteUbergraph_Item_Shield_Tech
+27:     EX_IntConst 786
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Server_DamageBlockedByWeapon
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Item_Shield_Tech:1009 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Hit_Result]
+9:     EX_LocalVariable [Hit Result]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Instigator]
+27:     EX_LocalVariable [Instigator]
+36: EX_LocalFinalFunction ExecuteUbergraph_Item_Shield_Tech
+45:     EX_IntConst 1009
+51: EX_Return
+52:     EX_Nothing
+

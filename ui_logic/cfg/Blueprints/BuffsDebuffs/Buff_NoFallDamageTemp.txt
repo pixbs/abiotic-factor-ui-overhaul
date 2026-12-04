@@ -1,0 +1,55 @@
+FunctionExport ExecuteUbergraph_Buff_NoFallDamageTemp
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 150 ===
+    Successors: 
+
+150: EX_Return
+151:     EX_Nothing
+
+=== Block @ 68 ===
+    Successors: 10 (JumpFalse), 150 (JumpTrue)
+
+68: EX_LetBool
+69:     EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+78:     EX_Context
+79:         EX_Context
+80:             EX_LocalVariable [K2Node_Event_Character]
+101:             EX_InstanceVariable [CharacterMovement]
+122:         EX_VirtualFunction IsFalling
+136: EX_JumpIfNot 10
+141:     EX_LocalVariable [CallFunc_IsFalling_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 150
+
+10: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_BeginBuffRemoval
+20: EX_Jump 150
+
+=== Block @ 25 ===
+    Successors: 150 (JumpFalse), 68 (JumpTrue)
+
+25: EX_LetBool
+26:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+35:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+44:         EX_LocalVariable [K2Node_Event_Character]
+54: EX_JumpIfNot 150
+59:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Buff_NoFallDamageTemp:25 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_Buff_NoFallDamageTemp
+45:     EX_IntConst 25
+51: EX_Return
+52:     EX_Nothing
+

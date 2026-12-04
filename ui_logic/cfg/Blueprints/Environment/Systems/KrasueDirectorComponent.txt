@@ -1,0 +1,201 @@
+FunctionExport ExecuteUbergraph_KrasueDirectorComponent
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 64 ===
+    Successors: 
+
+64: EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/LeyakDirectorComponent->LeyakDirectorComponent_C->ReceiveBeginPlay
+74: EX_Jump 10
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+20:     EX_CallMath import /Script/Engine->GameplayStatics->GetActorOfClass
+29:         EX_Self
+30:         EX_ObjectConst import /Game/Blueprints/Environment/Systems/DayNightManager->DayNightManager_C
+40: EX_LetObj
+41:     EX_InstanceVariable [DayNight]
+50:     EX_LocalVariable [CallFunc_GetActorOfClass_ReturnValue]
+59: EX_Jump 79
+79: EX_Return
+80:     EX_Nothing
+
+FunctionExport IsValidTarget
+=== Block @ 0 ===
+    Successors: 262 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValidTarget_ReturnValue]
+10:     EX_LocalFinalFunction import /Game/Blueprints/Environment/Systems/StalkingNpcDirector_ParentBP->StalkingNpcDirector_ParentBP_C->IsValidTarget
+19:         EX_LocalVariable [Player]
+28:         EX_LocalVariable [AllowDuringCombat]
+38: EX_JumpIfNot 262
+43:     EX_LocalVariable [CallFunc_IsValidTarget_ReturnValue]
+
+=== Block @ 262 ===
+    Successors: 
+
+262: EX_LetBool
+263:     EX_LocalOutVariable [ReturnValue]
+272:     EX_False
+273: EX_Jump 861
+861: EX_Return
+862:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 52 ===
+    Successors: 278 (JumpFalse), 135 (JumpTrue)
+
+52: EX_Let
+61:     EX_LocalVariable [CallFunc_GetCurrentLevelName_ReturnValue]
+70:     EX_CallMath import /Script/Engine->GameplayStatics->GetCurrentLevelName
+79:         EX_Self
+80:         EX_True
+82: EX_LetBool
+83:     EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_3]
+92:     EX_CallMath import /Script/Engine->KismetStringLibrary->EqualEqual_StriStri
+101:         EX_LocalVariable [CallFunc_GetCurrentLevelName_ReturnValue]
+110:         EX_StringConst Facility
+121: EX_JumpIfNot 278
+126:     EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_3]
+
+=== Block @ 278 ===
+    Successors: 861
+
+278: EX_LetBool
+279:     EX_LocalOutVariable [ReturnValue]
+288:     EX_True
+289: EX_Jump 861
+
+=== Block @ 135 ===
+    Successors: 294 (JumpFalse), 246 (JumpTrue)
+
+135: EX_Let
+144:     EX_LocalVariable [CallFunc_MakeWeatherEventRowHandle_ReturnValue]
+153:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->MakeWeatherEventRowHandle
+162:         EX_Context
+163:             EX_InstanceVariable [DayNight]
+184:             EX_InstanceVariable [CurrentWeatherEvent]
+194: EX_LetBool
+195:     EX_LocalVariable [CallFunc_Equal_WeatherEventRowHandle_ReturnValue]
+204:     EX_CallMath import /Script/AbioticFactor->WeatherEventHandleFunctionLibrary->Equal_WeatherEventRowHandle
+213:         EX_LocalVariable [CallFunc_MakeWeatherEventRowHandle_ReturnValue]
+222:         EX_InstanceVariable [ColdSnapWeather]
+232: EX_JumpIfNot 294
+237:     EX_LocalVariable [CallFunc_Equal_WeatherEventRowHandle_ReturnValue]
+
+=== Block @ 294 ===
+    Successors: 463 (JumpFalse), 373 (JumpTrue)
+
+294: EX_Let
+303:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+312:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+321:         EX_LocalVariable [Player]
+330: EX_Let
+339:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+348:     EX_PrimitiveCast 1
+350:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+359: EX_JumpIfNot 463
+364:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 246 ===
+    Successors: 861
+
+246: EX_LetBool
+247:     EX_LocalOutVariable [ReturnValue]
+256:     EX_True
+257: EX_Jump 861
+
+=== Block @ 463 ===
+    Successors: 850 (JumpFalse), 567 (JumpTrue)
+
+463: EX_LetObj
+464:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+473:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+482:         EX_Self
+483:         EX_ObjectConst import /Script/AbioticFactor->LevelManagerSubsystem
+493: EX_LetBool
+494:     EX_LocalVariable [CallFunc_FindLatestLevelPlayerIsIn_ReturnValue]
+503:     EX_Context
+504:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+525:         EX_FinalFunction import /Script/AbioticFactor->LevelManagerSubsystem->FindLatestLevelPlayerIsIn
+534:             EX_LocalVariable [Player]
+543:             EX_LocalVariable [CallFunc_FindLatestLevelPlayerIsIn_Level]
+553: EX_JumpIfNot 850
+558:     EX_LocalVariable [CallFunc_FindLatestLevelPlayerIsIn_ReturnValue]
+
+=== Block @ 373 ===
+    Successors: 463 (JumpFalse), 447 (JumpTrue)
+
+373: EX_LetBool
+374:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+383:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_DoubleDouble
+392:         EX_Context
+393:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+414:             EX_InstanceVariable [CurrentBodyTemperature]
+423:         EX_DoubleConst -2
+433: EX_JumpIfNot 463
+438:     EX_LocalVariable [CallFunc_LessEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 447 ===
+    Successors: 861
+
+447: EX_LetBool
+448:     EX_LocalOutVariable [ReturnValue]
+457:     EX_True
+458: EX_Jump 861
+
+=== Block @ 850 ===
+    Successors: 861
+
+850: EX_LetBool
+851:     EX_LocalOutVariable [ReturnValue]
+860:     EX_False
+
+=== Block @ 567 ===
+    Successors: 861
+
+567: EX_Let
+576:     EX_LocalVariable [CallFunc_GetLevelNameFromWorldAsset_ReturnValue]
+585:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetLevelNameFromWorldAsset
+594:         EX_LocalVariable [CallFunc_FindLatestLevelPlayerIsIn_Level]
+604: EX_LetBool
+605:     EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue]
+614:     EX_CallMath import /Script/Engine->KismetStringLibrary->EqualEqual_StriStri
+623:         EX_LocalVariable [CallFunc_GetLevelNameFromWorldAsset_ReturnValue]
+632:         EX_StringConst Facility_Botanical
+653: EX_LetBool
+654:     EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_1]
+663:     EX_CallMath import /Script/Engine->KismetStringLibrary->EqualEqual_StriStri
+672:         EX_LocalVariable [CallFunc_GetLevelNameFromWorldAsset_ReturnValue]
+681:         EX_StringConst Facility_Fracture
+701: EX_LetBool
+702:     EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_2]
+711:     EX_CallMath import /Script/Engine->KismetStringLibrary->EqualEqual_StriStri
+720:         EX_LocalVariable [CallFunc_GetLevelNameFromWorldAsset_ReturnValue]
+729:         EX_StringConst Facility_Residence
+750: EX_LetBool
+751:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+760:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+769:         EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_2]
+778:         EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue_1]
+788: EX_LetBool
+789:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+798:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+807:         EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+816:         EX_LocalVariable [CallFunc_EqualEqual_StriStri_ReturnValue]
+826: EX_LetBool
+827:     EX_LocalOutVariable [ReturnValue]
+836:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue_1]
+845: EX_Jump 861
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_KrasueDirectorComponent:64 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_KrasueDirectorComponent
+9:     EX_IntConst 64
+15: EX_Return
+16:     EX_Nothing
+

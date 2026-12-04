@@ -1,0 +1,462 @@
+FunctionExport GetOptionalLiquidItemRow
+=== Block @ 0 ===
+    Successors: 258 (JumpFalse), 134 (JumpTrue)
+
+0: EX_Context
+1:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+22:     EX_LocalVirtualFunction ConvertIngredientsFromString
+35:         EX_StructMemberContext [PlayerMadeString]
+44:             EX_InstanceVariable [ChangeableData]
+53:         EX_Self
+54:         EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+64: EX_LetBool
+65:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+74:     EX_Context
+75:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+96:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsValidIndex
+105:             EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+114:             EX_IntConst 0
+120: EX_JumpIfNot 258
+125:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+
+=== Block @ 258 ===
+    Successors: 
+
+258: EX_Let
+267:     EX_LocalOutVariable [ReturnValue]
+276:     EX_StructConst import /Script/AbioticFactor->GlobalItemRowHandle
+289:         EX_NameConst None
+303: EX_Return
+304:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 134 ===
+    Successors: 303
+
+134: EX_Context
+135:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+156:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+165:         EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+174:         EX_IntConst 0
+179:         EX_LocalVariable [CallFunc_Array_Get_Item]
+189: EX_Let
+198:     EX_LocalVariable [CallFunc_MakeGlobalItemRowHandle_ReturnValue]
+207:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->MakeGlobalItemRowHandle
+216:         EX_LocalVariable [CallFunc_Array_Get_Item]
+226: EX_Let
+235:     EX_LocalOutVariable [ReturnValue]
+244:     EX_LocalVariable [CallFunc_MakeGlobalItemRowHandle_ReturnValue]
+253: EX_Jump 303
+
+FunctionExport TryApplyConsumableStats
+=== Block @ 0 ===
+    Successors: 1132 (Push), 5
+
+0: EX_PushExecutionFlow 1132
+
+=== Block @ 1132 ===
+    Successors: 
+
+1132: EX_Return
+1133:     EX_Nothing
+
+=== Block @ 39 ===
+    Successors: 483 (JumpFalse), 263 (JumpTrue)
+
+39: EX_Context
+40:     EX_InstanceVariable [DrinkableComponent]
+61:     EX_LocalVirtualFunction Take Swig from Parent Liquid Container
+74:         EX_StructMemberContext [LiquidLevel]
+83:             EX_InstanceVariable [ChangeableData]
+92:         EX_StructMemberContext [CurrentLiquid]
+101:             EX_InstanceVariable [ChangeableData]
+110:         EX_LocalVariable [CallFunc_Take_Swig_from_Parent_Liquid_Container_ThirstGain]
+119:         EX_LocalVariable [CallFunc_Take_Swig_from_Parent_Liquid_Container_TaintedWater]
+129: EX_Context
+130:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+151:     EX_LocalVirtualFunction ConvertIngredientsFromString
+164:         EX_StructMemberContext [PlayerMadeString]
+173:             EX_InstanceVariable [ChangeableData]
+182:         EX_Self
+183:         EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+193: EX_LetBool
+194:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+203:     EX_Context
+204:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+225:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsValidIndex
+234:             EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+243:             EX_IntConst 0
+249: EX_JumpIfNot 483
+254:     EX_LocalVariable [CallFunc_Array_IsValidIndex_ReturnValue]
+
+=== Block @ 483 ===
+    Successors: 
+
+483: EX_Context
+484:     EX_LocalVariable [UsingCharacter]
+505:     EX_VirtualFunction Client_DisplayWarningMessage
+518:         EX_TextConst
+            SourceString             = DEV: Invalid Soup Data
+544:         EX_ByteConst 3
+546:         EX_True
+548: EX_PopExecutionFlow
+
+=== Block @ 263 ===
+    Successors: 549 (JumpFalse), 437 (JumpTrue)
+
+263: EX_Context
+264:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+285:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+294:         EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+303:         EX_IntConst 0
+308:         EX_LocalVariable [CallFunc_Array_Get_Item]
+318: EX_Let
+327:     EX_LocalVariable [CallFunc_Conv_NameToGlobalItem_ReturnValue]
+336:     EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->Conv_NameToGlobalItem
+345:         EX_LocalVariable [CallFunc_Array_Get_Item]
+355: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+364:     EX_LocalVariable [CallFunc_Conv_NameToGlobalItem_ReturnValue]
+373:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+382:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+392: EX_LetBool
+393:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+402:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+411:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+420:         EX_ByteConst 0
+423: EX_JumpIfNot 549
+428:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 549 ===
+    Successors: 1080 (Push), 554
+
+549: EX_PushExecutionFlow 1080
+
+=== Block @ 437 ===
+    Successors: 483 (JumpFalse), 482 (JumpTrue)
+
+437: EX_LetBool
+438:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+447:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+456:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+465:         EX_ByteConst 1
+468: EX_JumpIfNot 483
+473:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 482 ===
+    Successors: 
+
+482: EX_PopExecutionFlow
+
+=== Block @ 1080 ===
+    Successors: 
+
+1080: EX_LocalVirtualFunction ApplyStatsFromItemData
+1093:     EX_LocalVariable [AffectedCharacter]
+1102:     EX_LocalVariable [UsingCharacter]
+1111:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+1120:     EX_False
+1121:     EX_DoubleConst 1
+1131: EX_PopExecutionFlow
+
+=== Block @ 661 ===
+    Successors: 782 (JumpTrue)
+
+661: EX_Context
+662:     EX_Context
+663:         EX_LocalVariable [AffectedCharacter]
+684:         EX_InstanceVariable [BuffDebuffComponent]
+705:     EX_LocalVirtualFunction HasBuff?
+718:         EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+731:             EX_NameConst Debuff_GurglyTummy
+745:         EX_False
+746:         EX_ByteConst 0
+748:         EX_IntConst 1
+753:         EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+762:         EX_LocalVariable [CallFunc_HasBuff__OnLimbs]
+772: EX_PopExecutionFlowIfNot
+773:     EX_LocalVariable [CallFunc_HasBuff__FoundBuff]
+
+=== Block @ 782 ===
+    Successors: 
+
+782: EX_SetArray
+783:     EX_LocalVariable [K2Node_MakeArray_Array]
+792:     EX_ByteConst 0
+795: EX_SetArray
+796:     EX_LocalVariable [K2Node_MakeArray_Array_1]
+805:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+818:         EX_NameConst Debuff_GurglyTummy
+833: EX_Context
+834:     EX_Context
+835:         EX_LocalVariable [AffectedCharacter]
+856:         EX_InstanceVariable [BuffDebuffComponent]
+877:     EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveSpecificBuffs
+886:         EX_LocalVariable [K2Node_MakeArray_Array_1]
+895:         EX_False
+896:         EX_LocalVariable [K2Node_MakeArray_Array]
+906: EX_Let
+915:     EX_InstanceVariable [ChosenBuff]
+924:     EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+937:         EX_NameConst Debuff_Sick
+951: EX_LetBool
+952:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+961:     EX_Context
+962:         EX_Context
+963:             EX_LocalVariable [AffectedCharacter]
+984:             EX_InstanceVariable [BuffDebuffComponent]
+1005:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+1014:             EX_InstanceVariable [ChosenBuff]
+1023:             EX_False
+1024:             EX_FloatConst 10
+1029:             EX_ByteConst 0
+1031:             EX_NoObject
+1032:             EX_False
+1034: EX_Context
+1035:     EX_LocalVariable [AffectedCharacter]
+1056:     EX_LocalVirtualFunction DoVomitingSequence
+1069:         EX_LocalVariable [CallFunc_DoVomitingSequence_Vomitted]
+1079: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 39 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsCurrentlyDrinkableLiquidContainer_ReturnValue]
+15:     EX_LocalVirtualFunction IsCurrentlyDrinkableLiquidContainer
+29: EX_PopExecutionFlowIfNot
+30:     EX_LocalVariable [CallFunc_IsCurrentlyDrinkableLiquidContainer_ReturnValue]
+
+=== Block @ 554 ===
+    Successors: 661 (JumpTrue)
+
+554: EX_Context
+555:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+576:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+585:         EX_LocalVariable [CallFunc_ConvertIngredientsFromString_Ingredients]
+594:         EX_IntConst 0
+599:         EX_LocalVariable [CallFunc_Array_Get_Item]
+609: EX_LetBool
+610:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+619:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_NameName
+628:         EX_LocalVariable [CallFunc_Array_Get_Item]
+637:         EX_NameConst soup_cooked_random
+651: EX_PopExecutionFlowIfNot
+652:     EX_LocalVariable [CallFunc_EqualEqual_NameName_ReturnValue]
+
+FunctionExport UpdateLiquidVisuals
+=== Block @ 0 ===
+    Successors: 1219 (Push), 5
+
+0: EX_PushExecutionFlow 1219
+
+=== Block @ 1219 ===
+    Successors: 
+
+1219: EX_Return
+1220:     EX_Nothing
+
+=== Block @ 814 ===
+    Successors: 
+
+814: EX_LocalFinalFunction import /Game/Blueprints/Items/Consumables/Item_Consumable_Liquid->Item_Consumable_Liquid_C->UpdateLiquidVisuals
+823:     EX_LocalVariable [Value]
+833: EX_PopExecutionFlow
+
+=== Block @ 128 ===
+    Successors: 262 (JumpTrue)
+
+128: EX_LetObj
+129:     EX_LocalVariable [OwningPlayer]
+138:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+147: EX_Let
+156:     EX_LocalVariable [CallFunc_GetOptionalLiquidItemRow_ReturnValue]
+165:     EX_LocalVirtualFunction GetOptionalLiquidItemRow
+179: EX_Context
+180:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+201:     EX_LocalVirtualFunction HasValidCookingDataAsset
+214:         EX_LocalVariable [Temp_name_Variable]
+223:         EX_LocalVariable [CallFunc_GetOptionalLiquidItemRow_ReturnValue]
+232:         EX_Self
+233:         EX_LocalVariable [CallFunc_HasValidCookingDataAsset_Return]
+242:         EX_LocalVariable [CallFunc_HasValidCookingDataAsset_DataAsset]
+252: EX_PopExecutionFlowIfNot
+253:     EX_LocalVariable [CallFunc_HasValidCookingDataAsset_Return]
+
+=== Block @ 262 ===
+    Successors: 337 (JumpTrue)
+
+262: EX_Let
+271:     EX_LocalVariable [K2Node_DynamicCast_AsCooking_Data_Parent]
+280:     EX_DynamicCast import /Game/Blueprints/DataAssets/Cosmetic/CookingData_Parent->CookingData_Parent_C
+289:         EX_LocalVariable [CallFunc_HasValidCookingDataAsset_DataAsset]
+298: EX_Let
+307:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+316:     EX_PrimitiveCast 1
+318:         EX_LocalVariable [K2Node_DynamicCast_AsCooking_Data_Parent]
+327: EX_PopExecutionFlowIfNot
+328:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 337 ===
+    Successors: 834 (Push), 391
+
+337: EX_Let
+346:     EX_LocalVariable [SoupColor]
+355:     EX_Context
+356:         EX_LocalVariable [K2Node_DynamicCast_AsCooking_Data_Parent]
+377:         EX_InstanceVariable [SoupColor]
+386: EX_PushExecutionFlow 834
+
+=== Block @ 834 ===
+    Successors: 889 (JumpTrue)
+
+834: EX_Context
+835:     EX_LocalVariable [OwningPlayer]
+856:     EX_LocalVirtualFunction Is Locally Controlled Abiotic Character
+869:         EX_LocalVariable [CallFunc_Is_Locally_Controlled_Abiotic_Character_True]
+879: EX_PopExecutionFlowIfNot
+880:     EX_LocalVariable [CallFunc_Is_Locally_Controlled_Abiotic_Character_True]
+
+=== Block @ 488 ===
+    Successors: 595 (JumpTrue)
+
+488: EX_Let
+497:     EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+506:     EX_CallMath import /Script/Engine->KismetSystemLibrary->Conv_ObjectToSoftObjectReference
+515:         EX_Context
+516:             EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+537:             EX_InstanceVariable [StaticMesh]
+547: EX_LetBool
+548:     EX_LocalVariable [CallFunc_EqualEqual_SoftObjectReference_ReturnValue]
+557:     EX_CallMath import /Script/Engine->KismetSystemLibrary->EqualEqual_SoftObjectReference
+566:         EX_LocalVariable [CallFunc_Conv_ObjectToSoftObjectReference_ReturnValue]
+575:         EX_InstanceVariable [CorrectStaticMesh]
+585: EX_PopExecutionFlowIfNot
+586:     EX_LocalVariable [CallFunc_EqualEqual_SoftObjectReference_ReturnValue]
+
+=== Block @ 595 ===
+    Successors: 759 (JumpTrue)
+
+595: EX_LetObj
+596:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+605:     EX_Context
+606:         EX_Context
+607:             EX_LocalVariable [OwningPlayer]
+628:             EX_InstanceVariable [TP_ItemInHand]
+649:         EX_VirtualFunction CreateDynamicMaterialInstance
+662:             EX_LocalVariable [SoupMaterialIndex]
+671:             EX_NoObject
+672:             EX_NameConst None
+686: EX_LetBool
+687:     EX_LocalVariable [CallFunc_NotEqual_LinearColorLinearColor_ReturnValue_1]
+696:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_LinearColorLinearColor
+705:         EX_LocalVariable [SoupColor]
+714:         EX_StructConst import /Script/CoreUObject->LinearColor
+727:             EX_FloatConst 0
+732:             EX_FloatConst 0
+737:             EX_FloatConst 0
+742:             EX_FloatConst 0
+749: EX_PopExecutionFlowIfNot
+750:     EX_LocalVariable [CallFunc_NotEqual_LinearColorLinearColor_ReturnValue_1]
+
+=== Block @ 759 ===
+    Successors: 
+
+759: EX_Context
+760:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+781:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+790:         EX_NameConst Color
+803:         EX_LocalVariable [SoupColor]
+813: EX_PopExecutionFlow
+
+=== Block @ 889 ===
+    Successors: 950 (JumpTrue)
+
+889: EX_LetBool
+890:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+899:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+908:         EX_Context
+909:             EX_LocalVariable [OwningPlayer]
+930:             EX_InstanceVariable [CurrentFPItemMesh]
+940: EX_PopExecutionFlowIfNot
+941:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 950 ===
+    Successors: 1164 (JumpTrue)
+
+950: EX_LetObj
+951:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue_1]
+960:     EX_Context
+961:         EX_Context
+962:             EX_LocalVariable [OwningPlayer]
+983:             EX_InstanceVariable [CurrentFPItemMesh]
+1004:         EX_VirtualFunction CreateDynamicMaterialInstance
+1017:             EX_LocalVariable [SoupMaterialIndex]
+1026:             EX_NoObject
+1027:             EX_NameConst None
+1041: EX_Context
+1042:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue_1]
+1063:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+1072:         EX_NameConst FirstPerson
+1085:         EX_FloatConst 1
+1091: EX_LetBool
+1092:     EX_LocalVariable [CallFunc_NotEqual_LinearColorLinearColor_ReturnValue]
+1101:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_LinearColorLinearColor
+1110:         EX_LocalVariable [SoupColor]
+1119:         EX_StructConst import /Script/CoreUObject->LinearColor
+1132:             EX_FloatConst 0
+1137:             EX_FloatConst 0
+1142:             EX_FloatConst 0
+1147:             EX_FloatConst 0
+1154: EX_PopExecutionFlowIfNot
+1155:     EX_LocalVariable [CallFunc_NotEqual_LinearColorLinearColor_ReturnValue]
+
+=== Block @ 1164 ===
+    Successors: 
+
+1164: EX_Context
+1165:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue_1]
+1186:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+1195:         EX_NameConst Color
+1208:         EX_LocalVariable [SoupColor]
+1218: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 814 (Push), 33
+
+5: EX_Let
+14:     EX_LocalVariable [SoupMaterialIndex]
+23:     EX_IntConst 2
+28: EX_PushExecutionFlow 814
+
+=== Block @ 391 ===
+    Successors: 488 (JumpTrue)
+
+391: EX_Let
+400:     EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+409:     EX_DynamicCast import /Script/Engine->StaticMeshComponent
+418:         EX_Context
+419:             EX_LocalVariable [OwningPlayer]
+440:             EX_InstanceVariable [TP_ItemInHand]
+449: EX_Let
+458:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+467:     EX_PrimitiveCast 1
+469:         EX_LocalVariable [K2Node_DynamicCast_AsStatic_Mesh_Component]
+478: EX_PopExecutionFlowIfNot
+479:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 33 ===
+    Successors: 128 (JumpTrue)
+
+33: EX_LetObj
+34:     EX_LocalVariable [CallFunc_GetInstigator_ReturnValue]
+43:     EX_FinalFunction import /Script/Engine->Actor->GetInstigator
+53: EX_Let
+62:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+71:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+80:         EX_LocalVariable [CallFunc_GetInstigator_ReturnValue]
+89: EX_Let
+98:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+107:     EX_PrimitiveCast 1
+109:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+118: EX_PopExecutionFlowIfNot
+119:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+

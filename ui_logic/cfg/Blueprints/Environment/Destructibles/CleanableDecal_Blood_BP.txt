@@ -1,0 +1,131 @@
+FunctionExport ExecuteUbergraph_CleanableDecal_Blood_BP
+=== Block @ 0 ===
+    Successors: 336 (Push), 5
+
+0: EX_PushExecutionFlow 336
+
+=== Block @ 336 ===
+    Successors: 
+
+336: EX_Return
+337:     EX_Nothing
+
+=== Block @ 65 ===
+    Successors: 
+
+65: EX_LocalVirtualFunction Server_RemoveDecal
+79: EX_PopExecutionFlow
+
+=== Block @ 331 ===
+    Successors: ExecuteUbergraph_CleanableDecal_Blood_BP:65 (Latent), 64
+
+331: EX_Jump 15
+15: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+24:     EX_Self
+25:     EX_StructConst import /Script/Engine->LatentActionInfo
+38:         EX_SkipOffsetConst 65
+43:         EX_IntConst 527329692
+48:         EX_NameConst ExecuteUbergraph_CleanableDecal_Blood_BP
+61:         EX_Self
+
+=== Block @ 256 ===
+    Successors: 331 (JumpTrue)
+
+256: EX_Let
+265:     EX_LocalVariable [K2Node_DynamicCast_AsDamage_Type_Decal_Cleaning]
+274:     EX_DynamicCast import /Game/Blueprints/DamageTypes/DamageType_DecalCleaning->DamageType_DecalCleaning_C
+283:         EX_LocalVariable [K2Node_Event_DamageType]
+292: EX_Let
+301:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+310:     EX_PrimitiveCast 1
+312:         EX_LocalVariable [K2Node_DynamicCast_AsDamage_Type_Decal_Cleaning]
+321: EX_PopExecutionFlowIfNot
+322:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 80 ===
+    Successors: 
+
+80: EX_LocalFinalFunction import /Game/Blueprints/Environment/Destructibles/CleanableDecal_BP->CleanableDecal_BP_C->ReceiveBeginPlay
+90: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+99:     EX_Context
+100:         EX_InstanceVariable [Decal]
+121:         EX_InstanceVariable [DecalSize]
+130:     EX_LocalVariable [CallFunc_BreakVector_X]
+139:     EX_LocalVariable [CallFunc_BreakVector_Y]
+148:     EX_LocalVariable [CallFunc_BreakVector_Z]
+158: EX_Let
+167:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+176:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+185:         EX_DoubleConst 5
+194:         EX_LocalVariable [CallFunc_BreakVector_Y]
+203:         EX_LocalVariable [CallFunc_BreakVector_Z]
+213: EX_Context
+214:     EX_InstanceVariable [Collision]
+235:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+244:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+253:         EX_False
+255: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 64 ===
+    Successors: 
+
+64: EX_PopExecutionFlow
+
+FunctionExport ReceiveAnyDamage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CleanableDecal_Blood_BP:256 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Damage]
+9:     EX_LocalVariable [Damage]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_DamageType]
+27:     EX_LocalVariable [DamageType]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_InstigatedBy]
+45:     EX_LocalVariable [InstigatedBy]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_DamageCauser]
+63:     EX_LocalVariable [DamageCauser]
+72: EX_LocalFinalFunction ExecuteUbergraph_CleanableDecal_Blood_BP
+81:     EX_IntConst 256
+87: EX_Return
+88:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_CleanableDecal_Blood_BP:80 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_CleanableDecal_Blood_BP
+9:     EX_IntConst 80
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UserConstructionScript
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalFinalFunction import /Script/Engine->Actor->UserConstructionScript
+10: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+19:     EX_Context
+20:         EX_InstanceVariable [Decal]
+41:         EX_InstanceVariable [DecalSize]
+50:     EX_LocalVariable [CallFunc_BreakVector_X]
+59:     EX_LocalVariable [CallFunc_BreakVector_Y]
+68:     EX_LocalVariable [CallFunc_BreakVector_Z]
+78: EX_Let
+87:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+96:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+105:         EX_DoubleConst 5
+114:         EX_LocalVariable [CallFunc_BreakVector_Y]
+123:         EX_LocalVariable [CallFunc_BreakVector_Z]
+133: EX_Context
+134:     EX_InstanceVariable [Collision]
+155:     EX_FinalFunction import /Script/Engine->BoxComponent->SetBoxExtent
+164:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+173:         EX_False
+175: EX_Return
+176:     EX_Nothing
+

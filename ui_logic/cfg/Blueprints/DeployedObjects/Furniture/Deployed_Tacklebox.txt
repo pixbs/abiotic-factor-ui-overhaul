@@ -1,0 +1,82 @@
+FunctionExport HasSitLocations
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [IsSittable]
+10:     EX_True
+11: EX_Return
+12:     EX_Nothing
+
+FunctionExport NewSeatOccupyStatus
+=== Block @ 0 ===
+    Successors: 330 (JumpFalse), 72 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C->NewSeatOccupyStatus
+9:     EX_LocalVariable [Occupied]
+18:     EX_LocalVariable [Index]
+27:     EX_LocalVariable [Character]
+37: EX_LetBool
+38:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+47:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+56:         EX_Self
+58: EX_JumpIfNot 330
+63:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 330 ===
+    Successors: 
+
+330: EX_Return
+331:     EX_Nothing
+
+=== Block @ 72 ===
+    Successors: 330 (JumpFalse), 115 (JumpTrue)
+
+72: EX_LetBool
+73:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+82:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+91:         EX_LocalVariable [Character]
+101: EX_JumpIfNot 330
+106:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 115 ===
+    Successors: 235 (JumpFalse), 129 (JumpTrue)
+
+115: EX_JumpIfNot 235
+120:     EX_LocalVariable [Occupied]
+
+=== Block @ 235 ===
+    Successors: 330
+
+235: EX_LetBool
+236:     EX_LocalVariable [CallFunc_Server_RemoveBuff_ReturnValue]
+245:     EX_Context
+246:         EX_Context
+247:             EX_LocalVariable [Character]
+268:             EX_InstanceVariable [BuffDebuffComponent]
+289:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_RemoveBuff
+298:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+311:                 EX_NameConst Buff_Seat_Tacklebox
+325:             EX_True
+326:             EX_ByteConst 0
+328:             EX_False
+
+=== Block @ 129 ===
+    Successors: 330
+
+129: EX_LetBool
+130:     EX_LocalVariable [CallFunc_Server_ApplyBuff_ReturnValue]
+139:     EX_Context
+140:         EX_Context
+141:             EX_LocalVariable [Character]
+162:             EX_InstanceVariable [BuffDebuffComponent]
+183:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->Server_ApplyBuff
+192:             EX_StructConst import /Script/AbioticFactor->BuffDebuffRowHandle
+205:                 EX_NameConst Buff_Seat_Tacklebox
+219:             EX_False
+220:             EX_FloatConst 10
+225:             EX_ByteConst 0
+227:             EX_Self
+228:             EX_False
+230: EX_Jump 330
+

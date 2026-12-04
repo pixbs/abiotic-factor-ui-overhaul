@@ -1,0 +1,90 @@
+FunctionExport ExecuteUbergraph_BTT_EndReaperHunt
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 329 ===
+    Successors: 
+
+329: EX_Return
+330:     EX_Nothing
+
+=== Block @ 105 ===
+    Successors: 157 (JumpFalse), 141 (JumpTrue)
+
+105: EX_JumpIfNot 157
+110:     EX_Context
+111:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Reaper]
+132:         EX_InstanceVariable [Despawning]
+
+=== Block @ 157 ===
+    Successors: 287 (JumpFalse), 235 (JumpTrue)
+
+157: EX_Context
+158:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+179:     EX_LocalVirtualFunction CalculatePercentageChance
+192:         EX_DoubleConst 0.75
+201:         EX_Self
+202:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+211:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+221: EX_JumpIfNot 287
+226:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+
+=== Block @ 141 ===
+    Successors: 329
+
+141: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+150:     EX_False
+152: EX_Jump 329
+
+=== Block @ 287 ===
+    Successors: 329
+
+287: EX_Context
+288:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Reaper]
+309:     EX_LocalVirtualFunction SetPatrolState
+322:         EX_True
+324: EX_Jump 10
+10: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+19:     EX_True
+21: EX_Jump 329
+
+=== Block @ 235 ===
+    Successors: 329
+
+235: EX_Context
+236:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Reaper]
+257:     EX_LocalVirtualFunction DespawnReaperFromHunt
+271: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+280:     EX_True
+282: EX_Jump 329
+
+=== Block @ 26 ===
+    Successors: 329 (JumpFalse), 105 (JumpTrue)
+
+26: EX_Let
+35:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Reaper]
+44:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_Reaper->AI_Controller_NPC_Reaper_C
+53:         EX_LocalVariable [K2Node_Event_OwnerController]
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+80:     EX_PrimitiveCast 1
+82:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Reaper]
+91: EX_JumpIfNot 329
+96:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_EndReaperHunt:26 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_EndReaperHunt
+45:     EX_IntConst 26
+51: EX_Return
+52:     EX_Nothing
+

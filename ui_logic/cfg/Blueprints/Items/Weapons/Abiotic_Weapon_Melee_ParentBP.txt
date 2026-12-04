@@ -1,0 +1,266 @@
+FunctionExport Broadcast_OnMeleeSwing
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 10 ===
+    Successors: 30
+
+10: EX_Jump 30
+
+=== Block @ 15 ===
+    Successors: 30
+
+15: EX_Jump 30
+
+=== Block @ 20 ===
+    Successors: 30
+
+20: EX_Jump 30
+
+=== Block @ 25 ===
+    Successors: 30
+
+25: EX_Jump 30
+
+=== Block @ 30 ===
+    Successors: 
+
+30: EX_Return
+31:     EX_Nothing
+
+FunctionExport GetFireDelayDuration
+=== Block @ 0 ===
+    Successors: 410 (Push), 5
+
+0: EX_PushExecutionFlow 410
+
+=== Block @ 410 ===
+    Successors: 
+
+410: EX_Return
+411:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 323 ===
+    Successors: 410
+
+323: EX_Let
+332:     EX_LocalVariable [CallFunc_GetFireDelayDuration_ReturnValue_1]
+341:     EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Abiotic_Weapon_ParentBP->Abiotic_Weapon_ParentBP_C->GetFireDelayDuration
+351: EX_Let
+360:     EX_LocalOutVariable [ReturnValue]
+369:     EX_LocalVariable [CallFunc_GetFireDelayDuration_ReturnValue_1]
+378: EX_Jump 410
+
+=== Block @ 102 ===
+    Successors: 383 (JumpFalse), 116 (JumpTrue)
+
+102: EX_JumpIfNot 383
+107:     EX_LocalVariable [CallFunc_CheckItemRequirements_RequirementsMet]
+
+=== Block @ 383 ===
+    Successors: 410
+
+383: EX_Let
+392:     EX_LocalOutVariable [ReturnValue]
+401:     EX_DoubleConst 2
+
+=== Block @ 116 ===
+    Successors: 217 (JumpTrue)
+
+116: EX_LetBool
+117:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+126:     EX_Context
+127:         EX_Context
+128:             EX_InstanceVariable [CurrentOwner]
+149:             EX_InstanceVariable [BuffDebuffComponent]
+170:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+179:             EX_StructConst import /Script/GameplayTags->GameplayTag
+192:                 EX_NameConst Buff.SkillPerks.KendoTraining
+207: EX_PopExecutionFlowIfNot
+208:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 217 ===
+    Successors: 410
+
+217: EX_Let
+226:     EX_LocalVariable [CallFunc_GetFireDelayDuration_ReturnValue]
+235:     EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Abiotic_Weapon_ParentBP->Abiotic_Weapon_ParentBP_C->GetFireDelayDuration
+245: EX_Let
+254:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+263:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+272:         EX_LocalVariable [CallFunc_GetFireDelayDuration_ReturnValue]
+281:         EX_DoubleConst 0.8
+291: EX_Let
+300:     EX_LocalOutVariable [ReturnValue]
+309:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+318: EX_Jump 410
+
+=== Block @ 5 ===
+    Successors: 323 (Push), 10
+
+5: EX_PushExecutionFlow 323
+
+=== Block @ 10 ===
+    Successors: 102 (JumpTrue)
+
+10: EX_Context
+11:     EX_InstanceVariable [CurrentOwner]
+32:     EX_LocalVirtualFunction CheckItemRequirements
+45:         EX_StructMemberContext [ItemUseFlags]
+54:             EX_InstanceVariable [ItemData]
+63:         EX_True
+64:         EX_LocalVariable [CallFunc_CheckItemRequirements_RequirementsMet]
+73:         EX_LocalVariable [CallFunc_CheckItemRequirements_PopupText]
+82:         EX_LocalVariable [CallFunc_CheckItemRequirements_HeavyWeapon]
+92: EX_PopExecutionFlowIfNot
+93:     EX_LocalVariable [CallFunc_CheckItemRequirements_HeavyWeapon]
+
+FunctionExport GetOverrideSwingTrace
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [Override]
+10:     EX_False
+11: EX_Let
+20:     EX_LocalOutVariable [MeleeSwingData]
+29:     EX_StructConst import /Script/AbioticFactor->MeleeSwingStyleRowHandle
+42:         EX_NameConst None
+56: EX_Return
+57:     EX_Nothing
+
+FunctionExport GetSwingData
+=== Block @ 0 ===
+    Successors: 326 (JumpFalse), 96 (JumpTrue)
+
+0: EX_Context
+1:     EX_InstanceVariable [CurrentOwner]
+22:     EX_LocalVirtualFunction CheckItemRequirements
+35:         EX_StructMemberContext [ItemUseFlags]
+44:             EX_InstanceVariable [ItemData]
+53:         EX_True
+54:         EX_LocalVariable [CallFunc_CheckItemRequirements_RequirementsMet]
+63:         EX_LocalVariable [CallFunc_CheckItemRequirements_PopupText]
+72:         EX_LocalVariable [CallFunc_CheckItemRequirements_HeavyWeapon]
+82: EX_JumpIfNot 326
+87:     EX_LocalVariable [CallFunc_CheckItemRequirements_RequirementsMet]
+
+=== Block @ 326 ===
+    Successors: 427 (JumpFalse), 340 (JumpTrue)
+
+326: EX_JumpIfNot 427
+331:     EX_LocalVariable [CallFunc_CheckItemRequirements_HeavyWeapon]
+
+=== Block @ 96 ===
+    Successors: 427 (JumpFalse), 239 (JumpTrue)
+
+96: EX_LetBool
+97:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+106:     EX_Context
+107:         EX_Context
+108:             EX_InstanceVariable [CurrentOwner]
+129:             EX_InstanceVariable [BuffDebuffComponent]
+150:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+159:             EX_StructConst import /Script/GameplayTags->GameplayTag
+172:                 EX_NameConst Buff.SkillPerks.KendoTraining
+187: EX_LetBool
+188:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+197:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+206:         EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+215:         EX_LocalVariable [CallFunc_CheckItemRequirements_HeavyWeapon]
+225: EX_JumpIfNot 427
+230:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 427 ===
+    Successors: 
+
+427: EX_Let
+436:     EX_LocalOutVariable [MeleeSwingData]
+445:     EX_StructMemberContext [MeleeSwingData]
+454:         EX_StructMemberContext [WeaponData]
+463:             EX_InstanceVariable [ItemData]
+472: EX_Return
+473:     EX_Nothing
+
+=== Block @ 239 ===
+    Successors: 472
+
+239: EX_Let
+248:     EX_LocalVariable [CallFunc_MakeLiteralMeleeSwingStyleRowHandle_ReturnValue]
+257:     EX_CallMath import /Script/AbioticFactor->MeleeSwingStyleHandleFunctionLibrary->MakeLiteralMeleeSwingStyleRowHandle
+266:         EX_StructConst import /Script/AbioticFactor->MeleeSwingStyleRowHandle
+279:             EX_NameConst HeavyWeaponStrong
+294: EX_Let
+303:     EX_LocalOutVariable [MeleeSwingData]
+312:     EX_LocalVariable [CallFunc_MakeLiteralMeleeSwingStyleRowHandle_ReturnValue]
+321: EX_Jump 472
+
+=== Block @ 340 ===
+    Successors: 472
+
+340: EX_Let
+349:     EX_LocalVariable [CallFunc_MakeLiteralMeleeSwingStyleRowHandle_ReturnValue_1]
+358:     EX_CallMath import /Script/AbioticFactor->MeleeSwingStyleHandleFunctionLibrary->MakeLiteralMeleeSwingStyleRowHandle
+367:         EX_StructConst import /Script/AbioticFactor->MeleeSwingStyleRowHandle
+380:             EX_NameConst HeavyWeaponFail
+395: EX_Let
+404:     EX_LocalOutVariable [MeleeSwingData]
+413:     EX_LocalVariable [CallFunc_MakeLiteralMeleeSwingStyleRowHandle_ReturnValue_1]
+422: EX_Jump 472
+
+FunctionExport Local_MeleeHitResult
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Hit_Result]
+9:     EX_LocalVariable [Hit Result]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_InstigatedByController]
+27:     EX_LocalVariable [InstigatedByController]
+36: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+45:     EX_IntConst 15
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport Local_MeleeStartHitting
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP:20 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+9:     EX_IntConst 20
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Local_OnMeleeHit
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP:25 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_HitResult_1]
+9:     EX_LocalVariable [HitResult]
+18: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+27:     EX_IntConst 25
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Local_OnMeleeTraceCosmetic
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP:30 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_HitResult]
+9:     EX_LocalVariable [HitResult]
+18: EX_LocalFinalFunction ExecuteUbergraph_Abiotic_Weapon_Melee_ParentBP
+27:     EX_IntConst 30
+33: EX_Return
+34:     EX_Nothing
+

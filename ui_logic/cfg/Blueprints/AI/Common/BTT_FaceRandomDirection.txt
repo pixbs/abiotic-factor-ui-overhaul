@@ -1,0 +1,124 @@
+FunctionExport ExecuteUbergraph_BTT_FaceRandomDirection
+=== Block @ 0 ===
+    Successors: 636 (Push), 5
+
+0: EX_PushExecutionFlow 636
+
+=== Block @ 636 ===
+    Successors: 
+
+636: EX_Return
+637:     EX_Nothing
+
+=== Block @ 140 ===
+    Successors: ExecuteUbergraph_BTT_FaceRandomDirection:15 (Latent), 635
+
+140: EX_Let
+149:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+158:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+167:         EX_InstanceVariable [MaxAngle]
+176:         EX_DoubleConst -1
+186: EX_Let
+195:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+204:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+213:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+222:         EX_InstanceVariable [MaxAngle]
+232: EX_Let
+241:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+250:     EX_PrimitiveCast 3
+252:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+261: EX_Let
+270:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+279:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+288:         EX_FloatConst 0
+293:         EX_FloatConst 0
+298:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+308: EX_Let
+317:     EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+326:     EX_Context
+327:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+348:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorRotation
+358: EX_Let
+367:     EX_LocalVariable [CallFunc_NormalizedDeltaRotator_ReturnValue]
+376:     EX_CallMath import /Script/Engine->KismetMathLibrary->NormalizedDeltaRotator
+385:         EX_LocalVariable [CallFunc_K2_GetActorRotation_ReturnValue]
+394:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+404: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+413:     EX_LocalVariable [CallFunc_NormalizedDeltaRotator_ReturnValue]
+422:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+431:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+440:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+450: EX_Let
+459:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue_1]
+468:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+477:         EX_FloatConst 0
+482:         EX_FloatConst 0
+487:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+497: EX_Let
+506:     EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+515:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_RotatorToVector
+524:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue_1]
+534: EX_Context
+535:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+556:     EX_LocalVirtualFunction TurnToFaceDirection
+569:         EX_LocalVariable [CallFunc_Conv_RotatorToVector_ReturnValue]
+578:         EX_False
+579:         EX_False
+581: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+590:     EX_Self
+591:     EX_FloatConst 1
+596:     EX_StructConst import /Script/Engine->LatentActionInfo
+609:         EX_SkipOffsetConst 15
+614:         EX_IntConst -93090686
+619:         EX_NameConst ExecuteUbergraph_BTT_FaceRandomDirection
+632:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Context
+16:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+37:     EX_LocalVirtualFunction TryDialogQuip
+50:         EX_ByteConst 0
+53: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+62:     EX_True
+64: EX_PopExecutionFlow
+
+=== Block @ 65 ===
+    Successors: 140 (JumpTrue)
+
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+83:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+92:         EX_LocalVariable [K2Node_Event_OwnerController]
+101: EX_Let
+110:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+119:     EX_PrimitiveCast 1
+121:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+130: EX_PopExecutionFlowIfNot
+131:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 635 ===
+    Successors: 
+
+635: EX_PopExecutionFlow
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_FaceRandomDirection:65 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_FaceRandomDirection
+45:     EX_IntConst 65
+51: EX_Return
+52:     EX_Nothing
+

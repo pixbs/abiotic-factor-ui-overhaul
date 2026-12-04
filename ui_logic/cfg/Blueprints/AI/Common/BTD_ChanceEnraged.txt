@@ -1,0 +1,58 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 286 (JumpFalse), 79 (JumpTrue)
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+18:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+27:         EX_LocalVariable [ControlledPawn]
+36: EX_Let
+45:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+54:     EX_PrimitiveCast 1
+56:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+65: EX_JumpIfNot 286
+70:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 286 ===
+    Successors: 
+
+286: EX_Return
+287:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 79 ===
+    Successors: 203 (JumpFalse), 115 (JumpTrue)
+
+79: EX_JumpIfNot 203
+84:     EX_Context
+85:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+106:         EX_InstanceVariable [NPCEnraged]
+
+=== Block @ 203 ===
+    Successors: 286
+
+203: EX_Context
+204:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+225:     EX_LocalVirtualFunction CalculatePercentageChance
+238:         EX_InstanceVariable [ChancePercentage]
+247:         EX_Self
+248:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success_1]
+257:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled_1]
+267: EX_LetBool
+268:     EX_LocalOutVariable [ReturnValue]
+277:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success_1]
+
+=== Block @ 115 ===
+    Successors: 286
+
+115: EX_Context
+116:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+137:     EX_LocalVirtualFunction CalculatePercentageChance
+150:         EX_InstanceVariable [EnragedChancePercentage]
+159:         EX_Self
+160:         EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+169:         EX_LocalVariable [CallFunc_CalculatePercentageChance_ChanceRolled]
+179: EX_LetBool
+180:     EX_LocalOutVariable [ReturnValue]
+189:     EX_LocalVariable [CallFunc_CalculatePercentageChance_Success]
+198: EX_Jump 286
+

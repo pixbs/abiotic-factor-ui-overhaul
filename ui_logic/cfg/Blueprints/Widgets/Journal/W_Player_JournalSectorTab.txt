@@ -1,0 +1,693 @@
+FunctionExport AreWorldFlagsReady
+=== Block @ 0 ===
+    Successors: 131 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 131
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 131 ===
+    Successors: 
+
+131: EX_LetBool
+132:     EX_LocalOutVariable [Ready]
+141:     EX_True
+142: EX_Return
+143:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 142
+
+35: EX_LetObj
+36:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+45:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+54:         EX_Self
+55:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+65: EX_LetBool
+66:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+75:     EX_Context
+76:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+97:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlagsLoaded
+107: EX_LetBool
+108:     EX_LocalOutVariable [Ready]
+117:     EX_LocalVariable [CallFunc_HasWorldFlagsLoaded_ReturnValue]
+126: EX_Jump 142
+
+FunctionExport BndEvt__W_Player_JournalSectorTab_PageCheckbox_K2Node_ComponentBoundEvent_0_OnCheckBoxComponentStateChanged__DelegateSignature
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:1183 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_ComponentBoundEvent_bIsChecked]
+9:     EX_LocalVariable [bIsChecked]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+27:     EX_IntConst 1183
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Check Current Viewed Page
+=== Block @ 0 ===
+    Successors: 176 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+19:         EX_InstanceVariable [PageCategory]
+28:         EX_LocalVariable [CurrentViewedPage]
+38: EX_JumpIfNot 176
+43:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+
+=== Block @ 176 ===
+    Successors: 
+
+176: EX_LetBool
+177:     EX_LocalOutVariable [Same Page]
+186:     EX_False
+187: EX_Return
+188:     EX_Nothing
+
+=== Block @ 52 ===
+    Successors: 114 (JumpFalse), 95 (JumpTrue)
+
+52: EX_LetBool
+53:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+62:     EX_FinalFunction import /Script/UMG->UserWidget->IsAnimationPlaying
+71:         EX_InstanceVariable [Unread_Page_Bloom]
+81: EX_JumpIfNot 114
+86:     EX_LocalVariable [CallFunc_IsAnimationPlaying_ReturnValue]
+
+=== Block @ 114 ===
+    Successors: 187
+
+114: EX_LetBool
+115:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+124:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+133:         EX_InstanceVariable [PageCategory]
+142:         EX_LocalVariable [CurrentViewedPage]
+152: EX_LetBool
+153:     EX_LocalOutVariable [Same Page]
+162:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+171: EX_Jump 187
+
+=== Block @ 95 ===
+    Successors: 114
+
+95: EX_FinalFunction import /Script/UMG->UserWidget->StopAnimation
+104:     EX_InstanceVariable [Unread_Page_Bloom]
+
+FunctionExport ClickJournalTab__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:325 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+9:     EX_IntConst 325
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CreateJournalNoteTooltip
+=== Block @ 0 ===
+    Successors: 444 (JumpFalse), 65 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_Context
+20:             EX_InstanceVariable [PageCheckbox]
+41:             EX_InstanceVariable [ToolTipWidget]
+51: EX_JumpIfNot 444
+56:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 444 ===
+    Successors: 
+
+444: EX_LetObj
+445:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+454:     EX_Context
+455:         EX_ObjectConst import /Script/UMG->Default__WidgetBlueprintLibrary
+476:         EX_FinalFunction import /Script/UMG->WidgetBlueprintLibrary->Create
+485:             EX_Self
+486:             EX_ObjectConst import /Game/Blueprints/Widgets/W_Tooltip_JournalNote->W_Tooltip_JournalNote_C
+495:             EX_NoObject
+497: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetTextPropertyByName
+506:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+515:     EX_NameConst Text
+528:     EX_LocalVariable [Text]
+538: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetTextPropertyByName
+547:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+556:     EX_NameConst Text_Additional
+569:     EX_LocalVariable [Text_Additional]
+579: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetTextPropertyByName
+588:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+597:     EX_NameConst Text_Negative
+610:     EX_LocalVariable [Text_Negative]
+620: EX_Context
+621:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+642:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+651:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+660:         EX_NameConst ResourcesDataTableRow
+673:         EX_InstanceVariable [ResourceDataTable]
+683: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetBoolPropertyByName
+692:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+701:     EX_NameConst ShowResources
+714:     EX_LocalVariable [ShowResources]
+724: EX_Context
+725:     EX_LocalVariable [CallFunc_Create_ReturnValue]
+746:     EX_LocalVirtualFunction RefreshTooltip
+760: EX_Context
+761:     EX_InstanceVariable [PageCheckbox]
+782:     EX_FinalFunction import /Script/UMG->Widget->SetToolTip
+791:         EX_LocalVariable [CallFunc_Create_ReturnValue]
+801: EX_Return
+802:     EX_Nothing
+
+=== Block @ 65 ===
+    Successors: 444 (JumpFalse), 166 (JumpTrue)
+
+65: EX_Let
+74:     EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+83:     EX_DynamicCast import /Game/Blueprints/Widgets/W_Tooltip_JournalNote->W_Tooltip_JournalNote_C
+92:         EX_Context
+93:             EX_InstanceVariable [PageCheckbox]
+114:             EX_InstanceVariable [ToolTipWidget]
+123: EX_Let
+132:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+141:     EX_PrimitiveCast 1
+143:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+152: EX_JumpIfNot 444
+157:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 166 ===
+    Successors: 801
+
+166: EX_Let
+175:     EX_Context
+176:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+197:         EX_InstanceVariable [Text]
+206:     EX_LocalVariable [Text]
+215: EX_Let
+224:     EX_Context
+225:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+246:         EX_InstanceVariable [Text_Additional]
+255:     EX_LocalVariable [Text_Additional]
+264: EX_Let
+273:     EX_Context
+274:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+295:         EX_InstanceVariable [Text_Negative]
+304:     EX_LocalVariable [Text_Negative]
+313: EX_Let
+322:     EX_Context
+323:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+344:         EX_InstanceVariable [ResourcesDataTableRow]
+353:     EX_InstanceVariable [ResourceDataTable]
+362: EX_LetBool
+363:     EX_Context
+364:         EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+385:         EX_InstanceVariable [ShowResources]
+394:     EX_LocalVariable [ShowResources]
+403: EX_Context
+404:     EX_LocalVariable [K2Node_DynamicCast_AsW_Tooltip_Journal_Note]
+425:     EX_LocalVirtualFunction RefreshTooltip
+439: EX_Jump 801
+
+FunctionExport ExecuteUbergraph_W_Player_JournalSectorTab
+=== Block @ 0 ===
+    Successors: 1695 (Push), 5
+
+0: EX_PushExecutionFlow 1695
+
+=== Block @ 1695 ===
+    Successors: 
+
+1695: EX_Return
+1696:     EX_Nothing
+
+=== Block @ 77 ===
+    Successors: 139 (JumpFalse), 102 (JumpTrue)
+
+77: EX_LetBool
+78:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+87:     EX_True
+88: EX_JumpIfNot 139
+93:     EX_InstanceVariable [ShowLocationName]
+
+=== Block @ 76 ===
+    Successors: 
+
+76: EX_PopExecutionFlow
+
+=== Block @ 139 ===
+    Successors: 
+
+139: EX_LocalVirtualFunction CreateJournalNoteTooltip
+152:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_Locations.StringTable_Locations
+        TableKey         = unknown
+235:     EX_TextConst
+237:     EX_TextConst
+239:     EX_False
+241: EX_PopExecutionFlow
+
+=== Block @ 102 ===
+    Successors: 
+
+102: EX_LocalVirtualFunction CreateJournalNoteTooltip
+115:     EX_InstanceVariable [DisplayName]
+124:     EX_TextConst
+126:     EX_TextConst
+128:     EX_InstanceVariable [CanShowResources]
+138: EX_PopExecutionFlow
+
+=== Block @ 358 ===
+    Successors: 406 (JumpFalse), 392 (JumpTrue)
+
+358: EX_LetBool
+359:     EX_LocalVariable [CallFunc_IsDemoMode_ReturnValue]
+368:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->IsDemoMode
+378: EX_JumpIfNot 406
+383:     EX_LocalVariable [CallFunc_IsDemoMode_ReturnValue]
+
+=== Block @ 406 ===
+    Successors: 617 (JumpFalse), 449 (JumpTrue)
+
+406: EX_LetBool
+407:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_1]
+416:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+425:         EX_InstanceVariable [WorldFlagToShowAsUnknown]
+435: EX_JumpIfNot 617
+440:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_1]
+
+=== Block @ 392 ===
+    Successors: 783 (JumpFalse), 406 (JumpTrue)
+
+392: EX_JumpIfNot 783
+397:     EX_InstanceVariable [AvailableInBuild]
+
+=== Block @ 783 ===
+    Successors: 
+
+783: EX_VirtualFunction SetVisibility
+796:     EX_ByteConst 2
+799: EX_VirtualFunction SetIsEnabled
+812:     EX_False
+814: EX_LetBool
+815:     EX_InstanceVariable [ShowLocationName]
+824:     EX_False
+825: EX_PopExecutionFlow
+
+=== Block @ 617 ===
+    Successors: 826 (Push), 638
+
+617: EX_VirtualFunction SetVisibility
+630:     EX_ByteConst 0
+633: EX_PushExecutionFlow 826
+
+=== Block @ 449 ===
+    Successors: 783 (JumpFalse), 617 (JumpTrue)
+
+449: EX_LetObj
+450:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+459:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+468:         EX_Self
+469:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+479: EX_LetBool
+480:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_2]
+489:     EX_Context
+490:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_2]
+511:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+520:             EX_Self
+521:             EX_InstanceVariable [WorldFlagToShowAsUnknown]
+531: EX_LetBool
+532:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+541:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+550:         EX_InstanceVariable [CurrentNumberOfEntries]
+559:         EX_IntConst 0
+565: EX_LetBool
+566:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+575:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+584:         EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_2]
+593:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+603: EX_JumpIfNot 783
+608:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 826 ===
+    Successors: 965 (JumpFalse), 869 (JumpTrue)
+
+826: EX_LetBool
+827:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+836:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+845:         EX_InstanceVariable [WorldFlagToRevealIcon]
+855: EX_JumpIfNot 965
+860:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue]
+
+=== Block @ 1139 ===
+    Successors: 
+
+1139: EX_LetBool
+1140:     EX_InstanceVariable [CanShowResources]
+1149:     EX_True
+1150: EX_PopExecutionFlow
+
+=== Block @ 681 ===
+    Successors: 
+
+681: EX_LetObj
+682:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+691:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+700:         EX_Self
+701:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+711: EX_LetBool
+712:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+721:     EX_Context
+722:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+743:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+752:             EX_Self
+753:             EX_InstanceVariable [WorldFlagToRevealResources]
+763: EX_LetBool
+764:     EX_InstanceVariable [CanShowResources]
+773:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue_1]
+782: EX_PopExecutionFlow
+
+=== Block @ 965 ===
+    Successors: 
+
+965: EX_Context
+966:     EX_InstanceVariable [IconImage]
+987:     EX_VirtualFunction SetBrushFromTexture
+1000:         EX_InstanceVariable [Icon_Texture]
+1009:         EX_False
+1011: EX_VirtualFunction SetIsEnabled
+1024:     EX_True
+1026: EX_LetBool
+1027:     EX_InstanceVariable [ShowLocationName]
+1036:     EX_True
+1037: EX_LocalVirtualFunction ResetTooltip
+1051: EX_PopExecutionFlow
+
+=== Block @ 869 ===
+    Successors: 1052 (JumpFalse), 965 (JumpTrue)
+
+869: EX_LetObj
+870:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+879:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+888:         EX_Self
+889:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+899: EX_LetBool
+900:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+909:     EX_Context
+910:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+931:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+940:             EX_Self
+941:             EX_InstanceVariable [WorldFlagToRevealIcon]
+951: EX_JumpIfNot 1052
+956:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 1052 ===
+    Successors: 
+
+1052: EX_VirtualFunction SetIsEnabled
+1065:     EX_True
+1067: EX_Context
+1068:     EX_InstanceVariable [IconImage]
+1089:     EX_VirtualFunction SetBrushFromTexture
+1102:         EX_ObjectConst import /Game/Textures/GUI/SectorIcons/icon_questionmark_medium->icon_questionmark_medium
+1111:         EX_False
+1113: EX_LetBool
+1114:     EX_InstanceVariable [ShowLocationName]
+1123:     EX_False
+1124: EX_LocalVirtualFunction ResetTooltip
+1138: EX_PopExecutionFlow
+
+=== Block @ 1198 ===
+    Successors: 1388 (JumpTrue)
+
+1198: EX_CallMulticastDelegate ClickJournalTab__DelegateSignature
+1207:     EX_InstanceVariable [ClickJournalTab]
+1216:     EX_LocalVariable [K2Node_ComponentBoundEvent_bIsChecked]
+1225:     EX_Self
+1227: EX_Context
+1228:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1249:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+1258:         EX_Self
+1259:         EX_ObjectConst import /Game/Audio/UI/ui_beep_05->ui_beep_05
+1268:         EX_FloatConst 1
+1273:         EX_FloatConst 1
+1278:         EX_FloatConst 0
+1283:         EX_NoObject
+1284:         EX_NoObject
+1285:         EX_True
+1287: EX_LetObj
+1288:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1297:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1306:         EX_Self
+1307:         EX_IntConst 0
+1313: EX_Let
+1322:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1331:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1340:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1349: EX_Let
+1358:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1367:     EX_PrimitiveCast 1
+1369:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1378: EX_PopExecutionFlowIfNot
+1379:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1197 ===
+    Successors: 
+
+1197: EX_PopExecutionFlow
+
+=== Block @ 1388 ===
+    Successors: 
+
+1388: EX_Context
+1389:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1410:     EX_LocalVirtualFunction GetLocalPlayerHUD
+1423:         EX_LocalVariable [CallFunc_GetLocalPlayerHUD_Success]
+1432:         EX_LocalVariable [CallFunc_GetLocalPlayerHUD_PlayerHUDRef]
+1442: EX_Context
+1443:     EX_LocalVariable [CallFunc_GetLocalPlayerHUD_PlayerHUDRef]
+1464:     EX_LocalVirtualFunction RemoveUIPopup
+1477:         EX_StructConst import /Script/AbioticFactor->UIPopupRowHandle
+1490:             EX_NameConst journalnotes
+1505: EX_PopExecutionFlow
+
+=== Block @ 1508 ===
+    Successors: 
+
+1508: EX_Jump 242
+242: EX_LetBool
+243:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+252:     EX_True
+253: EX_PopExecutionFlow
+
+=== Block @ 62 ===
+    Successors: 77 (JumpFalse), 76 (JumpTrue)
+
+62: EX_JumpIfNot 77
+67:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+
+=== Block @ 1533 ===
+    Successors: 1508 (JumpTrue)
+
+1533: EX_LetBool
+1534:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+1543:     EX_True
+1544: EX_Jump 1506
+1506: EX_PopExecutionFlowIfNot
+1507:     EX_False
+
+=== Block @ 1532 ===
+    Successors: 
+
+1532: EX_PopExecutionFlow
+
+=== Block @ 1647 ===
+    Successors: 
+
+1647: EX_Context
+1648:     EX_InstanceVariable [IconImage]
+1669:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+1678:         EX_FloatConst 0.75
+1684: EX_PopExecutionFlow
+
+=== Block @ 1609 ===
+    Successors: 
+
+1609: EX_Context
+1610:     EX_InstanceVariable [IconImage]
+1631:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+1640:         EX_FloatConst 1
+1646: EX_PopExecutionFlow
+
+=== Block @ 1183 ===
+    Successors: 1198 (JumpFalse), 1197 (JumpTrue)
+
+1183: EX_JumpIfNot 1198
+1188:     EX_InstanceVariable [NotPressableButton]
+
+=== Block @ 325 ===
+    Successors: 358 (JumpTrue)
+
+325: EX_LocalVirtualFunction AreWorldFlagsReady
+338:     EX_LocalVariable [CallFunc_AreWorldFlagsReady_Ready]
+348: EX_PopExecutionFlowIfNot
+349:     EX_LocalVariable [CallFunc_AreWorldFlagsReady_Ready]
+
+=== Block @ 1685 ===
+    Successors: 62 (Push), 1518
+
+1685: EX_Jump 1513
+1513: EX_PushExecutionFlow 62
+
+=== Block @ 15 ===
+    Successors: 
+
+15: EX_Context
+16:     EX_InstanceVariable [IconImage]
+37:     EX_VirtualFunction SetBrushFromTexture
+50:         EX_InstanceVariable [Icon_Texture]
+59:         EX_False
+61: EX_PopExecutionFlow
+
+=== Block @ 1151 ===
+    Successors: 325
+
+1151: EX_Let
+1160:     EX_InstanceVariable [CurrentNumberOfEntries]
+1169:     EX_LocalVariable [K2Node_CustomEvent_NumberOfEntries]
+1178: EX_Jump 325
+
+=== Block @ 1690 ===
+    Successors: 
+
+1690: EX_Jump 254
+254: EX_LetBool
+255:     EX_LocalVariable [Temp_bool_IsClosed_Variable]
+264:     EX_False
+265: EX_LetBool
+266:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+275:     EX_True
+276: EX_PopExecutionFlow
+
+=== Block @ 277 ===
+    Successors: 
+
+277: EX_LetObj
+278:     EX_LocalVariable [CallFunc_PlayAnimation_ReturnValue]
+287:     EX_FinalFunction import /Script/UMG->UserWidget->PlayAnimation
+296:         EX_InstanceVariable [Unread_Page_Bloom]
+305:         EX_FloatConst 0
+310:         EX_IntConst 0
+315:         EX_ByteConst 2
+317:         EX_FloatConst 1
+322:         EX_True
+324: EX_PopExecutionFlow
+
+=== Block @ 1549 ===
+    Successors: 1647 (JumpFalse), 1609 (JumpTrue)
+
+1549: EX_LetBool
+1550:     EX_LocalVariable [CallFunc_IsHovered_ReturnValue]
+1559:     EX_Context
+1560:         EX_InstanceVariable [PageCheckbox]
+1581:         EX_VirtualFunction IsHovered
+1595: EX_JumpIfNot 1647
+1600:     EX_LocalVariable [CallFunc_IsHovered_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 638 ===
+    Successors: 1139 (JumpFalse), 681 (JumpTrue)
+
+638: EX_LetBool
+639:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_2]
+648:     EX_CallMath import /Script/AbioticFactor->RowHandleFunctionLibrary->IsRowHandleValid
+657:         EX_InstanceVariable [WorldFlagToRevealResources]
+667: EX_JumpIfNot 1139
+672:     EX_LocalVariable [CallFunc_IsRowHandleValid_ReturnValue_2]
+
+=== Block @ 1518 ===
+    Successors: 1533 (JumpFalse), 1532 (JumpTrue)
+
+1518: EX_JumpIfNot 1533
+1523:     EX_LocalVariable [Temp_bool_Has_Been_Initd_Variable]
+
+FunctionExport OnMouseEnter
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:1685 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MyGeometry]
+9:     EX_LocalVariable [MyGeometry]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_MouseEvent]
+27:     EX_LocalOutVariable [MouseEvent]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+45:     EX_IntConst 1685
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport PreConstruct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_IsDesignTime]
+9:     EX_LocalVariable [IsDesignTime]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+27:     EX_IntConst 15
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport RefreshTabState
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:1151 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_NumberOfEntries]
+9:     EX_LocalVariable [NumberOfEntries]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+27:     EX_IntConst 1151
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ResetTooltip
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:1690 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+9:     EX_IntConst 1690
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport StartHighlightUnreadIconPage
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:277 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+9:     EX_IntConst 277
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Tick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Player_JournalSectorTab:1549 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MyGeometry_1]
+9:     EX_LocalVariable [MyGeometry]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_InDeltaTime]
+27:     EX_LocalVariable [InDeltaTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_Player_JournalSectorTab
+45:     EX_IntConst 1549
+51: EX_Return
+52:     EX_Nothing
+

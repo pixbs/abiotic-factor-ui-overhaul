@@ -1,0 +1,255 @@
+FunctionExport AddValueChangedHandler
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:29 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Handler_1]
+9:     EX_LocalOutVariable [Handler]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 29
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ApplyMaterialInstance
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMaterialLibrary->CreateDynamicMaterialInstance
+19:         EX_Self
+20:         EX_InstanceVariable [RadialProgressMaterial]
+29:         EX_NameConst None
+42:         EX_ByteConst 1
+45: EX_LetObj
+46:     EX_InstanceVariable [ProgressMaterialInstance]
+55:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+64: EX_Let
+73:     EX_LocalVariable [CallFunc_MakeBrushFromMaterial_ReturnValue]
+82:     EX_CallMath import /Script/UMG->WidgetBlueprintLibrary->MakeBrushFromMaterial
+91:         EX_InstanceVariable [ProgressMaterialInstance]
+100:         EX_IntConst 32
+105:         EX_IntConst 32
+111: EX_Let
+120:     EX_LocalVariable [CallFunc_GetProgressImageWidget_ReturnValue]
+129:     EX_LocalVirtualFunction GetProgressImageWidget
+143: EX_Context
+144:     EX_InterfaceContext
+145:         EX_LocalVariable [CallFunc_GetProgressImageWidget_ReturnValue]
+166:     EX_VirtualFunction SetBrushDirectly
+179:         EX_LocalVariable [CallFunc_MakeBrushFromMaterial_ReturnValue]
+189: EX_Let
+198:     EX_LocalVariable [CallFunc_K2_GetVectorParameterValue_ReturnValue]
+207:     EX_Context
+208:         EX_InstanceVariable [ProgressMaterialInstance]
+229:         EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->K2_GetVectorParameterValue
+238:             EX_NameConst Color
+252: EX_Let
+261:     EX_InstanceVariable [OriginalColor]
+270:     EX_LocalVariable [CallFunc_K2_GetVectorParameterValue_ReturnValue]
+279: EX_Return
+280:     EX_Nothing
+
+FunctionExport ApplyPreviewProgress
+=== Block @ 0 ===
+    Successors: 58 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsDesignTimeAsExec_ReturnValue]
+10:     EX_CallMath import /Script/ModioUICore->ModioUICommonFunctionLibrary->IsDesignTimeAsExec
+19:         EX_Self
+21: EX_JumpIfNot 58
+26:     EX_LocalVariable [CallFunc_IsDesignTimeAsExec_ReturnValue]
+
+=== Block @ 58 ===
+    Successors: 
+
+58: EX_Return
+59:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 58
+
+35: EX_LocalVirtualFunction OnSetProgress
+48:     EX_InstanceVariable [PreviewProgress]
+
+FunctionExport ClearColorOverride
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:148 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+9:     EX_IntConst 148
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 29 ===
+    Successors: 
+
+29: EX_Jump 171
+171: EX_Return
+172:     EX_Nothing
+
+=== Block @ 148 ===
+    Successors: 171
+
+148: EX_LocalVirtualFunction OnSetColorOverride
+161:     EX_InstanceVariable [OriginalColor]
+
+=== Block @ 44 ===
+    Successors: 171
+
+44: EX_LocalVirtualFunction ApplyMaterialInstance
+58: EX_Jump 10
+10: EX_LocalVirtualFunction ApplyPreviewProgress
+24: EX_Jump 171
+
+=== Block @ 34 ===
+    Successors: 171
+
+34: EX_Jump 171
+
+=== Block @ 120 ===
+    Successors: 171
+
+120: EX_LocalVirtualFunction OnSetColorOverride
+133:     EX_LocalVariable [K2Node_Event_Override]
+143: EX_Jump 171
+
+=== Block @ 39 ===
+    Successors: 171
+
+39: EX_Jump 171
+
+=== Block @ 63 ===
+    Successors: 171
+
+63: EX_Let
+72:     EX_LocalVariable [CallFunc_OnSetProgress_NewProgressValue_ImplicitCast]
+81:     EX_PrimitiveCast 4
+83:         EX_LocalVariable [K2Node_Event_NewProgressValue]
+92: EX_LocalVirtualFunction OnSetProgress
+105:     EX_LocalVariable [CallFunc_OnSetProgress_NewProgressValue_ImplicitCast]
+115: EX_Jump 171
+
+FunctionExport GetProgress
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_FunctionResult_ReturnValue_ImplicitCast]
+18:     EX_PrimitiveCast 3
+20:         EX_InstanceVariable [CurrentProgressValue]
+29: EX_Let
+38:     EX_LocalOutVariable [ReturnValue]
+47:     EX_LocalVariable [K2Node_FunctionResult_ReturnValue_ImplicitCast]
+56: EX_Return
+57:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetProgressImageWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIImageDisplayWidget
+27:         EX_InstanceVariable [ProgressImage]
+36: EX_Return
+37:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport OnSetColorOverride
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [ProgressMaterialInstance]
+22:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+31:         EX_NameConst Color
+44:         EX_LocalVariable [NewColor]
+54: EX_Return
+55:     EX_Nothing
+
+FunctionExport OnSetProgress
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_InstanceVariable [CurrentProgressValue]
+18:     EX_LocalVariable [NewProgressValue]
+27: EX_Let
+36:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+45:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+54:         EX_InstanceVariable [CurrentProgressValue]
+63:         EX_DoubleConst 100
+73: EX_Let
+82:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+91:     EX_PrimitiveCast 3
+93:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+102: EX_Context
+103:     EX_InstanceVariable [ProgressMaterialInstance]
+124:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+133:         EX_NameConst ProgressPercentage
+146:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+156: EX_Return
+157:     EX_Nothing
+
+FunctionExport PreConstruct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:44 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_IsDesignTime]
+9:     EX_LocalVariable [IsDesignTime]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 44
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport RemoveValueChangedHandler
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:34 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Handler]
+9:     EX_LocalOutVariable [Handler]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 34
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetColorOverride
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:120 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Override]
+9:     EX_LocalVariable [Override]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 120
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetMarquee
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:39 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bNewIsMarquee]
+9:     EX_LocalVariable [bNewIsMarquee]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 39
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetProgress
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget:63 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_NewProgressValue]
+9:     EX_LocalVariable [NewProgressValue]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultRadialProgressWidget
+27:     EX_IntConst 63
+33: EX_Return
+34:     EX_Nothing
+

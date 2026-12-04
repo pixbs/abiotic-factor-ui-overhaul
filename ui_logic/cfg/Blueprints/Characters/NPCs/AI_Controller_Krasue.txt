@@ -1,0 +1,99 @@
+FunctionExport UpdateValidTargets
+=== Block @ 0 ===
+    Successors: 597 (JumpFalse), 62 (JumpTrue)
+
+0: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/AI_Controller_Leyak->AI_Controller_Leyak_C->UpdateValidTargets
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_BooleanNOR_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanNOR
+29:         EX_InstanceVariable [WantsToDespawn]
+38:         EX_InstanceVariable [IsInCombat]
+48: EX_JumpIfNot 597
+53:     EX_LocalVariable [CallFunc_BooleanNOR_ReturnValue]
+
+=== Block @ 597 ===
+    Successors: 
+
+597: EX_Return
+598:     EX_Nothing
+
+=== Block @ 62 ===
+    Successors: 597 (JumpFalse), 141 (JumpTrue)
+
+62: EX_Let
+71:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+80:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Leyak->NPC_Leyak_C
+89:         EX_InstanceVariable [MyPawn]
+98: EX_Let
+107:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+116:     EX_PrimitiveCast 1
+118:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+127: EX_JumpIfNot 597
+132:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 141 ===
+    Successors: 597 (JumpFalse), 242 (JumpTrue)
+
+141: EX_Let
+150:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+159:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+168:         EX_Context
+169:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Leyak]
+190:             EX_InstanceVariable [TargetPlayer]
+199: EX_Let
+208:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+217:     EX_PrimitiveCast 1
+219:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+228: EX_JumpIfNot 597
+233:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 242 ===
+    Successors: 597 (JumpFalse), 572 (JumpTrue)
+
+242: EX_Let
+251:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+260:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+269:         EX_InstanceVariable [MaxLeyakChaseDistance_Aggrod]
+278:         EX_DoubleConst 1
+288: EX_Let
+297:     EX_LocalVariable [CallFunc_Square_ReturnValue]
+306:     EX_CallMath import /Script/Engine->KismetMathLibrary->Square
+315:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+325: EX_Let
+334:     EX_LocalVariable [CallFunc_GetSquaredDistanceTo_ReturnValue]
+343:     EX_FinalFunction import /Script/Engine->Actor->GetSquaredDistanceTo
+352:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+362: EX_Let
+371:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+380:     EX_PrimitiveCast 4
+382:         EX_LocalVariable [CallFunc_GetSquaredDistanceTo_ReturnValue]
+391: EX_LetBool
+392:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+401:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+410:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+419:         EX_LocalVariable [CallFunc_Square_ReturnValue]
+429: EX_LetBool
+430:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+439:     EX_Context
+440:         EX_Context
+441:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+462:             EX_InstanceVariable [BuffDebuffComponent]
+483:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+492:             EX_StructConst import /Script/GameplayTags->GameplayTag
+505:                 EX_NameConst Modifier.Stunned.Frozen
+520: EX_LetBool
+521:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+530:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+539:         EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+548:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+558: EX_JumpIfNot 597
+563:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 572 ===
+    Successors: 597
+
+572: EX_LocalVirtualFunction BT_SetCombatState
+585:     EX_True
+586:     EX_True
+587:     EX_LocalVariable [CallFunc_BT_SetCombatState_Success]
+

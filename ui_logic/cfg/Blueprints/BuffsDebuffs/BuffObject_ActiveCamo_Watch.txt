@@ -1,0 +1,90 @@
+FunctionExport ShouldRemoveActiveCamo
+=== Block @ 0 ===
+    Successors: 382 (Push), 5
+
+0: EX_PushExecutionFlow 382
+
+=== Block @ 382 ===
+    Successors: 
+
+382: EX_Return
+383:     EX_Nothing
+
+=== Block @ 260 ===
+    Successors: 382
+
+260: EX_LetBool
+261:     EX_LocalOutVariable [ShouldRemove]
+270:     EX_False
+271: EX_Jump 382
+
+=== Block @ 49 ===
+    Successors: 276 (JumpFalse), 244 (JumpTrue)
+
+49: EX_LetObj
+50:     EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+59:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameState
+68:         EX_Self
+70: EX_Let
+79:     EX_LocalVariable [CallFunc_GetServerWorldTimeSeconds_ReturnValue]
+88:     EX_Context
+89:         EX_LocalVariable [CallFunc_GetGameState_ReturnValue]
+110:         EX_VirtualFunction GetServerWorldTimeSeconds
+124: EX_Let
+133:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+142:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+151:         EX_Context
+152:             EX_InstanceVariable [BuffOwner]
+173:             EX_InstanceVariable [LastActiveCamoCooldown]
+182:         EX_InstanceVariable [ActiveCamoCooldownTime]
+192: EX_LetBool
+193:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+202:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_DoubleDouble
+211:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+220:         EX_LocalVariable [CallFunc_GetServerWorldTimeSeconds_ReturnValue]
+230: EX_JumpIfNot 276
+235:     EX_LocalVariable [CallFunc_Greater_DoubleDouble_ReturnValue]
+
+=== Block @ 276 ===
+    Successors: 377 (JumpTrue)
+
+276: EX_LetBool
+277:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+286:     EX_Context
+287:         EX_Context
+288:             EX_InstanceVariable [BuffOwner]
+309:             EX_InstanceVariable [BuffDebuffComponent]
+330:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+339:             EX_StructConst import /Script/GameplayTags->GameplayTag
+352:                 EX_NameConst Resting
+367: EX_PopExecutionFlowIfNot
+368:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 244 ===
+    Successors: 382
+
+244: EX_LetBool
+245:     EX_LocalOutVariable [ShouldRemove]
+254:     EX_False
+255: EX_Jump 382
+
+=== Block @ 377 ===
+    Successors: 244
+
+377: EX_Jump 244
+
+=== Block @ 5 ===
+    Successors: 260 (Push), 10
+
+5: EX_PushExecutionFlow 260
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [BuffOwner]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+

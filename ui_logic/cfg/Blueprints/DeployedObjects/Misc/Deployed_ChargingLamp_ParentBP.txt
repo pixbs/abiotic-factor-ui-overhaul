@@ -1,0 +1,193 @@
+FunctionExport ExecuteUbergraph_Deployed_ChargingLamp_ParentBP
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 772 ===
+    Successors: 
+
+772: EX_Return
+773:     EX_Nothing
+
+=== Block @ 47 ===
+    Successors: 178 (JumpFalse), 94 (JumpTrue)
+
+47: EX_LocalVirtualFunction Server_ToggleLight
+60:     EX_StructMemberContext [DynamicState]
+69:         EX_InstanceVariable [ChangeableData]
+78:     EX_True
+80: EX_JumpIfNot 178
+85:     EX_InstanceVariable [SwitchOn]
+
+=== Block @ 178 ===
+    Successors: 772
+
+178: EX_Context
+179:     EX_InstanceVariable [RechargeableComponent]
+200:     EX_VirtualFunction Server_TogglePowerState
+213:         EX_False
+214:         EX_True
+216: EX_Jump 772
+
+=== Block @ 94 ===
+    Successors: 772
+
+94: EX_Context
+95:     EX_InstanceVariable [RechargeableComponent]
+116:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+129:         EX_ByteConst 0
+131:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient_1]
+140:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount_1]
+150: EX_LocalVirtualFunction Server_CheckForLampStatus
+163:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient_1]
+173: EX_Jump 772
+
+=== Block @ 266 ===
+    Successors: 772 (JumpFalse), 47 (JumpTrue)
+
+266: EX_Jump 10
+10: EX_LocalVirtualFunction IsPowered
+23:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+33: EX_JumpIfNot 772
+38:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+=== Block @ 411 ===
+    Successors: 772
+
+411: EX_Context
+412:     EX_InstanceVariable [RechargeableComponent]
+433:     EX_VirtualFunction Server_TogglePowerState
+446:         EX_False
+447:         EX_True
+449: EX_Jump 772
+
+=== Block @ 313 ===
+    Successors: 454 (JumpFalse), 406 (JumpTrue)
+
+313: EX_Context
+314:     EX_InstanceVariable [RechargeableComponent]
+335:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+348:         EX_ByteConst 0
+350:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+359:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+369: EX_LocalVirtualFunction Server_CheckForLampStatus
+382:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+392: EX_JumpIfNot 454
+397:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+
+=== Block @ 454 ===
+    Successors: 772 (JumpFalse), 497 (JumpTrue)
+
+454: EX_LetBool
+455:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+464:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+473:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+483: EX_JumpIfNot 772
+488:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 406 ===
+    Successors: 772
+
+406: EX_Jump 772
+
+=== Block @ 497 ===
+    Successors: 772 (JumpFalse), 576 (JumpTrue)
+
+497: EX_Let
+506:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+515:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+524:         EX_LocalVariable [K2Node_Event_InteractingCharacter]
+533: EX_Let
+542:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+551:     EX_PrimitiveCast 1
+553:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+562: EX_JumpIfNot 772
+567:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 576 ===
+    Successors: 772
+
+576: EX_Context
+577:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+598:     EX_VirtualFunction Client_DisplayWarningMessage
+611:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_HUD.StringTable_HUD
+            TableKey             = hud_warn_nobattery
+693:         EX_ByteConst 2
+695:         EX_True
+697: EX_Jump 772
+
+=== Block @ 271 ===
+    Successors: 411 (JumpFalse), 313 (JumpTrue)
+
+271: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Misc/AbioticDeployed_Lamp_ParentBP->AbioticDeployed_Lamp_ParentBP_C->InteractWith_A
+280:     EX_LocalVariable [K2Node_Event_InteractingCharacter]
+289:     EX_LocalVariable [K2Node_Event_ComponentUsed]
+299: EX_JumpIfNot 411
+304:     EX_InstanceVariable [SwitchOn]
+
+=== Block @ 221 ===
+    Successors: 772 (JumpFalse), 266 (JumpTrue)
+
+221: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Misc/AbioticDeployed_Lamp_ParentBP->AbioticDeployed_Lamp_ParentBP_C->ReceiveBeginPlay
+231: EX_LetBool
+232:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+241:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+250:         EX_Self
+252: EX_JumpIfNot 772
+257:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 702 ===
+    Successors: 772
+
+702: EX_LocalVirtualFunction Server_ToggleLight
+715:     EX_LocalVariable [K2Node_CustomEvent_RechargeableActive]
+724:     EX_False
+726: EX_Context
+727:     EX_InstanceVariable [RechargeableComponent]
+748:     EX_VirtualFunction Server_TogglePowerState
+761:         EX_LocalVariable [K2Node_CustomEvent_RechargeableActive]
+770:         EX_True
+
+FunctionExport InteractWith_A
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ChargingLamp_ParentBP:271 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InteractingCharacter]
+9:     EX_LocalVariable [InteractingCharacter]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ComponentUsed]
+27:     EX_LocalVariable [ComponentUsed]
+36: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ChargingLamp_ParentBP
+45:     EX_IntConst 271
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ChargingLamp_ParentBP:221 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ChargingLamp_ParentBP
+9:     EX_IntConst 221
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Server_CheckForLampStatus
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_ChargingLamp_ParentBP:702 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_RechargeableActive]
+9:     EX_LocalVariable [RechargeableActive]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_ChargingLamp_ParentBP
+27:     EX_IntConst 702
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Timer_ModifyLampBattery
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+

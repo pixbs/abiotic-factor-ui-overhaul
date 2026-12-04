@@ -1,0 +1,515 @@
+FunctionExport BP_OnEntryReleased
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_Entry:2690 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_Entry
+9:     EX_IntConst 2690
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport BP_OnItemExpansionChanged
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_Entry:1895 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bIsExpanded]
+9:     EX_LocalVariable [bIsExpanded]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_Entry
+27:     EX_IntConst 1895
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport BP_OnItemSelectionChanged
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_Entry:15 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bIsSelected]
+9:     EX_LocalVariable [bIsSelected]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_Entry
+27:     EX_IntConst 15
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_Compendium_Entry
+=== Block @ 0 ===
+    Successors: 2691 (Push), 5
+
+0: EX_PushExecutionFlow 2691
+
+=== Block @ 2691 ===
+    Successors: 
+
+2691: EX_Return
+2692:     EX_Nothing
+
+=== Block @ 66 ===
+    Successors: 
+
+66: EX_Context
+67:     EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+88:     EX_FinalFunction import /Script/Engine->GameplayStatics->PlaySound2D
+97:         EX_Self
+98:         EX_ObjectConst import /Game/Audio/UI/OperatingSystem/os_mouse_click->os_mouse_click
+107:         EX_FloatConst 0.5
+112:         EX_FloatConst 1
+117:         EX_FloatConst 0
+122:         EX_NoObject
+123:         EX_NoObject
+124:         EX_True
+126: EX_Context
+127:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+148:     EX_LocalVirtualFunction TryPlayWidgetAnimation
+161:         EX_False
+162:         EX_InstanceVariable [AnimateUnreadFlicker]
+171:         EX_ByteConst 2
+173:         EX_Self
+175: EX_PopExecutionFlow
+
+=== Block @ 251 ===
+    Successors: 356 (JumpFalse), 355 (JumpTrue)
+
+251: EX_CallMath import /Script/AbioticFactor->CompendiumEntryHandleFunctionLibrary->GetCompendiumEntryRow
+260:     EX_Context
+261:         EX_LocalVariable [K2Node_DynamicCast_AsCompendium_Entry_Item]
+282:         EX_InstanceVariable [CompendiumEntry]
+291:     EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+300:     EX_LocalVariable [CallFunc_GetCompendiumEntryRow_ReturnPath]
+310: EX_LetBool
+311:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+320:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+329:         EX_LocalVariable [CallFunc_GetCompendiumEntryRow_ReturnPath]
+338:         EX_ByteConst 0
+341: EX_JumpIfNot 356
+346:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 356 ===
+    Successors: 1484 (Push), 361
+
+356: EX_PushExecutionFlow 1484
+
+=== Block @ 355 ===
+    Successors: 
+
+355: EX_PopExecutionFlow
+
+=== Block @ 1484 ===
+    Successors: 
+
+1484: EX_LetBool
+1485:     EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue]
+1494:     EX_CallMath import /Script/UMG->UserListEntryLibrary->IsListItemSelected
+1503:         EX_Self
+1505: EX_Context
+1506:     EX_InstanceVariable [CompEntryCheckbox]
+1527:     EX_FinalFunction import /Script/UMG->CheckBox->SetIsChecked
+1536:         EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue]
+1546: EX_PopExecutionFlow
+
+=== Block @ 1547 ===
+    Successors: 
+
+1547: EX_LetObj
+1548:     EX_StructMemberContext [FontObject]
+1557:         EX_Context
+1558:             EX_InstanceVariable [CompEntryTitle]
+1579:             EX_InstanceVariable [Font]
+1588:     EX_ObjectConst import /Engine/EngineFonts/Roboto->Roboto
+1597: EX_Context
+1598:     EX_InstanceVariable [CompEntryTitle]
+1619:     EX_FinalFunction import /Script/UMG->TextBlock->SetFont
+1628:         EX_Context
+1629:             EX_InstanceVariable [CompEntryTitle]
+1650:             EX_InstanceVariable [Font]
+1660: EX_Let
+1669:     EX_LocalVariable [CallFunc_RedactText_ReturnValue]
+1678:     EX_CallMath import /Script/AbioticFactor->CompendiumEntryItem->RedactText
+1687:         EX_StructMemberContext [Title]
+1696:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+1705:         EX_UnicodeStringConst █
+1711: EX_Context
+1712:     EX_InstanceVariable [CompEntryTitle]
+1733:     EX_VirtualFunction SetText
+1746:         EX_LocalVariable [CallFunc_RedactText_ReturnValue]
+1756: EX_Context
+1757:     EX_InstanceVariable [CompEntrySubtitle]
+1778:     EX_VirtualFunction SetText
+1791:         EX_TextConst
+            TableId             = /Game/StringTables/StringTable_MenuText.StringTable_MenuText
+            TableKey             = menu_compendium_dataredacted
+1894: EX_PopExecutionFlow
+
+=== Block @ 1375 ===
+    Successors: 
+
+1375: EX_Context
+1376:     EX_InstanceVariable [CompEntryTitle]
+1397:     EX_VirtualFunction SetText
+1410:         EX_StructMemberContext [Title]
+1419:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+1429: EX_Context
+1430:     EX_InstanceVariable [CompEntrySubtitle]
+1451:     EX_VirtualFunction SetText
+1464:         EX_StructMemberContext [Subtitle]
+1473:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+1483: EX_PopExecutionFlow
+
+=== Block @ 1997 ===
+    Successors: 2647 (JumpFalse), 2646 (JumpTrue)
+
+1997: EX_LetBool
+1998:     EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue_1]
+2007:     EX_CallMath import /Script/UMG->UserListEntryLibrary->IsListItemSelected
+2016:         EX_Self
+2018: EX_LetBool
+2019:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2028:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+2037:         EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue_1]
+2047: EX_Let
+2056:     EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue_1]
+2065:     EX_CallMath import /Script/AbioticFactor->CompendiumEntryHandleFunctionLibrary->BreakCompendiumEntryRowHandle
+2074:         EX_Context
+2075:             EX_LocalVariable [K2Node_CustomEvent_Entry]
+2096:             EX_InstanceVariable [CompendiumEntry]
+2106: EX_LetBool
+2107:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+2116:     EX_Context
+2117:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2138:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+2147:             EX_Context
+2148:                 EX_Context
+2149:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+2170:                     EX_InstanceVariable [CharacterProgressionComponent]
+2191:                 EX_InstanceVariable [UnreadCompendiumEntries]
+2200:             EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue_1]
+2210: EX_LetBool
+2211:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+2220:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+2229:         EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+2238:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2248: EX_LetBool
+2249:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+2258:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+2267:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+2276:         EX_LocalVariable [K2Node_CustomEvent_Unlocked]
+2286: EX_Context
+2287:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+2308:     EX_LocalVirtualFunction TryPlayWidgetAnimation
+2321:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+2330:         EX_InstanceVariable [AnimateUnreadFlicker]
+2339:         EX_ByteConst 2
+2341:         EX_Self
+2343: EX_LetBool
+2344:     EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue_1]
+2353:     EX_CallMath import /Script/UMG->UserListEntryLibrary->IsListItemSelected
+2362:         EX_Self
+2364: EX_LetBool
+2365:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2374:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+2383:         EX_LocalVariable [CallFunc_IsListItemSelected_ReturnValue_1]
+2393: EX_Let
+2402:     EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue_1]
+2411:     EX_CallMath import /Script/AbioticFactor->CompendiumEntryHandleFunctionLibrary->BreakCompendiumEntryRowHandle
+2420:         EX_Context
+2421:             EX_LocalVariable [K2Node_CustomEvent_Entry]
+2442:             EX_InstanceVariable [CompendiumEntry]
+2452: EX_LetBool
+2453:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+2462:     EX_Context
+2463:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+2484:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+2493:             EX_Context
+2494:                 EX_Context
+2495:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+2516:                     EX_InstanceVariable [CharacterProgressionComponent]
+2537:                 EX_InstanceVariable [UnreadCompendiumEntries]
+2546:             EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue_1]
+2556: EX_LetBool
+2557:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+2566:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+2575:         EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+2584:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2594: EX_LetBool
+2595:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+2604:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+2613:         EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+2622:         EX_LocalVariable [K2Node_CustomEvent_Unlocked]
+2632: EX_JumpIfNot 2647
+2637:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue_1]
+
+=== Block @ 2647 ===
+    Successors: 
+
+2647: EX_Context
+2648:     EX_InstanceVariable [Icon_UnreadCompendiumEntries]
+2669:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+2678:         EX_FloatConst 0
+2684: EX_PopExecutionFlow
+
+=== Block @ 2646 ===
+    Successors: 
+
+2646: EX_PopExecutionFlow
+
+=== Block @ 2690 ===
+    Successors: 
+
+2690: EX_PopExecutionFlow
+
+=== Block @ 1895 ===
+    Successors: 
+
+1895: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 66 (JumpTrue)
+
+15: EX_Context
+16:     EX_InstanceVariable [CompEntryCheckbox]
+37:     EX_FinalFunction import /Script/UMG->CheckBox->SetIsChecked
+46:         EX_LocalVariable [K2Node_Event_bIsSelected]
+56: EX_PopExecutionFlowIfNot
+57:     EX_LocalVariable [K2Node_Event_bIsSelected]
+
+=== Block @ 176 ===
+    Successors: 251 (JumpTrue)
+
+176: EX_Let
+185:     EX_LocalVariable [K2Node_DynamicCast_AsCompendium_Entry_Item]
+194:     EX_DynamicCast import /Script/AbioticFactor->CompendiumEntryItem
+203:         EX_LocalVariable [K2Node_Event_ListItemObject]
+212: EX_Let
+221:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+230:     EX_PrimitiveCast 1
+232:         EX_LocalVariable [K2Node_DynamicCast_AsCompendium_Entry_Item]
+241: EX_PopExecutionFlowIfNot
+242:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 2685 ===
+    Successors: 1997 (JumpTrue)
+
+2685: EX_Jump 1896
+1896: EX_LetObj
+1897:     EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1906:     EX_CallMath import /Script/AbioticFactor->AbioticFunctionLibrary->GetAbioticPlayerCharacter
+1915:         EX_Self
+1916:         EX_IntConst 0
+1922: EX_Let
+1931:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1940:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+1949:         EX_LocalVariable [CallFunc_GetAbioticPlayerCharacter_ReturnValue]
+1958: EX_Let
+1967:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+1976:     EX_PrimitiveCast 1
+1978:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1987: EX_PopExecutionFlowIfNot
+1988:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 361 ===
+    Successors: 1547 (JumpFalse), 1375 (JumpTrue)
+
+361: EX_Let
+370:     EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue]
+379:     EX_CallMath import /Script/AbioticFactor->CompendiumEntryHandleFunctionLibrary->BreakCompendiumEntryRowHandle
+388:         EX_Context
+389:             EX_LocalVariable [K2Node_DynamicCast_AsCompendium_Entry_Item]
+410:             EX_InstanceVariable [CompendiumEntry]
+420: EX_Context
+421:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+442:     EX_LocalVirtualFunction CompendiumGetUnlockedSections
+455:         EX_LocalVariable [CallFunc_BreakCompendiumEntryRowHandle_ReturnValue]
+464:         EX_StructMemberContext [Sections]
+473:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+482:         EX_StructMemberContext [bHasKillRequirementSection]
+491:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+500:         EX_Self
+501:         EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_HasUnlockedSection]
+510:         EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_SectionsUnlocked]
+519:         EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_KillUnlocked]
+529: EX_Let
+538:     EX_LocalVariable [CallFunc_Conv_BoolToInt_ReturnValue]
+547:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_BoolToInt
+556:         EX_StructMemberContext [bHasKillRequirementSection]
+565:             EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+575: EX_Let
+584:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+593:     EX_Context
+594:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+615:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+624:             EX_StructMemberContext [Sections]
+633:                 EX_LocalVariable [CallFunc_GetCompendiumEntryRow_Data]
+643: EX_Let
+652:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue]
+661:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToInt64
+670:         EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_SectionsUnlocked]
+680: EX_Let
+689:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+698:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+707:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+716:         EX_LocalVariable [CallFunc_Conv_BoolToInt_ReturnValue]
+726: EX_Let
+735:     EX_StructMemberContext [ArgumentName]
+744:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+753:     EX_StringConst 0
+756: EX_Let
+765:     EX_StructMemberContext [ArgumentValueType]
+774:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+783:     EX_ByteConst 0
+785: EX_Let
+794:     EX_StructMemberContext [ArgumentValue]
+803:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+812:     EX_TextConst
+814: EX_Let
+823:     EX_StructMemberContext [ArgumentValueInt]
+832:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+841:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue]
+850: EX_Let
+859:     EX_StructMemberContext [ArgumentValueFloat]
+868:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+877:     EX_FloatConst 0
+882: EX_Let
+891:     EX_StructMemberContext [ArgumentValueDouble]
+900:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+909:     EX_DoubleConst 0
+918: EX_Let
+927:     EX_StructMemberContext [ArgumentValueGender]
+936:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+945:     EX_ByteConst 0
+947: EX_Let
+956:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue_1]
+965:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToInt64
+974:         EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+984: EX_Let
+993:     EX_StructMemberContext [ArgumentName]
+1002:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1011:     EX_StringConst 1
+1014: EX_Let
+1023:     EX_StructMemberContext [ArgumentValueType]
+1032:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1041:     EX_ByteConst 0
+1043: EX_Let
+1052:     EX_StructMemberContext [ArgumentValue]
+1061:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1070:     EX_TextConst
+1072: EX_Let
+1081:     EX_StructMemberContext [ArgumentValueInt]
+1090:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1099:     EX_LocalVariable [CallFunc_Conv_IntToInt64_ReturnValue_1]
+1108: EX_Let
+1117:     EX_StructMemberContext [ArgumentValueFloat]
+1126:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1135:     EX_FloatConst 0
+1140: EX_Let
+1149:     EX_StructMemberContext [ArgumentValueDouble]
+1158:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1167:     EX_DoubleConst 0
+1176: EX_Let
+1185:     EX_StructMemberContext [ArgumentValueGender]
+1194:         EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1203:     EX_ByteConst 0
+1205: EX_SetArray
+1206:     EX_LocalVariable [K2Node_MakeArray_Array]
+1215:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData]
+1224:     EX_LocalVariable [K2Node_MakeStruct_FormatArgumentData_1]
+1234: EX_Let
+1243:     EX_LocalVariable [CallFunc_Format_ReturnValue]
+1252:     EX_CallMath import /Script/Engine->KismetTextLibrary->Format
+1261:         EX_TextConst
+            SourceString             = {0} / {1}
+1274:         EX_LocalVariable [K2Node_MakeArray_Array]
+1284: EX_Context
+1285:     EX_InstanceVariable [CompEntrySectionCount]
+1306:     EX_VirtualFunction SetText
+1319:         EX_LocalVariable [CallFunc_Format_ReturnValue]
+1329: EX_LocalVirtualFunction UpdateUnreadStatus
+1342:     EX_LocalVariable [K2Node_DynamicCast_AsCompendium_Entry_Item]
+1351:     EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_HasUnlockedSection]
+1361: EX_JumpIfNot 1547
+1366:     EX_LocalVariable [CallFunc_CompendiumGetUnlockedSections_HasUnlockedSection]
+
+FunctionExport OnFocusReceived
+=== Block @ 0 ===
+    Successors: 244 (Push), 5
+
+0: EX_PushExecutionFlow 244
+
+=== Block @ 244 ===
+    Successors: 
+
+244: EX_Return
+245:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 189 ===
+    Successors: 244
+
+189: EX_Let
+198:     EX_LocalVariable [CallFunc_Unhandled_ReturnValue]
+207:     EX_CallMath import /Script/UMG->WidgetBlueprintLibrary->Unhandled
+217: EX_Let
+226:     EX_LocalOutVariable [ReturnValue]
+235:     EX_LocalVariable [CallFunc_Unhandled_ReturnValue]
+
+=== Block @ 102 ===
+    Successors: 
+
+102: EX_Context
+103:     EX_LocalVariable [CallFunc_GetFirstWidgetOfClass_ReturnValue]
+124:     EX_FinalFunction import /Script/UMG->Widget->SetKeyboardFocus
+134: EX_Context
+135:     EX_Context
+136:         EX_LocalVariable [CallFunc_GetFirstWidgetOfClass_ReturnValue]
+157:         EX_InstanceVariable [W_PlayerInventory_Main]
+178:     EX_FinalFunction import /Script/UMG->Widget->SetKeyboardFocus
+188: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 189 (Push), 10
+
+5: EX_PushExecutionFlow 189
+
+=== Block @ 10 ===
+    Successors: 102 (JumpTrue)
+
+10: EX_LetObj
+11:     EX_LocalVariable [CallFunc_GetFirstWidgetOfClass_ReturnValue]
+20:     EX_Context
+21:         EX_ObjectConst import /Script/Dovrac->Default__DovracBPLibrary
+42:         EX_FinalFunction import /Script/Dovrac->DovracBPLibrary->GetFirstWidgetOfClass
+51:             EX_Self
+52:             EX_ObjectConst import /Game/Blueprints/Widgets/W_PlayerHUD_Main->W_PlayerHUD_Main_C
+61:             EX_True
+63: EX_LetBool
+64:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+73:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+82:         EX_LocalVariable [CallFunc_GetFirstWidgetOfClass_ReturnValue]
+92: EX_PopExecutionFlowIfNot
+93:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport OnListItemObjectSet
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_Entry:176 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_ListItemObject]
+9:     EX_LocalVariable [ListItemObject]
+18: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_Entry
+27:     EX_IntConst 176
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateUnreadStatus
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_Compendium_Entry:2685 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Entry]
+9:     EX_LocalVariable [Entry]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Unlocked]
+27:     EX_LocalVariable [Unlocked]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_Compendium_Entry
+45:     EX_IntConst 2685
+51: EX_Return
+52:     EX_Nothing
+

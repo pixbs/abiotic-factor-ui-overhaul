@@ -1,0 +1,2179 @@
+FunctionExport ChangeDirection
+=== Block @ 0 ===
+    Successors: 270 (JumpFalse), 146 (JumpTrue)
+
+0: EX_Let
+9:     EX_InstanceVariable [CurrentStationCount]
+18:     EX_LocalVariable [StationCount]
+27: EX_LetBool
+28:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+37:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+46:         EX_InstanceVariable [Moving]
+56: EX_LetBool
+57:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+66:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+75:         EX_InstanceVariable [PositiveDirection]
+84:         EX_LocalVariable [Positive]
+94: EX_LetBool
+95:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+104:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+113:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+122:         EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+132: EX_JumpIfNot 270
+137:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 270 ===
+    Successors: 
+
+270: EX_Return
+271:     EX_Nothing
+
+=== Block @ 146 ===
+    Successors: 270
+
+146: EX_LetBool
+147:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+156:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+165:         EX_InstanceVariable [TargetPoint]
+175: EX_LetBool
+176:     EX_LocalVariable [Temp_bool_Variable]
+185:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+194: EX_LocalVirtualFunction SetNextStopPoint
+207:     EX_LocalVariable [Positive]
+216:     EX_SwitchValue
+223:         EX_LocalVariable [Temp_bool_Variable]
+216:         case 0:
+232:             EX_False
+237:             EX_InstanceVariable [OriginPoint]
+216:         case 1:
+246:             EX_True
+251:             EX_InstanceVariable [TargetPoint]
+216:         default:
+260:             EX_LocalVariable [K2Node_Select_Default]
+
+FunctionExport CharacterEnteredTram
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdatePassengerCount
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport CharacterLeftTram
+=== Block @ 0 ===
+    Successors: 721 (Push), 5
+
+0: EX_PushExecutionFlow 721
+
+=== Block @ 721 ===
+    Successors: 
+
+721: EX_Return
+722:     EX_Nothing
+
+=== Block @ 122 ===
+    Successors: 230 (Push), 127
+
+122: EX_PushExecutionFlow 230
+
+=== Block @ 85 ===
+    Successors: 117 (JumpTrue)
+
+85: EX_PopExecutionFlowIfNot
+86:     EX_Context
+87:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+108:         EX_InstanceVariable [HasRecentlyTeleported]
+
+=== Block @ 117 ===
+    Successors: 721
+
+117: EX_Jump 721
+
+=== Block @ 230 ===
+    Successors: 
+
+230: EX_LocalVirtualFunction UpdatePassengerCount
+244: EX_PopExecutionFlow
+
+=== Block @ 137 ===
+    Successors: 147 (JumpTrue)
+
+137: EX_PopExecutionFlowIfNot
+138:     EX_InstanceVariable [Moving]
+
+=== Block @ 147 ===
+    Successors: 245 (JumpFalse), 229 (JumpTrue)
+
+147: EX_LetBool
+148:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+157:     EX_Context
+158:         EX_Context
+159:             EX_LocalVariable [Character]
+180:             EX_InstanceVariable [CharacterMovement]
+201:         EX_VirtualFunction IsFlying
+215: EX_JumpIfNot 245
+220:     EX_LocalVariable [CallFunc_IsFlying_ReturnValue]
+
+=== Block @ 245 ===
+    Successors: 367 (JumpTrue)
+
+245: EX_SetArray
+246:     EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+256: EX_Context
+257:     EX_LocalVariable [Character]
+278:     EX_FinalFunction import /Script/Engine->Actor->GetOverlappingActors
+287:         EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+296:         EX_ObjectConst import /Game/Blueprints/Environment/Volumes/TramZone->TramZone_C
+306: EX_LetBool
+307:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+316:     EX_Context
+317:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+338:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsEmpty
+347:             EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+357: EX_PopExecutionFlowIfNot
+358:     EX_LocalVariable [CallFunc_Array_IsEmpty_ReturnValue]
+
+=== Block @ 229 ===
+    Successors: 
+
+229: EX_PopExecutionFlow
+
+=== Block @ 367 ===
+    Successors: 473 (JumpFalse), 472 (JumpTrue)
+
+367: EX_LetBool
+368:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+377:     EX_Context
+378:         EX_Context
+379:             EX_LocalVariable [Character]
+400:             EX_InstanceVariable [BuffDebuffComponent]
+421:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+430:             EX_StructConst import /Script/GameplayTags->GameplayTag
+443:                 EX_NameConst Buff.IsTeleporting
+458: EX_JumpIfNot 473
+463:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 473 ===
+    Successors: 
+
+473: EX_SetArray
+474:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+484: EX_Context
+485:     EX_InstanceVariable [TeleportLocations]
+506:     EX_FinalFunction import /Script/Engine->SceneComponent->GetChildrenComponents
+515:         EX_True
+516:         EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+526: EX_Let
+535:     EX_LocalVariable [TeleportLocations]
+544:     EX_LocalVariable [CallFunc_GetChildrenComponents_Children]
+553: EX_Context
+554:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+575:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+584:         EX_LocalVariable [TeleportLocations]
+593:         EX_IntConst 0
+598:         EX_LocalVariable [CallFunc_Array_Get_Item]
+608: EX_Let
+617:     EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+626:     EX_Context
+627:         EX_LocalVariable [CallFunc_Array_Get_Item]
+648:         EX_FinalFunction import /Script/Engine->SceneComponent->K2_GetComponentLocation
+658: EX_LetBool
+659:     EX_LocalVariable [CallFunc_K2_SetActorLocation_ReturnValue]
+668:     EX_Context
+669:         EX_LocalVariable [Character]
+690:         EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocation
+699:             EX_LocalVariable [CallFunc_K2_GetComponentLocation_ReturnValue]
+708:             EX_False
+709:             EX_LocalVariable [CallFunc_K2_SetActorLocation_SweepHitResult]
+718:             EX_False
+720: EX_PopExecutionFlow
+
+=== Block @ 472 ===
+    Successors: 
+
+472: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 122 (Push), 10
+
+5: EX_PushExecutionFlow 122
+
+=== Block @ 127 ===
+    Successors: 137 (JumpTrue)
+
+127: EX_PopExecutionFlowIfNot
+128:     EX_InstanceVariable [TeleportFallProtection]
+
+=== Block @ 10 ===
+    Successors: 85 (JumpTrue)
+
+10: EX_Let
+19:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+28:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+37:         EX_LocalVariable [Character]
+46: EX_Let
+55:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+64:     EX_PrimitiveCast 1
+66:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+75: EX_PopExecutionFlowIfNot
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport DebugMove
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1989 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+9:     EX_IntConst 1989
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_Tram_ParentBP
+=== Block @ 0 ===
+    Successors: 2245 (Push), 5
+
+0: EX_PushExecutionFlow 2245
+
+=== Block @ 2245 ===
+    Successors: 
+
+2245: EX_Return
+2246:     EX_Nothing
+
+=== Block @ 212 ===
+    Successors: 309 (JumpTrue)
+
+212: EX_Let
+221:     EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+230:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/TramZone->TramZone_C
+239:         EX_Context
+240:             EX_InstanceVariable [LoadIgnoreZone]
+261:             EX_InstanceVariable [ChildActor]
+270: EX_Let
+279:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+288:     EX_PrimitiveCast 1
+290:         EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+299: EX_PopExecutionFlowIfNot
+300:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 197 ===
+    Successors: 
+
+197: EX_LocalVirtualFunction InitTram
+211: EX_PopExecutionFlow
+
+=== Block @ 600 ===
+    Successors: 
+
+600: EX_BindDelegate OnFurnitureDestroyOverlap
+613:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+622:     EX_Self
+623: EX_AddMulticastDelegate
+624:     EX_Context
+625:         EX_InstanceVariable [FurnitureDestroyVolume1]
+646:         EX_InstanceVariable [OnComponentBeginOverlap]
+655:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+664: EX_AddMulticastDelegate
+665:     EX_Context
+666:         EX_InstanceVariable [FurnitureDestroyVolume2]
+687:         EX_InstanceVariable [OnComponentBeginOverlap]
+696:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_3]
+705: EX_PopExecutionFlow
+
+=== Block @ 438 ===
+    Successors: 535 (JumpTrue)
+
+438: EX_Let
+447:     EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic_1]
+456:     EX_DynamicCast import /Game/Blueprints/Environment/Switches/Button_Generic->Button_Generic_C
+465:         EX_Context
+466:             EX_InstanceVariable [NegativeButton]
+487:             EX_InstanceVariable [ChildActor]
+496: EX_Let
+505:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+514:     EX_PrimitiveCast 1
+516:         EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic_1]
+525: EX_PopExecutionFlowIfNot
+526:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 132 ===
+    Successors: 
+
+132: EX_BindDelegate PositiveButtonPressed
+145:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+154:     EX_Self
+155: EX_AddMulticastDelegate
+156:     EX_Context
+157:         EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic]
+178:         EX_InstanceVariable [ButtonPressed]
+187:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+196: EX_PopExecutionFlow
+
+=== Block @ 309 ===
+    Successors: 
+
+309: EX_BindDelegate CharacterLeftTram
+322:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+331:     EX_Self
+332: EX_AddMulticastDelegate
+333:     EX_Context
+334:         EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+355:         EX_InstanceVariable [CharacterLeftVolume]
+364:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_1]
+373: EX_BindDelegate CharacterEnteredTram
+386:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+395:     EX_Self
+396: EX_AddMulticastDelegate
+397:     EX_Context
+398:         EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+419:         EX_InstanceVariable [CharacterEnteredVolume]
+428:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_2]
+437: EX_PopExecutionFlow
+
+=== Block @ 535 ===
+    Successors: 
+
+535: EX_BindDelegate NegativeButtonPressed
+548:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_4]
+557:     EX_Self
+558: EX_AddMulticastDelegate
+559:     EX_Context
+560:         EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic_1]
+581:         EX_InstanceVariable [ButtonPressed]
+590:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate_4]
+599: EX_PopExecutionFlow
+
+=== Block @ 895 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:950 (Latent), 949
+
+895: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+904:     EX_Self
+905:     EX_FloatConst 1
+910:     EX_StructConst import /Script/Engine->LatentActionInfo
+923:         EX_SkipOffsetConst 950
+928:         EX_IntConst -283248490
+933:         EX_NameConst ExecuteUbergraph_Tram_ParentBP
+946:         EX_Self
+
+=== Block @ 882 ===
+    Successors: 
+
+882: EX_FinalFunction import /Script/Engine->Actor->SetNetDormancy
+891:     EX_ByteConst 1
+894: EX_PopExecutionFlow
+
+=== Block @ 950 ===
+    Successors: 965 (JumpFalse), 964 (JumpTrue)
+
+950: EX_JumpIfNot 965
+955:     EX_InstanceVariable [Moving]
+
+=== Block @ 965 ===
+    Successors: 
+
+965: EX_FinalFunction import /Script/Engine->Actor->SetNetDormancy
+974:     EX_ByteConst 2
+977: EX_PopExecutionFlow
+
+=== Block @ 964 ===
+    Successors: 
+
+964: EX_PopExecutionFlow
+
+=== Block @ 1056 ===
+    Successors: 
+
+1056: EX_Let
+1065:     EX_LocalVariable [CallFunc_TickTramPosition_DeltaTime_ImplicitCast]
+1074:     EX_PrimitiveCast 4
+1076:         EX_LocalVariable [K2Node_Event_DeltaSeconds]
+1085: EX_LocalVirtualFunction TickTramPosition
+1098:     EX_LocalVariable [CallFunc_TickTramPosition_DeltaTime_ImplicitCast]
+1108: EX_PopExecutionFlow
+
+=== Block @ 1124 ===
+    Successors: 
+
+1124: EX_LocalVirtualFunction ChangeDirection
+1137:     EX_True
+1138:     EX_IntConst 0
+1144: EX_PopExecutionFlow
+
+=== Block @ 1123 ===
+    Successors: 
+
+1123: EX_PopExecutionFlow
+
+=== Block @ 1160 ===
+    Successors: 
+
+1160: EX_LocalVirtualFunction ChangeDirection
+1173:     EX_False
+1174:     EX_IntConst 0
+1180: EX_PopExecutionFlow
+
+=== Block @ 1159 ===
+    Successors: 
+
+1159: EX_PopExecutionFlow
+
+=== Block @ 706 ===
+    Successors: 
+
+706: EX_CallMulticastDelegate TargetStationUpdated__DelegateSignature
+715:     EX_InstanceVariable [TargetStationUpdated]
+724:     EX_NoObject
+726: EX_PopExecutionFlow
+
+=== Block @ 15 ===
+    Successors: 212 (Push), 20
+
+15: EX_PushExecutionFlow 212
+
+=== Block @ 1470 ===
+    Successors: 1526 (JumpTrue)
+
+1470: EX_LetBool
+1471:     EX_LocalVariable [CallFunc_CanLoseDurability_ReturnValue]
+1480:     EX_Context
+1481:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Furniture_Parent_BP]
+1502:         EX_LocalVirtualFunction CanLoseDurability
+1516: EX_PopExecutionFlowIfNot
+1517:     EX_LocalVariable [CallFunc_CanLoseDurability_ReturnValue]
+
+=== Block @ 1526 ===
+    Successors: 
+
+1526: EX_Let
+1535:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1544:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+1554: EX_Let
+1563:     EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+1572:     EX_CallMath import /Script/Engine->GameplayStatics->MakeHitResult
+1581:         EX_False
+1582:         EX_False
+1583:         EX_FloatConst 0
+1588:         EX_FloatConst 0
+1593:         EX_VectorConst 0,0,0
+1618:         EX_VectorConst 0,0,0
+1643:         EX_VectorConst 0,0,1
+1668:         EX_VectorConst 0,0,1
+1693:         EX_NoObject
+1694:         EX_NoObject
+1695:         EX_NoObject
+1696:         EX_NameConst None
+1709:         EX_NameConst None
+1722:         EX_IntConst 0
+1727:         EX_IntConst 0
+1732:         EX_IntConst 0
+1737:         EX_VectorConst 0,0,0
+1762:         EX_VectorConst 0,0,0
+1788: EX_Let
+1797:     EX_LocalVariable [CallFunc_ApplyPointDamage_ReturnValue]
+1806:     EX_Context
+1807:         EX_ObjectConst import /Script/Engine->Default__GameplayStatics
+1828:         EX_FinalFunction import /Script/Engine->GameplayStatics->ApplyPointDamage
+1837:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Furniture_Parent_BP]
+1846:             EX_FloatConst 100000000
+1851:             EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+1860:             EX_LocalVariable [CallFunc_MakeHitResult_ReturnValue]
+1869:             EX_NoObject
+1870:             EX_Self
+1871:             EX_ObjectConst import /Game/Blueprints/DamageTypes/DamageType_Sharp->DamageType_Sharp_C
+1881: EX_PopExecutionFlow
+
+=== Block @ 1939 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:727 (Latent), 1988
+
+1939: EX_CallMath import /Script/Engine->KismetSystemLibrary->DelayUntilNextTick
+1948:     EX_Self
+1949:     EX_StructConst import /Script/Engine->LatentActionInfo
+1962:         EX_SkipOffsetConst 727
+1967:         EX_IntConst -1835042713
+1972:         EX_NameConst ExecuteUbergraph_Tram_ParentBP
+1985:         EX_Self
+
+=== Block @ 727 ===
+    Successors: 
+
+727: EX_LetObj
+728:     EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+737:     EX_CallMath import /Script/Engine->GameplayStatics->GetGameMode
+746:         EX_Self
+748: EX_Let
+757:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+766:     EX_DynamicCast import /Game/Blueprints/Meta/Abiotic_Survival_GameMode->Abiotic_Survival_GameMode_C
+775:         EX_LocalVariable [CallFunc_GetGameMode_ReturnValue]
+784: EX_Let
+793:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_4]
+802:     EX_PrimitiveCast 1
+804:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+813: EX_Context
+814:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Survival_Game_Mode]
+835:     EX_LocalVirtualFunction UpdateActorToWorldSave
+848:         EX_Self
+849:         EX_False
+850:         EX_ByteConst 14
+853: EX_PopExecutionFlow
+
+=== Block @ 2067 ===
+    Successors: 
+
+2067: EX_LocalVirtualFunction NegativeButtonPressed
+2080:     EX_True
+2082: EX_PopExecutionFlow
+
+=== Block @ 2051 ===
+    Successors: 
+
+2051: EX_LocalVirtualFunction PositiveButtonPressed
+2064:     EX_True
+2066: EX_PopExecutionFlow
+
+=== Block @ 1236 ===
+    Successors: 
+
+1236: EX_LocalVirtualFunction UpdateTramPosition
+1249:     EX_DoubleConst 0
+1258:     EX_True
+1260: EX_PopExecutionFlow
+
+=== Block @ 2123 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:15 (Latent), 1394
+
+2123: EX_Jump 1261
+1261: EX_Let
+1270:     EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1279:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomFloatInRange
+1288:         EX_DoubleConst 0
+1297:         EX_DoubleConst 0
+1307: EX_Let
+1316:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1325:     EX_PrimitiveCast 3
+1327:         EX_LocalVariable [CallFunc_RandomFloatInRange_ReturnValue]
+1336: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1345:     EX_Self
+1346:     EX_LocalVariable [CallFunc_Delay_Duration_ImplicitCast]
+1355:     EX_StructConst import /Script/Engine->LatentActionInfo
+1368:         EX_SkipOffsetConst 15
+1373:         EX_IntConst -65612732
+1378:         EX_NameConst ExecuteUbergraph_Tram_ParentBP
+1391:         EX_Self
+
+=== Block @ 2240 ===
+    Successors: 895 (JumpFalse), 882 (JumpTrue)
+
+2240: EX_Jump 1012
+1012: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1022: EX_LetBool
+1023:     EX_InstanceVariable [Moving]
+1032:     EX_LocalVariable [K2Node_CustomEvent_NewMoving]
+1041: EX_Jump 978
+978: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+987:     EX_Self
+988:     EX_IntConst 13
+993:     EX_NameConst Moving
+1007: EX_Jump 854
+854: EX_LocalVirtualFunction OnRep_Moving
+868: EX_JumpIfNot 895
+873:     EX_InstanceVariable [Moving]
+
+=== Block @ 1989 ===
+    Successors: 2067 (JumpFalse), 2051 (JumpTrue)
+
+1989: EX_LetBool
+1990:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+1999:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+2008:         EX_LocalVariable [Temp_bool_Variable]
+2018: EX_LetBool
+2019:     EX_LocalVariable [Temp_bool_Variable]
+2028:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+2037: EX_JumpIfNot 2067
+2042:     EX_LocalVariable [Temp_bool_Variable]
+
+=== Block @ 1145 ===
+    Successors: 1160 (JumpFalse), 1159 (JumpTrue)
+
+1145: EX_JumpIfNot 1160
+1150:     EX_InstanceVariable [ButtonsDisabled]
+
+=== Block @ 1395 ===
+    Successors: 1470 (JumpTrue)
+
+1395: EX_Let
+1404:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Furniture_Parent_BP]
+1413:     EX_DynamicCast import /Game/Blueprints/DeployedObjects/Furniture/AbioticDeployed_Furniture_ParentBP->AbioticDeployed_Furniture_ParentBP_C
+1422:         EX_LocalVariable [K2Node_CustomEvent_OtherActor]
+1431: EX_Let
+1440:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+1449:     EX_PrimitiveCast 1
+1451:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Deployed_Furniture_Parent_BP]
+1460: EX_PopExecutionFlowIfNot
+1461:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_3]
+
+=== Block @ 1882 ===
+    Successors: 
+
+1882: EX_PopExecutionFlow
+
+=== Block @ 1109 ===
+    Successors: 1124 (JumpFalse), 1123 (JumpTrue)
+
+1109: EX_JumpIfNot 1124
+1114:     EX_InstanceVariable [ButtonsDisabled]
+
+=== Block @ 2128 ===
+    Successors: 1236 (JumpFalse), 2123 (JumpTrue)
+
+2128: EX_Jump 2088
+2088: EX_LetBool
+2089:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+2098:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+2107:         EX_Self
+2109: EX_JumpIfNot 1236
+2114:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 2083 ===
+    Successors: 1056 (JumpTrue)
+
+2083: EX_Jump 1046
+1046: EX_PopExecutionFlowIfNot
+1047:     EX_InstanceVariable [Moving]
+
+=== Block @ 1883 ===
+    Successors: 1939 (JumpTrue)
+
+1883: EX_Context
+1884:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+1905:     EX_LocalVirtualFunction IsSaveableGame?
+1918:         EX_Self
+1919:         EX_LocalVariable [CallFunc_IsSaveableGame__SaveAllowed]
+1929: EX_PopExecutionFlowIfNot
+1930:     EX_LocalVariable [CallFunc_IsSaveableGame__SaveAllowed]
+
+=== Block @ 2133 ===
+    Successors: 2240 (JumpTrue)
+
+2133: EX_LetBool
+2134:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+2143:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+2152:         EX_Self
+2154: EX_LetBool
+2155:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+2164:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+2173:         EX_InstanceVariable [Moving]
+2182:         EX_LocalVariable [K2Node_CustomEvent_NewMoving]
+2192: EX_LetBool
+2193:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+2202:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+2211:         EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+2220:         EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+2230: EX_PopExecutionFlowIfNot
+2231:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 1181 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:706 (Latent), 1235
+
+1181: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+1190:     EX_Self
+1191:     EX_FloatConst 0
+1196:     EX_StructConst import /Script/Engine->LatentActionInfo
+1209:         EX_SkipOffsetConst 706
+1214:         EX_IntConst -1624990444
+1219:         EX_NameConst ExecuteUbergraph_Tram_ParentBP
+1232:         EX_Self
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 949 ===
+    Successors: 
+
+949: EX_PopExecutionFlow
+
+=== Block @ 20 ===
+    Successors: 197 (Push), 25
+
+20: EX_PushExecutionFlow 197
+
+=== Block @ 1988 ===
+    Successors: 
+
+1988: EX_PopExecutionFlow
+
+=== Block @ 1394 ===
+    Successors: 
+
+1394: EX_PopExecutionFlow
+
+=== Block @ 1235 ===
+    Successors: 
+
+1235: EX_PopExecutionFlow
+
+=== Block @ 25 ===
+    Successors: 600 (Push), 30
+
+25: EX_PushExecutionFlow 600
+
+=== Block @ 30 ===
+    Successors: 438 (Push), 35
+
+30: EX_PushExecutionFlow 438
+
+=== Block @ 35 ===
+    Successors: 132 (JumpTrue)
+
+35: EX_Let
+44:     EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic]
+53:     EX_DynamicCast import /Game/Blueprints/Environment/Switches/Button_Generic->Button_Generic_C
+62:         EX_Context
+63:             EX_InstanceVariable [PositiveButton]
+84:             EX_InstanceVariable [ChildActor]
+93: EX_Let
+102:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+111:     EX_PrimitiveCast 1
+113:         EX_LocalVariable [K2Node_DynamicCast_AsButton_Generic]
+122: EX_PopExecutionFlowIfNot
+123:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport FindNextStation
+=== Block @ 0 ===
+    Successors: 673 (Push), 5
+
+0: EX_PushExecutionFlow 673
+
+=== Block @ 673 ===
+    Successors: 
+
+673: EX_Return
+674:     EX_Nothing
+
+=== Block @ 295 ===
+    Successors: 673
+
+295: EX_LetObj
+296:     EX_LocalOutVariable [Station]
+305:     EX_NoObject
+306: EX_LetBool
+307:     EX_LocalOutVariable [Positive]
+316:     EX_False
+317: EX_Jump 673
+
+=== Block @ 49 ===
+    Successors: 322 (JumpFalse), 200 (JumpTrue)
+
+49: EX_Context
+50:     EX_InstanceVariable [CurrentRail]
+71:     EX_LocalVirtualFunction GetNextStopPoint
+84:         EX_InstanceVariable [PreviousStation]
+93:         EX_InstanceVariable [PositiveDirection]
+102:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail_1]
+111:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopPoint_1]
+120:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation_1]
+129:         EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance_1]
+138:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopDistance_1]
+147:         EX_LocalVariable [CallFunc_GetNextStopPoint_Positive_1]
+157: EX_LetBool
+158:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+167:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+176:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation_1]
+186: EX_JumpIfNot 322
+191:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_2]
+
+=== Block @ 322 ===
+    Successors: 606 (JumpTrue)
+
+322: EX_LetBool
+323:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+332:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+341:         EX_InstanceVariable [PositiveDirection]
+351: EX_Context
+352:     EX_InstanceVariable [CurrentRail]
+373:     EX_LocalVirtualFunction GetNextStopPoint
+386:         EX_InstanceVariable [PreviousStation]
+395:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+404:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail]
+413:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopPoint]
+422:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+431:         EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance]
+440:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopDistance]
+449:         EX_LocalVariable [CallFunc_GetNextStopPoint_Positive]
+459: EX_Context
+460:     EX_InstanceVariable [CurrentRail]
+481:     EX_LocalVirtualFunction GetNextStopPoint
+494:         EX_InstanceVariable [PreviousStation]
+503:         EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue_1]
+512:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail]
+521:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopPoint]
+530:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+539:         EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance]
+548:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopDistance]
+557:         EX_LocalVariable [CallFunc_GetNextStopPoint_Positive]
+567: EX_LetBool
+568:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+577:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+586:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+596: EX_PopExecutionFlowIfNot
+597:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 200 ===
+    Successors: 322 (JumpFalse), 252 (JumpTrue)
+
+200: EX_LetBool
+201:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+210:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+219:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation_1]
+228:         EX_InstanceVariable [PreviousStation]
+238: EX_JumpIfNot 322
+243:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 252 ===
+    Successors: 673
+
+252: EX_LetObj
+253:     EX_LocalOutVariable [Station]
+262:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation_1]
+271: EX_LetBool
+272:     EX_LocalOutVariable [Positive]
+281:     EX_InstanceVariable [PositiveDirection]
+290: EX_Jump 673
+
+=== Block @ 606 ===
+    Successors: 673
+
+606: EX_LetBool
+607:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+616:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+625:         EX_InstanceVariable [PositiveDirection]
+635: EX_LetObj
+636:     EX_LocalOutVariable [Station]
+645:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+654: EX_LetBool
+655:     EX_LocalOutVariable [Positive]
+664:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 5 ===
+    Successors: 295 (Push), 10
+
+5: EX_PushExecutionFlow 295
+
+=== Block @ 10 ===
+    Successors: 49 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [CurrentRail]
+39: EX_PopExecutionFlowIfNot
+40:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport FindNextTarget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetObj
+1:     EX_InstanceVariable [OriginPoint]
+10:     EX_InstanceVariable [TargetPoint]
+19: EX_LocalVirtualFunction SetNextStopPoint
+32:     EX_InstanceVariable [PositiveDirection]
+41:     EX_InstanceVariable [OriginPoint]
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport GetStoppedAtStation
+=== Block @ 0 ===
+    Successors: 69 (Push), 5
+
+0: EX_PushExecutionFlow 69
+
+=== Block @ 69 ===
+    Successors: 
+
+69: EX_Return
+70:     EX_Nothing
+
+=== Block @ 47 ===
+    Successors: 69
+
+47: EX_LetBool
+48:     EX_LocalOutVariable [StoppedAtStation]
+57:     EX_False
+58: EX_LetObj
+59:     EX_LocalOutVariable [Station]
+68:     EX_NoObject
+
+=== Block @ 20 ===
+    Successors: 69
+
+20: EX_LetBool
+21:     EX_LocalOutVariable [StoppedAtStation]
+30:     EX_False
+31: EX_LetObj
+32:     EX_LocalOutVariable [Station]
+41:     EX_NoObject
+42: EX_Jump 69
+
+=== Block @ 5 ===
+    Successors: 47 (Push), 10
+
+5: EX_PushExecutionFlow 47
+
+=== Block @ 10 ===
+    Successors: 20 (JumpTrue)
+
+10: EX_PopExecutionFlowIfNot
+11:     EX_InstanceVariable [Moving]
+
+FunctionExport GetTramContainers
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [Array]
+18:     EX_ArrayConst
+        [Array,Array]
+32: EX_Return
+33:     EX_Nothing
+
+FunctionExport GetTramSpeed
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [K2Node_MathExpression_ReturnValue]
+18:     EX_CallMath import /Script/Engine->KismetMathLibrary->MapRangeClamped
+27:         EX_CallMath import /Script/Engine->KismetMathLibrary->FMin
+36:             EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+45:                 EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+54:                     EX_InstanceVariable [NextStopDistance]
+63:                     EX_InstanceVariable [CurrentRailPosition]
+74:             EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+83:                 EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+92:                     EX_InstanceVariable [PreviousStopDistance]
+101:                     EX_InstanceVariable [CurrentRailPosition]
+113:         EX_DoubleConst 0
+122:         EX_InstanceVariable [MaxSpeedDist]
+131:         EX_InstanceVariable [MinSpeedRatio]
+140:         EX_DoubleConst 1
+150: EX_LetBool
+151:     EX_LocalVariable [Temp_bool_Variable]
+160:     EX_InstanceVariable [HasPassengers]
+169: EX_Let
+178:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+187:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+196:         EX_SwitchValue
+203:             EX_LocalVariable [Temp_bool_Variable]
+196:             case 0:
+212:                 EX_False
+217:                 EX_InstanceVariable [TramSpeedUnattended]
+196:             case 1:
+226:                 EX_True
+231:                 EX_InstanceVariable [TramSpeed]
+196:             default:
+240:                 EX_LocalVariable [K2Node_Select_Default]
+249:         EX_LocalVariable [K2Node_MathExpression_ReturnValue]
+259: EX_Let
+268:     EX_LocalOutVariable [Speed]
+277:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+286: EX_Return
+287:     EX_Nothing
+
+FunctionExport InitTram
+=== Block @ 0 ===
+    Successors: 1307 (Push), 5
+
+0: EX_PushExecutionFlow 1307
+
+=== Block @ 1307 ===
+    Successors: 
+
+1307: EX_Return
+1308:     EX_Nothing
+
+=== Block @ 1094 ===
+    Successors: 
+
+1094: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+1103:     EX_Self
+1104:     EX_StringConst ! TRAM ERROR ! Tram failed to initialize, destroying self
+1163:     EX_True
+1164:     EX_True
+1165:     EX_StructConst import /Script/CoreUObject->LinearColor
+1178:         EX_FloatConst 1
+1183:         EX_FloatConst 0
+1188:         EX_FloatConst 0
+1193:         EX_FloatConst 1
+1199:     EX_FloatConst 15
+1204:     EX_NameConst None
+1218: EX_VirtualFunction K2_DestroyActor
+1232: EX_PopExecutionFlow
+
+=== Block @ 48 ===
+    Successors: 1094 (JumpFalse), 245 (JumpTrue)
+
+48: EX_SetArray
+49:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+59: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+68:     EX_Self
+69:     EX_ObjectConst import /Game/Blueprints/Tram/TramSystem_Rail->TramSystem_Rail_C
+78:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+88: EX_Let
+97:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+106:     EX_IntConst 0
+111: EX_Let
+120:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+129:     EX_IntConst 0
+134: EX_Let
+143:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+152:     EX_Context
+153:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+174:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+183:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+193: EX_LetBool
+194:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+203:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+212:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+221:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+231: EX_JumpIfNot 1094
+236:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 245 ===
+    Successors: 1233 (Push), 277
+
+245: EX_Let
+254:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+263:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+272: EX_PushExecutionFlow 1233
+
+=== Block @ 1233 ===
+    Successors: 134
+
+1233: EX_Let
+1242:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1251:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1260:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1269:         EX_IntConst 1
+1275: EX_Let
+1284:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1293:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1302: EX_Jump 134
+
+=== Block @ 428 ===
+    Successors: 1307
+
+428: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+438: EX_Context
+439:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+460:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+469:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+478:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+487:         EX_LocalVariable [CallFunc_Array_Get_Item]
+497: EX_LetBool
+498:     EX_LocalVariable [CallFunc_Map_Find_ReturnValue]
+507:     EX_Context
+508:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+529:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Find
+538:             EX_Context
+539:                 EX_LocalVariable [CallFunc_Array_Get_Item]
+560:                 EX_InstanceVariable [StopPoints]
+569:             EX_InstanceVariable [StatingStation]
+578:             EX_LocalVariable [CallFunc_Map_Find_Value]
+588: EX_Let
+597:     EX_InstanceVariable [CurrentRailPosition]
+606:     EX_LocalVariable [CallFunc_Map_Find_Value]
+615: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+624:     EX_Self
+625:     EX_IntConst 12
+630:     EX_NameConst CurrentRailPosition
+644: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+654: EX_Let
+663:     EX_InstanceVariable [PreviousStopDistance]
+672:     EX_InstanceVariable [CurrentRailPosition]
+681: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+690:     EX_Self
+691:     EX_IntConst 20
+696:     EX_NameConst PreviousStopDistance
+710: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+720: EX_LetObj
+721:     EX_InstanceVariable [TargetStation]
+730:     EX_InstanceVariable [StatingStation]
+739: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+748:     EX_Self
+749:     EX_IntConst 14
+754:     EX_NameConst TargetStation
+768: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+778: EX_LetObj
+779:     EX_InstanceVariable [PreviousStation]
+788:     EX_InstanceVariable [TargetStation]
+797: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+806:     EX_Self
+807:     EX_IntConst 16
+812:     EX_NameConst PreviousStation
+826: EX_LocalVirtualFunction OnRep_PreviousStation
+840: EX_CallMulticastDelegate TargetStationUpdated__DelegateSignature
+849:     EX_InstanceVariable [TargetStationUpdated]
+858:     EX_InstanceVariable [PreviousStation]
+868: EX_LetObj
+869:     EX_InstanceVariable [OriginPoint]
+878:     EX_InstanceVariable [StatingStation]
+887: EX_Context
+888:     EX_InstanceVariable [OriginPoint]
+909:     EX_LocalVirtualFunction TramReachedLocation
+922:         EX_Self
+923:         EX_False
+924:         EX_LocalVariable [CallFunc_TramReachedLocation_ContinueMoving]
+934: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+944: EX_Context
+945:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+966:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+975:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+984:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+993:         EX_LocalVariable [CallFunc_Array_Get_Item]
+1003: EX_LetObj
+1004:     EX_InstanceVariable [CurrentRail]
+1013:     EX_LocalVariable [CallFunc_Array_Get_Item]
+1022: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1031:     EX_Self
+1032:     EX_IntConst 10
+1037:     EX_NameConst CurrentRail
+1051: EX_LocalVirtualFunction OnRep_CurrentRail
+1065: EX_LocalVirtualFunction UpdateTramPosition
+1078:     EX_DoubleConst 0
+1087:     EX_False
+1089: EX_Jump 1307
+
+=== Block @ 5 ===
+    Successors: 1094 (JumpFalse), 48 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+24:         EX_InstanceVariable [StatingStation]
+34: EX_JumpIfNot 1094
+39:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 277 ===
+    Successors: 428 (JumpTrue)
+
+277: EX_Context
+278:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+299:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+308:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+317:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+326:         EX_LocalVariable [CallFunc_Array_Get_Item]
+336: EX_LetBool
+337:     EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+346:     EX_Context
+347:         EX_ObjectConst import /Script/Engine->Default__BlueprintMapLibrary
+368:         EX_FinalFunction import /Script/Engine->BlueprintMapLibrary->Map_Contains
+377:             EX_Context
+378:                 EX_LocalVariable [CallFunc_Array_Get_Item]
+399:                 EX_InstanceVariable [StopPoints]
+408:             EX_InstanceVariable [StatingStation]
+418: EX_PopExecutionFlowIfNot
+419:     EX_LocalVariable [CallFunc_Map_Contains_ReturnValue]
+
+FunctionExport NegativeButtonPressed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1145 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Activated]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+27:     EX_IntConst 1145
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnFurnitureDestroyOverlap
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1395 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_OverlappedComponent]
+9:     EX_LocalVariable [OverlappedComponent]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_OtherActor]
+27:     EX_LocalVariable [OtherActor]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_OtherComp]
+45:     EX_LocalVariable [OtherComp]
+54: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_OtherBodyIndex]
+63:     EX_LocalVariable [OtherBodyIndex]
+72: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_bFromSweep]
+81:     EX_LocalVariable [bFromSweep]
+90: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SweepResult]
+99:     EX_LocalOutVariable [SweepResult]
+108: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+117:     EX_IntConst 1395
+123: EX_Return
+124:     EX_Nothing
+
+FunctionExport OnInventorySaveLoaded
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1882 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_SaveData]
+9:     EX_LocalOutVariable [SaveData]
+18: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+27:     EX_IntConst 1882
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport OnRep_CurrentRail
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 
+
+40: EX_LocalVirtualFunction UpdateTramPosition
+53:     EX_DoubleConst 0
+62:     EX_True
+64: EX_Return
+65:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 64
+
+35: EX_Jump 64
+
+FunctionExport OnRep_Moving
+=== Block @ 0 ===
+    Successors: 722 (Push), 5
+
+0: EX_PushExecutionFlow 722
+
+=== Block @ 722 ===
+    Successors: 
+
+722: EX_Return
+723:     EX_Nothing
+
+=== Block @ 661 ===
+    Successors: 697 (JumpFalse), 696 (JumpTrue)
+
+661: EX_LetBool
+662:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+671:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+680:         EX_Self
+682: EX_JumpIfNot 697
+687:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 426 ===
+    Successors: 462 (JumpFalse), 461 (JumpTrue)
+
+426: EX_LetBool
+427:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+436:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+445:         EX_Self
+447: EX_JumpIfNot 462
+452:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 127 ===
+    Successors: 137 (JumpTrue)
+
+127: EX_PopExecutionFlowIfNot
+128:     EX_InstanceVariable [Moving]
+
+=== Block @ 137 ===
+    Successors: 357 (JumpTrue)
+
+137: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+147: EX_LetBool
+148:     EX_InstanceVariable [IsAtStation]
+157:     EX_False
+158: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+167:     EX_Self
+168:     EX_IntConst 17
+173:     EX_NameConst IsAtStation
+187: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+197: EX_Let
+206:     EX_InstanceVariable [TramDoorState]
+215:     EX_ByteConst 0
+217: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+226:     EX_Self
+227:     EX_IntConst 19
+232:     EX_NameConst TramDoorState
+246: EX_LocalVirtualFunction OnRep_TramDoorState
+260: EX_Let
+269:     EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+278:     EX_DynamicCast import /Game/Blueprints/Environment/Volumes/TramZone->TramZone_C
+287:         EX_Context
+288:             EX_InstanceVariable [LoadIgnoreZone]
+309:             EX_InstanceVariable [ChildActor]
+318: EX_Let
+327:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+336:     EX_PrimitiveCast 1
+338:         EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+347: EX_PopExecutionFlowIfNot
+348:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 357 ===
+    Successors: 
+
+357: EX_Context
+358:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+379:     EX_LocalVirtualFunction WakePhysicsOnMovingPlatform
+392:         EX_Context
+393:             EX_LocalVariable [K2Node_DynamicCast_AsTram_Zone]
+414:             EX_InstanceVariable [BuffVolume]
+423:         EX_Self
+425: EX_PopExecutionFlow
+
+=== Block @ 462 ===
+    Successors: 556 (JumpTrue)
+
+462: EX_LetBool
+463:     EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+472:     EX_Context
+473:         EX_InstanceVariable [tram_traveling_Cue]
+494:         EX_VirtualFunction IsPlaying
+508: EX_LetBool
+509:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+518:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+527:         EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+536:         EX_InstanceVariable [Moving]
+546: EX_PopExecutionFlowIfNot
+547:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 461 ===
+    Successors: 
+
+461: EX_PopExecutionFlow
+
+=== Block @ 556 ===
+    Successors: 612 (JumpFalse), 570 (JumpTrue)
+
+556: EX_JumpIfNot 612
+561:     EX_InstanceVariable [Moving]
+
+=== Block @ 612 ===
+    Successors: 
+
+612: EX_Context
+613:     EX_InstanceVariable [tram_traveling_Cue]
+634:     EX_VirtualFunction FadeOut
+647:         EX_FloatConst 0.2
+652:         EX_FloatConst 0
+657:         EX_ByteConst 0
+660: EX_PopExecutionFlow
+
+=== Block @ 570 ===
+    Successors: 
+
+570: EX_Context
+571:     EX_InstanceVariable [tram_traveling_Cue]
+592:     EX_VirtualFunction Play
+605:         EX_FloatConst 0
+611: EX_PopExecutionFlow
+
+=== Block @ 697 ===
+    Successors: 
+
+697: EX_LocalVirtualFunction UpdateTramPosition
+710:     EX_DoubleConst 0
+719:     EX_True
+721: EX_PopExecutionFlow
+
+=== Block @ 696 ===
+    Successors: 
+
+696: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 661 (Push), 91
+
+5: EX_LetBool
+6:     EX_LocalVariable [LastMoving]
+15:     EX_False
+16: EX_LetBool
+17:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+26:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+35:         EX_InstanceVariable [Moving]
+45: EX_LetBool
+46:     EX_Context
+47:         EX_InstanceVariable [TramMovement]
+68:         EX_InstanceVariable [bStopped]
+77:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+86: EX_PushExecutionFlow 661
+
+=== Block @ 91 ===
+    Successors: 426 (Push), 96
+
+91: EX_PushExecutionFlow 426
+
+=== Block @ 96 ===
+    Successors: 127 (JumpTrue)
+
+96: EX_LetBool
+97:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+106:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+115:         EX_Self
+117: EX_PopExecutionFlowIfNot
+118:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+FunctionExport OnRep_PreviousStation
+=== Block @ 0 ===
+    Successors: 40 (JumpFalse), 35 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+19:         EX_Self
+21: EX_JumpIfNot 40
+26:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 40 ===
+    Successors: 
+
+40: EX_LocalVirtualFunction UpdateTramPosition
+53:     EX_DoubleConst 0
+62:     EX_True
+64: EX_Return
+65:     EX_Nothing
+
+=== Block @ 35 ===
+    Successors: 64
+
+35: EX_Jump 64
+
+FunctionExport OnRep_TramDoorState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateStationState
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport PositiveButtonPressed
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1109 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Activated_1]
+9:     EX_LocalVariable [Activated]
+18: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+27:     EX_IntConst 1109
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:2128 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+9:     EX_IntConst 2128
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ReceiveTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:2083 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_DeltaSeconds]
+9:     EX_LocalVariable [DeltaSeconds]
+18: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+27:     EX_IntConst 2083
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SaveTram
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1883 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+9:     EX_IntConst 1883
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport SetMoving
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:2133 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_NewMoving]
+9:     EX_LocalVariable [NewMoving]
+18: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+27:     EX_IntConst 2133
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetNextStopPoint
+=== Block @ 0 ===
+    Successors: 744 (Push), 5
+
+0: EX_PushExecutionFlow 744
+
+=== Block @ 744 ===
+    Successors: 
+
+744: EX_Return
+745:     EX_Nothing
+
+=== Block @ 348 ===
+    Successors: 
+
+348: EX_LocalVirtualFunction SetMoving
+361:     EX_False
+363: EX_PopExecutionFlow
+
+=== Block @ 48 ===
+    Successors: 364 (Push), 161
+
+48: EX_Context
+49:     EX_InstanceVariable [CurrentRail]
+70:     EX_LocalVirtualFunction GetNextStopPoint
+83:         EX_LocalVariable [CurrentPoint]
+92:         EX_LocalVariable [Positive]
+101:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail]
+110:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopPoint]
+119:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+128:         EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance]
+137:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopDistance]
+146:         EX_LocalVariable [CallFunc_GetNextStopPoint_Positive]
+156: EX_PushExecutionFlow 364
+
+=== Block @ 364 ===
+    Successors: 
+
+364: EX_LetObj
+365:     EX_InstanceVariable [TargetPoint]
+374:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopPoint]
+383: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+393: EX_LetObj
+394:     EX_InstanceVariable [PreviousStation]
+403:     EX_InstanceVariable [TargetStation]
+412: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+421:     EX_Self
+422:     EX_IntConst 16
+427:     EX_NameConst PreviousStation
+441: EX_LocalVirtualFunction OnRep_PreviousStation
+455: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+465: EX_LetObj
+466:     EX_InstanceVariable [TargetStation]
+475:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextStation]
+484: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+493:     EX_Self
+494:     EX_IntConst 14
+499:     EX_NameConst TargetStation
+513: EX_CallMulticastDelegate TargetStationUpdated__DelegateSignature
+522:     EX_InstanceVariable [TargetStationUpdated]
+531:     EX_InstanceVariable [TargetStation]
+541: EX_Context
+542:     EX_InstanceVariable [TargetStation]
+563:     EX_LocalVirtualFunction TriggerStationFlag
+577: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+587: EX_Let
+596:     EX_InstanceVariable [NextStopDistance]
+605:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextStopDistance]
+614: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+623:     EX_Self
+624:     EX_IntConst 11
+629:     EX_NameConst NextStopDistance
+643: EX_LetBool
+644:     EX_InstanceVariable [PositiveDirection]
+653:     EX_LocalVariable [CallFunc_GetNextStopPoint_Positive]
+662: EX_LocalVirtualFunction SetMoving
+675:     EX_True
+677: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+687: EX_Let
+696:     EX_InstanceVariable [PreviousStopDistance]
+705:     EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance]
+714: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+723:     EX_Self
+724:     EX_IntConst 20
+729:     EX_NameConst PreviousStopDistance
+743: EX_PopExecutionFlow
+
+=== Block @ 209 ===
+    Successors: 
+
+209: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+219: EX_LetObj
+220:     EX_InstanceVariable [CurrentRail]
+229:     EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail]
+238: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+247:     EX_Self
+248:     EX_IntConst 10
+253:     EX_NameConst CurrentRail
+267: EX_LocalVirtualFunction OnRep_CurrentRail
+281: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+291: EX_Let
+300:     EX_InstanceVariable [CurrentRailPosition]
+309:     EX_LocalVariable [CallFunc_GetNextStopPoint_CurrentStopDistance]
+318: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+327:     EX_Self
+328:     EX_IntConst 12
+333:     EX_NameConst CurrentRailPosition
+347: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 348 (JumpFalse), 48 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+15:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+24:         EX_InstanceVariable [CurrentRail]
+34: EX_JumpIfNot 348
+39:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 161 ===
+    Successors: 209 (JumpTrue)
+
+161: EX_LetBool
+162:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+171:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+180:         EX_InstanceVariable [CurrentRail]
+189:         EX_LocalVariable [CallFunc_GetNextStopPoint_NextRail]
+199: EX_PopExecutionFlowIfNot
+200:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+FunctionExport TargetStationUpdated__DelegateSignature
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport TickTramPosition
+=== Block @ 0 ===
+    Successors: 1256 (Push), 5
+
+0: EX_PushExecutionFlow 1256
+
+=== Block @ 1256 ===
+    Successors: 
+
+1256: EX_Return
+1257:     EX_Nothing
+
+=== Block @ 579 ===
+    Successors: 729 (JumpFalse), 714 (JumpTrue)
+
+579: EX_Let
+588:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+597:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+606:         EX_InstanceVariable [NextStopDistance]
+615:         EX_InstanceVariable [CurrentRailPosition]
+625: EX_Let
+634:     EX_LocalVariable [CallFunc_Abs_ReturnValue]
+643:     EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+652:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+662: EX_LetBool
+663:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+672:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+681:         EX_LocalVariable [CallFunc_Abs_ReturnValue]
+690:         EX_InstanceVariable [MaxSpeedDist]
+700: EX_JumpIfNot 729
+705:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+
+=== Block @ 741 ===
+    Successors: 
+
+741: EX_LocalVirtualFunction UpdateTramPosition
+754:     EX_LocalVariable [DeltaTime]
+763:     EX_False
+765: EX_PopExecutionFlow
+
+=== Block @ 45 ===
+    Successors: 327 (JumpTrue)
+
+45: EX_LetBool
+46:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+55:     EX_CallMath import /Script/Engine->KismetMathLibrary->GreaterEqual_DoubleDouble
+64:         EX_InstanceVariable [NextStopDistance]
+73:         EX_InstanceVariable [CurrentRailPosition]
+83: EX_LetBool
+84:     EX_InstanceVariable [PositiveDirection]
+93:     EX_LocalVariable [CallFunc_GreaterEqual_DoubleDouble_ReturnValue]
+102: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+112: EX_LocalVirtualFunction GetTramSpeed
+125:     EX_LocalVariable [CallFunc_GetTramSpeed_Speed]
+135: EX_Let
+144:     EX_LocalVariable [CallFunc_FInterpTo_Constant_ReturnValue]
+153:     EX_CallMath import /Script/Engine->KismetMathLibrary->FInterpTo_Constant
+162:         EX_InstanceVariable [CurrentRailPosition]
+171:         EX_InstanceVariable [NextStopDistance]
+180:         EX_LocalVariable [DeltaTime]
+189:         EX_LocalVariable [CallFunc_GetTramSpeed_Speed]
+199: EX_Let
+208:     EX_InstanceVariable [CurrentRailPosition]
+217:     EX_LocalVariable [CallFunc_FInterpTo_Constant_ReturnValue]
+226: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+235:     EX_Self
+236:     EX_IntConst 12
+241:     EX_NameConst CurrentRailPosition
+255: EX_LocalVirtualFunction UpdateTramPosition
+268:     EX_LocalVariable [DeltaTime]
+277:     EX_False
+279: EX_LetBool
+280:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+289:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_DoubleDouble
+298:         EX_InstanceVariable [CurrentRailPosition]
+307:         EX_InstanceVariable [NextStopDistance]
+317: EX_PopExecutionFlowIfNot
+318:     EX_LocalVariable [CallFunc_EqualEqual_DoubleDouble_ReturnValue]
+
+=== Block @ 327 ===
+    Successors: 766 (JumpFalse), 468 (JumpTrue)
+
+327: EX_Context
+328:     EX_InstanceVariable [TargetPoint]
+349:     EX_LocalVirtualFunction TramReachedLocation
+362:         EX_Self
+363:         EX_InstanceVariable [PositiveDirection]
+372:         EX_LocalVariable [CallFunc_TramReachedLocation_ContinueMoving]
+382: EX_LetBool
+383:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+392:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+401:         EX_InstanceVariable [CurrentStationCount]
+410:         EX_IntConst 0
+416: EX_LetBool
+417:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+426:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+435:         EX_LocalVariable [CallFunc_TramReachedLocation_ContinueMoving]
+444:         EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+454: EX_JumpIfNot 766
+459:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 766 ===
+    Successors: 820 (JumpTrue)
+
+766: EX_LocalVirtualFunction SetMoving
+779:     EX_False
+781: EX_LetBool
+782:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+791:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+800:         EX_InstanceVariable [TramStopSound]
+810: EX_PopExecutionFlowIfNot
+811:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 468 ===
+    Successors: 
+
+468: EX_LocalVirtualFunction FindNextTarget
+482: EX_Let
+491:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+500:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_IntInt
+509:         EX_InstanceVariable [CurrentStationCount]
+518:         EX_IntConst 1
+524: EX_Let
+533:     EX_LocalVariable [Temp_int_Variable]
+542:     EX_LocalVariable [CallFunc_Subtract_IntInt_ReturnValue]
+551: EX_Let
+560:     EX_InstanceVariable [CurrentStationCount]
+569:     EX_LocalVariable [Temp_int_Variable]
+578: EX_PopExecutionFlow
+
+=== Block @ 729 ===
+    Successors: 
+
+729: EX_LetBool
+730:     EX_InstanceVariable [Stopping]
+739:     EX_False
+740: EX_PopExecutionFlow
+
+=== Block @ 714 ===
+    Successors: 821 (JumpFalse), 728 (JumpTrue)
+
+714: EX_JumpIfNot 821
+719:     EX_InstanceVariable [Stopping]
+
+=== Block @ 821 ===
+    Successors: 868 (JumpFalse), 867 (JumpTrue)
+
+821: EX_LetBool
+822:     EX_InstanceVariable [Stopping]
+831:     EX_True
+832: EX_LetBool
+833:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+842:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsDedicatedServer
+851:         EX_Self
+853: EX_JumpIfNot 868
+858:     EX_LocalVariable [CallFunc_IsDedicatedServer_ReturnValue]
+
+=== Block @ 728 ===
+    Successors: 
+
+728: EX_PopExecutionFlow
+
+=== Block @ 820 ===
+    Successors: 
+
+820: EX_PopExecutionFlow
+
+=== Block @ 868 ===
+    Successors: 907 (JumpTrue)
+
+868: EX_LetBool
+869:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+878:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+887:         EX_InstanceVariable [TramStopSound]
+897: EX_PopExecutionFlowIfNot
+898:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 867 ===
+    Successors: 
+
+867: EX_PopExecutionFlow
+
+=== Block @ 907 ===
+    Successors: 963 (JumpTrue)
+
+907: EX_LetBool
+908:     EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+917:     EX_Context
+918:         EX_InstanceVariable [tram_traveling_Cue]
+939:         EX_VirtualFunction IsPlaying
+953: EX_PopExecutionFlowIfNot
+954:     EX_LocalVariable [CallFunc_IsPlaying_ReturnValue]
+
+=== Block @ 963 ===
+    Successors: 
+
+963: EX_Context
+964:     EX_InstanceVariable [tram_traveling_Cue]
+985:     EX_VirtualFunction FadeOut
+998:         EX_FloatConst 1
+1003:         EX_FloatConst 0
+1008:         EX_ByteConst 0
+1011: EX_LetObj
+1012:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue_1]
+1021:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+1030:         EX_InstanceVariable [TramStopSound]
+1039:         EX_InstanceVariable [tram_traveling_Cue]
+1048:         EX_NameConst None
+1061:         EX_VectorConst 0,0,0
+1086:         EX_RotationConst 0,0,0
+1111:         EX_ByteConst 0
+1113:         EX_True
+1114:         EX_FloatConst 1
+1119:         EX_FloatConst 1
+1124:         EX_FloatConst 0
+1129:         EX_NoObject
+1130:         EX_NoObject
+1131:         EX_True
+1133: EX_LetObj
+1134:     EX_LocalVariable [CallFunc_SpawnSoundAttached_ReturnValue]
+1143:     EX_CallMath import /Script/Engine->GameplayStatics->SpawnSoundAttached
+1152:         EX_InstanceVariable [TramBrakesSound]
+1161:         EX_InstanceVariable [tram_traveling_Cue]
+1170:         EX_NameConst None
+1183:         EX_VectorConst 0,0,0
+1208:         EX_RotationConst 0,0,0
+1233:         EX_ByteConst 0
+1235:         EX_True
+1236:         EX_FloatConst 1
+1241:         EX_FloatConst 1
+1246:         EX_FloatConst 0
+1251:         EX_NoObject
+1252:         EX_NoObject
+1253:         EX_True
+1255: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 579 (Push), 10
+
+5: EX_PushExecutionFlow 579
+
+=== Block @ 10 ===
+    Successors: 741 (JumpFalse), 45 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+29:         EX_Self
+31: EX_JumpIfNot 741
+36:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport UpdateExternalStations
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Tram_ParentBP:1181 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Tram_ParentBP
+9:     EX_IntConst 1181
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdatePassengerCount
+=== Block @ 0 ===
+    Successors: 257 (JumpFalse), 65 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+19:         EX_Context
+20:             EX_InstanceVariable [LoadIgnoreZone]
+41:             EX_InstanceVariable [ChildActor]
+51: EX_JumpIfNot 257
+56:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 257 ===
+    Successors: 
+
+257: EX_Return
+258:     EX_Nothing
+
+=== Block @ 65 ===
+    Successors: 257
+
+65: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+75: EX_SetArray
+76:     EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+86: EX_Context
+87:     EX_Context
+88:         EX_InstanceVariable [LoadIgnoreZone]
+109:         EX_InstanceVariable [ChildActor]
+130:     EX_FinalFunction import /Script/Engine->Actor->GetOverlappingActors
+139:         EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+148:         EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+158: EX_LetBool
+159:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+168:     EX_Context
+169:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+190:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+199:             EX_LocalVariable [CallFunc_GetOverlappingActors_OverlappingActors]
+209: EX_LetBool
+210:     EX_InstanceVariable [HasPassengers]
+219:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+228: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+237:     EX_Self
+238:     EX_IntConst 18
+243:     EX_NameConst HasPassengers
+
+FunctionExport UpdateStationState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Return
+1:     EX_Nothing
+
+FunctionExport UpdateTramPosition
+=== Block @ 0 ===
+    Successors: 1477 (Push), 5
+
+0: EX_PushExecutionFlow 1477
+
+=== Block @ 1477 ===
+    Successors: 
+
+1477: EX_Return
+1478:     EX_Nothing
+
+=== Block @ 67 ===
+    Successors: 164 (Push), 72
+
+67: EX_PushExecutionFlow 164
+
+=== Block @ 164 ===
+    Successors: 
+
+164: EX_Let
+173:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+182:     EX_FinalFunction import /Script/Engine->Actor->GetTransform
+192: EX_Let
+201:     EX_LocalVariable [OldTransform]
+210:     EX_LocalVariable [CallFunc_GetTransform_ReturnValue]
+219: EX_Let
+228:     EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_ReturnValue]
+237:     EX_Context
+238:         EX_Context
+239:             EX_InstanceVariable [CurrentRail]
+260:             EX_InstanceVariable [Spline]
+281:         EX_FinalFunction import /Script/Engine->SplineComponent->GetTransformAtDistanceAlongSpline
+290:             EX_LocalVariable [Position]
+299:             EX_ByteConst 1
+301:             EX_False
+303: EX_Let
+312:     EX_LocalVariable [NewTransform]
+321:     EX_LocalVariable [CallFunc_GetTransformAtDistanceAlongSpline_ReturnValue]
+330: EX_Let
+339:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+348:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+357:         EX_LocalVariable [DeltaTime]
+367: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+376:     EX_LocalVariable [OldTransform]
+385:     EX_LocalVariable [CallFunc_BreakTransform_Location]
+394:     EX_LocalVariable [CallFunc_BreakTransform_Rotation]
+403:     EX_LocalVariable [CallFunc_BreakTransform_Scale]
+413: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+422:     EX_LocalVariable [NewTransform]
+431:     EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+440:     EX_LocalVariable [CallFunc_BreakTransform_Rotation_1]
+449:     EX_LocalVariable [CallFunc_BreakTransform_Scale_1]
+459: EX_Let
+468:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+477:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+486:         EX_LocalVariable [CallFunc_BreakTransform_Location_1]
+495:         EX_LocalVariable [CallFunc_BreakTransform_Location]
+505: EX_Let
+514:     EX_LocalVariable [CallFunc_Divide_VectorVector_ReturnValue]
+523:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_VectorVector
+532:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+541:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+551: EX_Let
+560:     EX_Context
+561:         EX_InstanceVariable [TramMovement]
+582:         EX_InstanceVariable [Velocity]
+591:     EX_LocalVariable [CallFunc_Divide_VectorVector_ReturnValue]
+600: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakTransform
+609:     EX_LocalVariable [NewTransform]
+618:     EX_LocalVariable [CallFunc_BreakTransform_Location_2]
+627:     EX_LocalVariable [CallFunc_BreakTransform_Rotation_2]
+636:     EX_LocalVariable [CallFunc_BreakTransform_Scale_2]
+646: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakRotator
+655:     EX_LocalVariable [CallFunc_BreakTransform_Rotation_2]
+664:     EX_LocalVariable [CallFunc_BreakRotator_Roll]
+673:     EX_LocalVariable [CallFunc_BreakRotator_Pitch]
+682:     EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+692: EX_Let
+701:     EX_LocalVariable [CallFunc_SelectFloat_B_ImplicitCast]
+710:     EX_PrimitiveCast 4
+712:         EX_LocalVariable [CallFunc_BreakRotator_Yaw]
+721: EX_Let
+730:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+739:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+748:         EX_InstanceVariable [FixedRotationIfIgnored]
+757:         EX_LocalVariable [CallFunc_SelectFloat_B_ImplicitCast]
+766:         EX_InstanceVariable [IgnoreSplineRotation]
+776: EX_Let
+785:     EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+794:     EX_PrimitiveCast 3
+796:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+805: EX_Let
+814:     EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+823:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeRotator
+832:         EX_FloatConst 0
+837:         EX_FloatConst 0
+842:         EX_LocalVariable [CallFunc_MakeRotator_Yaw_ImplicitCast]
+852: EX_LetBool
+853:     EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_ReturnValue]
+862:     EX_FinalFunction import /Script/Engine->Actor->K2_SetActorLocationAndRotation
+871:         EX_LocalVariable [CallFunc_BreakTransform_Location_2]
+880:         EX_LocalVariable [CallFunc_MakeRotator_ReturnValue]
+889:         EX_False
+890:         EX_LocalVariable [CallFunc_K2_SetActorLocationAndRotation_SweepHitResult]
+899:         EX_True
+901: EX_PopExecutionFlow
+
+=== Block @ 902 ===
+    Successors: 1267 (JumpFalse), 1144 (JumpTrue)
+
+902: EX_LocalVirtualFunction GetTramSpeed
+915:     EX_LocalVariable [CallFunc_GetTramSpeed_Speed_1]
+925: EX_Let
+934:     EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+943:     EX_CallMath import /Script/Engine->KismetMathLibrary->Divide_DoubleDouble
+952:         EX_LocalVariable [CallFunc_GetTramSpeed_Speed_1]
+961:         EX_DoubleConst 0.5
+971: EX_Let
+980:     EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+989:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_DoubleDouble
+998:         EX_InstanceVariable [CurrentRailPosition]
+1007:         EX_InstanceVariable [SmoothedRailPosition]
+1017: EX_Let
+1026:     EX_LocalVariable [CallFunc_Abs_ReturnValue]
+1035:     EX_CallMath import /Script/Engine->KismetMathLibrary->Abs
+1044:         EX_LocalVariable [CallFunc_Subtract_DoubleDouble_ReturnValue]
+1054: EX_LetBool
+1055:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+1064:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+1073:         EX_LocalVariable [CallFunc_Divide_DoubleDouble_ReturnValue]
+1082:         EX_LocalVariable [CallFunc_Abs_ReturnValue]
+1092: EX_LetBool
+1093:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+1102:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanOR
+1111:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+1120:         EX_LocalVariable [ForceUpdate]
+1130: EX_JumpIfNot 1267
+1135:     EX_LocalVariable [CallFunc_BooleanOR_ReturnValue]
+
+=== Block @ 107 ===
+    Successors: 
+
+107: EX_Let
+116:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast_1]
+125:     EX_PrimitiveCast 3
+127:         EX_InstanceVariable [CurrentRailPosition]
+136: EX_Let
+145:     EX_LocalVariable [Position]
+154:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast_1]
+163: EX_PopExecutionFlow
+
+=== Block @ 1267 ===
+    Successors: 
+
+1267: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1277: EX_LocalVirtualFunction GetTramSpeed
+1290:     EX_LocalVariable [CallFunc_GetTramSpeed_Speed]
+1300: EX_Let
+1309:     EX_LocalVariable [CallFunc_FInterpTo_Constant_ReturnValue]
+1318:     EX_CallMath import /Script/Engine->KismetMathLibrary->FInterpTo_Constant
+1327:         EX_InstanceVariable [SmoothedRailPosition]
+1336:         EX_InstanceVariable [CurrentRailPosition]
+1345:         EX_LocalVariable [DeltaTime]
+1354:         EX_LocalVariable [CallFunc_GetTramSpeed_Speed]
+1364: EX_Let
+1373:     EX_InstanceVariable [SmoothedRailPosition]
+1382:     EX_LocalVariable [CallFunc_FInterpTo_Constant_ReturnValue]
+1391: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1400:     EX_Self
+1401:     EX_IntConst 15
+1406:     EX_NameConst SmoothedRailPosition
+1420: EX_Let
+1429:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast_2]
+1438:     EX_PrimitiveCast 3
+1440:         EX_InstanceVariable [SmoothedRailPosition]
+1449: EX_Let
+1458:     EX_LocalVariable [Position]
+1467:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast_2]
+1476: EX_PopExecutionFlow
+
+=== Block @ 1144 ===
+    Successors: 
+
+1144: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+1154: EX_Let
+1163:     EX_InstanceVariable [SmoothedRailPosition]
+1172:     EX_InstanceVariable [CurrentRailPosition]
+1181: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1190:     EX_Self
+1191:     EX_IntConst 15
+1196:     EX_NameConst SmoothedRailPosition
+1210: EX_Let
+1219:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast]
+1228:     EX_PrimitiveCast 3
+1230:         EX_InstanceVariable [SmoothedRailPosition]
+1239: EX_Let
+1248:     EX_LocalVariable [Position]
+1257:     EX_LocalVariable [K2Node_VariableSet_Position_ImplicitCast]
+1266: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 67 (JumpTrue)
+
+5: EX_Let
+14:     EX_LocalVariable [Position]
+23:     EX_FloatConst 0
+28: EX_LetBool
+29:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+38:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+47:         EX_InstanceVariable [CurrentRail]
+57: EX_PopExecutionFlowIfNot
+58:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 72 ===
+    Successors: 902 (JumpFalse), 107 (JumpTrue)
+
+72: EX_LetBool
+73:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+82:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+91:         EX_Self
+93: EX_JumpIfNot 902
+98:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+

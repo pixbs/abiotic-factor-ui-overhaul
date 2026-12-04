@@ -1,0 +1,456 @@
+FunctionExport ExecuteUbergraph_W_HUD_AmmoCounter
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 96 ===
+    Successors: 
+
+96: EX_Return
+97:     EX_Nothing
+
+=== Block @ 91 ===
+    Successors: 96
+
+91: EX_Jump 10
+10: EX_LocalVirtualFunction UpdateAmmo
+24: EX_Jump 96
+
+=== Block @ 29 ===
+    Successors: 96 (JumpFalse), 91 (JumpTrue)
+
+29: EX_LetBool
+30:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+39:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+48:         EX_LocalVariable [Temp_bool_Variable]
+58: EX_LetBool
+59:     EX_LocalVariable [Temp_bool_Variable]
+68:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+77: EX_JumpIfNot 96
+82:     EX_LocalVariable [Temp_bool_Variable]
+
+FunctionExport Tick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_HUD_AmmoCounter:29 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_MyGeometry]
+9:     EX_LocalVariable [MyGeometry]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_InDeltaTime]
+27:     EX_LocalVariable [InDeltaTime]
+36: EX_LocalFinalFunction ExecuteUbergraph_W_HUD_AmmoCounter
+45:     EX_IntConst 29
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport ToggleReloading
+=== Block @ 0 ===
+    Successors: 104 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 104
+5:     EX_LocalVariable [Reloading]
+
+=== Block @ 104 ===
+    Successors: 
+
+104: EX_Context
+105:     EX_InstanceVariable [ReloadIcon]
+126:     EX_VirtualFunction SetVisibility
+139:         EX_ByteConst 1
+142: EX_FinalFunction import /Script/UMG->UserWidget->StopAnimation
+151:     EX_InstanceVariable [RotateReloadIcon]
+161: EX_Return
+162:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 161
+
+14: EX_Context
+15:     EX_InstanceVariable [ReloadIcon]
+36:     EX_VirtualFunction SetVisibility
+49:         EX_ByteConst 4
+52: EX_LetObj
+53:     EX_LocalVariable [CallFunc_PlayAnimation_ReturnValue]
+62:     EX_FinalFunction import /Script/UMG->UserWidget->PlayAnimation
+71:         EX_InstanceVariable [RotateReloadIcon]
+80:         EX_FloatConst 0
+85:         EX_IntConst 0
+90:         EX_ByteConst 0
+92:         EX_FloatConst 1
+97:         EX_False
+99: EX_Jump 161
+
+FunctionExport UpdateAmmo
+=== Block @ 0 ===
+    Successors: 2059 (Push), 5
+
+0: EX_PushExecutionFlow 2059
+
+=== Block @ 2059 ===
+    Successors: 
+
+2059: EX_Return
+2060:     EX_Nothing
+
+=== Block @ 106 ===
+    Successors: 979 (JumpFalse), 142 (JumpTrue)
+
+106: EX_JumpIfNot 979
+111:     EX_Context
+112:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+133:         EX_InstanceVariable [CurrentHeldItemExists]
+
+=== Block @ 979 ===
+    Successors: 1031 (JumpTrue)
+
+979: EX_LetBool
+980:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+989:     EX_Context
+990:         EX_InstanceVariable [VisCanvas]
+1011:         EX_FinalFunction import /Script/UMG->Widget->IsVisible
+1021: EX_PopExecutionFlowIfNot
+1022:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+
+=== Block @ 142 ===
+    Successors: 979 (JumpFalse), 207 (JumpTrue)
+
+142: EX_LetBool
+143:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+152:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+161:         EX_Context
+162:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+183:             EX_InstanceVariable [ItemInHand_BP]
+193: EX_JumpIfNot 979
+198:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 207 ===
+    Successors: 979 (JumpFalse), 374 (JumpTrue)
+
+207: EX_LetBool
+208:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+217:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+226:         EX_StructMemberContext [IsWeapon]
+235:             EX_Context
+236:                 EX_Context
+237:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+258:                     EX_InstanceVariable [ItemInHand_BP]
+279:                 EX_InstanceVariable [ItemData]
+288:         EX_StructMemberContext [RequireAmmo]
+297:             EX_StructMemberContext [WeaponData]
+306:                 EX_Context
+307:                     EX_Context
+308:                         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+329:                         EX_InstanceVariable [ItemInHand_BP]
+350:                     EX_InstanceVariable [ItemData]
+360: EX_JumpIfNot 979
+365:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 374 ===
+    Successors: 1070 (JumpFalse), 430 (JumpTrue)
+
+374: EX_LetBool
+375:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+384:     EX_Context
+385:         EX_InstanceVariable [VisCanvas]
+406:         EX_FinalFunction import /Script/UMG->Widget->IsVisible
+416: EX_JumpIfNot 1070
+421:     EX_LocalVariable [CallFunc_IsVisible_ReturnValue]
+
+=== Block @ 1070 ===
+    Successors: 430
+
+1070: EX_Context
+1071:     EX_InstanceVariable [VisCanvas]
+1092:     EX_VirtualFunction SetVisibility
+1105:         EX_ByteConst 3
+1108: EX_Jump 430
+
+=== Block @ 430 ===
+    Successors: 1363 (Push), 435
+
+430: EX_PushExecutionFlow 1363
+
+=== Block @ 1363 ===
+    Successors: 1500 (JumpTrue)
+
+1363: EX_Let
+1372:     EX_LocalVariable [NewMax]
+1381:     EX_StructMemberContext [MagazineSize]
+1390:         EX_StructMemberContext [WeaponData]
+1399:             EX_Context
+1400:                 EX_Context
+1401:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1422:                     EX_InstanceVariable [ItemInHand_BP]
+1443:                 EX_InstanceVariable [ItemData]
+1452: EX_LetBool
+1453:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue_1]
+1462:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_IntInt
+1471:         EX_LocalVariable [NewMax]
+1480:         EX_InstanceVariable [MaxAmmo]
+1490: EX_PopExecutionFlowIfNot
+1491:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue_1]
+
+=== Block @ 1113 ===
+    Successors: 1241 (JumpTrue)
+
+1113: EX_Let
+1122:     EX_LocalVariable [NewAmmo]
+1131:     EX_StructMemberContext [CurrentAmmoInMagazine]
+1140:         EX_Context
+1141:             EX_Context
+1142:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+1163:                 EX_InstanceVariable [ItemInHand_BP]
+1184:             EX_InstanceVariable [ChangeableData]
+1193: EX_LetBool
+1194:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+1203:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_IntInt
+1212:         EX_LocalVariable [NewAmmo]
+1221:         EX_InstanceVariable [CurrentAmmo]
+1231: EX_PopExecutionFlowIfNot
+1232:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+
+=== Block @ 1622 ===
+    Successors: 
+
+1622: EX_Context
+1623:     EX_InstanceVariable [IconCurrentAmmo]
+1644:     EX_VirtualFunction SetVisibility
+1657:         EX_ByteConst 1
+1660: EX_PopExecutionFlow
+
+=== Block @ 541 ===
+    Successors: 781 (JumpTrue)
+
+541: EX_Context
+542:     EX_ObjectConst import /Game/Blueprints/Libraries/ItemFunctionLibrary->Default__ItemFunctionLibrary_C
+563:     EX_LocalVirtualFunction GetActiveAmmoType
+576:         EX_False
+577:         EX_StructMemberContext [WeaponData]
+586:             EX_Context
+587:                 EX_Context
+588:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+609:                     EX_InstanceVariable [ItemInHand_BP]
+630:                 EX_InstanceVariable [ItemData]
+639:         EX_Context
+640:             EX_Context
+641:                 EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+662:                 EX_InstanceVariable [ItemInHand_BP]
+683:             EX_InstanceVariable [ChangeableData]
+692:         EX_Self
+693:         EX_LocalVariable [CallFunc_GetActiveAmmoType_Found]
+702:         EX_LocalVariable [CallFunc_GetActiveAmmoType_ItemRow]
+712: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+721:     EX_Context
+722:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+743:         EX_InstanceVariable [ItemInHand_BP]
+752:     EX_IntConst 11
+757:     EX_NameConst ChangeableData
+771: EX_PopExecutionFlowIfNot
+772:     EX_LocalVariable [CallFunc_GetActiveAmmoType_Found]
+
+=== Block @ 781 ===
+    Successors: 1661 (Push), 786
+
+781: EX_PushExecutionFlow 1661
+
+=== Block @ 1661 ===
+    Successors: 1700 (JumpTrue)
+
+1661: EX_LetBool
+1662:     EX_LocalVariable [CallFunc_IsValidSoftObjectReference_ReturnValue]
+1671:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValidSoftObjectReference
+1680:         EX_LocalVariable [AmmoIcon]
+1690: EX_PopExecutionFlowIfNot
+1691:     EX_LocalVariable [CallFunc_IsValidSoftObjectReference_ReturnValue]
+
+=== Block @ 883 ===
+    Successors: 1939 (JumpFalse), 951 (JumpTrue)
+
+883: EX_Context
+884:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Item_Held]
+905:     EX_LocalVirtualFunction Local_GetOverrideAmmoIcon
+918:         EX_LocalVariable [CallFunc_Local_GetOverrideAmmoIcon_Handled]
+927:         EX_LocalVariable [CallFunc_Local_GetOverrideAmmoIcon_Icon]
+937: EX_JumpIfNot 1939
+942:     EX_LocalVariable [CallFunc_Local_GetOverrideAmmoIcon_Handled]
+
+=== Block @ 1939 ===
+    Successors: 2022 (JumpFalse), 2021 (JumpTrue)
+
+1939: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+1948:     EX_LocalVariable [CallFunc_GetActiveAmmoType_ItemRow]
+1957:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+1966:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+1976: EX_LetBool
+1977:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+1986:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+1995:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+2004:         EX_ByteConst 0
+2007: EX_JumpIfNot 2022
+2012:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 951 ===
+    Successors: 
+
+951: EX_Let
+960:     EX_LocalVariable [AmmoIcon]
+969:     EX_LocalVariable [CallFunc_Local_GetOverrideAmmoIcon_Icon]
+978: EX_PopExecutionFlow
+
+=== Block @ 1031 ===
+    Successors: 
+
+1031: EX_Context
+1032:     EX_InstanceVariable [VisCanvas]
+1053:     EX_VirtualFunction SetVisibility
+1066:         EX_ByteConst 1
+1069: EX_PopExecutionFlow
+
+=== Block @ 1241 ===
+    Successors: 
+
+1241: EX_Let
+1250:     EX_InstanceVariable [CurrentAmmo]
+1259:     EX_LocalVariable [NewAmmo]
+1268: EX_Let
+1277:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue]
+1286:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_IntToText
+1295:         EX_InstanceVariable [CurrentAmmo]
+1304:         EX_False
+1305:         EX_True
+1306:         EX_IntConst 1
+1311:         EX_IntConst 324
+1317: EX_Context
+1318:     EX_InstanceVariable [Text_CurrentAmmo]
+1339:     EX_VirtualFunction SetText
+1352:         EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue]
+1362: EX_PopExecutionFlow
+
+=== Block @ 1500 ===
+    Successors: 
+
+1500: EX_Let
+1509:     EX_InstanceVariable [MaxAmmo]
+1518:     EX_LocalVariable [NewMax]
+1527: EX_Let
+1536:     EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue_1]
+1545:     EX_CallMath import /Script/Engine->KismetTextLibrary->Conv_IntToText
+1554:         EX_InstanceVariable [MaxAmmo]
+1563:         EX_False
+1564:         EX_True
+1565:         EX_IntConst 1
+1570:         EX_IntConst 324
+1576: EX_Context
+1577:     EX_InstanceVariable [Text_MaxAmmo]
+1598:     EX_VirtualFunction SetText
+1611:         EX_LocalVariable [CallFunc_Conv_IntToText_ReturnValue_1]
+1621: EX_PopExecutionFlow
+
+=== Block @ 1700 ===
+    Successors: 1804 (JumpTrue)
+
+1700: EX_LetObj
+1701:     EX_LocalVariable [CallFunc_LoadAsset_Blocking_ReturnValue]
+1710:     EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset_Blocking
+1719:         EX_LocalVariable [AmmoIcon]
+1729: EX_Let
+1738:     EX_LocalVariable [K2Node_DynamicCast_AsTexture_2D]
+1747:     EX_DynamicCast import /Script/Engine->Texture2D
+1756:         EX_LocalVariable [CallFunc_LoadAsset_Blocking_ReturnValue]
+1765: EX_Let
+1774:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+1783:     EX_PrimitiveCast 1
+1785:         EX_LocalVariable [K2Node_DynamicCast_AsTexture_2D]
+1794: EX_PopExecutionFlowIfNot
+1795:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 1804 ===
+    Successors: 
+
+1804: EX_LetObj
+1805:     EX_LocalVariable [CallFunc_GetDynamicMaterial_ReturnValue]
+1814:     EX_Context
+1815:         EX_InstanceVariable [IconCurrentAmmo]
+1836:         EX_FinalFunction import /Script/UMG->Image->GetDynamicMaterial
+1846: EX_Context
+1847:     EX_LocalVariable [CallFunc_GetDynamicMaterial_ReturnValue]
+1868:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetTextureParameterValue
+1877:         EX_NameConst IconImage
+1890:         EX_LocalVariable [K2Node_DynamicCast_AsTexture_2D]
+1900: EX_Context
+1901:     EX_InstanceVariable [IconCurrentAmmo]
+1922:     EX_VirtualFunction SetVisibility
+1935:         EX_ByteConst 4
+1938: EX_PopExecutionFlow
+
+=== Block @ 2022 ===
+    Successors: 
+
+2022: EX_Let
+2031:     EX_LocalVariable [AmmoIcon]
+2040:     EX_StructMemberContext [InventoryIcon]
+2049:         EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+2058: EX_PopExecutionFlow
+
+=== Block @ 2021 ===
+    Successors: 
+
+2021: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 106 (JumpTrue)
+
+5: EX_LetObj
+6:     EX_LocalVariable [CallFunc_GetPlayerPawn_ReturnValue]
+15:     EX_CallMath import /Script/Engine->GameplayStatics->GetPlayerPawn
+24:         EX_Self
+25:         EX_IntConst 0
+31: EX_Let
+40:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+49:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+58:         EX_LocalVariable [CallFunc_GetPlayerPawn_ReturnValue]
+67: EX_Let
+76:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+85:     EX_PrimitiveCast 1
+87:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+96: EX_PopExecutionFlowIfNot
+97:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 435 ===
+    Successors: 1113 (Push), 440
+
+435: EX_PushExecutionFlow 1113
+
+=== Block @ 786 ===
+    Successors: 883 (JumpTrue)
+
+786: EX_Let
+795:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Item_Held]
+804:     EX_DynamicCast import /Game/Blueprints/Items/Abiotic_Item_Held->Abiotic_Item_Held_C
+813:         EX_Context
+814:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+835:             EX_InstanceVariable [ItemInHand_BP]
+844: EX_Let
+853:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+862:     EX_PrimitiveCast 1
+864:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Item_Held]
+873: EX_PopExecutionFlowIfNot
+874:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_2]
+
+=== Block @ 440 ===
+    Successors: 1622 (JumpFalse), 541 (JumpTrue)
+
+440: EX_LetBool
+441:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+450:     EX_CallMath import /Script/Engine->KismetMathLibrary->Greater_IntInt
+459:         EX_StructMemberContext [CurrentAmmoInMagazine]
+468:             EX_Context
+469:                 EX_Context
+470:                     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Player_Character]
+491:                     EX_InstanceVariable [ItemInHand_BP]
+512:                 EX_InstanceVariable [ChangeableData]
+521:         EX_IntConst 0
+527: EX_JumpIfNot 1622
+532:     EX_LocalVariable [CallFunc_Greater_IntInt_ReturnValue]
+

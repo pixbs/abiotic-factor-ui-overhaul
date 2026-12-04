@@ -1,0 +1,331 @@
+FunctionExport AltFireCheck
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Weapon_Melee_HardlightSpear:118 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Weapon_Melee_HardlightSpear
+9:     EX_IntConst 118
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport CanBeginThrowing
+=== Block @ 0 ===
+    Successors: 120 (JumpFalse), 70 (JumpTrue)
+
+0: EX_Context
+1:     EX_InstanceVariable [RechargeableComponent]
+22:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+35:         EX_ByteConst 1
+37:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+46:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+56: EX_JumpIfNot 120
+61:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+
+=== Block @ 120 ===
+    Successors: 
+
+120: EX_LetBool
+121:     EX_LocalOutVariable [ReturnValue]
+130:     EX_False
+131: EX_Let
+140:     EX_LocalOutVariable [ErrorMessage]
+149:     EX_TextConst
+        TableId         = /Game/StringTables/StringTable_HUD.StringTable_HUD
+        TableKey         = hud_warn_nolaser
+229: EX_Return
+230:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 70 ===
+    Successors: 229
+
+70: EX_LocalVirtualFunction Local_PlayItemWindupAnimation
+84: EX_LetBool
+85:     EX_LocalOutVariable [ReturnValue]
+94:     EX_True
+95: EX_Let
+104:     EX_LocalOutVariable [ErrorMessage]
+113:     EX_TextConst
+115: EX_Jump 229
+
+FunctionExport ExecuteUbergraph_Weapon_Melee_HardlightSpear
+=== Block @ 0 ===
+    Successors: 900 (Push), 5
+
+0: EX_PushExecutionFlow 900
+
+=== Block @ 900 ===
+    Successors: 
+
+900: EX_Return
+901:     EX_Nothing
+
+=== Block @ 81 ===
+    Successors: 
+
+81: EX_Context
+82:     EX_InstanceVariable [CurrentOwner]
+103:     EX_LocalVirtualFunction AltFire_PressedCheck
+117: EX_PopExecutionFlow
+
+=== Block @ 157 ===
+    Successors: 269 (JumpTrue)
+
+157: EX_LetBool
+158:     EX_LocalVariable [CallFunc_IsLocalAbioticCharacter_ReturnValue]
+167:     EX_Context
+168:         EX_InstanceVariable [CurrentOwner]
+189:         EX_FinalFunction import /Script/AbioticFactor->AbioticCharacter->IsLocalAbioticCharacter
+199: EX_LetBool
+200:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+209:     EX_CallMath import /Script/Engine->KismetMathLibrary->BooleanAND
+218:         EX_LocalVariable [CallFunc_IsLocalAbioticCharacter_ReturnValue]
+227:         EX_Context
+228:             EX_InstanceVariable [CurrentOwner]
+249:             EX_InstanceVariable [PerformingWeaponThrow]
+259: EX_PopExecutionFlowIfNot
+260:     EX_LocalVariable [CallFunc_BooleanAND_ReturnValue]
+
+=== Block @ 269 ===
+    Successors: ExecuteUbergraph_Weapon_Melee_HardlightSpear:15 (Latent), 420
+
+269: EX_Let
+278:     EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+287:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_DoubleDouble
+296:         EX_StructMemberContext [TimeBetweenShots]
+305:             EX_StructMemberContext [WeaponData]
+314:                 EX_InstanceVariable [ItemData]
+323:         EX_DoubleConst 0.05
+333: EX_Let
+342:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+351:     EX_PrimitiveCast 3
+353:         EX_LocalVariable [CallFunc_Add_DoubleDouble_ReturnValue]
+362: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+371:     EX_Self
+372:     EX_LocalVariable [CallFunc_RetriggerableDelay_Duration_ImplicitCast]
+381:     EX_StructConst import /Script/Engine->LatentActionInfo
+394:         EX_SkipOffsetConst 15
+399:         EX_IntConst -378522127
+404:         EX_NameConst ExecuteUbergraph_Weapon_Melee_HardlightSpear
+417:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 81 (JumpTrue)
+
+15: EX_Context
+16:     EX_InstanceVariable [RechargeableComponent]
+37:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+50:         EX_ByteConst 1
+52:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+61:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+71: EX_PopExecutionFlowIfNot
+72:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+
+=== Block @ 460 ===
+    Successors: 557 (JumpTrue)
+
+460: EX_Let
+469:     EX_LocalVariable [K2Node_DynamicCast_AsSkeletal_Mesh_Component]
+478:     EX_DynamicCast import /Script/Engine->SkeletalMeshComponent
+487:         EX_Context
+488:             EX_InstanceVariable [CurrentOwner]
+509:             EX_InstanceVariable [CurrentFPItemMesh]
+518: EX_Let
+527:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+536:     EX_PrimitiveCast 1
+538:         EX_LocalVariable [K2Node_DynamicCast_AsSkeletal_Mesh_Component]
+547: EX_PopExecutionFlowIfNot
+548:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 557 ===
+    Successors: 
+
+557: EX_LetObj
+558:     EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+567:     EX_Context
+568:         EX_LocalVariable [K2Node_DynamicCast_AsSkeletal_Mesh_Component]
+589:         EX_FinalFunction import /Script/Engine->SkeletalMeshComponent->GetAnimInstance
+599: EX_Let
+608:     EX_LocalVariable [CallFunc_Montage_Play_ReturnValue]
+617:     EX_Context
+618:         EX_LocalVariable [CallFunc_GetAnimInstance_ReturnValue]
+639:         EX_FinalFunction import /Script/Engine->AnimInstance->Montage_Play
+648:             EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+657:             EX_FloatConst 1
+662:             EX_ByteConst 0
+664:             EX_FloatConst 0
+669:             EX_True
+671: EX_PopExecutionFlow
+
+=== Block @ 782 ===
+    Successors: 895 (JumpTrue)
+
+782: EX_LetObj
+783:     EX_LocalVariable [CallFunc_LoadAsset_Blocking_ReturnValue]
+792:     EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAsset_Blocking
+801:         EX_StructMemberContext [ItemWindup]
+810:             EX_LocalVariable [CallFunc_GetWeaponAnimationRow_Data]
+820: EX_Let
+829:     EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+838:     EX_DynamicCast import /Script/Engine->AnimMontage
+847:         EX_LocalVariable [CallFunc_LoadAsset_Blocking_ReturnValue]
+856: EX_Let
+865:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+874:     EX_PrimitiveCast 1
+876:         EX_LocalVariable [K2Node_DynamicCast_AsAnim_Montage]
+885: EX_PopExecutionFlowIfNot
+886:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 781 ===
+    Successors: 
+
+781: EX_PopExecutionFlow
+
+=== Block @ 895 ===
+    Successors: 460 (JumpTrue)
+
+895: EX_Jump 421
+421: EX_LetBool
+422:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+431:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+440:         EX_InstanceVariable [CurrentOwner]
+450: EX_PopExecutionFlowIfNot
+451:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 118 ===
+    Successors: 157 (JumpTrue)
+
+118: EX_LetBool
+119:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+128:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+137:         EX_InstanceVariable [CurrentOwner]
+147: EX_PopExecutionFlowIfNot
+148:     EX_LocalVariable [CallFunc_IsValid_ReturnValue_1]
+
+=== Block @ 672 ===
+    Successors: 782 (JumpFalse), 781 (JumpTrue)
+
+672: EX_CallMath import /Script/AbioticFactor->WeaponAnimationHandleFunctionLibrary->GetWeaponAnimationRow
+681:     EX_StructMemberContext [WeaponAnimationData]
+690:         EX_StructMemberContext [SkeletalData]
+699:             EX_StructMemberContext [WeaponData]
+708:                 EX_InstanceVariable [ItemData]
+717:     EX_LocalVariable [CallFunc_GetWeaponAnimationRow_Data]
+726:     EX_LocalVariable [CallFunc_GetWeaponAnimationRow_ReturnPath]
+736: EX_LetBool
+737:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+746:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+755:         EX_LocalVariable [CallFunc_GetWeaponAnimationRow_ReturnPath]
+764:         EX_ByteConst 0
+767: EX_JumpIfNot 782
+772:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 420 ===
+    Successors: 
+
+420: EX_PopExecutionFlow
+
+FunctionExport GetFPUseMontageOverride
+=== Block @ 0 ===
+    Successors: 67 (Push), 5
+
+0: EX_PushExecutionFlow 67
+
+=== Block @ 67 ===
+    Successors: 
+
+67: EX_Return
+68:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 35 ===
+    Successors: 67
+
+35: EX_LetBool
+36:     EX_LocalOutVariable [ReturnValue]
+45:     EX_False
+46: EX_Let
+55:     EX_LocalOutVariable [Montage]
+64:     EX_SoftObjectConst
+65:         EX_StringConst 
+
+=== Block @ 20 ===
+    Successors: 
+
+20: EX_LocalVirtualFunction AltFireCheck
+34: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 35 (Push), 10
+
+5: EX_PushExecutionFlow 35
+
+=== Block @ 10 ===
+    Successors: 20 (JumpTrue)
+
+10: EX_PopExecutionFlowIfNot
+11:     EX_LocalVariable [Secondary]
+
+FunctionExport GetItemThrowSound
+=== Block @ 0 ===
+    Successors: 94 (JumpFalse), 70 (JumpTrue)
+
+0: EX_Context
+1:     EX_InstanceVariable [RechargeableComponent]
+22:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+35:         EX_ByteConst 1
+37:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+46:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+56: EX_JumpIfNot 94
+61:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+
+=== Block @ 94 ===
+    Successors: 
+
+94: EX_LocalFinalFunction import /Game/Blueprints/Items/Abiotic_Item_ParentBP->Abiotic_Item_ParentBP_C->GetItemThrowSound
+103:     EX_LocalVariable [CallFunc_GetItemThrowSound_Sound]
+113: EX_LetObj
+114:     EX_LocalOutVariable [Sound]
+123:     EX_LocalVariable [CallFunc_GetItemThrowSound_Sound]
+132: EX_Return
+133:     EX_Nothing
+
+=== Block @ 70 ===
+    Successors: 132
+
+70: EX_LetObj
+71:     EX_LocalOutVariable [Sound]
+80:     EX_ObjectConst import /Game/Audio/Weapons/HardLight_Spear/SC_Hardlight_Spear_Fire->SC_Hardlight_Spear_Fire
+89: EX_Jump 132
+
+FunctionExport Local_PlayItemWindupAnimation
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Weapon_Melee_HardlightSpear:672 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Weapon_Melee_HardlightSpear
+9:     EX_IntConst 672
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport OverrideThrowRemove
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Context
+1:     EX_InstanceVariable [RechargeableComponent]
+22:     EX_LocalVirtualFunction Has Sufficient Battery to Operate
+35:         EX_ByteConst 1
+37:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+46:         EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_CurrentBatteryAmount]
+56: EX_Context
+57:     EX_InstanceVariable [RechargeableComponent]
+78:     EX_LocalVirtualFunction Server_DrainBattery
+92: EX_LetBool
+93:     EX_LocalOutVariable [ReturnValue]
+102:     EX_LocalVariable [CallFunc_Has_Sufficient_Battery_to_Operate_Sufficient]
+111: EX_Return
+112:     EX_LocalOutVariable [ReturnValue]
+

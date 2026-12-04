@@ -1,0 +1,94 @@
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_Exor
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 377 ===
+    Successors: 
+
+377: EX_Return
+378:     EX_Nothing
+
+=== Block @ 53 ===
+    Successors: 377 (JumpFalse), 151 (JumpTrue)
+
+53: EX_LetObj
+54:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+63:     EX_LocalVirtualFunction GetCurrentCombatTarget
+77: EX_LetBool
+78:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+87:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ObjectObject
+96:         EX_Context
+97:             EX_InstanceVariable [MyPawn]
+118:             EX_InstanceVariable [StationaryTarget]
+127:         EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+137: EX_JumpIfNot 377
+142:     EX_LocalVariable [CallFunc_NotEqual_ObjectObject_ReturnValue]
+
+=== Block @ 151 ===
+    Successors: 377
+
+151: EX_Context
+152:     EX_InstanceVariable [MyPawn]
+173:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+183: EX_LetObj
+184:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+193:     EX_LocalVirtualFunction GetCurrentCombatTarget
+207: EX_LetObj
+208:     EX_Context
+209:         EX_InstanceVariable [MyPawn]
+230:         EX_InstanceVariable [StationaryTarget]
+239:     EX_LocalVariable [CallFunc_GetCurrentCombatTarget_ReturnValue]
+248: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+257:     EX_InstanceVariable [MyPawn]
+266:     EX_IntConst 112
+271:     EX_NameConst StationaryTarget
+285: EX_Jump 377
+
+=== Block @ 290 ===
+    Successors: 377
+
+290: EX_LocalFinalFunction import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C->ReceiveBeginPlay
+300: EX_BindDelegate UpdateStationaryTarget
+313:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+322:     EX_Self
+323: EX_Let
+332:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+341:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+350:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+359:         EX_FloatConst 0.25
+364:         EX_True
+365:         EX_True
+366:         EX_FloatConst 0
+371:         EX_FloatConst 0
+
+=== Block @ 10 ===
+    Successors: 377 (JumpFalse), 53 (JumpTrue)
+
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+29:         EX_InstanceVariable [MyPawn]
+39: EX_JumpIfNot 377
+44:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Exor:290 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Exor
+9:     EX_IntConst 290
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdateStationaryTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_Exor:10 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_Exor
+9:     EX_IntConst 10
+15: EX_Return
+16:     EX_Nothing
+

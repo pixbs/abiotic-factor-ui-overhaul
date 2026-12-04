@@ -1,0 +1,190 @@
+FunctionExport AttackTarget
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy:217 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LocalFinalFunction ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy
+27:     EX_IntConst 217
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport CheckAttackedTarget
+=== Block @ 0 ===
+    Successors: 269 (JumpFalse), 99 (JumpTrue)
+
+0: EX_LetObj
+1:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+10:     EX_FinalFunction import /Script/AIModule->AIController->GetFocusActor
+20: EX_Let
+29:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+38:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+47:         EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+56: EX_Let
+65:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+74:     EX_PrimitiveCast 1
+76:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+85: EX_JumpIfNot 269
+90:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 269 ===
+    Successors: 
+
+269: EX_Return
+270:     EX_Nothing
+
+=== Block @ 99 ===
+    Successors: 269 (JumpFalse), 135 (JumpTrue)
+
+99: EX_JumpIfNot 269
+104:     EX_Context
+105:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+126:         EX_InstanceVariable [IsDead]
+
+=== Block @ 135 ===
+    Successors: 269 (JumpFalse), 209 (JumpTrue)
+
+135: EX_LetBool
+136:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+145:     EX_Context
+146:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+167:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Contains
+176:             EX_InstanceVariable [NearbyEnemies]
+185:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+195: EX_JumpIfNot 269
+200:     EX_LocalVariable [CallFunc_Array_Contains_ReturnValue]
+
+=== Block @ 209 ===
+    Successors: 269
+
+209: EX_LetBool
+210:     EX_LocalVariable [CallFunc_Array_RemoveItem_ReturnValue]
+219:     EX_Context
+220:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+241:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_RemoveItem
+250:             EX_InstanceVariable [NearbyEnemies]
+259:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+
+FunctionExport ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy
+=== Block @ 0 ===
+    Successors: 657 (Push), 5
+
+0: EX_PushExecutionFlow 657
+
+=== Block @ 657 ===
+    Successors: 
+
+657: EX_Return
+658:     EX_Nothing
+
+=== Block @ 103 ===
+    Successors: 
+
+103: EX_FinalFunction import /Script/AIModule->AIController->K2_SetFocus
+112:     EX_NoObject
+114: EX_Context
+115:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+136:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+146: EX_LetObj
+147:     EX_Context
+148:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+169:         EX_InstanceVariable [CurrentTarget]
+178:     EX_NoObject
+179: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+188:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+197:     EX_IntConst 109
+202:     EX_NameConst CurrentTarget
+216: EX_PopExecutionFlow
+
+=== Block @ 312 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy:15 (Latent), 656
+
+312: EX_LetObj
+313:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue_1]
+322:     EX_FinalFunction import /Script/AIModule->AIController->GetFocusActor
+332: EX_Context
+333:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+354:     EX_LocalVirtualFunction Server_DoRangedAttack
+367:         EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue_1]
+376:         EX_VectorConst 0,0,0
+401:         EX_IntConst 0
+406:         EX_False
+408: EX_Context
+409:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+430:     EX_LocalVirtualFunction FireRanged_HitscanBullet
+443:         EX_DoubleConst 0
+452:         EX_True
+453:         EX_LocalVariable [CallFunc_FireRanged_HitscanBullet_ActualHitLocation]
+462:         EX_LocalVariable [CallFunc_FireRanged_HitscanBullet_HitTarget]
+472: EX_Context
+473:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+494:     EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+504: EX_LetObj
+505:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+514:     EX_FinalFunction import /Script/AIModule->AIController->GetFocusActor
+524: EX_LetObj
+525:     EX_Context
+526:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+547:         EX_InstanceVariable [CurrentTarget]
+556:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+565: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+574:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+583:     EX_IntConst 109
+588:     EX_NameConst CurrentTarget
+602: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+611:     EX_Self
+612:     EX_FloatConst 0.1
+617:     EX_StructConst import /Script/Engine->LatentActionInfo
+630:         EX_SkipOffsetConst 15
+635:         EX_IntConst 1376462594
+640:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy
+653:         EX_Self
+
+=== Block @ 15 ===
+    Successors: ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy:103 (Latent), 102
+
+15: EX_LocalVirtualFunction CheckAttackedTarget
+29: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly->AI_Controller_NPC_BossAlly_C->AttackReset__DelegateSignature
+38:     EX_InstanceVariable [AttackReset]
+48: EX_CallMath import /Script/Engine->KismetSystemLibrary->RetriggerableDelay
+57:     EX_Self
+58:     EX_FloatConst 0.5
+63:     EX_StructConst import /Script/Engine->LatentActionInfo
+76:         EX_SkipOffsetConst 103
+81:         EX_IntConst -1936916092
+86:         EX_NameConst ExecuteUbergraph_AI_Controller_NPC_BossAlly_Heavy
+99:         EX_Self
+
+=== Block @ 217 ===
+    Successors: 312 (JumpTrue)
+
+217: EX_LetObj
+218:     EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+227:     EX_FinalFunction import /Script/Engine->Controller->K2_GetPawn
+237: EX_Let
+246:     EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+255:     EX_DynamicCast import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly_Heavy->NarrativeNPC_BossAlly_Heavy_C
+264:         EX_LocalVariable [CallFunc_K2_GetPawn_ReturnValue]
+273: EX_Let
+282:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+291:     EX_PrimitiveCast 1
+293:         EX_LocalVariable [K2Node_DynamicCast_AsNarrative_NPC_Boss_Ally_Heavy]
+302: EX_PopExecutionFlowIfNot
+303:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 656 ===
+    Successors: 
+
+656: EX_PopExecutionFlow
+
+=== Block @ 102 ===
+    Successors: 
+
+102: EX_PopExecutionFlow
+

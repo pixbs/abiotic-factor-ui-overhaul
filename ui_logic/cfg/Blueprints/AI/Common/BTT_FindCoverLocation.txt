@@ -1,0 +1,96 @@
+FunctionExport ExecuteUbergraph_BTT_FindCoverLocation
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 528 ===
+    Successors: 
+
+528: EX_Return
+529:     EX_Nothing
+
+=== Block @ 445 ===
+    Successors: 528
+
+445: EX_Let
+454:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+463:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetGameTimeInSeconds
+472:         EX_Self
+474: EX_Let
+483:     EX_Context
+484:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+505:         EX_InstanceVariable [TimeOfLastIdlePatrol]
+514:     EX_LocalVariable [CallFunc_GetGameTimeInSeconds_ReturnValue]
+523: EX_Jump 10
+10: EX_LetBool
+11:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+20:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqualExactly_VectorVector
+29:         EX_InstanceVariable [Random Location]
+38:         EX_VectorConst 0,0,0
+64: EX_FinalFunction import /Script/AIModule->BTTask_BlueprintBase->FinishExecute
+73:     EX_LocalVariable [CallFunc_NotEqualExactly_VectorVector_ReturnValue]
+83: EX_Context
+84:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+105:     EX_LocalVirtualFunction TryDialogQuip
+118:         EX_ByteConst 14
+121: EX_Jump 528
+
+=== Block @ 126 ===
+    Successors: 528 (JumpFalse), 445 (JumpTrue)
+
+126: EX_Let
+135:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+144:     EX_Context
+145:         EX_LocalVariable [K2Node_Event_ControlledPawn]
+166:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+176: EX_Let
+185:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_Radius_ImplicitCast]
+194:     EX_PrimitiveCast 3
+196:         EX_InstanceVariable [AveragePatrolDistance]
+205: EX_LetBool
+206:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_ReturnValue]
+215:     EX_CallMath import /Script/NavigationSystem->NavigationSystemV1->K2_GetRandomReachablePointInRadius
+224:         EX_Self
+225:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+234:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+243:         EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_Radius_ImplicitCast]
+252:         EX_NoObject
+253:         EX_NoObject
+255: EX_Let
+264:     EX_InstanceVariable [Random Location]
+273:     EX_LocalVariable [CallFunc_K2_GetRandomReachablePointInRadius_RandomLocation]
+282: EX_LetObj
+283:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+292:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+301:         EX_LocalVariable [K2Node_Event_OwnerController]
+311: EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->SetValueAsVector
+320:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+329:     EX_StructConst import /Script/AbioticFactor->BlackboardName
+342:         EX_NameConst TargetLocation
+356:     EX_InstanceVariable [Random Location]
+366: EX_Let
+375:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+384:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+393:         EX_LocalVariable [K2Node_Event_OwnerController]
+402: EX_Let
+411:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+420:     EX_PrimitiveCast 1
+422:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+431: EX_JumpIfNot 528
+436:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport ReceiveExecuteAI
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BTT_FindCoverLocation:126 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_OwnerController]
+9:     EX_LocalVariable [OwnerController]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_ControlledPawn]
+27:     EX_LocalVariable [ControlledPawn]
+36: EX_LocalFinalFunction ExecuteUbergraph_BTT_FindCoverLocation
+45:     EX_IntConst 126
+51: EX_Return
+52:     EX_Nothing
+

@@ -1,0 +1,137 @@
+FunctionExport ExecuteUbergraph_WeaponCoating_Knockback
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 734 ===
+    Successors: 
+
+734: EX_Return
+735:     EX_Nothing
+
+=== Block @ 117 ===
+    Successors: 734 (JumpFalse), 160 (JumpTrue)
+
+117: EX_LetBool
+118:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+127:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+136:         EX_LocalVariable [K2Node_Event_Target]
+146: EX_JumpIfNot 734
+151:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 160 ===
+    Successors: 734 (JumpFalse), 174 (JumpTrue)
+
+160: EX_JumpIfNot 734
+165:     EX_LocalVariable [K2Node_Event_IsMelee]
+
+=== Block @ 174 ===
+    Successors: 734 (JumpFalse), 253 (JumpTrue)
+
+174: EX_Let
+183:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+192:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+201:         EX_LocalVariable [K2Node_Event_Target]
+210: EX_Let
+219:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+228:     EX_PrimitiveCast 1
+230:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+239: EX_JumpIfNot 734
+244:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 253 ===
+    Successors: 734
+
+253: EX_LetObj
+254:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+263:     EX_FinalFunction import /Script/Engine->ActorComponent->GetOwner
+273: EX_LetObj
+274:     EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+283:     EX_Context
+284:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue]
+305:         EX_FinalFunction import /Script/Engine->Actor->GetOwner
+315: EX_Let
+324:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+333:     EX_Context
+334:         EX_LocalVariable [CallFunc_GetOwner_ReturnValue_1]
+355:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+365: EX_Let
+374:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+383:     EX_Context
+384:         EX_LocalVariable [K2Node_Event_Target]
+405:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+415: EX_Let
+424:     EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+433:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_DoubleToVector
+442:         EX_DoubleConst 1000
+452: EX_Let
+461:     EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+470:     EX_CallMath import /Script/Engine->KismetMathLibrary->Subtract_VectorVector
+479:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue_1]
+488:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+498: EX_Let
+507:     EX_LocalVariable [CallFunc_Normal_ReturnValue]
+516:     EX_CallMath import /Script/Engine->KismetMathLibrary->Normal
+525:         EX_LocalVariable [CallFunc_Subtract_VectorVector_ReturnValue]
+534:         EX_FloatConst 0.0001
+540: EX_Let
+549:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+558:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_VectorVector
+567:         EX_LocalVariable [CallFunc_Normal_ReturnValue]
+576:         EX_LocalVariable [CallFunc_Conv_DoubleToVector_ReturnValue]
+586: EX_CallMath import /Script/Engine->KismetMathLibrary->BreakVector
+595:     EX_LocalVariable [CallFunc_Multiply_VectorVector_ReturnValue]
+604:     EX_LocalVariable [CallFunc_BreakVector_X]
+613:     EX_LocalVariable [CallFunc_BreakVector_Y]
+622:     EX_LocalVariable [CallFunc_BreakVector_Z]
+632: EX_Let
+641:     EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+650:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeVector
+659:         EX_LocalVariable [CallFunc_BreakVector_X]
+668:         EX_LocalVariable [CallFunc_BreakVector_Y]
+677:         EX_DoubleConst 500
+687: EX_Context
+688:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+709:     EX_VirtualFunction ScaledLaunchCharacter
+722:         EX_LocalVariable [CallFunc_MakeVector_ReturnValue]
+731:         EX_False
+732:         EX_False
+
+=== Block @ 10 ===
+    Successors: 734 (JumpFalse), 117 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Game/Blueprints/Items/Weapons/Coatings/WeaponCoating_ParentBP->WeaponCoating_ParentBP_C->Server_OnDamageApplied
+19:     EX_LocalVariable [K2Node_Event_Target]
+28:     EX_LocalVariable [K2Node_Event_RawDamage]
+37:     EX_LocalVariable [K2Node_Event_DamageType]
+46:     EX_LocalVariable [K2Node_Event_HitResult]
+55:     EX_LocalVariable [K2Node_Event_IsMelee]
+65: EX_LetBool
+66:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+75:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_DoubleDouble
+84:         EX_LocalVariable [K2Node_Event_RawDamage]
+93:         EX_DoubleConst 0
+103: EX_JumpIfNot 734
+108:     EX_LocalVariable [CallFunc_NotEqual_DoubleDouble_ReturnValue]
+
+FunctionExport Server_OnDamageApplied
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WeaponCoating_Knockback:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Target]
+9:     EX_LocalVariable [Target]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_RawDamage]
+27:     EX_LocalVariable [RawDamage]
+36: EX_LetValueOnPersistentFrame [K2Node_Event_DamageType]
+45:     EX_LocalVariable [DamageType]
+54: EX_LetValueOnPersistentFrame [K2Node_Event_HitResult]
+63:     EX_LocalVariable [HitResult]
+72: EX_LetValueOnPersistentFrame [K2Node_Event_IsMelee]
+81:     EX_LocalVariable [IsMelee]
+90: EX_LocalFinalFunction ExecuteUbergraph_WeaponCoating_Knockback
+99:     EX_IntConst 10
+105: EX_Return
+106:     EX_Nothing
+

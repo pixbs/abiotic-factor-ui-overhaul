@@ -1,0 +1,221 @@
+FunctionExport BP_OnEntryReleased
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry:38 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry
+9:     EX_IntConst 38
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport BP_OnItemSelectionChanged
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bIsSelected]
+9:     EX_LocalVariable [bIsSelected]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry
+27:     EX_IntConst 10
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 38 ===
+    Successors: 
+
+38: EX_LocalVirtualFunction GetCheckboxImageWidget
+51:     EX_LocalVariable [CallFunc_GetCheckboxImageWidget_CheckboxImage]
+61: EX_Context
+62:     EX_InterfaceContext
+63:         EX_LocalVariable [CallFunc_GetCheckboxImageWidget_CheckboxImage]
+84:     EX_VirtualFunction SetBrushDirectly
+97:         EX_InstanceVariable [CheckboxImage_Unselected]
+107: EX_Jump 182
+182: EX_Return
+183:     EX_Nothing
+
+=== Block @ 10 ===
+    Successors: 182
+
+10: EX_LocalVirtualFunction ItemSelectionChangedHandler
+23:     EX_LocalVariable [K2Node_Event_bIsSelected]
+33: EX_Jump 182
+
+=== Block @ 112 ===
+    Successors: 182
+
+112: EX_LocalVirtualFunction OnSetDataSource
+125:     EX_LocalVariable [K2Node_Event_InDataSource]
+135: EX_Jump 182
+
+=== Block @ 140 ===
+    Successors: 182
+
+140: EX_FinalFunction import /Script/ModioUICore->ModioUISelectableWidget->SetSelectedState
+149:     EX_LocalVariable [K2Node_Event_bNewSelectedState]
+159: EX_LocalVirtualFunction UpdateSelectedVisualState
+172:     EX_LocalVariable [K2Node_Event_bNewSelectedState]
+
+FunctionExport GetCheckboxImageWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [CheckboxImage]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIImageDisplayWidget
+27:         EX_InstanceVariable [CheckboxIMG]
+36: EX_Return
+37:     EX_Nothing
+
+FunctionExport GetClickableWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIClickableWidget
+27:         EX_InstanceVariable [Button]
+36: EX_Return
+37:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetTagLabelWidget
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalOutVariable [ReturnValue]
+18:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioUIHasTextWidget
+27:         EX_InstanceVariable [Label]
+36: EX_Return
+37:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport GetWidgetToFocus
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_GetClickableWidget_ReturnValue]
+18:     EX_VirtualFunction GetClickableWidget
+32: EX_LetObj
+33:     EX_LocalVariable [CallFunc_ValidateWidget_ReturnValue]
+42:     EX_CallMath import /Script/ModioUICore->ModioUICommonFunctionLibrary->ValidateWidget
+51:         EX_LocalVariable [CallFunc_GetClickableWidget_ReturnValue]
+61: EX_LetObj
+62:     EX_LocalOutVariable [ReturnValue]
+71:     EX_LocalVariable [CallFunc_ValidateWidget_ReturnValue]
+80: EX_Return
+81:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport ItemSelectionChangedHandler
+=== Block @ 0 ===
+    Successors: 46 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 46
+5:     EX_LocalVariable [bIsSelected]
+
+=== Block @ 46 ===
+    Successors: 
+
+46: EX_Return
+47:     EX_Nothing
+
+=== Block @ 14 ===
+    Successors: 46
+
+14: EX_Context
+15:     EX_InstanceVariable [Button]
+36:     EX_FinalFunction import /Script/UMG->Widget->SetFocus
+
+FunctionExport OnSetDataSource
+=== Block @ 0 ===
+    Successors: 173 (JumpFalse), 98 (JumpTrue)
+
+0: EX_FinalFunction import /Script/ModioUICore->ModioUIDataSourceWidget->SetDataSource
+9:     EX_LocalVariable [InDataSource]
+19: EX_Let
+28:     EX_LocalVariable [K2Node_DynamicCast_AsModio_Mod_Tag_UIDetails]
+37:     EX_ObjToInterfaceCast import /Script/ModioUICore->ModioModTagUIDetails
+46:         EX_InstanceVariable [DataSource]
+55: EX_Let
+64:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+73:     EX_PrimitiveCast 2
+75:         EX_LocalVariable [K2Node_DynamicCast_AsModio_Mod_Tag_UIDetails]
+84: EX_JumpIfNot 173
+89:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 173 ===
+    Successors: 
+
+173: EX_LetBool
+174:     EX_LocalVariable [CallFunc_GetSelectionState_ReturnValue]
+183:     EX_False
+184: EX_Jump 145
+145: EX_LocalVirtualFunction UpdateSelectedVisualState
+158:     EX_LocalVariable [CallFunc_GetSelectionState_ReturnValue]
+168: EX_Jump 189
+189: EX_Return
+190:     EX_Nothing
+
+=== Block @ 98 ===
+    Successors: 145
+
+98: EX_LetBool
+99:     EX_LocalVariable [CallFunc_GetSelectionState_ReturnValue]
+108:     EX_Context
+109:         EX_InterfaceContext
+110:             EX_LocalVariable [K2Node_DynamicCast_AsModio_Mod_Tag_UIDetails]
+131:         EX_VirtualFunction GetSelectionState
+
+FunctionExport SetDataSource
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry:112 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_InDataSource]
+9:     EX_LocalVariable [InDataSource]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry
+27:     EX_IntConst 112
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport SetSelectedState
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry:140 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_bNewSelectedState]
+9:     EX_LocalVariable [bNewSelectedState]
+18: EX_LocalFinalFunction ExecuteUbergraph_WBP_ModioDefaultMultiTagSelectorEntry
+27:     EX_IntConst 140
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport UpdateSelectedVisualState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalVariable [Temp_bool_Variable]
+10:     EX_LocalVariable [Index]
+19: EX_LocalVirtualFunction GetCheckboxImageWidget
+32:     EX_LocalVariable [CallFunc_GetCheckboxImageWidget_CheckboxImage]
+42: EX_Context
+43:     EX_InterfaceContext
+44:         EX_LocalVariable [CallFunc_GetCheckboxImageWidget_CheckboxImage]
+65:     EX_VirtualFunction SetBrushDirectly
+78:         EX_SwitchValue
+85:             EX_LocalVariable [Temp_bool_Variable]
+78:             case 0:
+94:                 EX_False
+99:                 EX_InstanceVariable [CheckboxImage_Unselected]
+78:             case 1:
+108:                 EX_True
+113:                 EX_InstanceVariable [CheckboxImage_Selected]
+78:             default:
+122:                 EX_LocalVariable [K2Node_Select_Default]
+132: EX_Return
+133:     EX_Nothing
+

@@ -1,0 +1,764 @@
+FunctionExport Broadcast_Ability
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:2612 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Ability]
+9:     EX_LocalVariable [Ability]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+27:     EX_IntConst 2612
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport Broadcast_MortarLaunch
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:3975 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+9:     EX_IntConst 3975
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+=== Block @ 0 ===
+    Successors: 4640 (Push), 5
+
+0: EX_PushExecutionFlow 4640
+
+=== Block @ 4640 ===
+    Successors: 
+
+4640: EX_Return
+4641:     EX_Nothing
+
+=== Block @ 54 ===
+    Successors: 
+
+54: EX_Let
+63:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+72:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+82: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+91:     EX_Self
+92:     EX_InstanceVariable [MortarFireSound]
+101:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+110:     EX_RotationConst 0,0,0
+135:     EX_FloatConst 1
+140:     EX_FloatConst 1
+145:     EX_FloatConst 0
+150:     EX_NoObject
+151:     EX_NoObject
+152:     EX_NoObject
+153:     EX_NoObject
+155: EX_Let
+164:     EX_LocalVariable [CallFunc_GetRightVector_ReturnValue]
+173:     EX_Context
+174:         EX_InstanceVariable [FireLocation]
+195:         EX_FinalFunction import /Script/Engine->SceneComponent->GetRightVector
+205: EX_Let
+214:     EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue]
+223:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToRotator
+232:         EX_LocalVariable [CallFunc_GetRightVector_ReturnValue]
+242: EX_LetObj
+243:     EX_LocalVariable [CallFunc_SpawnSystemAttached_ReturnValue]
+252:     EX_CallMath import /Script/Niagara->NiagaraFunctionLibrary->SpawnSystemAttached
+261:         EX_InstanceVariable [MuzzleFlashFX]
+270:         EX_InstanceVariable [FireLocation]
+279:         EX_NameConst muzzle
+292:         EX_VectorConst 0,0,0
+317:         EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue]
+326:         EX_ByteConst 2
+328:         EX_True
+329:         EX_True
+330:         EX_ByteConst 1
+332:         EX_True
+334: EX_PopExecutionFlow
+
+=== Block @ 53 ===
+    Successors: 
+
+53: EX_PopExecutionFlow
+
+=== Block @ 427 ===
+    Successors: 523 (JumpTrue)
+
+427: EX_LetObj
+428:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue_1]
+437:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+446:         EX_Self
+448: EX_Let
+457:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie_1]
+466:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly_Kylie->AI_Controller_NPC_BossAlly_Kylie_C
+475:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue_1]
+484: EX_Let
+493:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+502:     EX_PrimitiveCast 1
+504:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie_1]
+513: EX_PopExecutionFlowIfNot
+514:     EX_LocalVariable [K2Node_DynamicCast_bSuccess_1]
+
+=== Block @ 523 ===
+    Successors: 
+
+523: EX_Context
+524:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie_1]
+545:     EX_FinalFunction import /Script/AIModule->AIController->K2_ClearFocus
+555: EX_LocalVirtualFunction SetAbilityOnCooldown
+568:     EX_ByteConst 1
+570:     EX_InstanceVariable [MortarCooldown]
+580: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C->AbilityReset__DelegateSignature
+589:     EX_InstanceVariable [AbilityReset]
+599: EX_PopExecutionFlow
+
+=== Block @ 639 ===
+    Successors: 832 (JumpTrue)
+
+639: EX_SetArray
+640:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+650: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+659:     EX_Self
+660:     EX_ObjectConst import /Game/Blueprints/Meta/Abiotic_PlayerController->Abiotic_PlayerController_C
+669:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+679: EX_Let
+688:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+697:     EX_IntConst 0
+702: EX_Let
+711:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+720:     EX_IntConst 0
+725: EX_Let
+734:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+743:     EX_Context
+744:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+765:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+774:             EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+784: EX_LetBool
+785:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+794:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+803:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+812:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+822: EX_PopExecutionFlowIfNot
+823:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 832 ===
+    Successors: 987 (Push), 864
+
+832: EX_Let
+841:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+850:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+859: EX_PushExecutionFlow 987
+
+=== Block @ 987 ===
+    Successors: 725
+
+987: EX_Let
+996:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1005:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1014:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1023:         EX_IntConst 1
+1029: EX_Let
+1038:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+1047:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1056: EX_Jump 725
+
+=== Block @ 1903 ===
+    Successors: 
+
+1903: EX_Let
+1912:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1921:     EX_Context
+1922:         EX_InstanceVariable [Mesh]
+1943:         EX_VirtualFunction GetSocketLocation
+1956:             EX_InstanceVariable [ProjectileFireSocket]
+1966: EX_Let
+1975:     EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+1984:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToRotator
+1993:         EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+2003: EX_Let
+2012:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2021:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2030:         EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+2039:         EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+2048:         EX_VectorConst 1,1,1
+2074: EX_LetObj
+2075:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2084:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+2093:         EX_Self
+2094:         EX_ObjectConst import /Game/Blueprints/Projectiles/AbioticProjectile_ParentBP->AbioticProjectile_ParentBP_C
+2103:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2112:         EX_ByteConst 2
+2114:         EX_Self
+2115:         EX_ByteConst 0
+2118: EX_Context
+2119:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+2140:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+2149:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2158:         EX_NameConst ProjectileDataRowHandle
+2171:         EX_LocalVariable [K2Node_CustomEvent_ProjectileDataRowHandle]
+2181: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+2190:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2199:     EX_NameConst DamageFromWeapon
+2212:     EX_LocalVariable [K2Node_CustomEvent_DamageFromWeapon]
+2222: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetVectorPropertyByName
+2231:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2240:     EX_NameConst VelocityOverride
+2253:     EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+2263: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+2272:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2281:     EX_NameConst Instigator
+2294:     EX_Self
+2296: EX_Let
+2305:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+2314:     EX_Context
+2315:         EX_InstanceVariable [Mesh]
+2336:         EX_VirtualFunction GetSocketLocation
+2349:             EX_InstanceVariable [ProjectileFireSocket]
+2359: EX_Let
+2368:     EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+2377:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToRotator
+2386:         EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+2396: EX_Let
+2405:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2414:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+2423:         EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+2432:         EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+2441:         EX_VectorConst 1,1,1
+2467: EX_LetObj
+2468:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue_1]
+2477:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+2486:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue]
+2495:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+2504:         EX_ByteConst 0
+2507: EX_Jump 1888
+1888: EX_LocalVirtualFunction ConsumeAmmo
+1902: EX_PopExecutionFlow
+
+=== Block @ 1284 ===
+    Successors: 1888
+
+1284: EX_Let
+1293:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1302:     EX_Context
+1303:         EX_InstanceVariable [Mesh]
+1324:         EX_VirtualFunction GetSocketLocation
+1337:             EX_InstanceVariable [ProjectileFireSocket]
+1347: EX_Let
+1356:     EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+1365:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToRotator
+1374:         EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+1384: EX_Let
+1393:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1402:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1411:         EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1420:         EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+1429:         EX_VectorConst 1,1,1
+1455: EX_LetObj
+1456:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1465:     EX_CallMath import /Script/Engine->GameplayStatics->BeginDeferredActorSpawnFromClass
+1474:         EX_Self
+1475:         EX_LocalVariable [K2Node_ClassDynamicCast_AsAbiotic_Projectile_Parent_BP]
+1484:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1493:         EX_ByteConst 2
+1495:         EX_Self
+1496:         EX_ByteConst 2
+1499: EX_Context
+1500:     EX_ObjectConst import /Script/Engine->Default__KismetSystemLibrary
+1521:     EX_FinalFunction import /Script/Engine->KismetSystemLibrary->SetStructurePropertyByName
+1530:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1539:         EX_NameConst ProjectileDataRowHandle
+1552:         EX_LocalVariable [K2Node_CustomEvent_ProjectileDataRowHandle]
+1562: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetDoublePropertyByName
+1571:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1580:     EX_NameConst DamageFromWeapon
+1593:     EX_LocalVariable [K2Node_CustomEvent_DamageFromWeapon]
+1603: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetVectorPropertyByName
+1612:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1621:     EX_NameConst VelocityOverride
+1634:     EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+1644: EX_CallMath import /Script/Engine->KismetSystemLibrary->SetObjectPropertyByName
+1653:     EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1662:     EX_NameConst Instigator
+1675:     EX_Self
+1677: EX_Let
+1686:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1695:     EX_Context
+1696:         EX_InstanceVariable [Mesh]
+1717:         EX_VirtualFunction GetSocketLocation
+1730:             EX_InstanceVariable [ProjectileFireSocket]
+1740: EX_Let
+1749:     EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+1758:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_VectorToRotator
+1767:         EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+1777: EX_Let
+1786:     EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1795:     EX_CallMath import /Script/Engine->KismetMathLibrary->MakeTransform
+1804:         EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1813:         EX_LocalVariable [CallFunc_Conv_VectorToRotator_ReturnValue_1]
+1822:         EX_VectorConst 1,1,1
+1848: EX_LetObj
+1849:     EX_LocalVariable [CallFunc_FinishSpawningActor_ReturnValue]
+1858:     EX_CallMath import /Script/Engine->GameplayStatics->FinishSpawningActor
+1867:         EX_LocalVariable [CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue_1]
+1876:         EX_LocalVariable [CallFunc_MakeTransform_ReturnValue]
+1885:         EX_ByteConst 2
+
+=== Block @ 3454 ===
+    Successors: 3485 (JumpTrue)
+
+3454: EX_LetBool
+3455:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+3464:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+3473:         EX_Self
+3475: EX_PopExecutionFlowIfNot
+3476:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 3453 ===
+    Successors: 
+
+3453: EX_PopExecutionFlow
+
+=== Block @ 3485 ===
+    Successors: 3581 (JumpTrue)
+
+3485: EX_LetObj
+3486:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+3495:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+3504:         EX_Self
+3506: EX_Let
+3515:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3524:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/AI_Controller_NPC_BossAlly_Kylie->AI_Controller_NPC_BossAlly_Kylie_C
+3533:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+3542: EX_Let
+3551:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+3560:     EX_PrimitiveCast 1
+3562:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3571: EX_PopExecutionFlowIfNot
+3572:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 3581 ===
+    Successors: 3955 (JumpFalse), 3668 (JumpTrue)
+
+3581: EX_LetBool
+3582:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+3591:     EX_Context
+3592:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3613:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_IsNotEmpty
+3622:             EX_Context
+3623:                 EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3644:                 EX_InstanceVariable [NearbyEnemies]
+3654: EX_JumpIfNot 3955
+3659:     EX_LocalVariable [CallFunc_Array_IsNotEmpty_ReturnValue]
+
+=== Block @ 3955 ===
+    Successors: 
+
+3955: EX_CallMulticastDelegate import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C->AbilityReset__DelegateSignature
+3964:     EX_InstanceVariable [AbilityReset]
+3974: EX_PopExecutionFlow
+
+=== Block @ 3668 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:335 (Latent), 3954
+
+3668: EX_Context
+3669:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+3690:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Random
+3699:         EX_Context
+3700:             EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3721:             EX_InstanceVariable [NearbyEnemies]
+3730:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+3739:         EX_LocalVariable [CallFunc_Array_Random_OutIndex]
+3749: EX_Context
+3750:     EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3771:     EX_FinalFunction import /Script/AIModule->AIController->K2_SetFocus
+3780:         EX_LocalVariable [CallFunc_Array_Random_OutItem]
+3790: EX_LetObj
+3791:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+3800:     EX_Context
+3801:         EX_LocalVariable [K2Node_DynamicCast_AsAI_Controller_NPC_Boss_Ally_Kylie]
+3822:         EX_FinalFunction import /Script/AIModule->AIController->GetFocusActor
+3832: EX_LocalVirtualFunction Server_DoRangedAttack
+3845:     EX_LocalVariable [CallFunc_GetFocusActor_ReturnValue]
+3854:     EX_VectorConst 0,0,0
+3879:     EX_IntConst 0
+3884:     EX_True
+3886: EX_VirtualFunction Broadcast_MortarLaunch
+3900: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+3909:     EX_Self
+3910:     EX_FloatConst 2.5
+3915:     EX_StructConst import /Script/Engine->LatentActionInfo
+3928:         EX_SkipOffsetConst 335
+3933:         EX_IntConst 1320874163
+3938:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+3951:         EX_Self
+
+=== Block @ 335 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:427 (Latent), 426
+
+335: EX_LocalVirtualFunction Launch_Grenade
+348:     EX_InstanceVariable [ProjectileMortar]
+357:     EX_InstanceVariable [DamageFromMortar]
+366:     EX_FloatConst 0.3
+372: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+381:     EX_Self
+382:     EX_FloatConst 2.5
+387:     EX_StructConst import /Script/Engine->LatentActionInfo
+400:         EX_SkipOffsetConst 427
+405:         EX_IntConst -1335922288
+410:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+423:         EX_Self
+
+=== Block @ 15 ===
+    Successors: 54 (JumpFalse), 53 (JumpTrue)
+
+15: EX_LocalVirtualFunction IsDeadOrDBNO?
+28:     EX_False
+29:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+39: EX_JumpIfNot 54
+44:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True]
+
+=== Block @ 4128 ===
+    Successors: 2512 (JumpFalse), 4210 (JumpTrue)
+
+4128: EX_CallMath import /Script/AbioticFactor->ProjectileHandleFunctionLibrary->GetProjectileRow
+4137:     EX_LocalVariable [K2Node_CustomEvent_ProjectileDataRowHandle]
+4146:     EX_LocalVariable [CallFunc_GetProjectileRow_Data]
+4155:     EX_LocalVariable [CallFunc_GetProjectileRow_ReturnPath]
+4165: EX_LetBool
+4166:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4175:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4184:         EX_LocalVariable [CallFunc_GetProjectileRow_ReturnPath]
+4193:         EX_ByteConst 0
+4196: EX_JumpIfNot 2512
+4201:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 4127 ===
+    Successors: 
+
+4127: EX_PopExecutionFlow
+
+=== Block @ 2512 ===
+    Successors: 
+
+2512: EX_BindDelegate OnLoaded_31317F3B41D7CAA129EB92BD1795D1D5
+2525:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2534:     EX_Self
+2535: EX_CallMath import /Script/Engine->KismetSystemLibrary->LoadAssetClass
+2544:     EX_Self
+2545:     EX_StructMemberContext [OptionalProjectileClass]
+2554:         EX_LocalVariable [CallFunc_GetProjectileRow_Data]
+2563:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+2572:     EX_StructConst import /Script/Engine->LatentActionInfo
+2585:         EX_IntConst -1
+2590:         EX_IntConst 1167155161
+2595:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+2608:         EX_Self
+2611: EX_PopExecutionFlow
+
+=== Block @ 4210 ===
+    Successors: 4256 (JumpFalse), 4255 (JumpTrue)
+
+4210: EX_LetBool
+4211:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+4220:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+4229:         EX_LocalVariable [CallFunc_GetProjectileRow_ReturnPath]
+4238:         EX_ByteConst 1
+4241: EX_JumpIfNot 4256
+4246:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess_1]
+
+=== Block @ 4256 ===
+    Successors: 
+
+4256: EX_Let
+4265:     EX_LocalVariable [CallFunc_GetDisplayName_ReturnValue]
+4274:     EX_CallMath import /Script/Engine->KismetSystemLibrary->GetDisplayName
+4283:         EX_Self
+4285: EX_Let
+4294:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+4303:     EX_CallMath import /Script/Engine->KismetStringLibrary->Concat_StrStr
+4312:         EX_StringConst NPC 
+4318:         EX_LocalVariable [CallFunc_GetDisplayName_ReturnValue]
+4328: EX_Let
+4337:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue_1]
+4346:     EX_CallMath import /Script/Engine->KismetStringLibrary->Concat_StrStr
+4355:         EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue]
+4364:         EX_StringConst  trying to spawn bad projectile, no data table row found
+4423: EX_CallMath import /Script/Engine->KismetSystemLibrary->PrintString
+4432:     EX_Self
+4433:     EX_LocalVariable [CallFunc_Concat_StrStr_ReturnValue_1]
+4442:     EX_True
+4443:     EX_True
+4444:     EX_StructConst import /Script/CoreUObject->LinearColor
+4457:         EX_FloatConst 1
+4462:         EX_FloatConst 0
+4467:         EX_FloatConst 0.016184
+4472:         EX_FloatConst 1
+4478:     EX_FloatConst 30
+4483:     EX_NameConst None
+4497: EX_PopExecutionFlow
+
+=== Block @ 4255 ===
+    Successors: 
+
+4255: EX_PopExecutionFlow
+
+=== Block @ 4539 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:600 (Latent), 4593
+
+4539: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+4548:     EX_Self
+4549:     EX_FloatConst 5
+4554:     EX_StructConst import /Script/Engine->LatentActionInfo
+4567:         EX_SkipOffsetConst 600
+4572:         EX_IntConst -1797545379
+4577:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+4590:         EX_Self
+
+=== Block @ 600 ===
+    Successors: 639 (JumpTrue)
+
+600: EX_LetBool
+601:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+610:     EX_CallMath import /Script/Engine->KismetMathLibrary->Not_PreBool
+619:         EX_InstanceVariable [IsDisabled]
+629: EX_PopExecutionFlowIfNot
+630:     EX_LocalVariable [CallFunc_Not_PreBool_ReturnValue]
+
+=== Block @ 4635 ===
+    Successors: 600
+
+4635: EX_Jump 600
+
+=== Block @ 2612 ===
+    Successors: 3454 (JumpFalse), 3453 (JumpTrue)
+
+2612: EX_Let
+2621:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+2630:     EX_CallMath import /Script/Engine->KismetMathLibrary->RandomIntegerInRange
+2639:         EX_IntConst 0
+2644:         EX_IntConst 4
+2650: EX_Let
+2659:     EX_LocalVariable [Temp_softobject_Variable]
+2668:     EX_SoftObjectConst
+2669:         EX_StringConst /Game/Audio/NarrativeNPCs/KYLIE/ENDGAME/s_Kylie_BossFight_01_Dialogue.s_Kylie_BossFight_01_Dialogue
+2770: EX_Let
+2779:     EX_LocalVariable [Temp_softobject_Variable_1]
+2788:     EX_SoftObjectConst
+2789:         EX_StringConst /Game/Audio/NarrativeNPCs/KYLIE/ENDGAME/s_Kylie_BossFight_02_Dialogue.s_Kylie_BossFight_02_Dialogue
+2890: EX_Let
+2899:     EX_LocalVariable [Temp_softobject_Variable_2]
+2908:     EX_SoftObjectConst
+2909:         EX_StringConst /Game/Audio/NarrativeNPCs/KYLIE/ENDGAME/s_Kylie_BossFight_03_Dialogue.s_Kylie_BossFight_03_Dialogue
+3010: EX_Let
+3019:     EX_LocalVariable [Temp_softobject_Variable_3]
+3028:     EX_SoftObjectConst
+3029:         EX_StringConst /Game/Audio/NarrativeNPCs/KYLIE/ENDGAME/s_Kylie_BossFight_04_Dialogue.s_Kylie_BossFight_04_Dialogue
+3130: EX_Let
+3139:     EX_LocalVariable [Temp_softobject_Variable_4]
+3148:     EX_SoftObjectConst
+3149:         EX_StringConst /Game/Audio/NarrativeNPCs/KYLIE/ENDGAME/s_Kylie_BossFight_05_Dialogue.s_Kylie_BossFight_05_Dialogue
+3250: EX_Let
+3259:     EX_LocalVariable [Temp_int_Variable]
+3268:     EX_LocalVariable [CallFunc_RandomIntegerInRange_ReturnValue]
+3277: EX_VirtualFunction Broadcast_DialogSpeak
+3290:     EX_SwitchValue
+3297:         EX_LocalVariable [Temp_int_Variable]
+3290:         case 0:
+3306:             EX_IntConst 0
+3315:             EX_LocalVariable [Temp_softobject_Variable]
+3290:         case 1:
+3324:             EX_IntConst 1
+3333:             EX_LocalVariable [Temp_softobject_Variable_1]
+3290:         case 2:
+3342:             EX_IntConst 2
+3351:             EX_LocalVariable [Temp_softobject_Variable_2]
+3290:         case 3:
+3360:             EX_IntConst 3
+3369:             EX_LocalVariable [Temp_softobject_Variable_3]
+3290:         case 4:
+3378:             EX_IntConst 4
+3387:             EX_LocalVariable [Temp_softobject_Variable_4]
+3290:         default:
+3396:             EX_LocalVariable [K2Node_Select_Default]
+3405:     EX_ByteConst 1
+3408: EX_LetBool
+3409:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+3418:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+3427:         EX_LocalVariable [K2Node_Event_Ability]
+3436:         EX_ByteConst 1
+3439: EX_JumpIfNot 3454
+3444:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 3975 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:15 (Latent), 4088
+
+3975: EX_Let
+3984:     EX_LocalVariable [CallFunc_PlayAnimMontage_ReturnValue]
+3993:     EX_VirtualFunction PlayAnimMontage
+4006:         EX_ObjectConst import /Game/Animations/Characters/DefenseBot/Anim_Kylie_Attack_FireMortar_Montage->Anim_Kylie_Attack_FireMortar_Montage
+4015:         EX_FloatConst 1
+4020:         EX_NameConst None
+4034: EX_CallMath import /Script/Engine->KismetSystemLibrary->Delay
+4043:     EX_Self
+4044:     EX_FloatConst 2.5
+4049:     EX_StructConst import /Script/Engine->LatentActionInfo
+4062:         EX_SkipOffsetConst 15
+4067:         EX_IntConst -887654729
+4072:         EX_NameConst ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+4085:         EX_Self
+
+=== Block @ 4089 ===
+    Successors: 4128 (JumpFalse), 4127 (JumpTrue)
+
+4089: EX_LocalVirtualFunction IsDeadOrDBNO?
+4102:     EX_False
+4103:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+4113: EX_JumpIfNot 4128
+4118:     EX_LocalVariable [CallFunc_IsDeadOrDBNO__True_1]
+
+=== Block @ 1061 ===
+    Successors: 1903 (JumpFalse), 1284 (JumpTrue)
+
+1061: EX_LetObj
+1062:     EX_LocalVariable [Temp_class_Variable]
+1071:     EX_LocalVariable [K2Node_CustomEvent_Loaded]
+1080: EX_Let
+1089:     EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1098:     EX_Context
+1099:         EX_InstanceVariable [Mesh]
+1120:         EX_VirtualFunction GetSocketLocation
+1133:             EX_InstanceVariable [ProjectileFireSocket]
+1143: EX_LetBool
+1144:     EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_ReturnValue]
+1153:     EX_CallMath import /Script/Engine->GameplayStatics->SuggestProjectileVelocity_CustomArc
+1162:         EX_Self
+1163:         EX_LocalVariable [CallFunc_SuggestProjectileVelocity_CustomArc_OutLaunchVelocity]
+1172:         EX_LocalVariable [CallFunc_GetSocketLocation_ReturnValue]
+1181:         EX_InstanceVariable [LastRangedAttackLocation]
+1190:         EX_FloatConst 0
+1195:         EX_LocalVariable [K2Node_CustomEvent_ArcParam]
+1205: EX_Let
+1214:     EX_LocalVariable [K2Node_ClassDynamicCast_AsAbiotic_Projectile_Parent_BP]
+1223:     EX_MetaCast import /Game/Blueprints/Projectiles/AbioticProjectile_ParentBP->AbioticProjectile_ParentBP_C
+1232:         EX_LocalVariable [Temp_class_Variable]
+1241: EX_Let
+1250:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+1259:     EX_PrimitiveCast 1
+1261:         EX_LocalVariable [K2Node_ClassDynamicCast_AsAbiotic_Projectile_Parent_BP]
+1270: EX_JumpIfNot 1903
+1275:     EX_LocalVariable [K2Node_ClassDynamicCast_bSuccess]
+
+=== Block @ 4498 ===
+    Successors: 4539 (JumpTrue)
+
+4498: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_BossAlly->NarrativeNPC_BossAlly_C->ReceiveBeginPlay
+4508: EX_LetBool
+4509:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+4518:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+4527:         EX_Self
+4529: EX_PopExecutionFlowIfNot
+4530:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_1]
+
+=== Block @ 4594 ===
+    Successors: 4635 (JumpTrue)
+
+4594: EX_LocalFinalFunction import /Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_ParentBP->NarrativeNPC_ParentBP_C->UpdateDisabledState
+4604: EX_LetBool
+4605:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+4614:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+4623:         EX_Self
+4625: EX_PopExecutionFlowIfNot
+4626:     EX_LocalVariable [CallFunc_IsServer_ReturnValue_2]
+
+=== Block @ 5 ===
+    Successors: 
+
+5: EX_ComputedJump
+6:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 864 ===
+    Successors: 
+
+864: EX_Context
+865:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+886:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+895:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+904:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+913:         EX_LocalVariable [CallFunc_Array_Get_Item]
+923: EX_Context
+924:     EX_LocalVariable [CallFunc_Array_Get_Item]
+945:     EX_VirtualFunction Client_UnlockAchievement
+958:         EX_StructConst import /Script/AbioticFactor->AchievementRowHandle
+971:             EX_NameConst ACH_KYLIE
+986: EX_PopExecutionFlow
+
+=== Block @ 3954 ===
+    Successors: 
+
+3954: EX_PopExecutionFlow
+
+=== Block @ 426 ===
+    Successors: 
+
+426: EX_PopExecutionFlow
+
+=== Block @ 4593 ===
+    Successors: 
+
+4593: EX_PopExecutionFlow
+
+=== Block @ 4088 ===
+    Successors: 
+
+4088: EX_PopExecutionFlow
+
+FunctionExport Launch_Grenade
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:4089 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_ProjectileDataRowHandle]
+9:     EX_LocalVariable [ProjectileDataRowHandle]
+18: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_DamageFromWeapon]
+27:     EX_LocalVariable [DamageFromWeapon]
+36: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_ArcParam]
+45:     EX_LocalVariable [ArcParam]
+54: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+63:     EX_IntConst 4089
+69: EX_Return
+70:     EX_Nothing
+
+FunctionExport OnLoaded_31317F3B41D7CAA129EB92BD1795D1D5
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:1061 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_CustomEvent_Loaded]
+9:     EX_LocalVariable [Loaded]
+18: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+27:     EX_IntConst 1061
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:4498 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+9:     EX_IntConst 4498
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ShouldTick
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LetBool
+1:     EX_LocalOutVariable [ReturnValue]
+10:     EX_True
+11: EX_Return
+12:     EX_LocalOutVariable [ReturnValue]
+
+FunctionExport UpdateDisabledState
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie:4594 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_NarrativeNPC_BossAlly_Kylie
+9:     EX_IntConst 4594
+15: EX_Return
+16:     EX_Nothing
+

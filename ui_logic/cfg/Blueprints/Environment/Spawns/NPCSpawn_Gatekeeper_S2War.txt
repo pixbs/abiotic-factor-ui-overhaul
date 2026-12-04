@@ -1,0 +1,182 @@
+FunctionExport AlertNPCToNearbyPlayers
+=== Block @ 0 ===
+    Successors: 624 (Push), 5
+
+0: EX_PushExecutionFlow 624
+
+=== Block @ 624 ===
+    Successors: 
+
+624: EX_Return
+625:     EX_Nothing
+
+=== Block @ 109 ===
+    Successors: 411 (JumpTrue)
+
+109: EX_SetArray
+110:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+120: EX_CallMath import /Script/Engine->GameplayStatics->GetAllActorsOfClass
+129:     EX_Self
+130:     EX_ObjectConst import /Game/Blueprints/Characters/Abiotic_PlayerCharacter->Abiotic_PlayerCharacter_C
+139:     EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+149: EX_Let
+158:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+167:     EX_Context
+168:         EX_LocalVariable [NPC]
+189:         EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+199: EX_Let
+208:     EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+217:     EX_CallMath import /Script/Dovrac->DovracBPLibrary->SortActorsByDistanceFromOrigin
+226:         EX_LocalVariable [CallFunc_GetAllActorsOfClass_OutActors]
+235:         EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+244:         EX_False
+245:         EX_FloatConst 0
+250:         EX_True
+251:         EX_FloatConst 30000
+256:         EX_True
+258: EX_Let
+267:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+276:     EX_IntConst 0
+281: EX_Let
+290:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+299:     EX_IntConst 0
+304: EX_Let
+313:     EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+322:     EX_Context
+323:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+344:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Length
+353:             EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+363: EX_LetBool
+364:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+373:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+382:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+391:         EX_LocalVariable [CallFunc_Array_Length_ReturnValue]
+401: EX_PopExecutionFlowIfNot
+402:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 411 ===
+    Successors: 550 (Push), 443
+
+411: EX_Let
+420:     EX_LocalVariable [Temp_int_Array_Index_Variable]
+429:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+438: EX_PushExecutionFlow 550
+
+=== Block @ 550 ===
+    Successors: 304
+
+550: EX_Let
+559:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+568:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+577:         EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+586:         EX_IntConst 1
+592: EX_Let
+601:     EX_LocalVariable [Temp_int_Loop_Counter_Variable]
+610:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+619: EX_Jump 304
+
+=== Block @ 5 ===
+    Successors: 109 (JumpTrue)
+
+5: EX_LetObj
+6:     EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+15:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetAIController
+24:         EX_LocalVariable [NPC]
+34: EX_Let
+43:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+52:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/Abiotic_AI_Controller_ParentBP->Abiotic_AI_Controller_ParentBP_C
+61:         EX_LocalVariable [CallFunc_GetAIController_ReturnValue]
+70: EX_Let
+79:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+88:     EX_PrimitiveCast 1
+90:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+99: EX_PopExecutionFlowIfNot
+100:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 443 ===
+    Successors: 
+
+443: EX_Context
+444:     EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+465:     EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_Get
+474:         EX_LocalVariable [CallFunc_SortActorsByDistanceFromOrigin_ReturnValue]
+483:         EX_LocalVariable [Temp_int_Array_Index_Variable]
+492:         EX_LocalVariable [CallFunc_Array_Get_Item]
+502: EX_Context
+503:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_AI_Controller_Parent_BP]
+524:     EX_LocalVirtualFunction UpdateTargetSpottedValue
+537:         EX_LocalVariable [CallFunc_Array_Get_Item]
+546:         EX_True
+547:         EX_False
+549: EX_PopExecutionFlow
+
+FunctionExport GetNPCsToSpawn
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_StructMemberContext [NPCToSpawn]
+18:         EX_LocalVariable [K2Node_MakeStruct_NPCSpawnEntry]
+27:     EX_InstanceVariable [NPCToSpawn]
+36: EX_Let
+45:     EX_StructMemberContext [WorldFlagRequired]
+54:         EX_LocalVariable [K2Node_MakeStruct_NPCSpawnEntry]
+63:     EX_StructConst import /Script/AbioticFactor->WorldFlagRowHandle
+76:         EX_NameConst None
+90: EX_Let
+99:     EX_StructMemberContext [SpawnChanceWeight]
+108:         EX_LocalVariable [K2Node_MakeStruct_NPCSpawnEntry]
+117:     EX_FloatConst 1
+122: EX_LetBool
+123:     EX_StructMemberContext [bUsesNormalLoadUnloadLogic]
+132:         EX_LocalVariable [K2Node_MakeStruct_NPCSpawnEntry]
+141:     EX_True
+142: EX_SetArray
+143:     EX_LocalVariable [K2Node_MakeArray_Array]
+152:     EX_LocalVariable [K2Node_MakeStruct_NPCSpawnEntry]
+162: EX_Let
+171:     EX_LocalOutVariable [OutNPCsToSpawn]
+180:     EX_LocalVariable [K2Node_MakeArray_Array]
+189: EX_Return
+190:     EX_Nothing
+
+FunctionExport TrySpawnNPC
+=== Block @ 0 ===
+    Successors: 124 (JumpFalse), 101 (JumpTrue)
+
+0: EX_LocalVirtualFunction SetupSpawnValues
+14: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->TrySpawnNPC
+23:     EX_LocalVariable [IsNight]
+32:     EX_LocalVariable [ForceSuccessByTrigger]
+41:     EX_LocalVariable [CheckOnlyNoSpawn]
+50:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+59:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+68:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+77:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+87: EX_JumpIfNot 124
+92:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+
+=== Block @ 124 ===
+    Successors: 
+
+124: EX_LetBool
+125:     EX_LocalOutVariable [Success]
+134:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+143: EX_LetObj
+144:     EX_LocalOutVariable [SpawnedNPC]
+153:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+162: EX_Let
+171:     EX_LocalOutVariable [DebugMessage]
+180:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+189: EX_Let
+198:     EX_LocalOutVariable [Response]
+207:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+216: EX_Return
+217:     EX_Nothing
+
+=== Block @ 101 ===
+    Successors: 124
+
+101: EX_LocalVirtualFunction AlertNPCToNearbyPlayers
+114:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+

@@ -1,0 +1,88 @@
+FunctionExport TrySpawnNPC
+=== Block @ 0 ===
+    Successors: 422 (Push), 5
+
+0: EX_PushExecutionFlow 422
+
+=== Block @ 422 ===
+    Successors: 
+
+422: EX_Return
+423:     EX_Nothing
+
+=== Block @ 330 ===
+    Successors: 422
+
+330: EX_LetBool
+331:     EX_LocalOutVariable [Success]
+340:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+349: EX_LetObj
+350:     EX_LocalOutVariable [SpawnedNPC]
+359:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+368: EX_Let
+377:     EX_LocalOutVariable [DebugMessage]
+386:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+395: EX_Let
+404:     EX_LocalOutVariable [Response]
+413:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+
+=== Block @ 93 ===
+    Successors: 132 (JumpTrue)
+
+93: EX_LetBool
+94:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsValid
+112:         EX_InstanceVariable [ReaperDirector]
+122: EX_PopExecutionFlowIfNot
+123:     EX_LocalVariable [CallFunc_IsValid_ReturnValue]
+
+=== Block @ 132 ===
+    Successors: 207 (JumpTrue)
+
+132: EX_Let
+141:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Reaper]
+150:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Monster_Reaper->NPC_Monster_Reaper_C
+159:         EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+168: EX_Let
+177:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+186:     EX_PrimitiveCast 1
+188:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Reaper]
+197: EX_PopExecutionFlowIfNot
+198:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 207 ===
+    Successors: 
+
+207: EX_LetObj
+208:     EX_Context
+209:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Monster_Reaper]
+230:         EX_InstanceVariable [ReaperDirector]
+239:     EX_InstanceVariable [ReaperDirector]
+248: EX_Context
+249:     EX_InstanceVariable [ReaperDirector]
+270:     EX_LocalVirtualFunction DespawnCurrentReaper
+284: EX_Context
+285:     EX_InstanceVariable [ReaperDirector]
+306:     EX_LocalVirtualFunction SetCurrentReaper
+319:         EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+329: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 330 (Push), 83
+
+5: EX_LocalFinalFunction import /Game/Blueprints/Environment/Spawns/Abiotic_NPCSpawn_ParentBP->Abiotic_NPCSpawn_ParentBP_C->TrySpawnNPC
+14:     EX_LocalVariable [IsNight]
+23:     EX_LocalVariable [ForceSuccessByTrigger]
+32:     EX_LocalVariable [CheckOnlyNoSpawn]
+41:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+50:     EX_LocalVariable [CallFunc_TrySpawnNPC_SpawnedNPC]
+59:     EX_LocalVariable [CallFunc_TrySpawnNPC_DebugMessage]
+68:     EX_LocalVariable [CallFunc_TrySpawnNPC_Response]
+78: EX_PushExecutionFlow 330
+
+=== Block @ 83 ===
+    Successors: 93 (JumpTrue)
+
+83: EX_PopExecutionFlowIfNot
+84:     EX_LocalVariable [CallFunc_TrySpawnNPC_Success]
+

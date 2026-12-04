@@ -1,0 +1,104 @@
+FunctionExport ExecuteUbergraph_BuffObject_Fatigue_Exhausted
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 231 ===
+    Successors: 
+
+231: EX_Return
+232:     EX_Nothing
+
+=== Block @ 117 ===
+    Successors: 231
+
+117: EX_LetBool
+118:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+127:     EX_Context
+128:         EX_Context
+129:             EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+150:             EX_InstanceVariable [BuffDebuffComponent]
+171:         EX_FinalFunction import /Script/AbioticFactor->CharacterBuffComponent->HasBuffTag
+180:             EX_StructConst import /Script/GameplayTags->GameplayTag
+193:                 EX_NameConst Resting
+208: EX_LocalVirtualFunction SetTimerPaused
+221:     EX_LocalVariable [CallFunc_HasBuffTag_ReturnValue]
+
+=== Block @ 10 ===
+    Successors: 231 (JumpFalse), 117 (JumpTrue)
+
+10: EX_LocalFinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_OnBuffTick
+19:     EX_LocalVariable [K2Node_Event_Character]
+28:     EX_LocalVariable [K2Node_Event_Stack]
+38: EX_Let
+47:     EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+56:     EX_DynamicCast import /Game/Blueprints/Characters/Abiotic_Character_ParentBP->Abiotic_Character_ParentBP_C
+65:         EX_LocalVariable [K2Node_Event_Character]
+74: EX_Let
+83:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+92:     EX_PrimitiveCast 1
+94:         EX_LocalVariable [K2Node_DynamicCast_AsAbiotic_Character_Parent_BP]
+103: EX_JumpIfNot 231
+108:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+FunctionExport Server_OnBuffTick
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_BuffObject_Fatigue_Exhausted:10 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Character]
+9:     EX_LocalVariable [Character]
+18: EX_LetValueOnPersistentFrame [K2Node_Event_Stack]
+27:     EX_LocalVariable [Stack]
+36: EX_LocalFinalFunction ExecuteUbergraph_BuffObject_Fatigue_Exhausted
+45:     EX_IntConst 10
+51: EX_Return
+52:     EX_Nothing
+
+FunctionExport SetTimerPaused
+=== Block @ 0 ===
+    Successors: 212 (JumpFalse), 52 (JumpTrue)
+
+0: EX_LetBool
+1:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+10:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_BoolBool
+19:         EX_LocalVariable [Pause]
+28:         EX_InstanceVariable [Paused]
+38: EX_JumpIfNot 212
+43:     EX_LocalVariable [CallFunc_NotEqual_BoolBool_ReturnValue]
+
+=== Block @ 212 ===
+    Successors: 
+
+212: EX_Return
+213:     EX_Nothing
+
+=== Block @ 52 ===
+    Successors: 212
+
+52: EX_Let
+61:     EX_LocalVariable [Temp_real_Variable]
+70:     EX_FloatConst -1
+75: EX_LetBool
+76:     EX_LocalVariable [Temp_bool_Variable]
+85:     EX_LocalVariable [Pause]
+94: EX_FinalFunction import /Script/AbioticFactor->BuffDebuffObject->Server_UpdateRemainingTime
+103:     EX_SwitchValue
+110:         EX_LocalVariable [Temp_bool_Variable]
+103:         case 0:
+119:             EX_False
+124:             EX_InstanceVariable [BuffDuration]
+103:         case 1:
+133:             EX_True
+138:             EX_LocalVariable [Temp_real_Variable]
+103:         default:
+147:             EX_LocalVariable [K2Node_Select_Default]
+156:     EX_LocalVariable [CallFunc_Server_UpdateRemainingTime_PreviousRemainingTime]
+166: EX_Let
+175:     EX_InstanceVariable [CachedRemainingTime]
+184:     EX_LocalVariable [CallFunc_Server_UpdateRemainingTime_PreviousRemainingTime]
+193: EX_LetBool
+194:     EX_InstanceVariable [Paused]
+203:     EX_LocalVariable [Pause]
+

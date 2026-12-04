@@ -1,0 +1,159 @@
+FunctionExport CheckCompletion
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_SubQuestEntryLine:364 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_SubQuestEntryLine
+9:     EX_IntConst 364
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Construct
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_W_SubQuestEntryLine:766 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_W_SubQuestEntryLine
+9:     EX_IntConst 766
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ExecuteUbergraph_W_SubQuestEntryLine
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 161 ===
+    Successors: 
+
+161: EX_Context
+162:     EX_InstanceVariable [QuestTitle]
+183:     EX_VirtualFunction SetText
+196:         EX_StructMemberContext [QuestText]
+205:             EX_LocalVariable [CallFunc_GetQuestRow_Data]
+215: EX_Let
+224:     EX_InstanceVariable [CompletionFlag]
+233:     EX_StructMemberContext [CompletionWorldFlag]
+242:         EX_LocalVariable [CallFunc_GetQuestRow_Data]
+251: EX_LocalVirtualFunction CheckCompletion
+265: EX_LetObj
+266:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+275:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+284:         EX_Self
+285:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+295: EX_BindDelegate CheckCompletion
+308:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+317:     EX_Self
+318: EX_AddMulticastDelegate
+319:     EX_Context
+320:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue_1]
+341:         EX_InstanceVariable [OnWorldFlagUpdated]
+350:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+359: EX_Jump 771
+771: EX_Return
+772:     EX_Nothing
+
+=== Block @ 111 ===
+    Successors: 10 (JumpFalse), 156 (JumpTrue)
+
+111: EX_LetBool
+112:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+121:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+130:         EX_LocalVariable [CallFunc_GetQuestRow_ReturnPath]
+139:         EX_ByteConst 1
+142: EX_JumpIfNot 10
+147:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 10 ===
+    Successors: 771
+
+10: EX_VirtualFunction RemoveFromParent
+24: EX_Jump 771
+
+=== Block @ 156 ===
+    Successors: 771
+
+156: EX_Jump 771
+
+=== Block @ 687 ===
+    Successors: 771
+
+687: EX_Context
+688:     EX_InstanceVariable [QuestTitle]
+709:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+718:         EX_FloatConst 0.9
+724: EX_Context
+725:     EX_InstanceVariable [Dot]
+746:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+755:         EX_FloatConst 0.9
+761: EX_Jump 771
+
+=== Block @ 608 ===
+    Successors: 771
+
+608: EX_Context
+609:     EX_InstanceVariable [QuestTitle]
+630:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+639:         EX_FloatConst 0.5
+645: EX_Context
+646:     EX_InstanceVariable [Dot]
+667:     EX_FinalFunction import /Script/UMG->Widget->SetRenderOpacity
+676:         EX_FloatConst 0.5
+682: EX_Jump 771
+
+=== Block @ 364 ===
+    Successors: 687 (JumpFalse), 608 (JumpTrue)
+
+364: EX_LetObj
+365:     EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+374:     EX_CallMath import /Script/Engine->SubsystemBlueprintLibrary->GetWorldSubsystem
+383:         EX_Self
+384:         EX_ObjectConst import /Script/AbioticFactor->WorldFlagSubsystem
+394: EX_LetBool
+395:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+404:     EX_Context
+405:         EX_LocalVariable [CallFunc_GetWorldSubsystem_ReturnValue]
+426:         EX_FinalFunction import /Script/AbioticFactor->WorldFlagSubsystem->HasWorldFlag
+435:             EX_Self
+436:             EX_InstanceVariable [CompletionFlag]
+446: EX_Let
+455:     EX_LocalVariable [Temp_byte_Variable]
+464:     EX_ByteConst 1
+466: EX_Let
+475:     EX_LocalVariable [Temp_byte_Variable_1]
+484:     EX_ByteConst 3
+486: EX_LetBool
+487:     EX_LocalVariable [Temp_bool_Variable]
+496:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+505: EX_Context
+506:     EX_InstanceVariable [CompletedLine]
+527:     EX_VirtualFunction SetVisibility
+540:         EX_SwitchValue
+547:             EX_LocalVariable [Temp_bool_Variable]
+540:             case 0:
+556:                 EX_False
+561:                 EX_LocalVariable [Temp_byte_Variable]
+540:             case 1:
+570:                 EX_True
+575:                 EX_LocalVariable [Temp_byte_Variable_1]
+540:             default:
+584:                 EX_LocalVariable [K2Node_Select_Default]
+594: EX_JumpIfNot 687
+599:     EX_LocalVariable [CallFunc_HasWorldFlag_ReturnValue]
+
+=== Block @ 766 ===
+    Successors: 161 (JumpFalse), 111 (JumpTrue)
+
+766: EX_Jump 29
+29: EX_CallMath import /Script/AbioticFactor->QuestHandleFunctionLibrary->GetQuestRow
+38:     EX_InstanceVariable [QuestRow]
+47:     EX_LocalVariable [CallFunc_GetQuestRow_Data]
+56:     EX_LocalVariable [CallFunc_GetQuestRow_ReturnPath]
+66: EX_LetBool
+67:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+76:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+85:         EX_LocalVariable [CallFunc_GetQuestRow_ReturnPath]
+94:         EX_ByteConst 0
+97: EX_JumpIfNot 161
+102:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+

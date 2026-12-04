@@ -1,0 +1,93 @@
+FunctionExport PerformConditionCheckAI
+=== Block @ 0 ===
+    Successors: 204 (JumpFalse), 14 (JumpTrue)
+
+0: EX_JumpIfNot 204
+5:     EX_InstanceVariable [PassForAssault]
+
+=== Block @ 204 ===
+    Successors: 
+
+204: EX_SetArray
+205:     EX_LocalVariable [K2Node_MakeArray_Array]
+214:     EX_LocalVariable [ControlledPawn]
+224: EX_Context
+225:     EX_LocalVariable [ControlledPawn]
+246:     EX_VirtualFunction GetActorEyesViewPoint
+259:         EX_LocalVariable [CallFunc_GetActorEyesViewPoint_OutLocation]
+268:         EX_LocalVariable [CallFunc_GetActorEyesViewPoint_OutRotation]
+278: EX_LetObj
+279:     EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+288:     EX_CallMath import /Script/AIModule->AIBlueprintHelperLibrary->GetBlackboard
+297:         EX_LocalVariable [OwnerController]
+307: EX_Let
+316:     EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+325:     EX_CallMath import /Script/AbioticFactor->AIFunctionLibrary->GetValueAsVector
+334:         EX_LocalVariable [CallFunc_GetBlackboard_ReturnValue]
+343:         EX_StructConst import /Script/AbioticFactor->BlackboardName
+356:             EX_NameConst LastKnownLocation
+371: EX_LetBool
+372:     EX_LocalVariable [CallFunc_LineTraceSingle_ReturnValue]
+381:     EX_CallMath import /Script/Engine->KismetSystemLibrary->LineTraceSingle
+390:         EX_Self
+391:         EX_LocalVariable [CallFunc_GetActorEyesViewPoint_OutLocation]
+400:         EX_LocalVariable [CallFunc_GetValueAsVector_ReturnValue]
+409:         EX_ByteConst 0
+411:         EX_False
+412:         EX_LocalVariable [K2Node_MakeArray_Array]
+421:         EX_ByteConst 0
+423:         EX_LocalVariable [CallFunc_LineTraceSingle_OutHit]
+432:         EX_True
+433:         EX_StructConst import /Script/CoreUObject->LinearColor
+446:             EX_FloatConst 1
+451:             EX_FloatConst 0
+456:             EX_FloatConst 0
+461:             EX_FloatConst 1
+467:         EX_StructConst import /Script/CoreUObject->LinearColor
+480:             EX_FloatConst 0
+485:             EX_FloatConst 1
+490:             EX_FloatConst 0
+495:             EX_FloatConst 1
+501:         EX_FloatConst 5
+507: EX_LetBool
+508:     EX_LocalOutVariable [ReturnValue]
+517:     EX_LocalVariable [CallFunc_LineTraceSingle_ReturnValue]
+526: EX_Return
+527:     EX_LocalOutVariable [ReturnValue]
+
+=== Block @ 14 ===
+    Successors: 204 (JumpFalse), 93 (JumpTrue)
+
+14: EX_Let
+23:     EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+32:     EX_DynamicCast import /Game/Blueprints/Characters/NPCs/NPC_Base_ParentBP->NPC_Base_ParentBP_C
+41:         EX_LocalVariable [ControlledPawn]
+50: EX_Let
+59:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+68:     EX_PrimitiveCast 1
+70:         EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+79: EX_JumpIfNot 204
+84:     EX_LocalVariable [K2Node_DynamicCast_bSuccess]
+
+=== Block @ 93 ===
+    Successors: 204 (JumpFalse), 188 (JumpTrue)
+
+93: EX_LetBool
+94:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+103:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_VectorVector
+112:         EX_Context
+113:             EX_LocalVariable [K2Node_DynamicCast_AsNPC_Base_Parent_BP]
+134:             EX_InstanceVariable [LocationOfInterest]
+143:         EX_VectorConst 0,0,0
+168:         EX_FloatConst 0
+174: EX_JumpIfNot 204
+179:     EX_LocalVariable [CallFunc_NotEqual_VectorVector_ReturnValue]
+
+=== Block @ 188 ===
+    Successors: 526
+
+188: EX_LetBool
+189:     EX_LocalOutVariable [ReturnValue]
+198:     EX_True
+199: EX_Jump 526
+

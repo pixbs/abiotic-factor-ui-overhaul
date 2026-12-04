@@ -1,0 +1,584 @@
+FunctionExport ExecuteUbergraph_Deployed_StorageCrate_Charging
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_ComputedJump
+1:     EX_LocalVariable [EntryPoint]
+
+=== Block @ 115 ===
+    Successors: 867
+
+115: EX_Context
+116:     EX_InstanceVariable [Timeline]
+137:     EX_FinalFunction import /Script/Engine->TimelineComponent->Reverse
+147: EX_Jump 867
+
+=== Block @ 496 ===
+    Successors: 867
+
+496: EX_Jump 152
+152: EX_Context
+153:     EX_InstanceVariable [Timeline]
+174:     EX_FinalFunction import /Script/Engine->TimelineComponent->Play
+184: EX_Jump 867
+
+=== Block @ 867 ===
+    Successors: 
+
+867: EX_Return
+868:     EX_Nothing
+
+=== Block @ 691 ===
+    Successors: 837 (JumpFalse), 728 (JumpTrue)
+
+691: EX_LocalVirtualFunction IsPowered
+704:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+714: EX_JumpIfNot 837
+719:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+=== Block @ 837 ===
+    Successors: 867
+
+837: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+846:     EX_Self
+847:     EX_InstanceVariable [ChargingTimer]
+857: EX_Jump 24
+24: EX_LocalVirtualFunction UpdateLight
+38: EX_Jump 867
+
+=== Block @ 728 ===
+    Successors: 24
+
+728: EX_BindDelegate Rechargeitems
+741:     EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+750:     EX_Self
+751: EX_Let
+760:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+769:     EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_SetTimerDelegate
+778:         EX_LocalVariable [K2Node_CreateDelegate_OutputDelegate]
+787:         EX_FloatConst 1
+792:         EX_True
+793:         EX_False
+794:         EX_FloatConst 0
+799:         EX_FloatConst 0.5
+805: EX_Let
+814:     EX_InstanceVariable [ChargingTimer]
+823:     EX_LocalVariable [CallFunc_K2_SetTimerDelegate_ReturnValue]
+832: EX_Jump 77
+77: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+87: EX_Let
+96:     EX_InstanceVariable [ChargingState]
+105:     EX_IntConst 0
+110: EX_Jump 43
+43: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+52:     EX_Self
+53:     EX_IntConst 28
+58:     EX_NameConst ChargingState
+72: EX_Jump 10
+10: EX_LocalVirtualFunction OnRep_ChargingState
+
+=== Block @ 189 ===
+    Successors: 867
+
+189: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_Container_ParentBP->Deployed_Container_ParentBP_C->ReceiveBeginPlay
+199: EX_LetObj
+200:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+209:     EX_Context
+210:         EX_InstanceVariable [FurnitureMesh]
+231:         EX_VirtualFunction CreateDynamicMaterialInstance
+244:             EX_IntConst 0
+249:             EX_NoObject
+250:             EX_NameConst None
+264: EX_LetObj
+265:     EX_InstanceVariable [DynamicCrateMaterial]
+274:     EX_LocalVariable [CallFunc_CreateDynamicMaterialInstance_ReturnValue]
+283: EX_Context
+284:     EX_InstanceVariable [DynamicCrateMaterial]
+305:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+314:         EX_NameConst EmissiveIntensity
+327:         EX_FloatConst 0
+333: EX_Jump 867
+
+=== Block @ 862 ===
+    Successors: 867
+
+862: EX_Jump 501
+501: EX_Let
+510:     EX_LocalVariable [CallFunc_RLerp_ReturnValue]
+519:     EX_CallMath import /Script/Engine->KismetMathLibrary->RLerp
+528:         EX_RotationConst 0,0,0
+553:         EX_RotationConst 35,0,0
+578:         EX_InstanceVariable [Timeline_NewTrack_0_73B79F0D4989BEF2525AEA8062DE68D0]
+587:         EX_False
+589: EX_Context
+590:     EX_InstanceVariable [Lid]
+611:     EX_FinalFunction import /Script/Engine->SceneComponent->K2_SetRelativeRotation
+620:         EX_LocalVariable [CallFunc_RLerp_ReturnValue]
+629:         EX_False
+630:         EX_LocalVariable [CallFunc_K2_SetRelativeRotation_SweepHitResult]
+639:         EX_False
+641: EX_Jump 867
+
+=== Block @ 338 ===
+    Successors: 115 (JumpFalse), 496 (JumpTrue)
+
+338: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/Furniture/Deployed_Container_ParentBP->Deployed_Container_ParentBP_C->ToggleOpenFX
+347:     EX_LocalVariable [K2Node_Event_Open]
+357: EX_Let
+366:     EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+375:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectFloat
+384:         EX_DoubleConst 1
+393:         EX_DoubleConst 2.5
+402:         EX_LocalVariable [K2Node_Event_Open]
+412: EX_Let
+421:     EX_LocalVariable [CallFunc_SetPlayRate_NewRate_ImplicitCast]
+430:     EX_PrimitiveCast 3
+432:         EX_LocalVariable [CallFunc_SelectFloat_ReturnValue]
+441: EX_Context
+442:     EX_InstanceVariable [Timeline]
+463:     EX_FinalFunction import /Script/Engine->TimelineComponent->SetPlayRate
+472:         EX_LocalVariable [CallFunc_SetPlayRate_NewRate_ImplicitCast]
+482: EX_JumpIfNot 115
+487:     EX_LocalVariable [K2Node_Event_Open]
+
+=== Block @ 646 ===
+    Successors: 867 (JumpFalse), 691 (JumpTrue)
+
+646: EX_LocalFinalFunction import /Game/Blueprints/DeployedObjects/AbioticDeployed_ParentBP->AbioticDeployed_ParentBP_C->TogglePowerFX
+656: EX_LetBool
+657:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+666:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+675:         EX_Self
+677: EX_JumpIfNot 867
+682:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+FunctionExport OnRep_ChargingState
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_LocalVirtualFunction UpdateLight
+14: EX_Return
+15:     EX_Nothing
+
+FunctionExport ReceiveBeginPlay
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_StorageCrate_Charging:189 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_StorageCrate_Charging
+9:     EX_IntConst 189
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport RechargeItems
+=== Block @ 0 ===
+    Successors: 1279 (Push), 5
+
+0: EX_PushExecutionFlow 1279
+
+=== Block @ 1279 ===
+    Successors: 
+
+1279: EX_Return
+1280:     EX_Nothing
+
+=== Block @ 47 ===
+    Successors: 752 (JumpFalse), 203 (JumpTrue)
+
+47: EX_Let
+56:     EX_LocalVariable [Temp_int_Variable]
+65:     EX_IntConst 0
+70: EX_Let
+79:     EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+88:     EX_Context
+89:         EX_ObjectConst import /Script/Engine->Default__KismetArrayLibrary
+110:         EX_FinalFunction import /Script/Engine->KismetArrayLibrary->Array_LastIndex
+119:             EX_Context
+120:                 EX_InstanceVariable [ContainerInventory]
+141:                 EX_InstanceVariable [CurrentInventory]
+151: EX_LetBool
+152:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+161:     EX_CallMath import /Script/Engine->KismetMathLibrary->LessEqual_IntInt
+170:         EX_LocalVariable [Temp_int_Variable]
+179:         EX_LocalVariable [CallFunc_Array_LastIndex_ReturnValue]
+189: EX_JumpIfNot 752
+194:     EX_LocalVariable [CallFunc_LessEqual_IntInt_ReturnValue]
+
+=== Block @ 752 ===
+    Successors: 898 (JumpTrue)
+
+752: EX_Let
+761:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+770:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectInt
+779:         EX_IntConst 2
+784:         EX_IntConst 1
+789:         EX_LocalVariable [MaxBattery]
+799: EX_Let
+808:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue_1]
+817:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectInt
+826:         EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+835:         EX_IntConst 0
+840:         EX_LocalVariable [ContainsChargableItems]
+850: EX_LetBool
+851:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+860:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_IntInt
+869:         EX_InstanceVariable [ChargingState]
+878:         EX_LocalVariable [CallFunc_SelectInt_ReturnValue_1]
+888: EX_PopExecutionFlowIfNot
+889:     EX_LocalVariable [CallFunc_NotEqual_IntInt_ReturnValue]
+
+=== Block @ 203 ===
+    Successors: 1077 (Push), 208
+
+203: EX_PushExecutionFlow 1077
+
+=== Block @ 1077 ===
+    Successors: 70
+
+1077: EX_Let
+1086:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1095:     EX_CallMath import /Script/Engine->KismetMathLibrary->Add_IntInt
+1104:         EX_LocalVariable [Temp_int_Variable]
+1113:         EX_IntConst 1
+1119: EX_Let
+1128:     EX_LocalVariable [Temp_int_Variable]
+1137:     EX_LocalVariable [CallFunc_Add_IntInt_ReturnValue]
+1146: EX_Jump 70
+
+=== Block @ 617 ===
+    Successors: 1151 (JumpFalse), 751 (JumpTrue)
+
+617: EX_LetBool
+618:     EX_LocalVariable [ContainsChargableItems]
+627:     EX_True
+628: EX_CallMath import /Script/AbioticFactor->GlobalItemHandleFunctionLibrary->GetGlobalItemRow
+637:     EX_StructMemberContext [ItemDataTable]
+646:         EX_ArrayGetByRef
+647:             EX_Context
+648:                 EX_InstanceVariable [ContainerInventory]
+669:                 EX_InstanceVariable [CurrentInventory]
+678:             EX_LocalVariable [Temp_int_Variable]
+687:     EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+696:     EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+706: EX_LetBool
+707:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+716:     EX_CallMath import /Script/Engine->KismetMathLibrary->NotEqual_ByteByte
+725:         EX_LocalVariable [CallFunc_GetGlobalItemRow_ReturnPath]
+734:         EX_ByteConst 0
+737: EX_JumpIfNot 1151
+742:     EX_LocalVariable [K2Node_SwitchEnum_CmpSuccess]
+
+=== Block @ 1151 ===
+    Successors: 1267 (JumpTrue)
+
+1151: EX_LetBool
+1152:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+1161:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_IntInt
+1170:         EX_StructMemberContext [LiquidLevel]
+1179:             EX_StructMemberContext [ChangeableData]
+1188:                 EX_ArrayGetByRef
+1189:                     EX_Context
+1190:                         EX_InstanceVariable [ContainerInventory]
+1211:                         EX_InstanceVariable [CurrentInventory]
+1220:                     EX_LocalVariable [Temp_int_Variable]
+1229:         EX_StructMemberContext [MaxLiquid]
+1238:             EX_StructMemberContext [LiquidData]
+1247:                 EX_LocalVariable [CallFunc_GetGlobalItemRow_Data]
+1257: EX_PopExecutionFlowIfNot
+1258:     EX_LocalVariable [CallFunc_Less_IntInt_ReturnValue]
+
+=== Block @ 751 ===
+    Successors: 
+
+751: EX_PopExecutionFlow
+
+=== Block @ 898 ===
+    Successors: 
+
+898: EX_FinalFunction import /Script/Engine->Actor->FlushNetDormancy
+908: EX_Let
+917:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+926:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectInt
+935:         EX_IntConst 2
+940:         EX_IntConst 1
+945:         EX_LocalVariable [MaxBattery]
+955: EX_Let
+964:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue_1]
+973:     EX_CallMath import /Script/Engine->KismetMathLibrary->SelectInt
+982:         EX_LocalVariable [CallFunc_SelectInt_ReturnValue]
+991:         EX_IntConst 0
+996:         EX_LocalVariable [ContainsChargableItems]
+1006: EX_Let
+1015:     EX_InstanceVariable [ChargingState]
+1024:     EX_LocalVariable [CallFunc_SelectInt_ReturnValue_1]
+1033: EX_CallMath import /Script/Engine->NetPushModelHelpers->MarkPropertyDirtyFromRepIndex
+1042:     EX_Self
+1043:     EX_IntConst 28
+1048:     EX_NameConst ChargingState
+1062: EX_LocalVirtualFunction OnRep_ChargingState
+1076: EX_PopExecutionFlow
+
+=== Block @ 1267 ===
+    Successors: 
+
+1267: EX_LetBool
+1268:     EX_LocalVariable [MaxBattery]
+1277:     EX_False
+1278: EX_PopExecutionFlow
+
+=== Block @ 5 ===
+    Successors: 47 (JumpTrue)
+
+5: EX_LetBool
+6:     EX_LocalVariable [MaxBattery]
+15:     EX_True
+16: EX_LetBool
+17:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+26:     EX_CallMath import /Script/Engine->KismetSystemLibrary->IsServer
+35:         EX_Self
+37: EX_PopExecutionFlowIfNot
+38:     EX_LocalVariable [CallFunc_IsServer_ReturnValue]
+
+=== Block @ 208 ===
+    Successors: 617 (JumpTrue)
+
+208: EX_Context
+209:     EX_InstanceVariable [ContainerInventory]
+230:     EX_LocalVirtualFunction GetItemInSlot
+243:         EX_LocalVariable [Temp_int_Variable]
+252:         EX_LocalVariable [CallFunc_GetItemInSlot_Success]
+261:         EX_LocalVariable [CallFunc_GetItemInSlot_SlotData]
+270:         EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+280: EX_Let
+289:     EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+298:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_IntToDouble
+307:         EX_StructMemberContext [MaxLiquid]
+316:             EX_StructMemberContext [LiquidData]
+325:                 EX_LocalVariable [CallFunc_GetItemInSlot_ItemData]
+335: EX_Let
+344:     EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+353:     EX_CallMath import /Script/Engine->KismetMathLibrary->Multiply_DoubleDouble
+362:         EX_LocalVariable [CallFunc_Conv_IntToDouble_ReturnValue]
+371:         EX_InstanceVariable [ChargeRatePerTick]
+381: EX_Let
+390:     EX_LocalVariable [CallFunc_FTrunc_ReturnValue]
+399:     EX_CallMath import /Script/Engine->KismetMathLibrary->FTrunc
+408:         EX_LocalVariable [CallFunc_Multiply_DoubleDouble_ReturnValue]
+418: EX_Let
+427:     EX_LocalVariable [CallFunc_Max_ReturnValue]
+436:     EX_CallMath import /Script/Engine->KismetMathLibrary->Max
+445:         EX_LocalVariable [CallFunc_FTrunc_ReturnValue]
+454:         EX_IntConst 1
+460: EX_Context
+461:     EX_ObjectConst import /Game/Blueprints/Libraries/AbioticFunctionLibrary->Default__AbioticFunctionLibrary_C
+482:     EX_LocalVirtualFunction Modify Item Liquid In Slot
+495:         EX_InstanceVariable [ContainerInventory]
+504:         EX_LocalVariable [Temp_int_Variable]
+513:         EX_LocalVariable [CallFunc_Max_ReturnValue]
+522:         EX_ByteConst 7
+524:         EX_Self
+526: EX_LetBool
+527:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+536:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_ByteByte
+545:         EX_StructMemberContext [CurrentLiquid]
+554:             EX_StructMemberContext [ChangeableData]
+563:                 EX_ArrayGetByRef
+564:                     EX_Context
+565:                         EX_InstanceVariable [ContainerInventory]
+586:                         EX_InstanceVariable [CurrentInventory]
+595:                     EX_LocalVariable [Temp_int_Variable]
+604:         EX_ByteConst 7
+607: EX_PopExecutionFlowIfNot
+608:     EX_LocalVariable [CallFunc_EqualEqual_ByteByte_ReturnValue]
+
+FunctionExport Timeline__FinishedFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_StorageCrate_Charging:867 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_StorageCrate_Charging
+9:     EX_IntConst 867
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport Timeline__UpdateFunc
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_StorageCrate_Charging:862 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_StorageCrate_Charging
+9:     EX_IntConst 862
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport ToggleChargingLight
+=== Block @ 0 ===
+    Successors: 
+
+0: EX_Let
+9:     EX_LocalVariable [CallFunc_K2_GetScalarParameterValue_ReturnValue]
+18:     EX_Context
+19:         EX_InstanceVariable [DynamicCrateMaterial]
+40:         EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->K2_GetScalarParameterValue
+49:             EX_NameConst EmissiveIntensity
+63: EX_Let
+72:     EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+81:     EX_PrimitiveCast 4
+83:         EX_LocalVariable [CallFunc_K2_GetScalarParameterValue_ReturnValue]
+92: EX_LetBool
+93:     EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+102:     EX_CallMath import /Script/Engine->KismetMathLibrary->Less_DoubleDouble
+111:         EX_LocalVariable [CallFunc_Less_DoubleDouble_A_ImplicitCast]
+120:         EX_DoubleConst 1
+130: EX_Let
+139:     EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+148:     EX_CallMath import /Script/Engine->KismetMathLibrary->Conv_BoolToDouble
+157:         EX_LocalVariable [CallFunc_Less_DoubleDouble_ReturnValue]
+167: EX_Let
+176:     EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+185:     EX_PrimitiveCast 3
+187:         EX_LocalVariable [CallFunc_Conv_BoolToDouble_ReturnValue]
+196: EX_Context
+197:     EX_InstanceVariable [DynamicCrateMaterial]
+218:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+227:         EX_NameConst EmissiveIntensity
+240:         EX_LocalVariable [CallFunc_SetScalarParameterValue_Value_ImplicitCast]
+250: EX_Return
+251:     EX_Nothing
+
+FunctionExport ToggleOpenFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_StorageCrate_Charging:338 (Function)
+
+0: EX_LetValueOnPersistentFrame [K2Node_Event_Open]
+9:     EX_LocalVariable [Open]
+18: EX_LocalFinalFunction ExecuteUbergraph_Deployed_StorageCrate_Charging
+27:     EX_IntConst 338
+33: EX_Return
+34:     EX_Nothing
+
+FunctionExport TogglePowerFX
+=== Block @ 0 ===
+    Successors: ExecuteUbergraph_Deployed_StorageCrate_Charging:646 (Function)
+
+0: EX_LocalFinalFunction ExecuteUbergraph_Deployed_StorageCrate_Charging
+9:     EX_IntConst 646
+15: EX_Return
+16:     EX_Nothing
+
+FunctionExport UpdateLight
+=== Block @ 0 ===
+    Successors: 621 (Push), 5
+
+0: EX_PushExecutionFlow 621
+
+=== Block @ 621 ===
+    Successors: 
+
+621: EX_Return
+622:     EX_Nothing
+
+=== Block @ 550 ===
+    Successors: 
+
+550: EX_Context
+551:     EX_InstanceVariable [DynamicCrateMaterial]
+572:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+581:         EX_NameConst EmissiveIntensity
+594:         EX_FloatConst 0
+600: EX_CallMath import /Script/Engine->KismetSystemLibrary->K2_ClearAndInvalidateTimerHandle
+609:     EX_Self
+610:     EX_InstanceVariable [ChargingLightBlink]
+620: EX_PopExecutionFlow
+
+=== Block @ 42 ===
+    Successors: 499 (Push), 354
+
+42: EX_Let
+51:     EX_LocalVariable [Temp_struct_Variable]
+60:     EX_StructConst import /Script/CoreUObject->LinearColor
+73:         EX_FloatConst 0
+78:         EX_FloatConst 1
+83:         EX_FloatConst 0
+88:         EX_FloatConst 1
+94: EX_Let
+103:     EX_LocalVariable [Temp_struct_Variable_1]
+112:     EX_StructConst import /Script/CoreUObject->LinearColor
+125:         EX_FloatConst 1
+130:         EX_FloatConst 0
+135:         EX_FloatConst 0
+140:         EX_FloatConst 1
+146: EX_Let
+155:     EX_LocalVariable [Temp_struct_Variable_2]
+164:     EX_StructConst import /Script/CoreUObject->LinearColor
+177:         EX_FloatConst 1
+182:         EX_FloatConst 0
+187:         EX_FloatConst 0
+192:         EX_FloatConst 1
+198: EX_Let
+207:     EX_LocalVariable [Temp_int_Variable]
+216:     EX_InstanceVariable [ChargingState]
+225: EX_Context
+226:     EX_InstanceVariable [DynamicCrateMaterial]
+247:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetVectorParameterValue
+256:         EX_NameConst EmissiveColor
+269:         EX_SwitchValue
+276:             EX_LocalVariable [Temp_int_Variable]
+269:             case 0:
+285:                 EX_IntConst 0
+294:                 EX_LocalVariable [Temp_struct_Variable_2]
+269:             case 1:
+303:                 EX_IntConst 1
+312:                 EX_LocalVariable [Temp_struct_Variable_1]
+269:             case 2:
+321:                 EX_IntConst 2
+330:                 EX_LocalVariable [Temp_struct_Variable]
+269:             default:
+339:                 EX_LocalVariable [K2Node_Select_Default]
+349: EX_PushExecutionFlow 499
+
+=== Block @ 499 ===
+    Successors: 
+
+499: EX_Context
+500:     EX_InstanceVariable [DynamicCrateMaterial]
+521:     EX_FinalFunction import /Script/Engine->MaterialInstanceDynamic->SetScalarParameterValue
+530:         EX_NameConst EmissiveIntensity
+543:         EX_FloatConst 1
+549: EX_PopExecutionFlow
+
+=== Block @ 398 ===
+    Successors: 499
+
+398: EX_Let
+407:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+416:     EX_FinalFunction import /Script/Engine->Actor->K2_GetActorLocation
+426: EX_CallMath import /Script/Engine->GameplayStatics->PlaySoundAtLocation
+435:     EX_Self
+436:     EX_ObjectConst import /Game/Audio/Environment/Containers/SC_Charging_Crate_Finished_Beep->SC_Charging_Crate_Finished_Beep
+445:     EX_LocalVariable [CallFunc_K2_GetActorLocation_ReturnValue]
+454:     EX_RotationConst 0,0,0
+479:     EX_FloatConst 1
+484:     EX_FloatConst 1
+489:     EX_FloatConst 0
+494:     EX_NoObject
+495:     EX_NoObject
+496:     EX_NoObject
+497:     EX_NoObject
+
+=== Block @ 5 ===
+    Successors: 550 (JumpFalse), 42 (JumpTrue)
+
+5: EX_LocalVirtualFunction IsPowered
+18:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+28: EX_JumpIfNot 550
+33:     EX_LocalVariable [CallFunc_IsPowered_PowerOn]
+
+=== Block @ 354 ===
+    Successors: 398 (JumpTrue)
+
+354: EX_LetBool
+355:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+364:     EX_CallMath import /Script/Engine->KismetMathLibrary->EqualEqual_IntInt
+373:         EX_InstanceVariable [ChargingState]
+382:         EX_IntConst 2
+388: EX_PopExecutionFlowIfNot
+389:     EX_LocalVariable [CallFunc_EqualEqual_IntInt_ReturnValue]
+
