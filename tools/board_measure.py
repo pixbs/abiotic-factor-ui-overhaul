@@ -51,12 +51,16 @@ function measure() {
       i, parent, tag: el.tagName.toLowerCase(), cls: el.className || undefined,
       x: num(r.left), y: num(r.top), w: num(r.width), h: num(r.height),
       bg: s.backgroundColor === "rgba(0, 0, 0, 0)" ? undefined : s.backgroundColor,
-      color: s.color, opacity: s.opacity === "1" ? undefined : s.opacity,
+      color: s.color, opacity: s.opacity === "1" ? undefined : s.opacity, font: s.fontSize + " " + s.fontWeight,
       radius: s.borderTopLeftRadius === "0px" ? undefined : s.borderTopLeftRadius,
       border: s.borderTopWidth === "0px" ? undefined : s.borderTopWidth + " " + s.borderTopStyle + " " + s.borderTopColor,
       mask: mask ? mask[1] : undefined,
       import: el.dataset.import, label: el.dataset.label, importColor: el.dataset.color,
-      note: el.dataset.note, aria: el.getAttribute("aria-label") || undefined,
+      note: el.dataset.note, ref: el.dataset.ref, aria: el.getAttribute("aria-label") || undefined,
+      title: el.getAttribute("title") || undefined, css: el.getAttribute("style") || undefined,
+      flow: [s.display, s.position, s.flexDirection, s.justifyContent, s.alignItems, s.alignSelf, s.columnGap, s.rowGap,
+             s.flexGrow, s.flexShrink, s.flexBasis, s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft,
+             s.marginTop, s.marginRight, s.marginBottom, s.marginLeft, s.overflow, s.gridTemplateColumns].join("|"),
       texts: [],
     };
     for (const n of el.childNodes) {
@@ -75,7 +79,7 @@ function measure() {
   return out;
 }
 Promise.all([...new Set([...document.fonts].map((f) => f.weight))].map((w) => document.fonts.load(w + " 16px Adventor"))).then(() => {
-  for (let k = 0; k < 12; k++) { render(); c.changed = false; c.fit(); if (!c.changed) break; }
+  for (let k = 0; k < 12 && c.fit; k++) { render(); c.changed = false; c.fit(); if (!c.changed) break; }     // boards that size themselves
   render();
   document.getElementById("out").textContent = JSON.stringify({ vals: Object.fromEntries(Object.entries(c.renderVals()).filter(([, v]) => typeof v !== "function")), fonts: [...document.fonts].map((f) => f.family + " " + f.weight + " " + f.status), elements: measure() });
   document.title = "measured";

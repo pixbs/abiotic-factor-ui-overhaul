@@ -2,7 +2,7 @@
 
     python -I tools/board_to_layout.py <measured.json> <out layout.json> [assets.json]
 
-Kept: boxes, icons, texts and item slots, with their board position in the 1920x1080 inventory canvas.
+Kept: boxes, icons, texts, item slots and noted areas (data-note), with their board position in the 1920x1080 inventory canvas.
 Dropped: the board's sample content (item pictures, counts and bars inside slots, the character picture).
 assets.json maps an icon's blob id to a game asset path; an icon without one is written with "asset": null.
 """
@@ -26,6 +26,7 @@ def main(measured, out, assets_path=None):
     slot_size = d["vals"].get("slot")
     section_of, group_of, in_slot = {}, {}, set()
     sections = [e["i"] for e in els if e["tag"] == "section"]
+    parents = {e["parent"] for e in els if e["tag"] != "br"}
     items, counts = [], {}
 
     def name(group, kind):
@@ -64,6 +65,13 @@ def main(measured, out, assets_path=None):
                               blob=e["mask"], asset=assets.get(e["mask"]), cls=[c for c in classes if c.startswith("m-")]))
         elif e.get("bg"):
             items.append(dict(box, kind="box", name=name(group, "Box"), group=group, color=rgba(e["bg"], opacity), corner=corner))
+        elif e.get("note") or e.get("ref"):               # a noted part, or one the board's script sizes (ref)
+            items.append(dict(box, kind="area", name=name(group, "Area"), group=group, note=e.get("note"), ref=e.get("ref")))
+        if not e.get("texts") and e["i"] not in parents and any(re.fullmatch(r"t-\w+", c) for c in classes):      # a text the board leaves empty
+            size, weight = e["font"].split()
+            items.append({"kind": "text", "name": name(group, "Text"), "group": group, "x": e["x"], "y": e["y"], "w": e["w"], "h": e["h"],
+                          "text": "", "px": float(size.replace("px", "")), "bold": int(weight) >= 600, "align": "start",
+                          "color": rgba(e["color"], opacity)})
         for t in e.get("texts", []):
             items.append({"kind": "text", "name": name(group, "Text"), "group": group, "x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"],
                           "text": t["text"].upper() if t.get("transform") == "uppercase" else t["text"],

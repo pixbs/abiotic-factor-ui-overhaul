@@ -1,0 +1,19 @@
+{
+  "asset_path": "/UIOverhaulf9WcN/Widgets/W_UIO_Backpack",
+  "nodes": [
+    {"id": "money", "type": "event", "owner": "/Game/Blueprints/Widgets/Inventory/W_Inventory_PlayerBackpack.W_Inventory_PlayerBackpack_C", "function": "UpdateMoneyCount", "x": 0, "y": 0},
+    {"id": "digits", "owner": "/Script/Engine.KismetStringLibrary", "function": "Conv_IntToString", "x": 260, "y": 160},
+    {"id": "amount", "owner": "/Script/Engine.KismetStringLibrary", "function": "Concat_StrStr", "args": {"A": "$"}, "x": 520, "y": 160},
+    {"id": "astext", "owner": "/Script/Engine.KismetTextLibrary", "function": "Conv_StringToText", "x": 780, "y": 160},
+    {"id": "label", "type": "var_get", "name": "MoneyText", "x": 780, "y": 300},
+    {"id": "show", "owner": "/Script/UMG.TextBlock", "function": "SetText", "x": 1080, "y": 0}
+  ],
+  "links": [
+    ["money.then", "show.execute"],
+    ["money.Money", "digits.InInt"],
+    ["digits.ReturnValue", "amount.B"],
+    ["amount.ReturnValue", "astext.InString"],
+    ["astext.ReturnValue", "show.InText"],
+    ["label.MoneyText", "show.self"]
+  ]
+}

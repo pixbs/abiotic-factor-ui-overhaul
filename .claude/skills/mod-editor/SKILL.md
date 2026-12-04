@@ -16,6 +16,7 @@ Editor: `D:\Epic Games Launcher\AbioticFactorModEditkx2ug\AbioticFactor\Binaries
 | Data rows | one `*ModRowAsset` per row under `DataTables/<table>/` (`row_name`, `row`, `override_existing_row`) |
 | Entry | per player, see below: `DataTables/DT_SkillPerks/skillperk_UIOverhaul` > `DataTables/DT_BuffDebuff/Perk_UIOverhaul` > `Blueprints/BL_UIO` > `Blueprints/A_UIO` |
 | Own widgets | `Widgets/W_UIO_Inventory` (our inventory screen), layout built by `widget()` in `mod_src/build.py`, logic in `mod_src/graphs/W_UIO_Inventory.json` |
+| Build helper | `Dev/BP_UIO_BuildHelper` (build-time only, see Before upload) |
 
 ## What the tools can do
 
@@ -106,9 +107,24 @@ Headless runs cannot open the mod: `-plugin=` and `UGCSubsystem.add_ugc_from_pat
 | Game slot size: desired 87.43 x 84, grid pitch 93.43 x 90 (redesign board: 90, pitch 96) | `get_desired_size` in Play |
 | A widget placed in the tree by script is a graph variable under its name (`var_get` without `owner`) | `Grid_Backpack`, `Hotbar` |
 | Scripted mouse input (`editor_drag`, `editor_click`) does not drive the Play window: no hover, no drag, on the game's own screen either; `get_cached_geometry` reads zero over remote execution | Play 2026-12-04 |
+| A child Widget Blueprint with its own tree is drawn instead of the parent's; inherited widget variables are filled by element name | `UWidgetBlueprintGeneratedClass::FindWidgetTreeOwningClass`, `InitializeWidgetStatic` (5.4.4) |
+| `WidgetBlueprintFactory` with `parent_class` = a game widget still makes the canvas root | trial child of `W_InventoryItemSlot` |
+| Such a child fails to compile when an element named like an inherited variable has `bIsVariable` true ("Tried to create a property Icon ... already exists"); `Image`, `ProgressBar` default to true, `TextBlock`, `Border`, panels to false | `WidgetBlueprintCompiler.cpp` variable creation; trial 2026-12-04 |
+| `bIsVariable` is not reachable from Python (not an editor property; `SystemLibrary.set_bool_property_by_name` not exposed; console `set` no effect); `Dev/BP_UIO_BuildHelper` clears it: `get_default_object(<helper class>).call_method("SetBool", args=(widget, "bIsVariable", False))` | trial child then compiled clean |
+| In Play the child's inherited variables point at its own elements of the same name, an element left out is `None`, animations are inherited; the game's `UpdateSlot_UI` called on the child changed its `Icon` and `BG` | Play 2026-12-04, trial with `BG`, `Icon`, `StackText` |
+| An engine function marked `BlueprintInternalUseOnly` is refused as a `call` node; a `raw` node of kind `K2Node_CallDataTableFunction` with the same `FunctionReference` pastes and compiles | `K2Node_CallFunction::CanPasteHere` checks only the base class; `BP_UIO_BuildHelper` |
+| A Blueprint that fails to compile makes Play end right after it starts | trial 2026-12-04 |
 | Character creation in Play: `CloseInitialPopup`, `CompleteTraitSelection` on `W_Character_Trait_Selection_C` work for the host; the client window ignored script calls, clicks and Enter | Play sessions 2026-12-04 |
 
 Not verified: a joining client's own character getting the trait and widget (its character creation could not be automated); drag and drop, tooltips and context menus of the game slots inside our screen (scripted mouse input does not reach Play).
+
+## Before upload
+
+| Check | How |
+|---|---|
+| Every element of every child widget (`W_UIO_*` with a game parent): "Is Variable" unticked when it is named like an inherited variable | open each in the Designer and look at the checkbox per element; a wrong one fails the compile |
+| `Dev/` is not in the upload | delete `Dev/BP_UIO_BuildHelper` (the build script recreates it; its graph is `mod_src/graphs/BP_UIO_BuildHelper.json`) |
+| Nothing fails to compile | test tube menu > Audit mod assets |
 
 ## Mistakes
 
