@@ -43,7 +43,10 @@ def make_item(entry, slot_type, hide_weight_bg=False, selected=False, **extra):
         raise SystemExit("sample state: unknown item row %r (not in ItemTable_Global)" % entry["item"])
     liquid = parse(row["LiquidData"]) if row.get("LiquidData") else {}
     liquid = liquid if isinstance(liquid, dict) else {}
-    it = {"row": entry["item"], "data": row, "name": _text_of(row.get("ItemName")), "icon": row.get("InventoryIcon"),
+    # UpdateSlot_UI block 364: SetupTextureVariantData(ItemChangeableStats.TextureVariantRow) -> TextureVariantStruct (DT_TextureVariants row);
+    # block 862-1077: Icon = TextureVariantStruct.IconOverride when it is a valid soft reference, else the row's InventoryIcon
+    variant = data_table("DT_TextureVariants")[entry["texture_variant"]] if entry.get("texture_variant") else {}
+    it = {"row": entry["item"], "data": row, "name": _text_of(row.get("ItemName")), "icon": variant.get("IconOverride") or row.get("InventoryIcon"),
           "stack": int(entry.get("stack", 1)),
           # ItemTable_Global.json lists only values that differ from the struct default; a missing CanLoseDurability is the default (True):
           # spear / hammer / chef hat have no entry and show a bar in the screenshots, items with an explicit False (screwdriver) do not.
@@ -113,8 +116,36 @@ def _icon_rule(r, it, e, p):
     bar = _bars_visible(it)
     # block 4131-4457: Icon.SetRenderTranslation((bar visible) ? (-1, -2.15) : (-1, 0))
     rt = "(Translation=(X=-1.000000,Y=%f),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)" % (-2.15 if bar else 0.0)
-    return dict(p, brush=swap_resource(p["brush"], it["icon"]), visibility="SELF_HIT_TEST_INVISIBLE",
+    brush = swap_resource(p["brush"], it["icon"])
+    if it.get("blueprint"):
+        brush = re.sub(r'ResourceObject="[^"]*"', 'ResourceObject="%s"' % _blueprint_icon(it["icon"]), brush)
+    return dict(p, brush=brush, visibility="SELF_HIT_TEST_INVISIBLE",
                 color_and_opacity=it.get("icon_tint") or "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)", render_transform=rt)
+
+
+def _blueprint_icon(icon):
+    """M_IconImage_Blueprint with IconImage = icon: baked by tools/material_bake.py into extracted/Renders/M_IconImage_Blueprint/<icon>.png and
+    registered in MATERIAL_BAKES under the material path + icon name."""
+    name = re.search(r"/Game/[^.'\"]+", icon).group(0).rsplit("/", 1)[-1]
+    out = os.path.join("extracted", "Renders", "M_IconImage_Blueprint", name + ".png")
+    src = texture_path(_TEX % re.search(r"/Game/[^'\"]+", icon).group(0))
+    if src and not os.path.exists(os.path.join(ROOT, out)):
+        import subprocess
+        subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "material_bake.py"), "blueprint", src, os.path.join(ROOT, out)], check=True)
+    key = "/Game/Textures/GUI/M_IconImage_Blueprint/" + name
+    MATERIAL_BAKES[key] = out
+    assumptions.add("M_IconImage_Blueprint baked without its 0.15 x TilingNoise05 term (engine texture not in the game's containers)")
+    return "/Script/Engine.MaterialInstanceConstant'%s.%s'" % (key, name)
+
+
+def _item_preview(item):
+    """CraftingImage3D draws M_3D_ItemDisplay_RT: the item's 3D_ItemDisplay_BP capture, rendered offline by tools/export/run_ue_render_item.ps1
+    into extracted/Renders/item_<row>_x4.png and registered in MATERIAL_BAKES under the material path."""
+    out = os.path.join("extracted", "Renders", "item_%s_x4.png" % item)
+    if not os.path.exists(os.path.join(ROOT, out)):
+        import subprocess
+        subprocess.run(["powershell", "-NoProfile", "-File", os.path.join(ROOT, "tools", "export", "run_ue_render_item.ps1"), "-Row", item], check=True)
+    MATERIAL_BAKES["/Game/Blueprints/Environment/Special/M_3D_ItemDisplay_RT"] = out
 
 
 def _durability_shown(it):
@@ -164,12 +195,21 @@ def _fill_rule(r, it, e, p):
     return q
 
 
+WEIGHTLESS_LIQUIDS = ("Battery", "Laser")  # Has Weightless Liquid Type (AbioticFunctionLibrary.txt): ELiquidType 7, 12 (tools/usmap_enum.py ELiquidType)
+
+
 def item_total_weight(it):
-    """AbioticFunctionLibrary.Calculate Item Weight (ui_logic/cfg/Blueprints/Libraries/AbioticFunctionLibrary.txt, function listing): ItemDefaultWeight x
-    sandbox ItemWeightMultiplier (not in the files: 1.0, the default, assumed) x CurrentStack, x 0.75 (HotbarWeightMultiplier) when InventorySlotType == 0 (hotbar).
-    The liquid part (weightless liquids, LiquidWeightMultiplier) is not added."""
-    w = it["weight"] * max(it["stack"], 1)
-    return w * 0.75 if it["slot_type"] == "hotbar" else w
+    """AbioticFunctionLibrary.Calculate Item Weight (ui_logic/cfg/Blueprints/Libraries/AbioticFunctionLibrary.txt, function listing), with
+    ItemDefaultWeight = the row's Weight and LiquidWeightMultiplier = 1 (the callers' value without LiquidWeight_Multiply stat modifiers)."""
+    w = it["weight"]  # x sandbox ItemWeightMultiplier (1)
+    max_liquid = it["max_liquid"] if it["allowed_liquids"] else 0.0
+    level, cur = it["liquid_level"] or 0, it["liquid"] or "Empty"
+    if not (level <= 0 or cur == "Empty" or cur in WEIGHTLESS_LIQUIDS) and max_liquid:
+        w += w * level / max_liquid
+    w *= it["stack"] if it["stack"] > 0 else 1
+    if max_liquid > 0 and level <= 0 and not any(l in WEIGHTLESS_LIQUIDS for l in it["allowed_liquids"]):
+        w *= 0.25  # empty liquid container
+    return w * 0.75 if it["slot_type"] == "hotbar" else w  # HotbarWeightMultiplier, InventorySlotType 0
 
 
 def _weight_bg_rule(r, it, e, p):
@@ -197,13 +237,12 @@ def _selection_rule(r, it, e, p):
 
 # ---------------------------------------------------------------- weight and money texts of the backpack header
 def _weights():
-    hot = sum(item_total_weight(make_item(e, "hotbar")) for e in STATE.get("hotbar", []))
-    row = _backpack_row()
-    reduction = float(parse(row["EquipmentData"]).get("ContainerWeightReduction", 0)) if row else 0.0
-    # ASSUMPTION (C++ Abiotic_InventoryComponent.CurrentTotalInventoryWeight is not readable): the sum of Calculate Item Weight over the slots, the backpack
-    # inventory reduced by the backpack's EquipmentData.ContainerWeightReduction.
-    bag = sum(item_total_weight(make_item(e, "backpack")) for e in STATE["backpack"]["slots"] if e) * (1.0 - reduction)
-    return hot + bag
+    # Abiotic_InventoryComponent.ComputeCurrentInventoryWeight (listing): sum of Calculate Item Weight(CharacterItemWeightModifiers(owner,
+    # InventoryItemWeight_Multiply x Weight, Radioactivity, GameplayTags), MaxLiquid, LiquidWeight_Multiply, ...). The stat modifiers come from perks and
+    # buffs and CharacterItemWeightModifiers is native: the total is save state ("inventory_weight", read from the screenshot).
+    if "inventory_weight" not in STATE:
+        raise SystemExit("sample state: inventory_weight missing (the total carried weight shown by the game)")
+    return float(STATE["inventory_weight"])
 
 
 def _weight_color(pct):
@@ -218,9 +257,11 @@ def _weight_color(pct):
 
 
 def _apply_state(state):
-    assumptions.add("Calculate Item Weight: sandbox ItemWeightMultiplier = 1 (default, not in the files); liquid weight not added")
-    assumptions.add("CurrentTotalInventoryWeight (C++): sum of item weights, backpack part x (1 - ContainerWeightReduction)")
-    assumptions.add("GetInventoryWeightPercent (C++): (hotbar + backpack weight) / MaxInventoryWeight")
+    global DISPLAY_GAMMA
+    DISPLAY_GAMMA = float(state.get("display_gamma", DISPLAY_GAMMA))
+    assumptions.add("Calculate Item Weight (slot weight background): sandbox ItemWeightMultiplier = 1 (default, not in the files); "
+                    "CharacterItemWeightModifiers (C++) and weight stat modifiers leave the weight unchanged")
+    assumptions.add("GetInventoryWeightPercent (C++): inventory_weight / MaxInventoryWeight")
     assumptions.add("ArmorDefenseValue (C++): sum of EquipmentData.ArmorBonus of the equipped items")
     # slots placed in layouts: equipment slots (W_Inventory_EquipSlots, EquipSlot_Backpack in the backpack header), hotbar slots
     for asset, fn in ((W_EQUIP, _slot_items_equip), (W_BACKPACK, _slot_items_equip), (W_HOTBAR, _slot_items_hotbar)):
@@ -237,7 +278,7 @@ def _apply_state(state):
     RUNTIME_TEXT[(_short_name(W_BACKPACK), "InventoryBackpackText")] = name.upper()
     # UpdateMoneyCount (W_Inventory_PlayerBackpack.txt): MoneyText.SetText(Format(inventory_moneycount, {0} = Money))
     RUNTIME_TEXT[(_short_name(W_BACKPACK), "MoneyText")] = loctable('LOCTABLE("%s", "inventory_moneycount")' % INV_STR).replace("{0}", str(state["player"]["money"]))
-    # UpdateWeight (ubergraph block 631-1758): WeightNumberText.SetText(Format("{0} / {1}", FFloor(hotbar + backpack weight), FFloor(MaxInventoryWeight)))
+    # UpdateWeight (ubergraph block 631-1758): WeightNumberText.SetText(Format("{0} / {1}", FFloor(inventory weight), FFloor(MaxInventoryWeight)))
     total, mx = _weights(), float(state["max_inventory_weight"])
     pct = total / mx
     RUNTIME_TEXT[(_short_name(W_BACKPACK), "WeightNumberText")] = "%d / %d" % (_math.floor(total), _math.floor(mx))
@@ -265,6 +306,22 @@ def _apply_state(state):
     armor = sum(float(parse(data_table("ItemTable_Global")[e["item"]]["EquipmentData"]).get("ArmorBonus", 0)) for e in state.get("equipment", {}).values()
                 if "EquipmentData" in data_table("ItemTable_Global")[e["item"]])
     RUNTIME_TEXT[("W_Inventory_EquipSlots", "Armor_Text")] = str(int(armor))
+    # UpdateArmorWeightValue (W_Inventory_EquipSlots.txt ubergraph 3465-6491; Get New Weight Class keeps the class without the HeavyArmor perk):
+    # Weight_Scale.SetBrushFromTexture(EquipSpeed_WeightScale_<class + 1>), Weight_Needle.SetRenderTransformAngle(-69 / -26 / 20 / 66) and
+    # PlayAnimation(WeightDroop_T<class>) (KeepState: the last key stays). The class (Abiotic_PlayerCharacter.GetArmorWeightMovementClass) compares
+    # the armor weight with ArmorWeightClasses, a native default that is in no export: it is save state ("armor_weight_class").
+    wc = state.get("armor_weight_class")
+    if wc is not None:
+        eq = load(W_EQUIP)["by_name"]
+        RUNTIME_PROPS[("W_Inventory_EquipSlots", "Weight_Scale")] = {
+            "brush": swap_resource(eq["Weight_Scale"]["props"]["brush"], "/Game/Textures/GUI/Inventory/EquipSpeed_WeightScale_%d.EquipSpeed_WeightScale_%d" % (wc + 1, wc + 1))}
+        RUNTIME_PROPS[("W_Inventory_EquipSlots", "Weight_Needle")] = {
+            "render_transform": re.sub(r"Angle=[-\d.]+", "Angle=%f" % (-69, -26, 20, 66)[wc], eq["Weight_Needle"]["props"]["render_transform"])}
+        for tr in anim_tracks(W_EQUIP, "WeightDroop_T%d" % wc):
+            if tr["prop"] == "RenderTransform" and not tr["slot"]:
+                x, y = (tr["curves"].get("Translation(%d)" % i, ([], [0.0]))[1][-1] for i in (0, 1))
+                RUNTIME_PROPS[("W_Inventory_EquipSlots", tr["widget"])] = {
+                    "render_transform": re.sub(r"Translation=\([^)]*\)", "Translation=(X=%f,Y=%f)" % (x, y), eq[tr["widget"]]["props"]["render_transform"])}
     # --- container header: ContainerNameText.SetText(TextToUpper(MainInventoryComponent.DisplayName)) (W_Inventory_Container.txt ubergraph block 3154-3235)
     if state.get("container", {}).get("display_name"):
         RUNTIME_TEXT[(_short_name(W_CONTAINER), "ContainerNameText")] = state["container"]["display_name"].upper()
@@ -296,19 +353,39 @@ def _recipe_entry(name):
     (ASSUMED: researched = the recipe is in the player's unlocked list, bench available = every required bench is in range, never crafted = not crafted before)."""
     rec = data_table("DT_Recipes")[name]
     item = row_name(rec["ItemToCreate"])
-    benches = [row_name(b) for b in (rec.get("BenchesRequired") or [])]
-    benches = [b for b in benches if b]
+    benches = _recipe_benches(rec)
     st = _craft()
+    # researched = known; a recipe in RecipesRequiringResearch_Array (CharacterProgressionComponent, read by "Update Filter Tab Research State") is an idea
     return {"recipe": name, "rec": rec, "item": item, "count": int(rec.get("CountToCreate", 1) or 1), "name": _item_name_of(item),
             "researched": name in st.get("known_recipes", []), "bench_available": all(b in st.get("benches_in_range", []) for b in benches),
-            "never_crafted": name not in st.get("crafted_before", []), "selected": name == st.get("selected_recipe")}
+            "never_crafted": name not in st.get("crafted_before", []), "selected": name == st.get("selected_recipe"),
+            "new_highlight": name in st.get("new_recipe_highlight", [])}
+
+
+def _recipe_benches(rec):
+    """Bench rows a recipe needs. DT_Recipes.json lists only values that differ from the struct default; the default BenchesRequired is the one an
+    unedited recipe variable holds: SelectedRecipe in W_Inventory_CraftingArea.defaults.t3d (ItemToCreate None, BenchesRequired Deployable_Bench_Crafting)."""
+    if "BenchesRequired" in rec:
+        rows = [row_name(b) for b in rec["BenchesRequired"] or []]
+    else:
+        m = re.search(r"BenchesRequired=\(((?:\(RowName=\"[^\"]*\"\),?)*)\)", default_value(CRAFT, "SelectedRecipe") or "")
+        rows = re.findall(r'RowName="([^"]*)"', m.group(1)) if m else []
+    return [b for b in rows if b]
+
+
+def _filter_category():
+    # FILTER_TAB's instance variable "Recipe Category" (W_Inventory_CraftingArea.class.t3d); the General tab has none
+    return (instance_values(CRAFT).get(FILTER_TAB, {}).get("Recipe Category") or "").strip('"') or None
 
 
 def _list_entries(r):
     # RefreshRecipeList (ubergraph block 1693-1809): GetAllRecipeRowNames -> SortCraftedItemArrayAlphabetically (sorted by "<ItemName text><RecipeRow>" with
     # SortStringArray) -> UpdateRecipeArray -> FilterCraftingEntries -> OutFilteredEntries ++ OutFilteredBenchEntries (Array_Append, block 3109) -> BP_SetListItems.
     # ASSUMED (C++ FilterCraftingEntries): the General tab keeps every known recipe; those whose bench is not in range are the "bench entries", listed after the rest.
-    names = [n for n in data_table("DT_Recipes") if n in _craft().get("known_recipes", [])]
+    # ASSUMED (C++ FilterCraftingEntries): a category tab keeps the entries whose Category is the tab's "Recipe Category"; ideas are listed like known recipes
+    shown = set(_craft().get("known_recipes", [])) | set(_craft().get("research_recipes", []))
+    cat = _filter_category()
+    names = [n for n, row in data_table("DT_Recipes").items() if n in shown and (cat is None or row.get("Category") == cat)]
     entries = sorted((_recipe_entry(n) for n in names), key=lambda e: (e["name"] + e["recipe"]).casefold())
     return [e for e in entries if e["bench_available"]] + [e for e in entries if not e["bench_available"]]
 
@@ -317,7 +394,8 @@ def _entry_slot_item(r, inst):
     rec = r.rec
     # OnListItemObjectSet (W_RecipeBookEntryButton.txt, ubergraph block 1610-2217): W_InventorySlot.UpdateSlot_UI({ItemDataTable = ItemToCreate}, {CurrentStack = CountToCreate});
     # the instance has RepresentationOnly = True (ui_source/.../W_RecipeBookEntryButton.class.t3d)
-    return make_item({"item": rec["item"], "stack": rec["count"]}, "recipe", representation_only=True, hide_bg=True)
+    # CheckResearchedState (block 10-200, called first): Icon.SetBrushFromMaterial(bResearched ? M_IconImage : M_IconImage_Blueprint)
+    return make_item({"item": rec["item"], "stack": rec["count"]}, "recipe", representation_only=True, hide_bg=True, blueprint=not rec["researched"])
 
 
 def _checkbox_rule(r, rec, e, p):
@@ -372,10 +450,113 @@ def _required_item(index):
     return fn
 
 
-def _required_children(r):
-    # CurrentRecipeGrid: RequiredItem_1..4 are placed in the definition; the grid draws them (see UniformGridPanel rule): created copies carry the same slot
-    kids = load(CRAFT)["kids"].get("CurrentRecipeGrid", [])
-    return [created_widget(SLOT_ASSET, k["name"], inst={}, props={"visibility": "SELF_HIT_TEST_INVISIBLE"}, slot=k["slot"]) for k in kids if k["name"].startswith("RequiredItem_")]
+def _bp_class_chain(class_path):
+    """A blueprint class and its parents up to the first C++ class, from the SuperStruct line of each class's ui_logic/cfg/<path>.dot listing."""
+    names = []
+    while class_path.startswith("/Game/"):
+        asset = class_path.split(".")[0]
+        names.append(asset.rsplit("/", 1)[-1] + "_C")
+        dot = os.path.join(ROOT, "ui_logic", "cfg", *asset[len("/Game/"):].split("/")) + ".dot"
+        if not os.path.exists(dot):
+            raise SystemExit("class hierarchy: no listing for %s" % asset)
+        m = re.search(r"SuperStruct:</FONT>(?:&nbsp;)*\s*<FONT[^>]*>import ([^<]*?)-&gt;(\w+)", read_text(dot))
+        class_path = "%s.%s" % m.groups()
+    return names + [class_path.rsplit(".", 1)[-1]]
+
+
+def _is_child_of(class_ref, cls):
+    m = re.search(r"(/Game/[^'\"]+)", class_ref or "")
+    return bool(m) and cls in _bp_class_chain(m.group(1))
+
+
+def _has_tag(tags, tag, exact):
+    # UBlueprintGameplayTagLibrary::HasTag / a query ALL( tag ): exact = the tag itself; otherwise the tag or one of its children
+    return any(t == tag or (not exact and t.startswith(tag + ".")) for t in tags)
+
+
+def _as_number(v):
+    # FText::AsNumber with the default FNumberFormattingOptions: grouping, 0-3 fractional digits
+    s = "{:,.3f}".format(v).rstrip("0").rstrip(".")
+    return s
+
+
+def _fmt(key, table="StringTable_Inventory", **args):
+    s = loctable('LOCTABLE("/Game/StringTables/%s.%s", "%s")' % (table, table, key))
+    for k, v in args.items():
+        s = s.replace("{%s}" % k, v)
+    return s
+
+
+# ItemFunctionLibrary.GetItemTypeText: checks in this order (push order of the listing), first match wins:
+# EquipmentData.EquipSlot 3..13 -> SlotTypeToDisplayText (switch on EInventorySlotType, colour 0); then the tag checks below; then GetWeaponType
+# (DamageType_Hitscan ClassIsChildOf DamageType_Blunt_C / DamageType_Sharp_C); then IsItemPlayerPet?. (tag, exact, string key, OverrideColor)
+_EQUIP_SLOT_TEXT = {"EquipmentSlot_Torso": "equipslot_chest", "EquipmentSlot_Head": "equipslot_head", "EquipmentSlot_Legs": "equipslot_legs",
+                    "EquipmentSlot_Backpack": "equipslot_backpack", "EquipmentSlot_Arms": "equipslot_arms", "EquipmentSlot_Suit": "equipslot_suit",
+                    "EquipmentSlot_Headlamp": "equipslot_headlamp", "EquipmentSlot_Trinket": "equipslot_trinket",
+                    "EquipmentSlot_Wristwatch": "equipslot_wristwatch", "EquipmentSlot_Hacker": "equipslot_hacker", "EquipmentSlot_Shield": "equipslot_shield"}
+_TYPE_TAGS = [
+    (("Item.Fish",), True, None, None),   # IsItemFish?: rare (Item.Rare) -> object_rarefish (0.302806, 0.041667, 1), else object_fish (0, 0, 0)
+    (("Item.Weapon.HeavyWeapon",), False, "object_HeavyWeapon", (1, 0.532732, 0.161475)),
+    (("Tool",), False, "object_tool", (0.015625, 1, 0.357307)),
+    (("Item.grenade",), False, "object_grenade", (0, 0, 0)),
+    (("Item.Medical", "Item.Medical.BrokenBone", "Item.Medical.Bandage"), True, "object_medical", (0.011612, 1, 0)),
+    (("Item.BookReadable",), True, "object_book", (0.973445, 0.768151, 0.361307)),
+    (("Fishing.Rod",), True, "object_fishingrod", (0.058035, 0.332133, 0.577581)),
+    (("Fishing.Bait",), False, "object_bait", (0.058035, 0.332133, 0.577581)),
+    (("Item.Weapon.ThrowingKnife",), False, "object_throwingknife", (0.864583, 0.300296, 0.187928)),
+]
+
+
+def _item_type_text(row):
+    """-> (text, OverrideColor) or None (ItemFunctionLibrary.GetItemTypeText)."""
+    slot = re.search(r"EquipSlot=(\w+)", row.get("EquipmentData") or "")
+    if slot and slot.group(1) in _EQUIP_SLOT_TEXT:
+        return _fmt(_EQUIP_SLOT_TEXT[slot.group(1)]), (0, 0, 0)
+    tags = re.findall(r'TagName="([^"]+)"', row.get("GameplayTags") or "")
+    for names, exact, key, col in _TYPE_TAGS:
+        if any(_has_tag(tags, t, exact) for t in names):
+            if key is None:
+                rare = _has_tag(tags, "Item.Rare", True)
+                return _fmt("object_rarefish" if rare else "object_fish", "StringTable_Objects"), (0.302806, 0.041667, 1) if rare else (0, 0, 0)
+            return _fmt(key, "StringTable_Objects"), col
+    dmg = re.search(r'DamageType_Hitscan="([^"]*)"', row.get("WeaponData") or "")
+    for cls, key in (("DamageType_Blunt_C", "object_BluntWeapon"), ("DamageType_Sharp_C", "object_SharpWeapon")):
+        if dmg and _is_child_of(dmg.group(1), cls):
+            return _fmt(key, "StringTable_Objects"), (1, 0.532732, 0.161475)
+    if _has_tag(tags, "Item.Pet", True):
+        return _fmt("object_playerpet", "StringTable_Objects"), (0.233161, 0.085516, 0.577581)
+    return None
+
+
+def _item_details(row):
+    """CurrentItem_Details text: UpdateCurrentlySelectedItemInfo appends "\\n" + one line per stat, in its push order (blocks 5510, 6423, 7107, 7549, 11258)."""
+    out = ""
+    num = lambda k, s: float(re.search(k + r"=([-\d.]+)", s).group(1)) if re.search(k + r"=([-\d.]+)", s or "") else 0.0
+    if str(row.get("IsWeapon")) == "True":
+        # Round(WeaponData.DamagePerHit) -> itemtooltip_damage {0}, {bonus} = empty text
+        out += "\n" + _fmt("itemtooltip_damage", **{"0": str(int(_math.floor(num("DamagePerHit", row.get("WeaponData")) + 0.5))), "bonus": ""})
+    armor = int(num("ArmorBonus", row.get("EquipmentData")))
+    if armor > 0:
+        out += "\n" + _fmt("itemtooltip_armor", **{"0": str(armor)})
+    cook = row.get("CookableData") or ""
+    if "CanBeCooked=True" in cook:
+        out += "\n" + _fmt("itemtooltip_bakingrequirement" if "RequiresBaking=True" in cook else "itemtooltip_cookprogress_0")
+    # block 7549: GetCorrectConsumeItemData Valid -> hunger / thirst / radiation lines (UISetupConsumableStatsDisplay), then the set-bonus step
+    # (block 9704-9845) appends "\n" before testing for a set bonus, then buffs (VBOX_Buffs). Lines, set bonuses and buffs are not handled: stop.
+    eq = row.get("EquipmentData") or ""
+    if row.get("ConsumableData") or re.search(r'SetBonus=\(RowName="[^"]', eq) or re.search(r"BuffsWhileEquipped=\(", eq):
+        raise SystemExit("sample state: item details with consumable stats, set bonus or buffs are not handled")
+    assumptions.add("GetCorrectConsumeItemData is Valid for every named item (its block 3616 is missing from the listing; the game's Makeshift Backpack "
+                    "details show the set-bonus step's line break)")
+    out += "\n"
+    weight = float(row.get("Weight", 0) or 0)
+    if weight > 0:
+        out += "\n" + _fmt("itemtooltip_weight", **{"0": _as_number(weight)})
+    return out
+
+
+def _lin(c):
+    return "(R=%g,G=%g,B=%g,A=1.000000)" % tuple(c)
 
 
 def _apply_crafting(state):
@@ -389,14 +570,26 @@ def _apply_crafting(state):
     REC_ELEMENT_RULES[("W_RecipeBookEntryButton", "Icon_NeverCrafted")] = _never_crafted_rule
     # the recipe list shown instead of the empty-list message / old scroll box: RefreshRecipeList (block 2026) activates RecipeList_Grid when entries exist
     SWITCH_INDEX["WidgetSwitcher_EmptyList"] = 0
+    global FILTER_TAB
+    FILTER_TAB = st.get("filter_tab", FILTER_TAB)   # ChangeRecipeFilterTab(Tab) -> UncheckAllOtherFilterTabs(Tab)
+    REC_ELEMENT_RULES[("W_RecipeBookEntryButton", "NewItemHighlight")] = _new_highlight_rule
+    # UpdateUnpinButtonVisibility(Show) (ubergraph block 12646): Button_UnpinRecipe Visible (0) / Collapsed (1); the HUD calls it on PinnedRecipeUpdate
+    if st.get("has_pinned_recipes"):
+        assumptions.add("UpdateUnpinButtonVisibility: Show = the player has pinned recipes (W_PlayerHUD_Main, PinnedRecipeUpdate)")
+        RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", "Button_UnpinRecipe")] = "VISIBLE"
     if st.get("selected_recipe"):
+        # selecting a recipe or an idea (ubergraph block 15330, offset 15341): UpdateCurrentlySelectedItemInfo -> 3DItemDisplayActor.Set3DPreviewMesh
+        _item_preview(_recipe_entry(st["selected_recipe"])["item"])
+    if st.get("selected_recipe") and not _recipe_entry(st["selected_recipe"])["researched"]:
+        _apply_research(_recipe_entry(st["selected_recipe"]))
+    elif st.get("selected_recipe"):
         rec = _recipe_entry(st["selected_recipe"])
         # UpdateCurrentlySelectedItemInfo (block 618-854): SetRecipeItemName(ItemName, CountToCreate) -> CurrentItemName_text "{itemname} (x{count})" for count > 1;
         # CurrentItemDescription_text.SetText(ItemDescription); CurrentItemFlavor_text collapsed
         row = data_table("ItemTable_Global")[rec["item"]]
         RUNTIME_TEXT[("W_Inventory_CraftingArea", "CurrentItemName_text")] = "%s (x%d)" % (rec["name"], rec["count"]) if rec["count"] > 1 else rec["name"]
         RUNTIME_TEXT[("W_Inventory_CraftingArea", "CurrentItemDescription_text")] = _text_of(row.get("ItemDescription"))
-        # UpdateSelectedRecipeItem (block 2411-2753): the buttons and the ingredient grid are shown (the 3D preview is a render target: not drawable)
+        # UpdateSelectedRecipeItem (block 2411-2753): the buttons, the ingredient grid and the 3D preview are shown
         for n in ("CraftingImage3D", "CurrentRecipeGrid"):
             RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", n)] = "SELF_HIT_TEST_INVISIBLE"
         for n in ("Button_CraftItem", "Button_ShareRecipe", "Checkbox_AddToFavorites", "Button_PinRecipe", "Button_CraftQueue_Left", "Button_CraftQueue_Right",
@@ -404,13 +597,150 @@ def _apply_crafting(state):
             RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", n)] = "VISIBLE"
         for n in ("CurrentItemDescription_text", "CurrentItemName_text"):
             RUNTIME_VISIBILITY.pop(("W_Inventory_CraftingArea", n), None)
-        RUNTIME_CHILDREN[("W_Inventory_CraftingArea", "CurrentRecipeGrid")] = _required_children
+        # CurrentRecipeGrid keeps the RequiredItem_1..4 its definition places (with their instance variables, e.g. SlotTheme=Blue)
+        UNIFORM_STATIC.add(("W_Inventory_CraftingArea", "CurrentRecipeGrid"))
         for i in range(4):
             SLOT_ITEMS[("W_Inventory_CraftingArea", "RequiredItem_%d" % (i + 1))] = _required_item(i)
+        # block 1102-1799: GetItemTypeText -> CurrentItem_SlotType text, Visible, colour = OverrideColor unless its RGB is 0 (then 0.215861, 0.456411, 0.450786)
+        typ = _item_type_text(row)
+        if typ:
+            col = typ[1] if any(typ[1]) else (0.215861, 0.456411, 0.450786)
+            RUNTIME_TEXT[("W_Inventory_CraftingArea", "CurrentItem_SlotType")] = typ[0]
+            RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", "CurrentItem_SlotType")] = "VISIBLE"
+            RUNTIME_PROPS[("W_Inventory_CraftingArea", "CurrentItem_SlotType")] = {"color_and_opacity": "(SpecifiedColor=%s,ColorUseRule=UseColor_Specified)" % _lin(col)}
+        else:
+            RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", "CurrentItem_SlotType")] = "COLLAPSED"
+        RUNTIME_TEXT[("W_Inventory_CraftingArea", "CurrentItem_Details")] = _item_details(row)
+        # UpdateSelectedRecipeItem (offsets 3049-3703): NearbyItem_Amount SelfHitTestInvisible when the player holds ItemToCreate, else Collapsed;
+        # text crafting_currentitemamount {0} = CountFound
+        held = _craft_counts().get(rec["item"], 0)
+        RUNTIME_VISIBILITY[("W_Inventory_CraftingArea", "NearbyItem_Amount")] = "SELF_HIT_TEST_INVISIBLE" if held else "COLLAPSED"
+        if held:
+            assumptions.add("DoesInventoryContainItem (C++): CountFound = every stack of the item the player carries")
+            RUNTIME_TEXT[("W_Inventory_CraftingArea", "NearbyItem_Amount")] = _fmt("crafting_currentitemamount", **{"0": "{:,}".format(held)})
+        # Get Possible Quantity Can be Crafted (AbioticFunctionLibrary): 0 when an ingredient is short, else min(found / needed); MaxCraftQueueCount = min(that, 10)
+        # (block 14531). UpdateSelectedRecipeItem's Success = every ingredient found -> ChangeCraftingButtonStatus(Success, ...).
+        if [b for b in (rec["rec"].get("BenchesRequired") or []) if row_name(b)]:
+            raise SystemExit("sample state: recipes that need a bench (RequiresBenchWarning, BenchIsMissing) are not handled")
+        have = _craft_counts()
+        needs = [(m.group(1), int(m.group(2))) for m in (re.search(r'RowName="([^"]*)"\),Count=(\d+)', x) for x in rec["rec"]["RecipeItems"])]
+        allowed = all(have.get(n, 0) >= c for n, c in needs)
+        max_count = min(min(have.get(n, 0) // c for n, c in needs) if allowed else 0, 10)
+        # ChangeCraftingButtonStatus (ubergraph block 6789-7749): Button_CraftItem background and CraftingButtonText colour by Allowed to Craft;
+        # text = crafting_craftcount {1} = CraftQueueCount (SetCraftQueueCount(1) on selection, block 15250)
+        RUNTIME_PROPS[("W_Inventory_CraftingArea", "Button_CraftItem")] = {
+            "background_color": _lin((0.979167, 0.947995, 0.234592) if allowed else (0.428691, 0.127438, 0.147027))}
+        RUNTIME_PROPS[("W_Inventory_CraftingArea", "CraftingButtonText")] = {
+            "color_and_opacity": "(SpecifiedColor=%s,ColorUseRule=UseColor_Specified)" % _lin((1, 1, 1) if allowed else (0.072272, 0, 0))}
+        RUNTIME_TEXT[("W_Inventory_CraftingArea", "CraftingButtonText")] = _fmt("crafting_craftcount", **{"1": "1"})
+        # SetCraftQueueCount(1): Right / RightMax red when count >= MaxCraftQueueCount, Left / LeftMin red when count == 1, else blue
+        red, blue = (0.23074, 0.068478, 0.078187), (0.076185, 0.181164, 1)
+        for n, is_red in (("Button_CraftQueue_Right", 1 >= max_count), ("Button_CraftQueue_RightMax", 1 >= max_count),
+                          ("Button_CraftQueue_Left", True), ("Button_CraftQueue_LeftMin", True)):
+            RUNTIME_PROPS[("W_Inventory_CraftingArea", n)] = {"background_color": _lin(red if is_red else blue)}
 
 
 if _FILLED_CORE:
     STATE_HOOKS.append(_apply_crafting)
+
+
+def _new_highlight_rule(r, rec, e, p):
+    # CheckRecipeHighlight (W_RecipeBookEntryButton.txt): NewItemHighlight SelfHitTestInvisible when bNewRecipeHighlight, else Collapsed.
+    # Its brush is the animated material M_icon_selected_glow (as SelectionHighlight's): not drawn.
+    if rec["new_highlight"] or rec["selected"]:
+        assumptions.add("NewItemHighlight / SelectionHighlight not drawn: animated material M_icon_selected_glow")
+    return dict(p, visibility="SELF_HIT_TEST_INVISIBLE" if rec["new_highlight"] else "COLLAPSED")
+
+
+# ---------------------------------------------------------------- research ("IDEA") screen: W_Research_RecipeGuesser in WidgetSwitcher_CraftingMain
+GUESSER = "/Game/Blueprints/Widgets/Inventory/W_Research_RecipeGuesser"
+DRAGGABLE = "/Game/Blueprints/Widgets/Inventory/W_Research_RG_DraggableItem"
+
+
+def _research_material(item):
+    """GetMaterialFromTagContainer (W_Research_RecipeGuesser.txt): the first DT_ItemResearchFrames row whose GameplayTag is one of the item's tags
+    (MatchesAnyTags, exact) -> RightChop(tag name, 14); no match -> SetupNewMinigame uses "metal" (offsets 3999 / 5700)."""
+    tags = re.findall(r'TagName="([^"]+)"', data_table("ItemTable_Global")[item].get("GameplayTags") or "")
+    for frow in data_table("DT_ItemResearchFrames").values():
+        t = re.search(r'TagName="([^"]+)"', frow["GameplayTag"]).group(1)
+        if t in tags:
+            return t[14:]
+    return "metal"
+
+
+def _research_frame(material):
+    # GetDataTableRowFromName(DT_ItemResearchFrames, material).IconFrame (row names compare as FName: case-insensitive)
+    for n, frow in data_table("DT_ItemResearchFrames").items():
+        if n.lower() == material.lower():
+            return frow["IconFrame"]
+    raise SystemExit("research: no DT_ItemResearchFrames row %r" % material)
+
+
+def _research_items(rec):
+    """SetupNewMinigame: RecipeItems = the recipe's items (a substitute group -> its ItemsOfType[0]); FakeItems = ResearchData.FakeItems."""
+    items = []
+    for x in rec["rec"]["RecipeItems"]:
+        m = re.search(r'Table=(\w+),RowName="([^"]*)"', x)
+        if m.group(1) != "GlobalItem":
+            raise SystemExit("research: recipe item from %s (substitute groups) is not handled" % m.group(1))
+        items.append(m.group(2))
+    fakes = re.findall(r'RowName="([^"]*)"', re.search(r"FakeItems=\((.*)\)\)?$", rec["rec"].get("ResearchData", "")).group(1))
+    return items, fakes
+
+
+def _apply_research(rec):
+    st = _craft()
+    items, fakes = _research_items(rec)
+    row = data_table("ItemTable_Global")[rec["item"]]
+    # selecting an idea (ubergraph block 15330-15717): WidgetSwitcher_CraftingMain.SetActiveWidget(W_Research_RecipeGuesser) -> SetupNewMinigame(RecipeRow)
+    SWITCH_INDEX["WidgetSwitcher_CraftingMain"] = 1
+    # SetupNewMinigame offsets 438-2301: SchematicTitle = Format(crafting_research_ideatitle, {item} ItemName, {rstrip} / {istrip} = "<RECIPE_STRIPPED>" /
+    # "<ITEM_STRIPPED>" when CanReleaseGroupBeStripped, else ""); colour (1, 0, 0.85691) when either is stripped, else DefaultTitleColor
+    assumptions.add("CanReleaseGroupBeStripped (C++) is false for the selected idea's recipe and item")
+    RUNTIME_TEXT[("W_Research_RecipeGuesser", "SchematicTitle")] = _fmt("crafting_research_ideatitle", item=_text_of(row.get("ItemName")), rstrip="", istrip="")
+    RUNTIME_PROPS[("W_Research_RecipeGuesser", "SchematicTitle")] = {
+        "color_and_opacity": "(SpecifiedColor=%s,ColorUseRule=UseColor_Specified)" % default_value(GUESSER, "DefaultTitleColor")}
+    # Construct (block 2292-2604): IsReleaseMode or IsDemoMode -> the debug buttons Hidden (the shipped game is a release build)
+    for n in ("Button_Debug_Skip", "Button_Debug_MicroscopeTest"):
+        RUNTIME_VISIBILITY[("W_Research_RecipeGuesser", n)] = "HIDDEN"
+    # ResetBrainButton: Button_Research.SetBackgroundColor(1, 1, 1, 1); CheckIfCanThink: SetIsEnabled(every slot filled) = false
+    RUNTIME_PROPS[("W_Research_RecipeGuesser", "Button_Research")] = {"background_color": _lin((1, 1, 1)), "is_enabled": False}
+    # ItemGrid: ClearChildren; CombinedItemArray = RecipeItems ++ FakeItems -> Array_Shuffle (random: the order is sample state) -> one
+    # W_Research_RG_DraggableItem per item (ItemMaterialRow, ItemRowName), AddChildToUniformGrid(row, column), a new row when column + 1 > 8
+    order = st.get("research_shuffle") or items + fakes
+    if sorted(order) != sorted(items + fakes):
+        raise SystemExit("sample state: research_shuffle is not a permutation of the recipe and fake items")
+    assumptions.add("Array_Shuffle (random): the potential recipe items are in the sample state's research_shuffle order")
+    RUNTIME_CHILDREN[("W_Research_RecipeGuesser", "ItemGrid")] = lambda r: [
+        created_widget(DRAGGABLE, "Draggable_%d" % i, inst={"ItemRowName": it, "ItemMaterialRow": _research_material(it)},
+                       slot={"row": i // 9, "column": i % 9, "horizontal_alignment": "H_ALIGN_LEFT", "vertical_alignment": "V_ALIGN_TOP"})
+        for i, it in enumerate(order)]
+    INSTANCE_RULES["W_Research_RG_DraggableItem"] = _draggable_rule
+    # SlotArray = ReceivingSlot0..3 (Construct); SlotArray[i].MaterialRow = material of RecipeItems[i]; UpdateReceivingSlotsVisibility(false):
+    # slot i Hidden when i > last recipe index, else Visible; ItemIcon Hidden; Async_LoadMaterialFrame(IconFrame) -> Trim.SetBrushFromTexture(frame, false)
+    for i in range(4):
+        RUNTIME_VISIBILITY[("W_Research_RecipeGuesser", "ReceivingSlot%d" % i)] = "HIDDEN" if i >= len(items) else "VISIBLE"
+        if i < len(items):
+            RUNTIME_INST[("W_Research_RecipeGuesser", "ReceivingSlot%d" % i)] = (lambda mat: lambda r: {"MaterialRow": mat})(_research_material(items[i]))
+    INSTANCE_RULES["W_Research_RG_ReceivingSlot"] = _receiving_slot_rule
+
+
+def _draggable_rule(r, inst, e, p):
+    """W_Research_RG_DraggableItem ubergraph (Construct): ItemIcon material IconImage = the row's InventoryIcon (M_IconImage, Blueprint off: the picture);
+    DT_ItemResearchFrames[ItemMaterialRow].IconFrame -> ClickDragBorder.SetBrushFromTexture (block 1019)."""
+    if e["name"] == "ItemIcon":
+        icon = data_table("ItemTable_Global")[inst["ItemRowName"]]["InventoryIcon"]
+        return dict(p, brush=swap_resource(p["brush"], re.search(r"/Game/[^'\"]+", icon).group(0)))
+    if e["name"] == "ClickDragBorder":
+        # UBorder::SetBrushFromTexture: Background.SetResourceObject(texture) (bMatchSize false: size kept)
+        return dict(p, background=swap_resource(p["background"], _research_frame(inst["ItemMaterialRow"])))
+    return p
+
+
+def _receiving_slot_rule(r, inst, e, p):
+    if e["name"] == "Trim" and inst.get("MaterialRow"):
+        return dict(p, brush=swap_resource(p["brush"], _research_frame(inst["MaterialRow"])))
+    return p
 
 
 # ---------------------------------------------------------------- journal (W_Player_Journal_Main)

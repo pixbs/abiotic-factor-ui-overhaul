@@ -92,6 +92,8 @@ GRID_SLOTS = {"W_BackpackGrid": 30, "W_InventoryGrid": 30}
 # Filled-in states (--state FILE): the save-game state, and how rule files turn it into pictures (see tools/rules/filled.py).
 STATE = None            # the sample state (tools/sample_state.json) given with --state; None = the empty / fresh state
 STATE_HOOKS = []        # functions(state) called once after --state is read: rule files fill RUNTIME_* tables / the tables below from it
+DISPLAY_GAMMA = 2.2     # GEngine DisplayGamma = the player's Video.Gamma setting (DT_VideoSettings row Gamma, default 2.2; console "Gamma <v>",
+                        # Abiotic_GameInstance.GammaCallback); a state may set it
 SLOT_ITEMS = {}         # (owner widget short name, element name) -> fn(renderer, inst) -> item dict | None : the item of a W_InventoryItemSlot placed in a layout
 GRID_ITEMS = {}         # (owner widget short name, grid element name) -> fn(renderer) -> [item dict | None, ...] : W_InventoryGrid.RefreshGrid creates one
                         # slot per entry of MainInventoryComponent.CurrentInventory, so the list length is the slot count
@@ -279,6 +281,8 @@ def default_value(asset, key):
 needed = {}      # local path -> kind
 missing = set()  # resources that cannot be drawn (materials, unknown textures)
 assumptions = set()   # rules that depend on game code we could not read (native C++): listed in <out>.needed.json
+live_bundles = {}     # MATERIAL_LIVE bundle local path -> its address, for the page's <head>
+live_canvases = []    # MATERIAL_LIVE canvases of this page, in order: each gets its own ref (live3d.c<i>)
 
 
 # ---------------------------------------------------------------- game data that code reads at runtime
@@ -797,12 +801,13 @@ def text_em_width(file_name, text):
 
 def text_fit(self, out, e):
     """Measures the rendering `out` of a TextBlock (e): (out, number of lines, widest line in em) or None when it cannot be measured. A text that wraps at WrapTextAt
-    (auto_wrap_text) is first broken into lines at its natural size (greedy at spaces, like FTextLayout) and `out` then carries those line breaks (white-space: pre)."""
+    (auto_wrap_text) is first broken into lines at its natural size (greedy at spaces, like FTextLayout, each line break starting a new paragraph) and `out`
+    then carries those line breaks (white-space: pre)."""
     import html as _html
     fam, wt, sl = (re.search(r"font-family: '([^']+)'", out), re.search(r"font-weight: (\d+)", out), re.search(r"font-style: (\w+)", out))
     body = re.search(r'>(?:<span style="display: block[^"]*">)?([^<]*)(?:</span>)?</div>\s*$', out)
     fonts = getattr(self, "fonts_used", {})
-    if not (fam and wt and sl and body and (fam.group(1), int(wt.group(1)), sl.group(1)) in fonts) or "\n" in body.group(1):
+    if not (fam and wt and sl and body and (fam.group(1), int(wt.group(1)), sl.group(1)) in fonts):
         return None
     try:
         ff = fonts[(fam.group(1), int(wt.group(1)), sl.group(1))]
@@ -810,17 +815,19 @@ def text_fit(self, out, e):
         mspan = re.search(r'<span style="display: block; max-width: ([\d.]+)px', out)   # the renderer's wrapped text: a block with max-width = WrapTextAt
         wrap_at = float(mspan.group(1)) if mspan else 0.0
         fpx = re.search(r"font-size: ([\d.]+)px", out)
-        lines = [text]
+        lines = text.split("\n")
         if wrap_at >= 1 and fpx:
-            limit, cur, lines = wrap_at / float(fpx.group(1)), "", []
-            for word in text.split(" "):
-                cand = (cur + " " + word) if cur else word
-                if cur and text_em_width(ff, cand) > limit:
-                    lines.append(cur)
-                    cur = word
-                else:
-                    cur = cand
-            lines.append(cur)
+            limit, lines = wrap_at / float(fpx.group(1)), []
+            for para in text.split("\n"):
+                cur = ""
+                for word in para.split(" "):
+                    cand = (cur + " " + word) if cur else word
+                    if cur and text_em_width(ff, cand) > limit:
+                        lines.append(cur)
+                        cur = word
+                    else:
+                        cur = cand
+                lines.append(cur)
             out = re.sub(r'<span style="display: block[^"]*">[^<]*</span>', _html.escape("\n".join(lines), quote=False).replace("{", "&#123;").replace("}", "&#125;"), out, count=1)
             out = out.replace("white-space: pre-wrap", "white-space: pre", 1)
         return out, len(lines), max(text_em_width(ff, ln) for ln in lines)
@@ -838,6 +845,7 @@ EXTRA_ROOTS = []    # [(widget asset, {css placement})]: more widgets drawn on t
 PLACE = []          # --place L,T,W,H: the root widget is drawn at that rectangle of the artboard (where its parent places it in the game) instead of filling it
 SCREEN_MODES = {}   # widget asset -> fn(mode name) -> state text. Rule files register how one MODE of a screen is derived from the game's code
                     # (it fills RUNTIME_VISIBILITY / RUNTIME_PROPS / RUNTIME_TEXT / SWITCH_INDEX / NAV_ACTIVE); chosen with --mode NAME
+FILTER_TAB = "W_Tab_General"   # checked W_RecipeFilterTab: Construct -> ChangeFilter(False, W_Tab_General); rule files set the tab a state selects
 NAV_ACTIVE = None   # name of the checked nav bar tab ("" = none) when a mode decides it (UncheckAllTabs); None = follow --switch WS_Primary
 PANES = set()       # WidgetSwitcher names drawn with ALL their tab children, the visible one chosen by the nav bar's radio buttons (--panes NAME)
 # Which nav-bar tab belongs to which WS_Primary child (DESIGN_GENERATOR.md: 0 backpack, 1 health, 2 crafting, 3 journal, 4 skills) and the icon
@@ -1030,11 +1038,22 @@ class Assets:
     """Maps a local texture / font file to the address the page uses.
     Normal mode: addresses of files uploaded to the canvas (assets.json).
     Local mode (--local DIR): files are copied to DIR/a/ and addressed relatively, for checking
-    a screen in a browser before anything is uploaded."""
+    a screen in a browser before anything is uploaded. Only DIR/index.html keeps those addresses:
+    <out>.dc.html is the page that gets published, so canvas() puts the uploaded addresses back."""
 
     def __init__(self, mapping, local_dir=None):
-        self.map = mapping
+        self.map = {self.key(k): v for k, v in mapping.items()}
         self.local_dir = local_dir
+        self.uploaded = {}   # local mode: relative address -> address of the uploaded file
+
+    @staticmethod
+    def key(local):
+        """Table key of a local path: the same file however its path is spelled (slashes, case)."""
+        return os.path.normcase(os.path.normpath(local))
+
+    def canvas(self, page):
+        """The page with every local-mode address replaced by the uploaded file's address (a file not uploaded yet keeps its local address)."""
+        return re.sub(r"(url\(|src=\")(a/[0-9a-f]{16}\.\w+)", lambda m: m.group(1) + self.uploaded.get(m.group(2), m.group(2)), page)
 
     def url(self, local, kind):
         needed[local] = kind
@@ -1047,8 +1066,10 @@ class Assets:
             if not os.path.exists(target):
                 os.makedirs(os.path.dirname(target), exist_ok=True)
                 shutil.copy(local, target)
+            if self.key(local) in self.map:
+                self.uploaded["a/" + name] = self.map[self.key(local)]
             return "a/" + name
-        return self.map.get(local)
+        return self.map.get(self.key(local))
 
 
 def css(d):
@@ -1064,11 +1085,48 @@ def esc(text):
 
 
 # ---------------------------------------------------------------- brushes
+# Material brushes whose output was rendered offline: material path -> picture (repo-relative), drawn like a texture.
+MATERIAL_BAKES = {
+    # render target of the player's CharacterPane_RenderTarget capture, alpha already un-inverted: tools/export/run_ue_render_pane.ps1
+    "/Game/Blueprints/Characters/InventoryCharacterPane_Mat": "extracted/Renders/player_pane_x4.png",
+}
+
+
+# Material brushes redrawn live in the browser: material path -> (key the bundle registers in window.AbfLive3D, bundle).
+# The bundle (tools/viewer/build_pane3d.mjs) is loaded in the page's <head>; the brush becomes a <canvas data-live3d="key"> that the
+# page logic hands to window.AbfLive3D[key] (see page()). Wins over MATERIAL_BAKES.
+MATERIAL_LIVE = {
+    "/Game/Blueprints/Characters/InventoryCharacterPane_Mat": ("InventoryCharacterPane_Mat", "extracted/Player3D/pane3d.js"),
+}
+
+
+def live_layer(resource, white, alpha, assets):
+    """(style, layers) drawing a MATERIAL_LIVE material brush, or None when the resource is not one."""
+    m = re.match(r"/Script/Engine\.(\w+)'(/Game/[^.']+)", str(resource))
+    live = MATERIAL_LIVE.get(m.group(2)) if m and m.group(1) != "Texture2D" else None
+    if not live:
+        return None
+    key, bundle = live
+    local = os.path.join(ROOT, bundle)
+    if not os.path.exists(local):   # bundle not built: MATERIAL_BAKES draws it, if any
+        return None
+    if not white:   # a tinted live brush would need the tint on the drawing: not handled
+        missing.add(str(resource) + " (tinted live material)")
+        return None
+    live_bundles[local] = assets.url(local, "script")
+    canvas = {"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "opacity": "%.3g" % alpha if alpha < 1 else None}
+    live_canvases.append(key)
+    return {}, ['<canvas data-live3d="%s" ref="{{ live3d.c%d }}" style="%s"></canvas>' % (key, len(live_canvases) - 1, css(canvas))]
+
+
 def texture_path(resource):
     m = re.match(r"/Script/Engine\.(\w+)'(/Game/[^.']+)", str(resource))
     if not m:
         return None
     if m.group(1) != "Texture2D":
+        baked = MATERIAL_BAKES.get(m.group(2))
+        if baked and os.path.exists(os.path.join(ROOT, baked)):
+            return os.path.join(ROOT, baked)
         missing.add(str(resource))
         return None
     local = os.path.join(TEX, m.group(2)[len("/Game/"):].replace("/", os.sep) + ".png")
@@ -1110,6 +1168,9 @@ def brush_layers(brush, mul, assets):
     # (health / stamina / bleed-out / gadget / durability) name it as ResourceObject; a brush that holds a UObject is drawn with that texture, the
     # ResourceName (ProgressBar_Fill.png) is only looked up when it has none (SlateRHIResourceManager.cpp:649-690 GetShaderResource: `!HasUObject()` ->
     # ResourceMap by name, else the object's texture). On a white texture a Box brush is a plain colour quad as well.
+    live = live_layer(resource, white, alpha, assets) if resource else None
+    if live:
+        return live[0], live[1], natural
     white_square = bool(resource and ("WhiteSquareTexture" in str(resource) or "T_EV_BlankWhite_01" in str(resource)))
     if white_square:
         resource = None  # the engine's 1x1 white texture: a plain colour quad
@@ -1326,6 +1387,116 @@ def desired(asset, e, depth=0):
         # canvas a size is it unknown as a whole (W_ButtonPromptHelper_Entry: one auto-sized box that code fills) -> None, the content decides.
         return None if unknown and not w and not h else (w, h)
     return None
+
+
+def content_desired(r, asset, e, depth=0):
+    """Slate desired size of the subtree `e` as drawn by Renderer `r` (same property rules, instance values and code-created children), for
+    SScaleBox (NormalizedContentDesiredSize = the child's unscaled desired size). Hidden still takes space, Collapsed does not. None = not known here."""
+    short, p = asset.rsplit("/", 1)[-1], e["props"]
+    if depth > 30:
+        return None
+    if (short, e["name"]) in RUNTIME_PROPS:
+        p = dict(p, **RUNTIME_PROPS[(short, e["name"])])
+    if r.ctx and (r.ctx + (e["name"],)) in NESTED_PROPS:
+        p = dict(p, **NESTED_PROPS[r.ctx + (e["name"],)])
+    if r.inst is not None and short in INSTANCE_RULES:
+        p = INSTANCE_RULES[short](r, r.inst, e, p)
+    if (p.get("runtime_visibility") or RUNTIME_VISIBILITY.get((short, e["name"]), p.get("visibility", "VISIBLE"))) == "COLLAPSED":
+        return (0.0, 0.0)
+    cls, d = e["class"], load(asset)
+    kids = d["kids"].get(e["name"], [])
+    if (short, e["name"]) in RUNTIME_CHILDREN:
+        kids = kids + RUNTIME_CHILDREN[(short, e["name"])](r)
+
+    def margin(text):
+        m = parse(text or "()")
+        m = m if isinstance(m, dict) else {}
+        return m.get("Left", 0) + m.get("Right", 0), m.get("Top", 0) + m.get("Bottom", 0)
+
+    def sizes():
+        out = []
+        for k in kids:
+            s = content_desired(r, asset, k, depth + 1)
+            if s is None or s[0] is None or s[1] is None:
+                return None
+            mx, my = margin(k.get("slot", {}).get("padding"))
+            out.append((k, s[0], s[1], mx, my))
+        return out
+
+    cp = e["class_path"].rsplit(".", 1)[0]
+    if cp in INDEX:   # nested widget: its root, with this instance's variables (as Renderer.render sets them), plus UserWidget.Padding
+        sub, child_defaults = load(cp), {}
+        if sub.get("inherited") and not rules_of_own(cp.rsplit("/", 1)[-1]):
+            child_defaults, cp = class_defaults(cp), sub["inherited"]
+            sub = load(cp)
+        if not sub["roots"]:
+            return None
+        inst = dict(child_defaults, **(dict(e["inst"]) if "inst" in e else instance_values(asset).get(e["name"], {})))
+        if (short, e["name"]) in RUNTIME_INST:
+            inst = dict(inst, **RUNTIME_INST[(short, e["name"])](r))
+        saved, (r.inst, r.ctx) = (r.inst, r.ctx), (inst, (short, e["name"]))
+        try:
+            s = content_desired(r, cp, sub["by_name"][sub["roots"][0]], depth + 1)
+        finally:
+            r.inst, r.ctx = saved
+        mx, my = margin(p.get("padding"))
+        return None if s is None or s[0] is None or s[1] is None else (s[0] + mx, s[1] + my)
+    if cls == "TextBlock":
+        # the text as the renderer draws it (font metrics line height, widest line): text_fit; rendering here must leave no ids or rules behind
+        uid, nrules = r.uid, len(r.rules)
+        out = r.render(asset, e, {"flex": "0 0 auto"}, depth=depth + 1)
+        r.uid, r.rules[:] = uid, r.rules[:nrules]
+        fit = text_fit(r, out, e) if out else None
+        fpx, lh = re.search(r"font-size: ([\d.]+)px", out or ""), re.search(r"line-height: ([\d.]+)", out or "")
+        return (fit[2] * float(fpx.group(1)), fit[1] * float(fpx.group(1)) * float(lh.group(1))) if fit and fpx and lh else None
+    if cls == "ProgressBar":   # SProgressBar::ComputeDesiredSize (Slate/Private/Widgets/Notifications/SProgressBar.cpp:499) = MarqueeImage.ImageSize
+        ws = parse(p.get("widget_style", "()"))
+        mq = ws.get("MarqueeImage", {}) if isinstance(ws, dict) else {}
+        s = mq.get("ImageSize", {}) if isinstance(mq, dict) else {}
+        return (s.get("X", 0.0), s.get("Y", 0.0))
+    if cls in ("HorizontalBox", "VerticalBox"):
+        # SBoxPanel ComputeDesiredSizeForBox (SlateCore/Private/Widgets/SBoxPanel.cpp:139): sum along the axis, max across, slot padding included
+        ks = sizes()
+        if ks is None:
+            return None
+        if cls == "HorizontalBox":
+            return (sum(w + mx for _k, w, _h, mx, _my in ks), max([h + my for _k, _w, h, _mx, my in ks] or [0.0]))
+        return (max([w + mx for _k, w, _h, mx, _my in ks] or [0.0]), sum(h + my for _k, _w, h, _mx, my in ks))
+    if cls in ("Overlay", "WidgetSwitcher"):   # SOverlay::ComputeDesiredSize (SOverlay.cpp:159): max of child + padding; a switcher: its active child
+        if cls == "WidgetSwitcher":
+            i = SWITCH_INDEX.get(e["name"], 0)
+            kids = kids[i:i + 1]
+        ks = sizes()
+        return None if ks is None else (max([w + mx for _k, w, _h, mx, _my in ks] or [0.0]), max([h + my for _k, _w, h, _mx, my in ks] or [0.0]))
+    if cls == "SizeBox":   # SBox: child + slot padding, then the overrides
+        ks = sizes()
+        w = p.get("width_override") if p.get("override_width_override") else (ks[0][1] + ks[0][3] if ks else (0.0 if ks == [] else None))
+        h = p.get("height_override") if p.get("override_height_override") else (ks[0][2] + ks[0][4] if ks else (0.0 if ks == [] else None))
+        return None if w is None or h is None else (w, h)
+    if cls == "CanvasPanel":   # as desired(): max of child size (+ |offset| when docked at 0 or 1); auto-sized children by their content
+        w = h = 0.0
+        for k in kids:
+            ld = parse(k.get("slot", {}).get("layout_data", "()"))
+            if not isinstance(ld, dict):
+                continue
+            o, a = ld.get("Offsets", {}), ld.get("Anchors", {})
+            mn, mxa = a.get("Minimum", {}), a.get("Maximum", {})
+            cw, ch = o.get("Right", 0), o.get("Bottom", 0)
+            if k.get("slot", {}).get("auto_size"):
+                s = content_desired(r, asset, k, depth + 1)
+                if s is None or s[0] is None or s[1] is None:
+                    return None
+                cw, ch = s
+            w = max(w, cw + (abs(o.get("Left", 0)) if mn.get("X", 0) == mxa.get("X", 0) and mn.get("X", 0) in (0, 1) else 0))
+            h = max(h, ch + (abs(o.get("Top", 0)) if mn.get("Y", 0) == mxa.get("Y", 0) and mn.get("Y", 0) in (0, 1) else 0))
+        return (w, h)
+    if cls == "ScaleBox":   # SScaleBox::ComputeDesiredSize (SScaleBox.cpp:378): the child's size (user scale: times the scale)
+        ks = sizes()
+        if not ks:
+            return None if ks is None else (0.0, 0.0)
+        sc = float(p.get("user_specified_scale", 1.0)) if str(p.get("stretch", "")).startswith("USER_SPECIFIED") else 1.0
+        return (ks[0][1] * sc, ks[0][2] * sc)
+    return desired(asset, dict(e, props=p))
 
 
 # ---------------------------------------------------------------- rendering
@@ -1641,7 +1812,7 @@ class Renderer:
                 # Default tab: Construct -> ChangeFilter(False, W_Tab_General) -> UncheckAllOtherFilterTabs ->
                 # StayCheckedTab.SetNewCheckState(Checked) (CraftingArea.txt ubergraph offsets 1954-1968; W_RecipeFilterTab.txt block 152).
                 tex = inst.get("Icon_Texture", "").strip('"')
-                self.tab = (tex or None, e["name"] == "W_Tab_General")
+                self.tab = (tex or None, e["name"] == FILTER_TAB)
             if cp.endswith("/W_Keybind"):
                 m = re.search(r'RowName="([^"]+)"', inst.get("Keybind", ""))
                 key = key_for_row(m.group(1)) if m else None
@@ -1737,7 +1908,29 @@ class Renderer:
             sized_box = explicit[0] and explicit[1]
             style.update({"display": "flex", "align-items": "center", "container-type": "size" if sized_box else None, "overflow": "visible"})
             parts = []
+            fit_modes = {"SCALE_TO_FIT": "min", "SCALE_TO_FIT_X": "x", "SCALE_TO_FIT_Y": "y", "SCALE_TO_FILL": "max"}
             for k in kids:
+                st, ks = p.get("stretch", "SCALE_TO_FIT"), k.get("slot", {})
+                cs = content_desired(self, asset, k, depth + 1) if k["class"] != "TextBlock" and st in fit_modes and not margin_of(ks.get("padding")) else None
+                if cs and cs[0] and cs[1]:
+                    # SScaleBox (Slate/Private/Widgets/Layout/SScaleBox.cpp): ComputeContentScale (184-212) from the area (this box, a size container) and the
+                    # child's unscaled desired size (content_desired); OnArrangeChildren (240-287): an aligned axis keeps desired x scale, a Fill axis gets
+                    # area / scale, the child is drawn scaled; ComputeDesiredSize (378) = the unscaled child size. Number from two lengths: tan(atan2(a, b)) = a / b.
+                    sx, sy = "tan(atan2(100cqw, %s))" % px(cs[0]), "tan(atan2(100cqh, %s))" % px(cs[1])
+                    s = {"min": "min(%s, %s)" % (sx, sy), "x": sx, "y": sy, "max": "max(%s, %s)" % (sx, sy)}[fit_modes[st]]
+                    s = {"DOWN_ONLY": "min(%s, 1)", "UP_ONLY": "max(%s, 1)"}.get(p.get("stretch_direction", "BOTH"), "%s") % s
+                    ha, va = H_ALIGN.get(ks.get("horizontal_alignment", "H_ALIGN_CENTER")), V_ALIGN.get(ks.get("vertical_alignment", "V_ALIGN_CENTER"))
+                    style.update({"container-type": "size", "justify-content": ha or "flex-start", "align-items": va or "flex-start"})
+                    intrinsic(cs)
+                    box = {"flex": "0 0 auto", "position": "relative", "pointer-events": "none",
+                           "width": "100cqw" if ha is None else "calc(%s * %s)" % (px(cs[0]), s), "height": "100cqh" if va is None else "calc(%s * %s)" % (px(cs[1]), s)}
+                    inner = {"position": "absolute", "left": "0", "top": "0", "display": "flex", "pointer-events": "none",
+                             "width": "calc(100cqw / %s)" % s if ha is None else px(cs[0]), "height": "calc(100cqh / %s)" % s if va is None else px(cs[1]),
+                             "transform": "scale(%s)" % s, "transform-origin": "0 0"}
+                    out = self.render(asset, k, {"flex": "1 1 auto", "align-self": "stretch", "min-width": "0"}, fill=(True, True), depth=depth + 1)
+                    if out:
+                        parts.append('<div style="%s"><div style="%s">%s</div></div>' % (css(box), css(inner), out))
+                    continue
                 ha = H_ALIGN.get(k.get("slot", {}).get("horizontal_alignment", "H_ALIGN_CENTER")) or "center"
                 style["justify-content"] = ha
                 scale = sized_box and k["class"] == "TextBlock" and p.get("stretch", "SCALE_TO_FIT") in ("SCALE_TO_FIT", "SCALE_TO_FIT_Y", "SCALE_TO_FILL")
@@ -1851,10 +2044,44 @@ class Renderer:
             intrinsic(natural)
         elif cls == "Spacer":
             intrinsic(want)
+        elif cls == "Slider":
+            # SSlider::OnPaint (SSlider.cpp:65-140), horizontal: thumb size = thumb ImageSize, indent = thumb width if IndentHandle;
+            # bar from thumb/2 to width - thumb/2, BarThickness high, centred, tint x SliderBarColor; thumb top-left at
+            # (pct x (width - indent - thumb) + indent/2, height/2 - thumb/2), tint x SliderHandleColor; pct = (Value - Min) / (Max - Min), 1 if Max = Min.
+            # Hovered: HoveredBarImage / HoveredThumbImage (GetBarImage / GetThumbImage). Desired size 16 x max(BarThickness, thumb heights).
+            # SliderBarColor, SliderHandleColor, IndentHandle are not in the layout dump: read from the native export, else the class default.
+            ws = parse(p.get("widget_style", "()"))
+            ws = ws if isinstance(ws, dict) else {}
+            raw = instance_values(asset).get(e["name"], {})
+
+            def sval(key):
+                return raw.get(key) or engine_default("Slider", key)
+            lo, hi, v = float(p.get("min_value", 0)), float(p.get("max_value", 1)), float(p.get("value", 0))
+            pct = 1.0 if hi == lo else max(0.0, min(1.0, (v - lo) / (hi - lo)))
+            size = (ws.get("NormalThumbImage") or {}).get("ImageSize") or {}
+            tw, tht = float(size.get("X", 0)), float(size.get("Y", 0))
+            hov = (ws.get("HoveredThumbImage") or {}).get("ImageSize") or {}
+            indent = tw if str(sval("IndentHandle")) == "True" else 0.0
+            thick = float(ws.get("BarThickness", 2))
+            intrinsic((16.0, max(thick, tht, float(hov.get("Y", 0)))))
+            bar, _n = self.state_pictures(ws.get("NormalBarImage"), ws.get("HoveredBarImage"), ws.get("HoveredBarImage"), parse(sval("SliderBarColor") or "()") or None)
+            thumb, _n = self.state_pictures(ws.get("NormalThumbImage"), ws.get("HoveredThumbImage"), ws.get("HoveredThumbImage"),
+                                            parse(sval("SliderHandleColor") or "()") or None)
+            style["position"] = "relative"
+            body = ('<div data-sb style="position: absolute; left: %s; right: %s; top: calc(50%% - %s); height: %s; pointer-events: none">%s</div>'
+                    '<div data-sb style="position: absolute; left: calc(%s + %s * (100%% - %s)); top: calc(50%% - %s); width: %s; height: %s; pointer-events: none">%s</div>'
+                    % (px(tw / 2), px(tw / 2), px(thick / 2), px(thick), bar,
+                       px(indent / 2), "%.6f" % pct, px(indent + tw), px(tht / 2), px(tw), px(tht), thumb))
+            state_attr = " data-sl"
+            rule = ("[data-sl]>[data-sb]>[data-s=h],[data-sl]>[data-sb]>[data-s=p],[data-sl]:hover>[data-sb]>[data-s=n]{display:none}"
+                    "[data-sl]:hover>[data-sb]>[data-s=h]{display:block}")
+            if rule not in self.rules:
+                self.rules.append(rule)
         elif cls == "TextBlock":
-            style.update(self.text_style(p))
-            body = esc(self.hotkey if (short == "W_InventoryItemSlot" and e["name"] == "HotkeyNumberText" and self.hotkey)
-                       else RUNTIME_TEXT.get((short, e["name"]), p.get("text", "")))
+            style.update(self.text_style(p, "TextBlock"))
+            # a line break is "\r\n", "\r" or "\n" (FTextLayout splits lines at any of them): one "\n" here
+            body = esc(re.sub(r"\r\n?", "\n", self.hotkey if (short == "W_InventoryItemSlot" and e["name"] == "HotkeyNumberText" and self.hotkey)
+                              else RUNTIME_TEXT.get((short, e["name"]), p.get("text", ""))))
             wrap = float(p.get("wrap_text_at") or 0)
             wrap_alone = self.tip_text is not None and not p.get("auto_wrap_text") and wrap >= 1
             if wrap_alone:
@@ -1991,7 +2218,7 @@ class Renderer:
                 # the selected option text is put into ComboBoxContent by code.
                 # STextBlock(Font) in an SBox: left aligned, centred vertically in the content slot (SComboButton VAlign_Center),
                 # colour = the button foreground = the combo box ForegroundColor
-                tstyle = self.text_style({"font": p.get("font", "()")})
+                tstyle = self.text_style({"font": p.get("font", "()")}, "ComboBoxString")
                 tstyle["color"] = color(fg)[0]
                 label = '<div style="%s">%s</div>' % (css(tstyle), esc(selected))
             row = '<div style="grid-area: 1 / 1; position: relative; display: flex; box-sizing: border-box; pointer-events: none; padding: %s">%s</div>'
@@ -2104,7 +2331,7 @@ class Renderer:
             tm = ws.get("TextPadding", {}) if isinstance(ws.get("TextPadding"), dict) else {}
             arrows = ws.get("ArrowsImage", {}) if isinstance(ws.get("ArrowsImage"), dict) else {}
             asz = arrows.get("ImageSize", {}) if isinstance(arrows.get("ImageSize"), dict) else {}
-            tstyle = self.text_style({"font": p.get("font", "()"), "justification": p.get("justification", "LEFT")})
+            tstyle = self.text_style({"font": p.get("font", "()"), "justification": p.get("justification", "LEFT")}, "SpinBox")
             tstyle["color"] = color(spin_fg)[0]
             tcell = {"flex": "1 1 0", "min-width": "0", "display": "flex", "align-items": "center", "box-sizing": "border-box",
                      "padding": " ".join(px(tm.get(k, 0)) for k in ("Top", "Right", "Bottom", "Left"))}
@@ -2363,9 +2590,14 @@ class Renderer:
                 self.rules.append(".%s%s{%s}" % (name, state, css(st)))
         return name
 
-    def text_style(self, p):
+    def text_style(self, p, cls=None):
         f = parse(p.get("font", "()"))
         f = f if isinstance(f, dict) else {}
+        # a .t3d struct lists only the fields that differ from the archetype (TypefaceFontName="Default" is written because the
+        #   TextBlock / ComboBoxString / SpinBox default is "Bold"): an absent field has the class default's value
+        base = parse(engine_default(cls, "Font") or "()") if cls else {}
+        if isinstance(base, dict):
+            f = dict(base, **f)
         m = re.search(r"/([^/.']+)\.[^.']+'?$", str(f.get("FontObject", "")))
         font = m.group(1) if m else "Roboto"
         face = str(f.get("TypefaceFontName", "Default"))
@@ -2661,6 +2893,15 @@ def main(argv):
     body += "".join(r.tip_boxes)   # tooltips sit at the end of the artboard (see Renderer.make_tip)
     r.pane_rules()
     faces = []
+    if DISPLAY_GAMMA != 2.2:
+        # Slate draws every element as LinearToSrgb(linear colour ^ (2.2 / DisplayGamma)) (SlateRHIRenderingPolicy.cpp 727-728, SlateMaterialShader.cpp 123,
+        # SlateElementPixelShader.usf GammaCorrect, GammaCorrectionCommon.ush ApplyGammaCorrection), before it is blended with what lies below (alpha unchanged).
+        # Here: an SVG gamma filter on every element without child elements (the ones that paint), so blending happens after it as in Slate;
+        # not on background blurs (a filter would make the element its own backdrop root).
+        body = ('<svg width="0" height="0" style="position: absolute"><filter id="display-gamma" color-interpolation-filters="linearRGB"><feComponentTransfer>%s'
+                '</feComponentTransfer></filter></svg><div class="display-gamma" style="position: absolute; inset: 0">%s</div>'
+                % ("".join('<feFunc%s type="gamma" exponent="%g"></feFunc%s>' % (c, 2.2 / DISPLAY_GAMMA, c) for c in "RGB"), body))
+        faces.append(".display-gamma :not(:has(*)):not([style*='backdrop-filter']){filter:url(#display-gamma)}")
     for (family, weight, slant), file_name in sorted(r.fonts_used.items()):
         url = assets.url(os.path.join(FONTS, file_name), "font")
         if url:
@@ -2682,13 +2923,34 @@ def main(argv):
     faces += [".%s{%s}" % (name, key) for key, name in classes.items()]
     faces += r.rules
     title = asset.rsplit("/", 1)[-1]
+    head = "".join('<script src="%s"></script>\n' % u for u in live_bundles.values() if u)
+    # MATERIAL_LIVE canvases: each ref hands its <canvas> to the view its bundle registered (window.AbfLive3D[key] -> dispose)
+    vals, logic = "{}", ""
+    if live_canvases:
+        vals = "{ live3d: this.live3d || (this.live3d = { %s }) }" % ", ".join("c%d: this.live3dRef()" % i for i in range(len(live_canvases)))
+        logic = """
+live3dRef() {
+let dispose = null, wait = 0;
+return (el) => {
+clearInterval(wait);
+if (dispose) dispose();
+dispose = null;
+if (!el) return;
+const start = () => {
+const mount = window.AbfLive3D && window.AbfLive3D[el.getAttribute('data-live3d')];
+if (mount) { clearInterval(wait); dispose = mount(el); }
+return !!mount;
+};
+if (!start()) wait = setInterval(start, 100);
+};
+}"""
     page = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>%s</title>
 <script src="./support.js"></script>
-</head>
+%s</head>
 <body>
 <x-dc>
 <helmet>
@@ -2704,20 +2966,23 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":%d,"height":%d}}'>
 class Component extends DCLogic {
 renderVals() {
-return {};
-}
+return %s;
+}%s
 }
 </script>
 </body>
 </html>
-""" % (title, "\n".join(faces), ROOT_SIZE[0], ROOT_SIZE[1], body, ROOT_SIZE[0], ROOT_SIZE[1])
-    open(out, "w", encoding="utf-8", newline="").write(page)
+""" % (title, head, "\n".join(faces), ROOT_SIZE[0], ROOT_SIZE[1], body, ROOT_SIZE[0], ROOT_SIZE[1], vals, logic)
+    open(out, "w", encoding="utf-8", newline="").write(assets.canvas(page))
     if local_dir:   # also write the page a browser can open directly
         style_text = "\n".join(faces)
-        open(os.path.join(local_dir, "index.html"), "w", encoding="utf-8").write(
-            '<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0} %s</style></head><body>'
-            '<div data-ab style="position: relative; width: %dpx; height: %dpx; overflow: hidden; background: #16383d; color: #ffffff">%s</div></body></html>' % (style_text, ROOT_SIZE[0], ROOT_SIZE[1], body))
-    pending = {k: v for k, v in needed.items() if k not in mapping}
+        mount = "" if not live_canvases else ("<script>for (const c of document.querySelectorAll('canvas[data-live3d]')) "
+                                              "window.AbfLive3D[c.getAttribute('data-live3d')](c);</script>")
+        open(os.path.join(local_dir, "index.html"), "w", encoding="utf-8", newline="").write(
+            '<!doctype html><html><head><meta charset="utf-8">%s<style>body{margin:0} %s</style></head><body>'
+            '<div data-ab style="position: relative; width: %dpx; height: %dpx; overflow: hidden; background: #16383d; color: #ffffff">%s</div>%s</body></html>'
+            % (head, style_text, ROOT_SIZE[0], ROOT_SIZE[1], body, mount))
+    pending = {k: v for k, v in needed.items() if Assets.key(k) not in assets.map}
     json.dump({"needed": needed, "pending": pending, "not_drawable": sorted(missing), "assumptions": sorted(assumptions)},
               open(out + ".needed.json", "w", encoding="utf-8"), indent=1)
     print("%s: %d bytes, %d assets needed, %d still to upload, %d resources not drawable" % (os.path.basename(out), len(page), len(needed), len(pending), len(missing)))
