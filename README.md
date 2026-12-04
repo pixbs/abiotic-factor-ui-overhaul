@@ -1,11 +1,12 @@
 # Abiotic Factor UI overhaul
 
-Client-side UI overhaul mod for Abiotic Factor (UE 5.4.4, UE4SS Lua).
+UI overhaul mod for Abiotic Factor (UE 5.4.4), built as an official mod with the Abiotic Factor Mod Editor.
 
 | Topic | File |
 |---|---|
 | Setup, branches, commits, pull requests | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Project rules | [CLAUDE.md](CLAUDE.md) |
+| Mod sources | [mod_src](mod_src); how they become the mod: [CONTRIBUTING.md](CONTRIBUTING.md#mod) |
 | Widget index | [UI_MAP.md](UI_MAP.md) |
 | Animations | [UI_ANIMATIONS.md](UI_ANIMATIONS.md) |
 

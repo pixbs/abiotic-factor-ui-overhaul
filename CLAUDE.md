@@ -1,10 +1,10 @@
 # UI-overhaul-mod
 
-Client-side UI overhaul mod for Abiotic Factor (UE 5.4.4, UE4SS Lua).
+UI overhaul mod for Abiotic Factor (UE 5.4.4), built as an official mod with the Abiotic Factor Mod Editor.
 
 ## Standing rules
 
-- **Client-side only**: the mod changes UI, never the world or save files.
+- **UI only**: the mod changes UI. Its only gameplay data is the hidden trait that loads it; disabling the mod must leave nothing behind.
 - **Never guess**: every value comes from game data, a logic listing or engine source. If a source is missing, ask the user for it.
 - **Fix the principle**: correct the rule that produced a wrong result, not the result.
 - **Bare-bones answers**: a few lines, no report-style output.

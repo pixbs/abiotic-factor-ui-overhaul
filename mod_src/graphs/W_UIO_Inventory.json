@@ -1,0 +1,40 @@
+{
+  "asset_path": "/UIOverhaulf9WcN/Widgets/W_UIO_Inventory",
+  "nodes": [
+    {"id": "construct", "type": "event", "owner": "/Script/UMG.UserWidget", "function": "Construct", "x": 0, "y": 0},
+    {"id": "pawn", "owner": "/Script/UMG.UserWidget", "function": "GetOwningPlayerPawn", "x": 0, "y": 220},
+    {"id": "cast", "type": "cast", "target": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "x": 320, "y": 0},
+    {"id": "inv", "type": "var_get", "owner": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "name": "InventoryReference", "x": 640, "y": 160},
+    {"id": "bind", "type": "raw", "kind": "K2Node_AddDelegate", "x": 960, "y": 0,
+     "props": ["DelegateReference=(MemberParent=\"/Script/CoreUObject.Class'/Game/Blueprints/Widgets/Inventory/W_PlayerInventory_Main.W_PlayerInventory_Main_C'\",MemberName=\"InventoryModeRefreshed\")"]},
+
+    {"id": "onmode", "type": "custom_event", "name": "OnInventoryModeRefreshed", "x": 0, "y": 520,
+     "params": [{"name": "InventoryMode", "cat": "byte", "obj": "/Script/AbioticFactor.EInventoryMode"}]},
+    {"id": "eq", "owner": "/Script/Engine.KismetMathLibrary", "function": "EqualEqual_ByteByte", "args": {"B": "0"}, "x": 320, "y": 700},
+    {"id": "plain", "type": "branch", "x": 600, "y": 520},
+    {"id": "cast2", "type": "cast", "target": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "x": 880, "y": 520},
+    {"id": "inv2", "type": "var_get", "owner": "/Game/Blueprints/Characters/Abiotic_PlayerCharacter.Abiotic_PlayerCharacter_C", "name": "InventoryReference", "x": 1200, "y": 700},
+    {"id": "switcher", "type": "var_get", "owner": "/Game/Blueprints/Widgets/Inventory/W_PlayerInventory_Main.W_PlayerInventory_Main_C", "name": "InventoryCustomSwitcher", "x": 1500, "y": 700},
+    {"id": "me", "type": "self", "x": 1500, "y": 860},
+    {"id": "activate", "owner": "/Script/UMG.WidgetSwitcher", "function": "SetActiveWidget", "x": 1820, "y": 520}
+  ],
+  "links": [
+    ["construct.then", "cast.execute"],
+    ["pawn.ReturnValue", "cast.Object"],
+    ["cast.then", "bind.execute"],
+    ["cast.AsAbiotic Player Character", "inv.self"],
+    ["inv.InventoryReference", "bind.self"],
+    ["onmode.OutputDelegate", "bind.Delegate"],
+
+    ["onmode.then", "plain.execute"],
+    ["onmode.InventoryMode", "eq.A"],
+    ["eq.ReturnValue", "plain.Condition"],
+    ["plain.then", "cast2.execute"],
+    ["pawn.ReturnValue", "cast2.Object"],
+    ["cast2.then", "activate.execute"],
+    ["cast2.AsAbiotic Player Character", "inv2.self"],
+    ["inv2.InventoryReference", "switcher.self"],
+    ["switcher.InventoryCustomSwitcher", "activate.self"],
+    ["me.self", "activate.Widget"]
+  ]
+}
