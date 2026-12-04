@@ -55,6 +55,24 @@ Editor: `D:\Epic Games Launcher\AbioticFactorModEditkx2ug\AbioticFactor\Binaries
 
 Headless runs cannot open the mod: `-plugin=` and `UGCSubsystem.add_ugc_from_path` do not mount it.
 
+## Design board to widget layout
+
+| Step | Tool | Output |
+|---|---|---|
+| 1 | `tools/board_measure.py <board.dc.html> <measured.json> [render.png]` renders the board in headless Chrome at its preview size, running the board's own script, and measures every element | boxes, colours, fonts, texts, icon blob ids |
+| 2 | `tools/board_to_layout.py <measured.json> mod_src/layouts/inventory.json [assets.json]` keeps panels, slots, texts, icons, key hints and drops the board's sample item content | the layout the build script reads |
+| 3 | `widget()` in `mod_src/build.py` creates one widget per item at its board position in the 1920x1080 canvas, in a `Group_<name>` canvas per screen part | `W_UIO_Inventory` |
+
+| Fact | Source |
+|---|---|
+| Board files come from the design artifact (`read_file` with `paths`); its content frame cannot be read from a browser | sandboxed cross-origin frame |
+| Headless Chrome's viewport is smaller than `--window-size`; the tool gives the board a fixed-size root instead | first run measured 1904x985 |
+| Fonts must be loaded explicitly before measuring (`document.fonts.load`) | `document.fonts.ready` resolved with the faces still unloaded |
+| Asset ids in a board (`/_blob/<id>`) are per upload, not content hashes; `list_assets` gives each id's sha256 | md5 of the same file did not match |
+| Board corners (`px-N`, stepped pixel corners) are built as rounded boxes of radius N | approximation, not the board's exact shape |
+| An icon's game texture: `list_assets` sha256 of its blob id = sha256 of a file under `extracted/` | all 10 icons of the Backpack board matched |
+| Not built yet: key hints, live values (texts hold the board's sample values), equipment and container slots (empty frames) | |
+
 ## Per-player entry
 
 `mod_src/build.py` builds the assets, `mod_src/graphs/*.json` are the graphs in the MCP's `build_graph` format (`spec_file`, `paste`, `compile`, `save`; `clear` to replace).
@@ -66,6 +84,7 @@ Headless runs cannot open the mod: `-plugin=` and `UGCSubsystem.add_ugc_from_pat
 | 3 | `A_UIO` (replicates, always relevant) on `ReceiveBeginPlay`: instigator `IsLocallyControlled`, then waits (0.5 s `Delay` loop) until the character's `InventoryReference` is valid | Play as listen server: the host's actor ran; on the client the host's `A_UIO` arrived with its instigator and did nothing |
 | 4 | It creates `W_UIO_Inventory` and adds it to `InventoryReference.InventoryCustomSwitcher` (the game's screen switcher: `InventoryMain`, `CustomInventorySlot`, then ours) | Play: switcher children `InventoryMain, CustomInventorySlot, W_UIO_Inventory_C_0` |
 | 5 | `W_UIO_Inventory` on `Construct` binds `InventoryModeRefreshed` of the inventory; on mode `Default` (0) it calls `SetActiveWidget(self)` | Play: Default > ours active; Crafting, Health > `InventoryMain`; back to Backpack > ours; close and reopen > ours |
+| 6 | Item slots are game widgets placed by `GAME_SLOTS` in `mod_src/build.py`; `Construct` gives `Grid_Backpack` the character's `CharacterInventory`, calls `RefreshGrid`, and binds `InventoryUpdated` of `CharacterInventory` (> `RefreshGrid`) and `CharacterHotbarInventory` (> `Hotbar.UpdateHotbar`) | Play: 12 slots with the character's item in the grid, 8 hotbar slots |
 
 | Fact | Source |
 |---|---|
@@ -82,9 +101,14 @@ Headless runs cannot open the mod: `-plugin=` and `UGCSubsystem.add_ugc_from_pat
 | Tabs in Play from Python: `inventory.call_method("Tab_Crafting", args=(True,))` | Play 2026-12-04 |
 | Inherited variables in a graph spec take no `owner` | `build_graph` compile error otherwise |
 | Create Widget node: `raw` kind `/Script/UMGEditor.K2Node_CreateWidget` with a `Class` pin | T3D export of a hand-made node |
+| `W_InventoryGrid` needs `MainInventoryComponent` and `RefreshGrid()`; it creates one `W_InventoryItemSlot` per `CurrentInventory` entry, `MaxColumns` per row; its owner refreshes it on the component's `InventoryUpdated` | `W_InventoryGrid` ubergraph blocks 114-4202; `W_Inventory_PlayerBackpack.SetInventoryReference`, `InventoryUpdated` |
+| `W_PlayerHUD_Hotbar` sets itself up from `GetPlayerCharacter().CharacterHotbarInventory`; the character calls `UpdateHotbar` only on the HUD's and the game inventory's instance | `W_PlayerHUD_Hotbar` ubergraph block 698; `Abiotic_PlayerCharacter` calls |
+| Game slot size: desired 87.43 x 84, grid pitch 93.43 x 90 (redesign board: 90, pitch 96) | `get_desired_size` in Play |
+| A widget placed in the tree by script is a graph variable under its name (`var_get` without `owner`) | `Grid_Backpack`, `Hotbar` |
+| Scripted mouse input (`editor_drag`, `editor_click`) does not drive the Play window: no hover, no drag, on the game's own screen either; `get_cached_geometry` reads zero over remote execution | Play 2026-12-04 |
 | Character creation in Play: `CloseInitialPopup`, `CompleteTraitSelection` on `W_Character_Trait_Selection_C` work for the host; the client window ignored script calls, clicks and Enter | Play sessions 2026-12-04 |
 
-Not verified: a joining client's own character getting the trait and widget (its character creation could not be automated).
+Not verified: a joining client's own character getting the trait and widget (its character creation could not be automated); drag and drop, tooltips and context menus of the game slots inside our screen (scripted mouse input does not reach Play).
 
 ## Mistakes
 

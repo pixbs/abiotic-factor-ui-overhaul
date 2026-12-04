@@ -1,10 +1,12 @@
 """Builds every asset of the UIOverhaul mod that a script can build. Safe to run again.
 
-In the Mod Editor with the mod open:   py "<repo>/mod_src/build.py"
-Dry run without the mod (headless, nothing saved): set UIO_DRY_ROOT=/Game/__uio_dry and run with -run=pythonscript.
+In the Mod Editor with the mod open: run this file with UIO_SRC, or the editor MCP's run_python_file args {"src": ...},
+set to this folder. Dry run without the mod (headless, nothing saved): also set UIO_DRY_ROOT=/Game/__uio_dry and run
+with -run=pythonscript.
 
 Not built here: Blueprint graphs (no script API in 5.4.4, see .claude/skills/mod-editor).
 """
+import json
 import os
 
 import unreal
@@ -19,6 +21,7 @@ if config:
 else:
     ROOT, PREFIX = os.environ["UIO_DRY_ROOT"], "DRY"
 SAVE = config is not None
+SRC = os.environ.get("UIO_SRC") or (globals().get("ARGS") or {}).get("src") or os.path.dirname(os.path.abspath(__file__))
 
 
 def log(message):
@@ -77,7 +80,11 @@ def widget(folder, name, build):
     root.clear_children()
 
     def add(cls, child_name, parent=None):
-        child = unreal.find_object(None, "%s.%s" % (tree_path, child_name)) or unreal.new_object(cls, tree, child_name)
+        child = unreal.find_object(None, "%s.%s" % (tree_path, child_name))
+        if child is None:
+            child = unreal.new_object(cls, tree, child_name)
+        elif isinstance(child, unreal.PanelWidget):
+            child.clear_children()
         target = parent or root
         slot = target.add_child_to_canvas(child) if isinstance(target, unreal.CanvasPanel) else target.add_child(child)
         return child, slot
@@ -120,18 +127,86 @@ row("DT_SkillPerks", "skillperk_UIOverhaul", unreal.SkillPerkModRowAsset, unreal
 FILL = unreal.Anchors(minimum=unreal.Vector2D(0, 0), maximum=unreal.Vector2D(1, 1))
 
 
+def linear(rgba):
+    """Board colours are sRGB, Slate colours linear (.claude/skills/ui-layout-rules)."""
+    ch = [c / 255.0 for c in rgba[:3]]
+    return unreal.LinearColor(*[c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in ch], rgba[3])
+
+
+def box_brush(color, corner=0, texture=None):
+    brush = unreal.SlateBrush()
+    brush.set_editor_property("tint_color", unreal.SlateColor(linear(color)))
+    if texture:
+        brush.set_editor_property("resource_object", texture)
+    elif corner:
+        outline = unreal.SlateBrushOutlineSettings()
+        outline.set_editor_property("corner_radii", unreal.Vector4(corner, corner, corner, corner))
+        outline.set_editor_property("rounding_type", unreal.SlateBrushRoundingType.FIXED_RADIUS)
+        brush.set_editor_property("draw_as", unreal.SlateBrushDrawType.ROUNDED_BOX)
+        brush.set_editor_property("outline_settings", outline)
+    return brush
+
+
+FONT = "/Game/Blueprints/Widgets/Fonts/texgyreadventor_Font"
+
+# Item slots are the game's own widgets, so items, drag and drop, tooltips and context menus stay the game's code.
+# group -> (name, class, inset, instance values); W_UIO_Inventory's graph gives each its inventory.
+# inset: what the widget puts around its first slot (W_InventoryGrid: SlotPadding of UGrid_InventorySlots; hotbar: nothing).
+# {columns}: slot columns on the board. Backpack values: W_BackpackGrid in W_Inventory_PlayerBackpack.
+GAME_SLOTS = {
+    "Backpack": ("Grid_Backpack", "/Game/Blueprints/Widgets/Inventory/W_InventoryGrid.W_InventoryGrid_C", 3,
+                 {"MaxColumns": "{columns}", "CanBeFavorited": True}),
+    "Footer": ("Hotbar", "/Game/Blueprints/Widgets/W_PlayerHUD_Hotbar.W_PlayerHUD_Hotbar_C", 0, {}),
+}
+
+
 def inventory_screen(root, add):
+    """Everything in mod_src/layouts/inventory.json (made from the redesign board by tools/board_to_layout.py), at its
+    board position. Slots of a group in GAME_SLOTS are one game widget, the others empty frames; texts hold the board's
+    sample values until they are bound to the game."""
+    layout = json.load(open(os.path.join(SRC, "layouts", "inventory.json"), encoding="utf-8"))
     root.set_editor_property("visibility", unreal.SlateVisibility.SELF_HIT_TEST_INVISIBLE)
-    back, slot = add(unreal.Border, "Border_Placeholder")
-    back.set_brush_color(unreal.LinearColor(0.01, 0.03, 0.04, 0.85))
-    back.set_editor_property("visibility", unreal.SlateVisibility.HIT_TEST_INVISIBLE)
-    slot.set_anchors(FILL)
-    slot.set_offsets(unreal.Margin(60, 60, 60, 60))
-    label, slot = add(unreal.TextBlock, "Text_Placeholder")
-    label.set_editor_property("text", unreal.Text("UI Overhaul: our backpack screen (placeholder)"))
-    label.set_editor_property("visibility", unreal.SlateVisibility.HIT_TEST_INVISIBLE)
-    slot.set_position(unreal.Vector2D(96, 88))
-    slot.set_auto_size(True)
+    font_object = unreal.load_object(None, FONT + "." + FONT.rsplit("/", 1)[1])
+    groups = {}
+    for group in layout["groups"]:
+        canvas, slot = add(unreal.CanvasPanel, "Group_" + group)
+        canvas.set_editor_property("visibility", unreal.SlateVisibility.SELF_HIT_TEST_INVISIBLE)
+        slot.set_anchors(FILL)
+        slot.set_offsets(unreal.Margin(0, 0, 0, 0))
+        groups[group] = canvas
+    groups["Container"].set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)     # no container in the plain backpack
+    for item in layout["items"]:
+        kind, parent = item["kind"], groups[item["group"]]
+        if kind == "slot" and item["group"] in GAME_SLOTS:
+            continue
+        if kind in ("box", "slot", "icon"):
+            texture = unreal.load_object(None, item["asset"]) if item.get("asset") else None
+            if kind == "icon" and texture is None:
+                continue                                # no game texture known for this icon yet
+            child, slot = add(unreal.Image, item["name"], parent)
+            child.set_editor_property("brush", box_brush(item["color"], item.get("corner", 0), texture))
+            slot.set_size(unreal.Vector2D(item["w"], item["h"]))
+        elif kind == "text":
+            child, slot = add(unreal.TextBlock, item["name"], parent)
+            font = unreal.SlateFontInfo()
+            font.set_editor_property("font_object", font_object)
+            font.set_editor_property("typeface_font_name", unreal.Name("Bold" if item["bold"] else "Default"))
+            font.set_editor_property("size", item["px"] * 72.0 / 96.0)      # px = Size * 96 / 72 (ui-layout-rules)
+            child.set_editor_property("font", font)
+            child.set_editor_property("text", unreal.Text(item["text"]))
+            child.set_editor_property("color_and_opacity", unreal.SlateColor(linear(item["color"])))
+            slot.set_auto_size(True)
+        else:
+            continue                                    # key hints: not built yet
+        child.set_editor_property("visibility", unreal.SlateVisibility.HIT_TEST_INVISIBLE)
+        slot.set_position(unreal.Vector2D(item["x"], item["y"]))
+    for group, (name, cls, inset, values) in GAME_SLOTS.items():
+        slots = [item for item in layout["items"] if item["kind"] == "slot" and item["group"] == group]
+        child, slot = add(unreal.load_object(None, cls), name, groups[group])
+        for prop, value in values.items():
+            child.set_editor_property(prop, len({item["x"] for item in slots}) if value == "{columns}" else value)
+        slot.set_auto_size(True)
+        slot.set_position(unreal.Vector2D(min(item["x"] for item in slots) - inset, min(item["y"] for item in slots) - inset))
 
 
 widget("Widgets", "W_UIO_Inventory", inventory_screen)
